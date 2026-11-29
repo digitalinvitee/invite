@@ -23,6 +23,7 @@
 import { $, $$, el, tablist } from '../core/dom.js';
 import { motion, getGsap } from '../core/motion.js';
 import { audio } from '../audio/AudioController.js';
+import { t } from '../i18n/index.js';
 
 const NS = 'process';
 
@@ -57,7 +58,7 @@ export function initStudioMethod() {
       'aria-controls': stage.id, 'aria-selected': String(i === 0), tabindex: i === 0 ? '0' : '-1'
     }, [el('span', { class: 'method__tab-num', text: num.trim() }), ' ', el('span', { class: 'method__tab-name', text: name })]);
   });
-  const rail = el('div', { class: 'method__rail', role: 'tablist', 'aria-label': 'The four stages' }, [line, fill, ...tabs]);
+  const rail = el('div', { class: 'method__rail', role: 'tablist', 'aria-label': t('method.stages') }, [line, fill, ...tabs]);
 
   const digits = el('span', { class: 'method__digits' }, stages.map((_, i) => el('span', { text: String(i + 1) })));
   const figure = el('span', { class: 'method__figure' }, [el('span', { class: 'method__zero', text: '0' }), el('span', { class: 'method__window' }, [digits])]);

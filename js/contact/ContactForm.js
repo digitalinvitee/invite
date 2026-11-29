@@ -11,7 +11,7 @@
 
 import { config } from '../config.js';
 import { $, $$, el, tablist, loadScript } from '../core/dom.js';
-import { t } from '../i18n/index.js';
+import { t, language } from '../i18n/index.js';
 import { isConfigured, send } from './FormService.js';
 import { audio } from '../audio/AudioController.js';
 import { motion } from '../core/motion.js';
@@ -146,15 +146,17 @@ function setupForm(form, kind, connected) {
 
   const collect = () => {
     const data = {};
-    new FormData(form).forEach((v, k) => { if (k !== 'website') data[k] = String(v).trim(); });
+    // calc-… are the price calculator's own choices; their result arrives in the budget field
+    new FormData(form).forEach((v, k) => { if (k !== 'website' && !k.startsWith('calc-')) data[k] = String(v).trim(); });
     return data;
   };
 
   const summary = (data) => {
+    const shown = (name) => displayValue(form, name, data[name]);
     const lines = kind === 'project'
-      ? [`Project brief — INVITÉ Studio`, '', `Name: ${data.name}`, `Email: ${data.email}`, data.company ? `Company or brand: ${data.company}` : null,
-        `Planning: ${data.category}`, data.timeline ? `Timeline: ${data.timeline}` : null, data.budget ? `Budget: ${data.budget}` : null, '', data.description, data.notes ? `\nNotes: ${data.notes}` : null]
-      : [`Hello — INVITÉ Studio`, '', `Name: ${data.name}`, `Email: ${data.email}`, '', data.message];
+      ? [t('form.draftProject'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftEmail')}: ${data.email}`, data.company ? `${t('form.draftCompany')}: ${data.company}` : null,
+        `${t('form.draftPlanning')}: ${shown('category')}`, data.timeline ? `${t('form.draftTimeline')}: ${shown('timeline')}` : null, data.budget ? `${t('form.draftBudget')}: ${shown('budget')}` : null, '', data.description, data.notes ? `\n${t('form.draftNotes')}: ${data.notes}` : null]
+      : [t('form.draftHello'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftEmail')}: ${data.email}`, '', data.message];
     return lines.filter((l) => l !== null).join('\n');
   };
 
@@ -226,7 +228,7 @@ function showSuccess(form, data) {
   form.querySelectorAll('[aria-invalid]').forEach((f) => f.setAttribute('aria-invalid', 'false'));
   if (form._steps) form._steps.go(0, { focus: false });
   const box = el('div', { class: 'form-success', role: 'status', tabindex: '-1' }, [
-    el('p', { class: 'label label--accent', text: '●  Received' }),
+    el('p', { class: 'label label--accent', text: t('form.successLabel') }),
     el('h3', { text: t('form.successTitle', { name: first }) }),
     el('p', { text: t('form.successText', { email: data.email }) }),
     el('button', { class: 'btn btn--ghost', type: 'button', text: t('form.successAgain'), onclick: () => { box.remove(); form.hidden = false; if (form._steps) form._steps.go(0); else form.querySelector('input').focus(); } })
@@ -241,6 +243,7 @@ function showNotConnected(form, data, text, kind) {
   if (existing) existing.remove();
   const email = config.studio.email;
   const pre = el('pre', { text });
+  const subject = kind === 'project' ? t('form.mailSubjectProject', { category: displayValue(form, 'category', data.category) || 'INVITÉ' }) : t('form.mailSubjectHello');
   const copyBtn = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: t('form.copy') });
   copyBtn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); copyBtn.textContent = t('form.copied'); }
@@ -253,12 +256,26 @@ function showNotConnected(form, data, text, kind) {
   const intro = el('p', {}, [el('strong', { text: t('form.notConnectedTitle') }), ' ', email ? t('form.notConnectedEmail', { email }) : t('form.notConnectedText')]);
   const wa = whatsappUrl(text);
   const actions = [copyBtn];
-  if (email) actions.push(el('a', { class: 'btn btn--primary btn--sm', href: `mailto:${email}?subject=${encodeURIComponent(kind === 'project' ? `Project brief · ${data.category || 'INVITÉ'}` : 'Hello INVITÉ')}&body=${encodeURIComponent(text)}`, text: `Email ${email}` }));
+  if (email) actions.push(el('a', { class: 'btn btn--primary btn--sm', href: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, text: t('form.emailLink', { email }) }));
   if (wa) actions.push(el('a', { class: 'btn btn--ghost btn--sm', href: wa, target: '_blank', rel: 'noopener', text: t('form.sendWhatsapp') }));
   const children = [intro, pre, el('div', { class: 'form__submit' }, actions)];
   const box = el('div', { class: 'copy-box notice', role: 'status', tabindex: '-1' }, [el('div', { style: 'display:grid;gap:.75rem;min-width:0' }, children)]);
   form.querySelector('.form__foot').before(box);
   box.focus();
+}
+
+/* What an answer is called on screen. The value that is sent is always the English one the studio reads; on a translated
+   page the visitor sees (in the review and in the prepared message) the label of the chip they chose. In English the
+   two are the same text, so nothing changes there. The project-type cards are the exception: their short name differs
+   from the value in both languages, so the review shows the name the visitor clicked. */
+function displayValue(form, name, value) {
+  if (!value) return value;
+  const radio = Array.from(form.elements[name] || []).find((r) => r.value === value);
+  const label = radio && radio.closest('label');
+  const short = label && label.querySelector('.calc-type__name');
+  if (short) return short.textContent.trim();
+  if (language === 'en') return value;
+  return label ? label.textContent.trim() : value;
 }
 
 /* ── The four-step project brief ────────────────────────────────────── */
@@ -291,9 +308,9 @@ function stepper(form, rules, check, valueOf) {
     const none = t('form.reviewNone');
     const desc = valueOf('description').trim();
     const rows = [
-      [t('form.reviewType'), valueOf('category') || none, 0],
+      [t('form.reviewType'), displayValue(form, 'category', valueOf('category')) || none, 0],
       [t('form.reviewProject'), desc.length > 140 ? `${desc.slice(0, 140).trim()}…` : desc || none, 1],
-      [t('form.reviewTiming'), [valueOf('timeline'), valueOf('budget')].filter(Boolean).join(' · ') || none, 2]
+      [t('form.reviewTiming'), [displayValue(form, 'timeline', valueOf('timeline')), (valueOf('budget').match(/^[^.]*\./) || [valueOf('budget')])[0]].filter(Boolean).join(', ') || none, 2]
     ];
     reviewList.replaceChildren(...rows.map(([label, value, step]) => el('div', { class: 'review__row' }, [
       el('dt', { text: label }),

@@ -56,7 +56,7 @@ const internalUrl = (u) => {
 };
 const liveUrlOf = (p) => {
   const url = String(p.liveUrl || '').trim();
-  return p.status === 'live' && /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : '';
+  return (p.status === 'live' || p.status === 'concept') && /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : '';
 };
 const cropOf = (p) => (/^[\d.%\s]+$/.test(String(p.coverPosition || '')) ? String(p.coverPosition).trim() : '');
 

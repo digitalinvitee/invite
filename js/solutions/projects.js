@@ -25,7 +25,7 @@
                    Assign a project only to a service its finished work demonstrates.
      status        'live'            a working experience exists online
                    'in-development'  being built
-                   'concept'         an INVITÉ idea, not a commissioned project
+                   'concept'         an INVITÉ idea, not a commissioned project (it may still be a working website)
      projectType   what kind of project it is, e.g. 'Client project', 'Concept'
      year          optional, e.g. '2026'
      description   one or two sentences, true to what was actually made
@@ -45,7 +45,7 @@
      caseStudyUrl  internal route of the case study ('work/jetour/'); no route, no button
      liveUrl       a verified, working https address of the live experience; opens in a new tab.
                    Leave it out unless it really works: no URL, no "Explore Live Experience".
-                   It is also ignored unless the status is 'live'.
+                   It is also ignored unless the status is 'live' or 'concept' (a concept can be a working demo).
    ========================================================================== */
 
 export const projects = [
@@ -54,7 +54,7 @@ export const projects = [
     name: 'Casa Gelso',
     industry: 'Fashion',
     eventType: 'Corporate',
-    services: ['build-anticipation', 'make-an-impression'],
+    services: ['build-anticipation'],
     status: 'live',
     projectType: 'Client project',
     year: '2026',
@@ -73,7 +73,7 @@ export const projects = [
     name: 'JETOUR',
     industry: 'Automotive',
     eventType: 'Corporate',
-    services: ['build-anticipation', 'make-an-impression'],
+    services: ['build-anticipation'],
     status: 'live',
     projectType: 'Client project',
     year: '2026',
@@ -86,6 +86,62 @@ export const projects = [
     coverAlt: 'A driver leaning on a red Jetour under studio light, from the campaign imagery used in the invitation.',
     caseStudyUrl: 'work/jetour/',
     liveUrl: 'https://digitalinvitee.github.io/JETOUR/'
+  },
+
+  /* 002 Make an impression. Two finished websites made by the studio as its own concepts. The screens are real: KAI's
+     were captured from its own code (1600 × 1000 desktop, 390 × 844 phone), SOLÉA HOUSE's from screenshots of the live site. */
+  {
+    id: 'kai',
+    name: 'KAI',
+    industry: 'Hospitality',
+    services: ['make-an-impression'],
+    status: 'live',
+    projectType: 'Concept',
+    year: '2026',
+    description: 'An immersive restaurant website combining refined Japanese-inspired aesthetics, interactive menus and a thoughtful reservation experience.',
+    deliverables: ['Restaurant website', 'Interactive menu', 'Reservation flow', 'English, German'],
+    coverImage: 'assets/img/work/kai/kai-shot-hero-960.webp',
+    coverSrcset: 'assets/img/work/kai/kai-shot-hero-960.webp 960w, assets/img/work/kai/kai-shot-hero-1600.webp 1600w',
+    coverSize: [1600, 1000],
+    coverAlt: 'The first screen of the KAI website: a chef at a hinoki counter in low light, the word KAI in large letters and a button to reserve a table.',
+    liveUrl: 'https://digitalinvitee.github.io/KAI/'
+  },
+  {
+    id: 'solea-house',
+    name: 'SOLÉA HOUSE',
+    industry: 'Hospitality',
+    services: ['make-an-impression'],
+    status: 'live',
+    projectType: 'Concept',
+    year: '2026',
+    description: 'A Mediterranean-inspired boutique hotel website combining editorial design, immersive imagery and an elegant guest experience.',
+    coverImage: 'assets/img/work/solea-house/solea-shot-hero-960.webp',
+    coverSrcset: 'assets/img/work/solea-house/solea-shot-hero-960.webp 960w, assets/img/work/solea-house/solea-shot-hero-1600.webp 1600w',
+    coverSize: [1600, 789],
+    coverAlt: 'The first screen of the SOLÉA HOUSE website: a pool terrace with two loungers among trees, and the line Not just a stay. A feeling.',
+    liveUrl: 'https://digitalinvitee.github.io/solea-house/'
+  },
+  /* A residential website concept. SAVANE is a fictional development made by the studio for its portfolio: the
+     apartments, prices, availability and contact details on the site are demo data, and the site says so. Its status is
+     'concept' (not client work); it is a working website, so its live address is shown. The screens are real, captured
+     from the live site (1600 × 1000 desktop, 390 × 844 phone). The 360° tour on the site is a labelled placeholder. */
+  {
+    id: 'savane',
+    name: 'SAVANE Residences',
+    industry: 'Real Estate',
+    services: ['make-an-impression'],
+    status: 'concept',
+    projectType: 'Residential Website Concept',
+    language: 'English, Georgian',
+    year: '2026',
+    description: 'A residential website concept for a fictional development in Tbilisi: architecture and lifestyle told as one story, three residence types with floor plans, a 3D building explorer and an apartment search, built on clearly labelled demo data.',
+    deliverables: ['3D building explorer', 'Apartment search and filters', 'Floor plans and residence details', 'Interiors and amenities', 'Consultation requests', 'English, Georgian'],
+    coverImage: 'assets/img/work/savane/savane-shot-hero-960.webp',
+    coverSrcset: 'assets/img/work/savane/savane-shot-hero-960.webp 960w, assets/img/work/savane/savane-shot-hero-1600.webp 1600w',
+    coverSize: [1600, 1000],
+    coverAlt: 'The first screen of the SAVANE Residences website: the line A quieter kind of luxury beside a stone residential building with planted terraces at golden hour.',
+    caseStudyUrl: 'work/savane/',
+    liveUrl: 'https://digitalinvitee.github.io/savane/'
   },
 
   /* 004 You're Invited. Two finished wedding invitations, both live. Their screens are real: captured from the
@@ -176,6 +232,184 @@ export const projects = [
     coverPosition: '50% 30%',
     coverAlt: 'The Giorgi & Mariami envelope opened, with the invitation card showing the couple\'s names and the date, and a ring tucked in at the bottom of the card.',
     liveUrl: 'https://digitalinvitee.github.io/giorgi-da-mariami/'
+  },
+  {
+    id: 'davit-da-keto',
+    name: 'Davit & Keto',
+    eventType: 'Weddings',
+    services: ['youre-invited'],
+    status: 'live',
+    projectType: 'Wedding invitation',
+    language: 'Georgian, Russian',
+    year: '2026',
+    description: 'A wedding invitation in deep wine and ivory, in Georgian and Russian. A tap opens the lace envelope; the invitation holds the day’s programme with a map link, a countdown, music and a reply form for guests.',
+    deliverables: ['Envelope opening', 'Programme with map link', 'Countdown', 'Music', 'RSVP form', 'Georgian, Russian'],
+    hint: 'Made for phones. Tap the envelope to begin, and keep the sound on.',
+    previewTone: '#4a0f17',
+    screens: [
+      {
+        image: 'assets/img/work/davit-da-keto/dk-m-sealed-780.webp',
+        srcset: 'assets/img/work/davit-da-keto/dk-m-sealed-390.webp 390w, assets/img/work/davit-da-keto/dk-m-sealed-780.webp 780w',
+        size: [390, 844],
+        label: 'Sealed envelope',
+        alt: 'The first screen of the Davit & Keto invitation: the couple’s names in script above an ivory lace envelope with their initials, on deep wine.'
+      },
+      {
+        image: 'assets/img/work/davit-da-keto/dk-m-details-780.webp',
+        srcset: 'assets/img/work/davit-da-keto/dk-m-details-390.webp 390w, assets/img/work/davit-da-keto/dk-m-details-780.webp 780w',
+        size: [390, 844],
+        label: 'Programme',
+        alt: 'The wedding programme in Georgian: the date, three times from 18:00 to 19:00, the restaurant and a button to open the location.'
+      },
+      {
+        image: 'assets/img/work/davit-da-keto/dk-m-countdown-780.webp',
+        srcset: 'assets/img/work/davit-da-keto/dk-m-countdown-390.webp 390w, assets/img/work/davit-da-keto/dk-m-countdown-780.webp 780w',
+        size: [390, 844],
+        label: 'Countdown',
+        alt: 'The countdown to the wedding in Georgian, signed with the couple’s names.'
+      }
+    ],
+    coverImage: 'assets/img/work/davit-da-keto/dk-m-sealed-780.webp',
+    coverSrcset: 'assets/img/work/davit-da-keto/dk-m-sealed-390.webp 390w, assets/img/work/davit-da-keto/dk-m-sealed-780.webp 780w',
+    coverSize: [780, 1688],
+    coverPosition: '50% 25%',
+    coverAlt: 'The Davit & Keto invitation: the couple’s names above a lace envelope sealed with their initials, on deep wine.',
+    liveUrl: 'https://digitalinvitee.github.io/davitidaketo/'
+  },
+  /* A birthday invitation, live, written in Georgian. Screens captured from the invitation at phone size (390 × 844,
+     at 1× and 2×). It carries the guest of honour's first name, the date and the venue: confirm she agrees to it being shown. */
+  {
+    id: 'ana-birthday',
+    name: 'Ana’s 37th',
+    eventType: 'Private Celebrations',
+    services: ['youre-invited'],
+    status: 'live',
+    projectType: 'Birthday invitation',
+    language: 'Georgian',
+    year: '2026',
+    description: 'A birthday invitation in cream and rose, written in Georgian. A sealed envelope opens onto an illustrated cover, then the evening’s programme, the dress code and notes for the night, and a reply form, with music alongside.',
+    deliverables: ['Envelope opening', 'Illustrated cover', 'Programme', 'Dress code and notes', 'Music', 'RSVP form', 'Map link'],
+    hint: 'Made for phones. Tap the envelope to begin, and keep the sound on.',
+    previewTone: '#7a3b46',
+    screens: [
+      {
+        image: 'assets/img/work/ana-birthday/ana-m-cover-780.webp',
+        srcset: 'assets/img/work/ana-birthday/ana-m-cover-390.webp 390w, assets/img/work/ana-birthday/ana-m-cover-780.webp 780w',
+        size: [390, 844],
+        label: 'Cover',
+        alt: 'The cover of the birthday invitation: Ana’s 37th Birthday Party and the date in rose script, over an illustration of a woman in a pink gown at an evening party with string lights.'
+      },
+      {
+        image: 'assets/img/work/ana-birthday/ana-m-program-780.webp',
+        srcset: 'assets/img/work/ana-birthday/ana-m-program-390.webp 390w, assets/img/work/ana-birthday/ana-m-program-780.webp 780w',
+        size: [390, 844],
+        label: 'Programme',
+        alt: 'The evening programme in Georgian on cream, six times from 20:00, each with one line about that moment.'
+      },
+      {
+        image: 'assets/img/work/ana-birthday/ana-m-rsvp-780.webp',
+        srcset: 'assets/img/work/ana-birthday/ana-m-rsvp-390.webp 390w, assets/img/work/ana-birthday/ana-m-rsvp-780.webp 780w',
+        size: [390, 844],
+        label: 'RSVP',
+        alt: 'The reply card in Georgian: a name field, two attendance choices, a confirm button and the venue with a map link.'
+      }
+    ],
+    coverImage: 'assets/img/work/ana-birthday/ana-m-cover-780.webp',
+    coverSrcset: 'assets/img/work/ana-birthday/ana-m-cover-390.webp 390w, assets/img/work/ana-birthday/ana-m-cover-780.webp 780w',
+    coverSize: [780, 1688],
+    coverPosition: '50% 20%',
+    coverAlt: 'The cover of Ana’s birthday invitation: her name, the age and the date in rose script over an illustrated evening party.',
+    liveUrl: 'https://digitalinvitee.github.io/ANAS-BIRTHDAY/'
+  },
+  /* A birthday invitation template in English. Its address is a placeholder and its reply form shows a thank-you
+     without saving the answer, so it is labelled as a template, not a client invitation. */
+  {
+    id: 'mary-21',
+    name: 'Mary’s 21st',
+    eventType: 'Private Celebrations',
+    services: ['youre-invited'],
+    status: 'live',
+    projectType: 'Birthday invitation template',
+    language: 'English',
+    year: '2026',
+    description: 'A birthday invitation template styled as a newspaper front page: “Breaking News”, the date, time and dress code, a photo page, a song, a reply form and a countdown.',
+    deliverables: ['Newspaper-style cover', 'Details and dress code', 'Photo page', 'Music', 'Reply form', 'Countdown'],
+    previewTone: '#2a2522',
+    screens: [
+      {
+        image: 'assets/img/work/mary-21/mary-m-cover-780.webp',
+        srcset: 'assets/img/work/mary-21/mary-m-cover-390.webp 390w, assets/img/work/mary-21/mary-m-cover-780.webp 780w',
+        size: [390, 844],
+        label: 'Cover',
+        alt: 'The cover of the birthday invitation: Breaking News in blackletter, Mary is turning 21, on cream newsprint.'
+      },
+      {
+        image: 'assets/img/work/mary-21/mary-m-details-780.webp',
+        srcset: 'assets/img/work/mary-21/mary-m-details-390.webp 390w, assets/img/work/mary-21/mary-m-details-780.webp 780w',
+        size: [390, 844],
+        label: 'Details',
+        alt: 'The details page: the date, the time and the venue in framed newspaper columns.'
+      },
+      {
+        image: 'assets/img/work/mary-21/mary-m-rsvp-780.webp',
+        srcset: 'assets/img/work/mary-21/mary-m-rsvp-390.webp 390w, assets/img/work/mary-21/mary-m-rsvp-780.webp 780w',
+        size: [390, 844],
+        label: 'Reply',
+        alt: 'The reply form: a name field, two attendance choices, a message and a submit button.'
+      }
+    ],
+    coverImage: 'assets/img/work/mary-21/mary-m-cover-780.webp',
+    coverSrcset: 'assets/img/work/mary-21/mary-m-cover-390.webp 390w, assets/img/work/mary-21/mary-m-cover-780.webp 780w',
+    coverSize: [780, 1688],
+    coverAlt: 'The cover of Mary’s 21st birthday invitation, laid out like a newspaper front page with the headline Breaking News.',
+    liveUrl: 'https://digitalinvitee.github.io/mary-s-21-birthday-/'
+  },
+  /* A corporate event invitation. NEXORA and its summit are fictional (the site's own footer says so): a studio
+     concept that works end to end, except that its RSVP runs in presentation mode and stores nothing. Its screens are
+     real, captured from the live site at phone size (390 × 844, at 1× and 2×) and on desktop (1600 × 1000). */
+  {
+    id: 'nexora',
+    name: 'NEXORA — Partner Summit 2026',
+    industry: 'Corporate',
+    eventType: 'Corporate',
+    services: ['youre-invited'],
+    status: 'live',
+    projectType: 'Corporate Event Experience · Studio concept',
+    language: 'Georgian, English',
+    year: '2026',
+    description: 'A dedicated website for a corporate partner summit, in Georgian and English. Guests find the date, venue, dress code and evening programme in one place, then answer in four short steps and receive a guest pass and a calendar file.',
+    deliverables: ['Event presentation', 'Venue with map and calendar links', 'Programme and countdown', 'Four-step RSVP', 'Guest pass', 'Georgian, English'],
+    hint: 'Works on any screen. Try the RSVP: it runs in presentation mode and stores nothing.',
+    previewTone: '#111b2a',
+    screens: [
+      {
+        image: 'assets/img/work/nexora/nexora-m-hero-780.webp',
+        srcset: 'assets/img/work/nexora/nexora-m-hero-390.webp 390w, assets/img/work/nexora/nexora-m-hero-780.webp 780w',
+        size: [390, 844],
+        label: 'Invitation',
+        alt: 'The first screen of the NEXORA invitation on a phone: Annual Partner Summit 2026 over a lit glass building at dusk, with the date, time, venue and a Confirm attendance button.'
+      },
+      {
+        image: 'assets/img/work/nexora/nexora-m-program-780.webp',
+        srcset: 'assets/img/work/nexora/nexora-m-program-390.webp 390w, assets/img/work/nexora/nexora-m-program-780.webp 780w',
+        size: [390, 844],
+        label: 'Programme',
+        alt: 'The evening programme on a phone: The evening ahead, with timed steps from guest arrival at 17:00 to the partner summit.'
+      },
+      {
+        image: 'assets/img/work/nexora/nexora-m-pass-780.webp',
+        srcset: 'assets/img/work/nexora/nexora-m-pass-390.webp 390w, assets/img/work/nexora/nexora-m-pass-780.webp 780w',
+        size: [390, 844],
+        label: 'Guest pass',
+        alt: 'After the RSVP: You are on the guest list, a note that this demo did not send the reply, and a dark guest pass with the guest name, company, date and time.'
+      }
+    ],
+    coverImage: 'assets/img/work/nexora/nexora-shot-hero-960.webp',
+    coverSrcset: 'assets/img/work/nexora/nexora-shot-hero-960.webp 960w, assets/img/work/nexora/nexora-shot-hero-1600.webp 1600w',
+    coverSize: [1600, 1000],
+    coverAlt: 'The first screen of the NEXORA website: Annual Partner Summit 2026 in a light serif over a glass building at dusk, with the date, time, venue and a Confirm attendance button.',
+    caseStudyUrl: 'work/nexora/',
+    liveUrl: 'https://digitalinvitee.github.io/nexora/'
   }
 
   /* ── Template: copy, fill in, and paste above (keep a comma after the previous project) ──
@@ -200,7 +434,7 @@ export const projects = [
      screen, never a stock photo or a mock-up.
   ── Not published yet (each needs real material first; do not mark any of them as client work):
      · Ideas still to be made: Automotive Campaign · Logistics Advertising Campaign · Wine Product Campaign ·
-       Insurance Campaign · Corporate Event Invitation (status 'concept', and only with a real cover image)
+       Insurance Campaign (status 'concept', and only with a real cover image)
   */
 ];
 

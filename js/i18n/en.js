@@ -1,8 +1,14 @@
 /* English UI strings used by scripts. Page copy lives in the HTML so it is indexable and fast.
-   To add Georgian: copy this file to ka.js, translate the values, and register it in index.js. */
+   Another language is a copy of this file with the values translated (see ka.js), registered in index.js.
+   A key missing from a translation falls back to the English text. */
 
 export default {
   sound: { on: 'Sound on', off: 'Sound off' },
+
+  film: { play: 'Play film', pause: 'Pause film' },
+  cursor: { case: 'View case study', live: 'Open site', see: 'See the work' },
+  method: { stages: 'The four stages' },
+  catalog: { statusAll: 'Showing all {count} projects', statusSome: 'Showing {shown} of {count} projects: {group}' },
 
   intro: {
     status: 'A broken television tunes in and shows the name INVITÉ.',
@@ -26,7 +32,7 @@ export default {
     name: 'Please tell us your name.',
     email: 'Please add your email so we can reply.',
     emailFormat: 'This email looks incomplete. Check for a missing @ or domain.',
-    category: 'Choose the option closest to your project. "Not Sure Yet" is fine.',
+    category: 'Choose the option closest to your project. Not sure? Choose "Something else".',
     description: 'Tell us a little more. A few sentences are enough.',
     message: 'Please write a short message.',
     tooFast: 'That was very fast. Please wait a moment and send again.',
@@ -38,7 +44,7 @@ export default {
     prepareCopy: 'Prepare my message',
     reviewType: 'Project type',
     reviewProject: 'Project',
-    reviewTiming: 'Timing and budget',
+    reviewTiming: 'Timing and estimate',
     reviewNone: 'Not given',
     reviewEdit: 'Edit',
     sendHello: 'Send message',
@@ -52,7 +58,7 @@ export default {
     errorGeneric: 'Something went wrong on the way.',
     errorText: 'Your answers are still here. Please try again in a moment.',
     errorTextEmail: 'Your answers are still here. Try again in a moment, or write to {email}.',
-    sendWhatsapp: 'Send it on WhatsApp ↗',
+    sendWhatsapp: 'Send it on WhatsApp',
     whatsappLink: 'WhatsApp {number} (opens WhatsApp)',
     setupEmail: 'Online sending is being set up. When you finish, we will prepare an email to {email} with everything you wrote.',
     setupCopy: 'Online sending is not connected yet, so this form cannot send. You can still write your brief here; at the end it is prepared for you to copy, so nothing is lost.',
@@ -61,6 +67,19 @@ export default {
     notConnectedEmail: 'Write to {email}, or copy your message below.',
     copy: 'Copy message',
     copied: 'Copied',
-    selectCopy: 'Selected. Press Ctrl+C or ⌘+C to copy.'
+    selectCopy: 'Selected. Press Ctrl+C or ⌘+C to copy.',
+    successLabel: 'Received',
+    draftProject: 'Project brief, INVITÉ Studio',
+    draftHello: 'Hello, INVITÉ Studio',
+    draftName: 'Name',
+    draftEmail: 'Email',
+    draftCompany: 'Company or brand',
+    draftPlanning: 'Planning',
+    draftTimeline: 'Timeline',
+    draftBudget: 'Budget',
+    draftNotes: 'Notes',
+    mailSubjectProject: 'Project brief: {category}',
+    mailSubjectHello: 'Hello INVITÉ',
+    emailLink: 'Email {email}'
   }
 };

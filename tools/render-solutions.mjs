@@ -5,6 +5,7 @@
   Run it from the project folder after editing either file:
 
       node tools/render-solutions.mjs
+      node tools/render-solutions.mjs --check    only check the project list; writes nothing
 
   It replaces only what sits between the <!-- solutions:mosaic --> markers in index.html (the tiles, details and
   catalogs), between the <!-- solutions:strip --> markers (the four service links under the hero) and between the
@@ -74,7 +75,7 @@ for (const p of projects) {
     if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(p.caseStudyUrl)) errors.push(`${at}: caseStudyUrl must be a page inside this site, not ${p.caseStudyUrl}`);
     else if (!pageOnDisk(p.caseStudyUrl)) errors.push(`${at}: case study page not found: ${p.caseStudyUrl}`);
   }
-  if (p.liveUrl && p.status !== 'live') warnings.push(`${at}: liveUrl is set but the status is "${p.status}", so no live link is shown`);
+  if (p.liveUrl && !['live', 'concept'].includes(p.status)) warnings.push(`${at}: liveUrl is set but the status is "${p.status}", so no live link is shown`);
   if (p.liveUrl && !/^https:\/\//i.test(p.liveUrl)) errors.push(`${at}: liveUrl must start with https://`);
 }
 
@@ -101,6 +102,11 @@ if (errors.length) {
   for (const e of errors) console.error(`error: ${e}`);
   console.error('\nindex.html was not changed.');
   process.exit(1);
+}
+
+if (process.argv.includes('--check')) {
+  console.log(`projects.js: ${projects.length} projects checked, no errors (${warnings.length} warning${warnings.length === 1 ? '' : 's'}). Nothing written.`);
+  process.exit(0);
 }
 
 /* ── Write index.html ───────────────────────────────────────────────── */

@@ -23,11 +23,12 @@ export function initCatalogSpreads(root = document) {
   if (!gsap) return;   // no spreads, or the library did not load: they stay exactly as written
   rows.forEach((row) => {
     const parts = {
-      plate: $('.spread__plate', row),
-      screens: $$('.spread__screen', row),
-      glides: $$('.spread__glide', row),
+      // The row is what is watched; the plate inside it is what is drawn (a plate that watched itself would never be seen: it starts fully masked).
+      plate: $('.spread__plate, [data-spread-plate]', row),
+      screens: $$('.spread__screen, [data-spread-screen]', row),
+      glides: $$('.spread__glide, [data-spread-glide]', row),
       title: $('.spread__title-in', row),
-      words: $$('.spread__num, .spread__text, .spread__tags, .spread__facts, .spread__go, .spread__caption', row)
+      words: $$('.spread__num, .spread__text, .spread__tags, .spread__facts, .spread__go, .spread__caption, [data-spread-word]', row)
     };
     if (!parts.plate || !parts.screens.length) return;
     reveal(row, parts, gsap);

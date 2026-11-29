@@ -1,0 +1,165 @@
+/* ==========================================================================
+   INVITÉ Studio — Georgian typography
+   Linked by the pages under /ka/ only, after the shared stylesheets. English pages never load it.
+
+   The aim is one brand in two languages, not two sites. The layout, the palette and the Latin
+   typography (Archivo, Bodoni Moda Italic, JetBrains Mono) are untouched; this file only changes what
+   Georgian letterforms need:
+
+   · Noto Sans Georgian and Noto Serif Georgian (OFL, self-hosted, Georgian blocks only). The sans carries
+     body, headings and labels; the serif takes the place of the Latin italic accent, because Mkhedruli
+     has no italic. Latin letters and digits keep drawing from Archivo and JetBrains Mono, so brand
+     names, numbers and prices look the same in both languages.
+   · Natural spacing and lower case. Negative tracking and tracked capitals are Latin conventions;
+     applied to Mkhedruli they close up the letters or turn them into Mtavruli. Islands of English text
+     (the generator marks them lang="en") keep their original settings.
+   · Larger small sizes, slightly smaller display sizes and taller line boxes. Georgian letters are wider
+     and carry more ascenders and descenders than Latin, so the same scale reads cramped.
+   ========================================================================== */
+
+/* Georgian blocks only (Mkhedruli, Mtavruli, Nuskhuri) plus the low double quote that Georgian text opens with.
+   Everything else (Latin letters, digits, most punctuation) is drawn by the English stack, so the two
+   languages share one set of numerals, one set of brand names and one rhythm of punctuation. */
+@font-face {
+  font-family: "Noto Sans Georgian";
+  src: url("../assets/fonts/noto-sans-georgian-var.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F, U+201C, U+201E;
+}
+
+@font-face {
+  font-family: "Noto Serif Georgian";
+  src: url("../assets/fonts/noto-serif-georgian-var.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F, U+201C, U+201E;
+}
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+html[lang="ka"] {
+  /* The Latin face stays first, so every Latin letter and digit looks as it does on the English pages and the
+     ch unit keeps its meaning; Georgian letters, which those faces do not have, fall through to Noto. */
+  --font-sans: "Archivo", "Noto Sans Georgian", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Sylfaen, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Bodoni Moda", "Noto Serif Georgian", Sylfaen, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Georgian", ui-monospace, "SFMono-Regular", Menlo, Consolas, Sylfaen, monospace;
+
+  /* Small steps go up (12–13 px and 14–15 px), display steps come down about a tenth. */
+  --step--2: clamp(.75rem, .73rem + .09vw, .8125rem);
+  --step--1: clamp(.875rem, .85rem + .1vw, .9375rem);
+  --step-0: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  --step-1: clamp(1.0625rem, 1.01rem + .26vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.13rem + .56vw, 1.625rem);
+  --step-3: clamp(1.5rem, 1.29rem + 1vw, 2.3rem);
+  --step-4: clamp(1.8125rem, 1.4rem + 1.9vw, 3.25rem);
+  --step-5: clamp(2.25rem, 1.55rem + 3.4vw, 4.75rem);
+
+  --lh-display: 1.16;
+  --lh-heading: 1.26;
+  --lh-snug: 1.42;
+  --lh-body: 1.72;
+}
+@media (max-width: 40em) {
+  html[lang="ka"] { --step--2: .8125rem; --step--1: .9375rem; }
+}
+
+html[lang="ka"] body { font-kerning: normal; hyphens: manual; overflow-wrap: break-word; }
+
+/* ── Spacing and case ───────────────────────────────────────────────────── */
+html[lang="ka"] body *:not(:lang(en)) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+/* Numerals and index labels are Latin-script chrome: they keep a little air. */
+html[lang="ka"] :is(.sol__num, .stage__num, .method__tab-num, .section-id__num, .cx__num, .cx__link-num, .meta-strip__num) {
+  letter-spacing: .06em !important;
+}
+
+/* ── The accent voice ───────────────────────────────────────────────────── */
+/* Mkhedruli has no italic: a synthesised slant distorts it. The serif takes the accent's place, upright. */
+html[lang="ka"] body *:not(:lang(en)) { font-style: normal !important; }
+html[lang="ka"] :is(h1, h2, h3, .display) em:not(:lang(en)) { font-size: 1em; padding-right: 0; }
+
+/* ── Headings: balanced lines, no ragged last word ─────────────────────── */
+html[lang="ka"] :is(h1, h2, h3, h4) { text-wrap: balance; }
+html[lang="ka"] p, html[lang="ka"] li, html[lang="ka"] dd { text-wrap: pretty; }
+
+/* ── Hero and direction titles ──────────────────────────────────────────── */
+/* Georgian letters are wider: the big lines come down a step so no word is cut or pushed out of its column. */
+html[lang="ka"] .chan__title { font-size: clamp(1.875rem, .85rem + 2.55vw, 3.375rem); line-height: 1.42; max-width: 12.5em; }   /* the slogan ends on a 17-letter word (შესაძლებლობისთვის): it must fit the column with its full stop, down to 320 px */
+html[lang="ka"] .chan__sub { line-height: 1.3; max-width: 19em; font-size: clamp(1.25rem, 1rem + 1.3vw, 2rem); }
+html[lang="ka"] .dir__title { font-size: clamp(2.125rem, 1rem + 4.6vw, 5.25rem); line-height: 1.12; overflow-wrap: normal; }
+html[lang="ka"] .cine__title, html[lang="ka"] .dir__no, html[lang="ka"] .bday__big { font-style: italic !important; }
+html[lang="ka"] .bday__line { font-size: clamp(.625rem, 1.3vw, .8125rem); }
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+/* Georgian navigation words are longer. Between tablet and a wide laptop the sound control shows its icon only
+   (its state stays in the accessible name), and on the narrowest phones the header drops the small "Studio". */
+@media (max-width: 78em) { html[lang="ka"] .site-header .sound-toggle__label { display: none; } }
+/* Five Georgian links, the switch and the button do not fit one row on a small laptop: up to 70em the links move into
+   the menu (as they do on a tablet) and the "start a project" button stays. */
+@media (max-width: 70em) and (min-width: 56.26em) {
+  html[lang="ka"] .primary-nav { display: none; }
+  html[lang="ka"] .menu-toggle { display: inline-flex; align-items: center; }
+}
+@media (max-width: 23em) {
+  html[lang="ka"] .site-header .wordmark__studio { display: none; }
+  html[lang="ka"] .menu-toggle { padding-inline: .75rem; }
+}
+
+/* ── Wedding invitations: the link under each phone may take two lines ── */
+/* "ცოცხალი ვერსიის გახსნა" is wider than a 160 px phone column; unwrapped, it pushed the page sideways. */
+html[lang="ka"] .invite { grid-template-columns: minmax(0, 1fr); }
+html[lang="ka"] .invite .btn { white-space: normal; text-align: left; }
+
+/* ── Case studies: colour names are long single words (სპილოსძვლისფერი) ── */
+html[lang="ka"] .swatch { grid-template-columns: minmax(0, 1fr); }
+html[lang="ka"] .swatch b { overflow-wrap: anywhere; }
+
+/* ── Labels in the mono face ────────────────────────────────────────────── */
+/* Their Georgian letters come from Noto Sans, but the space between words would still be the mono font's (0.6 em),
+   which pulls a label apart. It is brought back to an ordinary word space. Latin-only labels are left alone. */
+html[lang="ka"] :is(.label, .sound-toggle, .menu__row button, .menu__row a, .field__opt, .footer__tools button, .footer__tools a,
+  .cx__sub, .jetour__toggle, .hud__tl, .hud__br, .contact__wa-app, .copy-box pre, .review__edit, .sol__toggle, .sol-detail__close,
+  .pcard__status, .case--jetour .act__quote, .film__toggle, .film__overlay span, .cine__hud, mark.todo, .store-table th,
+  .legal-dl dt, .intro__controls .btn, .btn--live):not(:lang(en)) { word-spacing: -.26em; }
+@media (max-width: 40em) { html[lang="ka"] .trio__name { font-size: .75rem; } }
+
+/* ── Service titles: same drawing, Georgian letterforms (bold, lower case, outline first line) ── */
+html[lang="ka"] .svc__title { line-height: 1.02; font-weight: 700; }
+html[lang="ka"] .svc__l2 { line-height: 1.1; }
+html[lang="ka"] .svc__no { letter-spacing: .08em !important; }
+html[lang="ka"] .bday__top { font-size: clamp(.5625rem, 1.3vw, .9375rem); }
+/* The Georgian service titles carry the same creative lines as the English ones (ციფრული კამპანიები / ბიზნეს ვებსაიტები /
+   ინტერაქტიული მოსაწვევები). The em widths below are defaults until js/home/HomeMotion.js measures the real words. Georgian bold
+   at the Latin caps size reads heavy, so the solid line stops a little lower than the English 9rem, but it still fills its column. */
+html[lang="ka"] #anticipation { --fit: 5.6; --fit1: 5.4; } html[lang="ka"] #impression { --fit: 7.6; --fit1: 4.6; } html[lang="ka"] #invited { --fit: 7.4; --fit1: 3.2; }
+html[lang="ka"] .svc__l2, html[lang="ka"] .svc--c .svc__l2 { font-size: min(calc(99cqi / var(--fit, 8)), 7.25rem); }
+html[lang="ka"] .svc__l1 { font-size: min(calc(99cqi / var(--fit1, 1)), calc(99cqi / var(--fit, 8) * .62), 4.25rem); margin-bottom: .15em; }
+
+/* ── Homepage sections (css/sections.css) ───────────────────────────────── */
+html[lang="ka"] .hero__eyebrow { font-size: var(--step--1); }
+html[lang="ka"] .hero__eyebrow > span:not(:lang(en)) { word-spacing: -.26em; }   /* Georgian letters, mono word spaces: see "Labels in the mono face" */
+html[lang="ka"] .offer__name { font-size: var(--step-2); line-height: 1.25; }
+html[lang="ka"] .svc__text { font-size: var(--step-0); line-height: 1.7; }
+html[lang="ka"] :is(.studio2__title, .process__title) { line-height: 1.22; }
+html[lang="ka"] .contact__title { max-width: 10em; line-height: 1.2; }
+html[lang="ka"] .why__title { line-height: 1.35; }
+html[lang="ka"] .process__name { font-size: var(--step-1); line-height: 1.35; }
+html[lang="ka"] .svc__tags li, html[lang="ka"] .offer__go { word-spacing: normal; }
+html[lang="ka"] .svc__kind { word-spacing: -.26em; }
+
+/* ── Conversion pieces added in November 2026 ───────────────────────────── */
+/* WhatsApp actions: Georgian labels are a word longer than the English ones; they may wrap inside the pill rather
+   than push the row sideways, and the icon stays at the start. */
+html[lang="ka"] .wa-cta { line-height: 1.3; text-align: left; }
+html[lang="ka"] .wa-cta span:not(.sr-only) { text-wrap: balance; }
+html[lang="ka"] .extras__text, html[lang="ka"] .contact__or { line-height: 1.6; }
+html[lang="ka"] .contact__more li { line-height: 1.55; }
+/* The two contact tabs (პროექტის დაწყება / უბრალოდ მოგვწერეთ) stay on one line each on a phone. */
+@media (max-width: 30em) {
+  html[lang="ka"] .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[lang="ka"] .tab { font-size: .8125rem; padding-inline: .6rem; line-height: 1.25; text-wrap: balance; }
+}

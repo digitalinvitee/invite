@@ -164,12 +164,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 /* — Tags & chains — */
 .tag-list { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
-.tag-list li::after { content: "·"; content: "·" / ""; margin-left: .9rem; color: var(--fg-subtle); }
+.tag-list li::after { content: ","; content: "," / ""; margin-left: .9rem; color: var(--fg-subtle); }
 .tag-list li:last-child::after { content: none; }
 
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; list-style: none; padding: 0; }
 .chain li { display: inline-flex; align-items: center; gap: .35rem; }
-.chain li + li::before { content: "→"; content: "→" / ""; font-family: var(--font-mono); color: var(--fg-subtle); }
+.chain li + li::before { content: "/"; content: "/" / ""; font-family: var(--font-mono); color: var(--fg-subtle); }
 .chain span { border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); padding: .3rem .7rem; font-size: var(--step--1); white-space: nowrap; }
 
 /* — Prose (legal, case study long text) — */

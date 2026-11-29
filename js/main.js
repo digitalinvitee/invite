@@ -23,15 +23,22 @@ function start() {
     safe('intro', () => import('./intro/IntroExperience.js').then((m) => m.initIntro()));
     safe('hero', () => import('./hero/HeroExperience.js').then((m) => m.initHero()));
     safe('work', () => import('./work/ProjectShowcase.js').then((m) => m.initProjectShowcase()));
-    safe('solutions', () => import('./solutions/CreativeSolutions.js').then((m) => m.initCreativeSolutions()));
-    safe('method', () => import('./method/StudioMethod.js').then((m) => m.initStudioMethod()));
+    safe('spreads', () => import('./solutions/CatalogSpreads.js').then((m) => m.initCatalogSpreads()));
+    safe('home-motion', () => import('./home/HomeMotion.js').then((m) => m.initHomeMotion()));
+    safe('directions', () => import('./directions/Directions.js').then((m) => m.initDirections()));
     safe('contact', () => import('./contact/ContactForm.js').then((m) => m.initContactForm()));
+    safe('prices', () => import('./home/PriceCalculator.js').then((m) => m.initPriceCalculator()));
+  }
+
+  if (page === 'gallery') {
+    safe('gallery', () => import('./work/Gallery.js').then((m) => m.initGallery()));
   }
 
   if (page === 'case') {
     safe('case', () => import('./work/CaseStudy.js').then((m) => m.initCaseStudy()));
   }
 
+  safe('whatsapp', () => import('./contact/WhatsAppLinks.js').then((m) => m.initWhatsAppLinks()));
   safe('footer', () => import('./footer/Footer.js').then((m) => m.initFooter()));
   safe('sound', () => import('./audio/SoundDesign.js').then((m) => m.initSoundDesign()));
   safe('reveal', () => initSignalReveal());

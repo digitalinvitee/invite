@@ -1,0 +1,32 @@
+{
+  "_read_me": "Every price on the site, in Georgian lari (₾), for the English and the Georgian page alike. Change a number here, then run: node tools/apply-prices.mjs && node tools/build-ka.mjs. A number is one price; [6900, 12000] is a range. The words around each price (fixed price, from, per month, what is included) are in the pricing section of index.html and, in Georgian, in i18n/ka/home.json.",
+  "brand": {
+    "visuals": 290,
+    "banner": 390,
+    "video": 990,
+    "page": 590,
+    "website": 990,
+    "campaign": 2990,
+    "extra-visual": 60,
+    "extra-size": 40,
+    "extra-language": 100
+  },
+  "web": {
+    "onepage": 570,
+    "business": 1400,
+    "care-basic": 120,
+    "care-extended": 290,
+    "extra-language": 100
+  },
+  "events": {
+    "birthday": 90,
+    "ready": 149,
+    "custom": 299,
+    "private": 500,
+    "corporate": 1100,
+    "extra-language": 50,
+    "replies": 49,
+    "illustrations": 149
+  },
+  "_market_note": "Set by the studio in November 2026, below the average of published Georgian prices (one-page sites about 1,030 GEL, multi-page about 3,000, care plans 150 / 375 a month). No admin panel and no custom-website tier are offered. Extra languages at most 100. Sources in docs/REFRESH.md."
+}

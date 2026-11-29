@@ -1,9 +1,11 @@
 import en from './en.js';
+import ka from './ka.js';
 
 /* Register translations here, keyed by the <html lang> value. */
-const dictionaries = { en };
+const dictionaries = { en, ka };
 
 const lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+export const language = dictionaries[lang] ? lang : 'en';
 export const strings = dictionaries[lang] || en;
 
 /* t('form.successTitle', { name: 'Ana' }) → "Received. Thank you, Ana." */

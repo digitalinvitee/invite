@@ -1,20 +1,26 @@
 /* ==========================================================================
    Case studies — one editorial system, two art directions:
    Casa Gelso (porcelain, Bodoni, wine thread) · JETOUR (ink, wide caps, carrot)
+   NEXORA (ink, light wide caps, the invitation's own orange) · SAVANE (porcelain, Bodoni, forest green)
    ========================================================================== */
 
 .case { --case-accent: var(--accent); }
 .case--casa { --case-accent: #4F181F; }
 .case--jetour { --case-accent: #D06F3C; }
+.case--nexora { --case-accent: #F28A36; }   /* NEXORA orange: 7.9:1 on ink */
+.case--savane { --case-accent: #26372F; }   /* SAVANE forest: 10.4:1 on porcelain */
 
 /* ── Hero ── */
-.case-hero { padding-top: calc(var(--header-h) + clamp(2rem, 6vh, 5rem)); padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
-.case-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-xl); align-items: end; }
+.case-hero { padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3.5rem)); padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
+.case-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-l); align-items: end; }
+.case-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
 .case-hero__title-wrap { grid-column: 1 / span 8; display: grid; gap: var(--space-m); }
 .case-hero__facts { grid-column: 9 / span 4; }
 @media (max-width: 60em) { .case-hero__title-wrap, .case-hero__facts { grid-column: 1 / -1; } }
 .case-title--casa { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.5rem, 2rem + 8vw, 10rem); line-height: .86; letter-spacing: -.03em; }
 .case-title--jetour { font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(3.25rem, 1.5rem + 9vw, 11rem); line-height: .84; }
+.case-title--nexora { font-weight: 300; font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2.75rem, 1.2rem + 7.6vw, 9.25rem); line-height: .9; }
+.case-title--savane { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.25rem, 1.8rem + 7.4vw, 9.5rem); line-height: .88; letter-spacing: -.03em; }
 .facts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--rule-strong); }
 .facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
 .facts dd { margin: 0; font-size: var(--step--1); color: var(--fg); }
@@ -22,7 +28,7 @@
 /* A taller hit area for the live-site link; the padding is cancelled by the margin, so nothing moves. */
 .facts a { display: inline-block; padding-block: .45rem; margin-block: -.45rem; overflow-wrap: anywhere; }
 
-.case-cover { margin-top: clamp(2rem, 1.5rem + 3vw, 4rem); }
+.case-cover { margin-top: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
 .triptych { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--grid-gap); align-items: end; }
 .triptych .frame:nth-child(1) { aspect-ratio: 1023 / 1537; }
 .triptych .frame:nth-child(2) { aspect-ratio: 924 / 1600; transform: translateY(-8%); }
@@ -48,8 +54,8 @@
 }
 
 /* ── Sections ── */
-.case-section { padding-block: clamp(4rem, 3rem + 5vw, 8.5rem); border-top: 1px solid var(--rule); }
-.case-section__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-xl); }
+.case-section { padding-block: clamp(3rem, 2rem + 4vw, 6rem); border-top: 1px solid var(--rule); }
+.case-section__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-l); }
 .case-section__id { grid-column: 1 / span 3; }
 .case-section__body { grid-column: 4 / span 9; display: grid; gap: var(--space-l); min-width: 0; }
 @media (max-width: 53.75em) { .case-section__id, .case-section__body { grid-column: 1 / -1; } }
@@ -57,6 +63,8 @@
 .case-statement em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .case--casa .case-statement em { color: var(--case-accent); }
 .case--jetour .case-statement em { font-family: var(--font-sans); font-style: normal; font-weight: 600; color: var(--case-accent); }
+.case--nexora .case-statement em { color: var(--case-accent); }
+.case--savane .case-statement em { color: var(--case-accent); }
 
 /* Three acts */
 .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
@@ -92,8 +100,8 @@
 /* ── Digital experience: a sticky screen that changes as the story advances ── */
 .scenes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); }
 .scenes__steps { grid-column: 1 / span 4; display: grid; }
-.scene-step { min-height: 72vh; display: grid; align-content: center; gap: .65rem; padding-block: 2rem; color: var(--fg-muted); transition: color var(--dur-ui) ease; }
-.scene-step:first-child { min-height: 50vh; align-content: start; }
+.scene-step { min-height: 58vh; display: grid; align-content: center; gap: .65rem; padding-block: 2rem; color: var(--fg-muted); transition: color var(--dur-ui) ease; }
+.scene-step:first-child { min-height: 42vh; align-content: start; }
 .scene-step h3 { font-size: var(--step-2); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: var(--fg-muted); transition: color var(--dur-ui) ease; }
 .scene-step.is-active, .scene-step.is-active h3 { color: var(--fg); }
 .scene-step.is-active .label { color: var(--case-accent); }
@@ -132,7 +140,7 @@
 .film { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: var(--space-xl) clamp(2rem, 1rem + 5vw, 7rem); align-items: center; }
 .film__screen { position: relative; aspect-ratio: 9 / 16; border: 6px solid #26262a; border-radius: 26px; overflow: hidden; background: #000; }
 .film__screen video { width: 100%; height: 100%; object-fit: cover; }
-.film__toggle { position: absolute; left: 12px; bottom: 12px; z-index: 2; min-height: 40px; padding: 0 .9rem; border-radius: var(--radius-pill); border: 1px solid rgba(243,242,239,.35); background: rgba(10,10,11,.6); color: var(--porcelain); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .08em; text-transform: uppercase; }
+.film__toggle { position: absolute; left: 12px; bottom: 12px; z-index: 2; min-height: 40px; padding: 0 .9rem; border-radius: var(--radius-pill); border: 1px solid rgba(250, 250, 250,.35); background: rgba(10,10,11,.6); color: var(--porcelain); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .08em; text-transform: uppercase; }
 .film__toggle:hover { border-color: var(--case-accent); }
 .film__overlay { position: absolute; left: 20px; right: 20px; top: 54%; height: 0; color: #fff; pointer-events: none; }
 .film__overlay p { position: absolute; left: 0; bottom: 0; display: grid; gap: .35rem; opacity: 0; transform: translateY(16px); filter: blur(8px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out), filter 700ms var(--ease-out); }
@@ -169,7 +177,8 @@
 .note { font-size: var(--step--1); color: var(--fg-subtle); max-width: 60ch; }
 
 /* Closing CTA */
-.case-cta { padding-block: clamp(4rem, 3rem + 6vw, 9rem); border-top: 1px solid var(--rule); }
+.case-cta { padding-block: clamp(3rem, 2rem + 4.5vw, 6.5rem); border-top: 1px solid var(--rule); }
+.case-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .5rem; }
 .case-cta__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-xl); align-items: end; }
 .case-cta__live { grid-column: 1 / span 7; }
 .case-cta__live a { display: inline-flex; align-items: baseline; gap: .4em; font-size: var(--step-4); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; text-decoration: none; }
@@ -181,14 +190,25 @@
 /* ── Shared pieces ── */
 .case .section-id__num { color: var(--case-accent); }
 .case-section__id { margin: 0; }
-.case-block { margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
+.case-block { margin-top: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); }
 .case-block__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: var(--space-m); }
 .case-block__hint { white-space: nowrap; }
 .case-figure { margin: 0; display: grid; gap: .6rem; }
 .case-figure figcaption, .strip figcaption, .phone figcaption, .duo figcaption { color: var(--fg-subtle); }
 .case-credit { font-size: var(--step--1); color: var(--fg-subtle); max-width: 62ch; }
 .scroller:focus-visible { outline-offset: 6px; }
-.case--jetour .site-footer { border-top: 1px solid var(--rule); }
+.case--jetour .site-footer, .case--nexora .site-footer { border-top: 1px solid var(--rule); }
+
+/* A plain statement of what is real and what is demonstration (NEXORA, SAVANE) */
+.case-notice { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem 1rem; align-items: baseline; padding: .9rem 1rem; border: 1px solid var(--rule-strong); border-left: 2px solid var(--case-accent); max-width: 68rem; }
+.case-notice p { font-size: var(--step--1); color: var(--fg-muted); line-height: 1.6; max-width: 80ch; }
+@media (max-width: 40em) { .case-notice { grid-template-columns: 1fr; } }
+
+/* A screen in a browser frame, at its own proportion (cover of NEXORA and SAVANE) */
+.case-shot { margin: 0; }
+.case-shot .browser__view { aspect-ratio: 16 / 10; }
+.case-shot .browser__view img { visibility: visible; }
+.browser__bar .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .case-hero .lead { max-width: 40ch; }
 
 /* Gallery pair (JETOUR): a wide frame and a narrow one at matching heights */
@@ -197,9 +217,13 @@
 .duo figure:nth-child(1) { grid-column: span 8; }
 .duo figure:nth-child(2) { grid-column: span 4; }
 @media (max-width: 47.5em) { .duo figure:nth-child(n) { grid-column: 1 / -1; } }
+/* A desktop screen beside the same page on a phone (NEXORA, SAVANE) */
+.duo--device { align-items: center; }
+.duo--device .frame { aspect-ratio: 16 / 10; border: 1px solid var(--rule); }
+.duo--device .phone { width: min(100%, 240px); justify-self: center; }
 
 /* HUD corners on the JETOUR cover */
-.cine__hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .1em; text-transform: uppercase; color: rgba(243, 242, 239, .84); }
+.cine__hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .1em; text-transform: uppercase; color: rgba(250, 250, 250, .84); }
 .cine__hud span { position: absolute; }
 .cine__hud .tl { left: 16px; top: 14px; }
 .cine__hud .tr { right: 16px; top: 14px; color: var(--case-accent); }
@@ -213,3 +237,9 @@
 .no-js .scene-step, .no-js .scene-step:first-child { min-height: 0; color: var(--fg); padding-block: 1.5rem; }
 .no-js .scene-step h3 { color: var(--fg); }
 .no-js .scene-step__media { display: block; margin-top: .75rem; border: 1px solid var(--rule); max-width: 960px; }
+.feature-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 35em) { .feature-grid--2 { grid-template-columns: 1fr; } }
+
+/* Without arrow glyphs the closing links show what they are with an underline. */
+.case-cta__live a, .case-cta__next > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.case-cta__live a:hover, .case-cta__next > a:hover { text-decoration-color: currentColor; }

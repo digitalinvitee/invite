@@ -1,0 +1,280 @@
+/* ==========================================================================
+   INVITÉ Studio — the three directions (home page) and the work gallery
+   Each direction has its own room and its own way of showing work:
+     01 Build anticipation   ink room, desktop screens, cinematic
+     02 Make an impression   porcelain room, browser windows off the grid
+     03 You’re invited       lavender room, three phones
+   Shared pieces: .win (a screen or browser window) and .phone.
+   ========================================================================== */
+
+/* ── Frames ─────────────────────────────────────────────────────────────── */
+.win { display: block; position: relative; background: var(--porcelain-2); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(11 11 11 / .45); }
+.win--dark { background: var(--ink-2); }
+.win img { display: block; width: 100%; height: auto; }
+.win__bar { display: flex; gap: 5px; align-items: center; height: 22px; padding-inline: 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.win__bar i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; }
+.win--tablet { border-radius: 18px; border-width: 8px; border-color: var(--ink); aspect-ratio: 4 / 5; }
+.win--tablet img { height: 100%; object-fit: cover; object-position: 50% 0; }
+
+.phone { display: block; position: relative; width: 100%; aspect-ratio: 390 / 844; border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--ink); box-shadow: 0 34px 50px -28px rgb(11 11 11 / .55); }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.tagline { font-size: var(--step--1); color: var(--fg-muted); }
+.btn--line { border: 0; background: none; border-radius: 0; display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.btn--line:hover { text-decoration-thickness: 2px; }
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.hero__eyebrow a { text-decoration: underline; text-underline-offset: .25em; }
+.hero .hero__grid { align-items: center; }
+.hero .hero__copy { grid-column: 1 / span 6; gap: 0; }
+.hero .chan { grid-column: 7 / -1; width: 100%; }
+@media (max-width: 56.25em) { .hero .hero__copy, .hero .chan { grid-column: 1 / -1; } }
+
+.chan { position: relative; aspect-ratio: 10 / 9; align-self: center; }
+.chan__item { position: absolute; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.chan__item--a { left: 0; top: 4%; width: 86%; z-index: 1; }
+.chan__item--b { right: 0; bottom: 6%; width: 58%; z-index: 2; }
+.chan__item--c { left: 9%; bottom: 0; width: 23%; z-index: 3; }
+.chan__name { display: block; margin-top: .6rem; font-size: var(--step--1); font-weight: 500; }
+.chan__item--a .chan__name { position: absolute; left: 0; bottom: 100%; margin: 0 0 .6rem; }
+.chan__item--b .chan__name { text-align: right; }
+.chan__item:hover, .chan__item:focus-visible { transform: translateY(-8px); z-index: 4; }
+.chan__item:hover .chan__name, .chan__item:focus-visible .chan__name { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 56.25em) { .chan { margin-top: var(--space-xl); aspect-ratio: 10 / 9.4; } }
+
+/* ── Direction sections: shared head ────────────────────────────────────── */
+.dir { position: relative; overflow: clip; }
+.dir__all { margin-top: var(--space-xl); }
+
+/* ── 01 Build anticipation ──────────────────────────────────────────────── */
+
+
+/* ── 02 Make an impression ──────────────────────────────────────────────── */
+.dir--b { background: var(--porcelain-2); }
+
+.expo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap, 1.5rem); row-gap: var(--space-xl); }
+.expo__item--wide { grid-column: 1 / span 8; }
+.expo__item--tall { grid-column: 9 / span 4; margin-top: clamp(4rem, 14vw, 13rem); }
+.expo__copy { margin-top: var(--space-m); display: grid; gap: var(--space-2xs, .4rem); justify-items: start; max-width: 30em; }
+.expo__title { font-size: var(--step-3); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+.expo__copy p { color: var(--fg-muted); }
+.expo .win { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.expo__item:hover .win { transform: translateY(-6px); }
+@media (max-width: 56.25em) {
+  .expo__item--wide { grid-column: 1 / -1; }
+  .expo__item--tall { grid-column: 3 / -1; margin-top: 0; }
+}
+
+/* ── 03 You’re invited ──────────────────────────────────────────────────── */
+.dir--c .phone { border-color: var(--ink-3); box-shadow: 0 40px 70px -30px #000; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 4vw, 4rem); max-width: 62rem; margin-inline: auto; align-items: start; list-style: none; padding: 0; }
+.trio__item a { display: grid; justify-items: center; text-align: center; gap: .25rem; }
+.trio__item .phone { max-width: 15.5rem; margin-bottom: var(--space-m); transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s; }
+.trio__item--1 { margin-top: clamp(1rem, 5vw, 4rem); }
+.trio__item--1 .phone { transform: rotate(-3deg); }
+.trio__item--3 { margin-top: clamp(2rem, 8vw, 7rem); }
+.trio__item--3 .phone { transform: rotate(3deg); }
+.trio__item .phone img { transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.trio__item a:hover .phone, .trio__item a:focus-visible .phone { transform: translateY(-12px) rotate(0deg); box-shadow: 0 46px 60px -30px rgb(11 11 11 / .6); }
+.trio__item a:hover .phone img { transform: scale(1.05); }
+.trio__name { font-size: var(--step-1); font-weight: 600; }
+.trio__item a:hover .trio__name, .trio__item a:focus-visible .trio__name { text-decoration: underline; text-underline-offset: .3em; }
+.trio__note { font-size: var(--step--1); color: var(--fg-muted); max-width: 16em; }
+.phone--card { background: var(--porcelain); }
+.bday { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .5rem; padding: 12%; color: var(--ink); text-align: center; }
+.bday__big { font-family: var(--font-serif); font-style: italic; font-size: clamp(3rem, 12vw, 6.5rem); line-height: .9; color: var(--ink); }
+.bday__line { font-size: clamp(.6875rem, 1.6vw, .9375rem); font-weight: 500; }
+@media (max-width: 40em) {
+  .trio__item .phone { border-width: 4px; border-radius: 16px; }
+  .trio__name { font-size: var(--step-0); }
+  .trio__note { display: none; }
+}
+
+/* ── The studio, in short ───────────────────────────────────────────────── */
+
+/* ── Work gallery (work/index.html) ─────────────────────────────────────── */
+.gal { padding-top: clamp(6rem, 12vw, 9rem); padding-bottom: var(--space-3xl, 6rem); }
+.gal__head .lead { margin-top: var(--space-m); max-width: 34em; color: var(--fg-muted); }
+.gal__filter { margin-top: var(--space-l); display: flex; flex-wrap: wrap; gap: .5rem; }
+.gal__filter a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; font-weight: 500; font-size: var(--step--1); }
+.gal__filter a[aria-current="true"] { background: var(--ink); color: var(--porcelain); border-color: var(--ink); }
+.gal__group { margin-top: var(--space-xl); padding-top: var(--space-l); border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.gal__group[hidden] { display: none; }
+.gal__title { font-size: var(--step-4); font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.gal__kind { margin-top: .5rem; color: var(--fg-muted); margin-bottom: var(--space-l); }
+.gal__copy .wa-cta, .gal__phone .wa-cta { margin-top: .35rem; }
+.gal__item--wide { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-l); align-items: end; }
+.gal__pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-xl); align-items: start; }
+.gal__item--offset { margin-top: clamp(2rem, 9vw, 8rem); }
+.gal__copy { display: grid; gap: .4rem; justify-items: start; margin-top: var(--space-m); }
+.gal__item--wide .gal__copy { margin-top: 0; }
+.gal__copy h3, .gal__phone h4 { font-size: var(--step-2); font-weight: 600; letter-spacing: -.02em; }
+.gal__copy p:not(.tagline), .gal__phone p:not(.tagline) { color: var(--fg-muted); max-width: 30em; }
+.gal__sub { margin: var(--space-xl) 0 var(--space-l); font-size: var(--step-2); font-weight: 500; scroll-margin-top: 6rem; }
+.gal__sub:first-of-type { margin-top: 0; }
+.gal__phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 15rem)); gap: var(--space-xl) var(--space-l); }
+.gal__phone .phone { margin-bottom: var(--space-m); }
+.gal__phone { display: grid; gap: .3rem; align-content: start; }
+.gal__empty { max-width: 34em; display: grid; gap: var(--space-m); justify-items: start; color: var(--fg-muted); }
+.gal__back { margin-top: var(--space-2xl); }
+.gal__group { scroll-margin-top: 5rem; }
+@media (max-width: 56.25em) {
+  .gal__item--wide, .gal__pair { grid-template-columns: 1fr; }
+  .gal__item--wide .gal__copy { margin-top: var(--space-m); }
+  .gal__item--offset { margin-top: 0; width: 70%; margin-left: auto; }
+  .gal__phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chan__item, .expo .win, .trio__item .phone, .trio__item .phone img { transition: none; }
+}
+
+/* Links that are whole objects (a screen, a phone, a title) are not underlined at rest; the hover state says they open. */
+.chan__item, .trio__item a, .cine__title a, .expo__title a, .gal__copy h3 a, .gal__phone h4 a, .gal__filter a { text-decoration: none; }
+.cine__title a:hover, .expo__title a:hover, .gal__copy h3 a:hover, .gal__phone h4 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.win--tablet { aspect-ratio: 4 / 3; }
+.gal__empty { grid-template-columns: minmax(0, 1fr); }
+.gal__empty .btn { white-space: normal; text-align: center; max-width: 100%; }
+.trio__item a { grid-template-columns: minmax(0, 1fr); }
+.trio__item { min-width: 0; }
+@media (max-width: 40em) {
+  .trio { gap: .625rem; }
+  .trio__item--1 .phone, .trio__item--3 .phone { transform: none; }
+  .trio__name { font-size: var(--step--1); overflow-wrap: anywhere; line-height: 1.25; }
+}
+@media (max-width: 56.25em) {
+  .chan__name { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .chan { aspect-ratio: 10 / 8.6; }
+}
+
+/* ── Service introduction: the original INVITÉ title treatment ───────────
+   Number and category on a fine rule, then the two-line title: the first line drawn in outline, the second solid
+   and sized to the full width of the page (--fit is the line's width in em, so 100cqi / --fit fills the row). */
+.trio__all { margin-top: .5rem; font-size: var(--step--1); font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
+.trio__foot { margin-top: var(--space-xl); padding-top: var(--space-m); border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-s) var(--space-l); }
+.trio__live { color: var(--fg-muted); }
+.trio__live a { color: var(--fg); }
+.bday__top { font-family: var(--font-serif); font-style: italic; font-size: clamp(.75rem, 2vw, 1.25rem); }
+.bday__btn { margin-top: .6rem; border: 1px solid currentColor; border-radius: 999px; padding: .25em 1em; font-size: clamp(.5625rem, 1.2vw, .75rem); letter-spacing: .1em; }
+
+/* ── Rooms: ivory, charcoal, sand, burgundy ─────────────────────────────── */
+.dir--b { background: var(--porcelain-2); }
+.dir--c { background: var(--burgundy); --bg: var(--burgundy); --fg: var(--porcelain); --fg-muted: #EDEDED; color: var(--porcelain); }
+.dir--c .phone { border-color: #111111; box-shadow: 0 40px 70px -30px rgb(0 0 0 / .7); }
+.dir--a .svc__no, .dir--a .tagline { color: var(--signal); }
+.dir--b .svc__no { color: var(--burgundy); }
+.bday__big { color: var(--burgundy); }
+
+/* ── Motion (js/directions/Directions.js drives the scroll-linked parts) ── */
+.win img, .phone img { will-change: transform; }
+.cine__screens .win, .expo .win { transform-origin: 50% 100%; }
+.expo { perspective: 1400px; }
+.trio { perspective: 1200px; }
+.trio__item .phone { transform-style: preserve-3d; }
+@media (prefers-reduced-motion: no-preference) {
+  .trio.is-live .trio__item { animation: phone-float 6s ease-in-out infinite; }
+  .trio.is-live .trio__item--2 { animation-delay: -2s; }
+  .trio.is-live .trio__item--3 { animation-delay: -4s; }
+}
+@keyframes phone-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* ── 003 You’re invited: the bright chapter ─────────────────────────────── */
+/* White room, warm orange title. The orange is used for the large title and thin details only: it is not dark enough
+   on white for small text, which stays charcoal. */
+.dir--c { background: #FFFFFF; --bg: #FFFFFF; --fg: #111111; --fg-muted: #6B6B6B; --rule: #E6E6E6; color: #111111; --orange: #D97745; }
+.dir--c .svc__top { border-bottom-color: #E6E6E6; color: #6B6B6B; }
+.dir--c .svc__no { color: #111111; }
+.dir--c .svc__l1 { -webkit-text-stroke-color: var(--orange); }
+.dir--c .svc__l2 { color: var(--orange); }
+.dir--c .svc__text { border-top-color: #E6E6E6; color: #111111; }
+.dir--c .svc__list li { border-top-color: #E6E6E6; color: #111111; }
+.dir--c .svc__label { color: #6B6B6B; }
+.dir--c .trio { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(.75rem, 3vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); background: #F2F2F2; border-radius: 4px; max-width: none; }
+.dir--c .phone { border-color: #111111; box-shadow: 0 34px 50px -26px rgb(11 11 11 / .38); }
+.dir--c .phone--card { background: #FFFFFF; }
+.dir--c .bday__big { color: var(--orange); }
+.dir--c .trio__name { color: #111111; }
+.dir--c .trio__all { text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+.dir--c .trio__item a:hover .trio__name, .dir--c .trio__item a:focus-visible .trio__name { text-decoration-color: var(--orange); }
+.dir--c .trio__foot { border-top-color: #E6E6E6; }
+.dir--c .trio__live a { color: #111111; text-decoration-color: var(--orange); }
+.dir--c :focus-visible { outline-color: #111111; }
+@media (max-width: 40em) { .dir--c .trio { padding-inline: .5rem; } .trio__all { font-size: .75rem; } }
+
+/* ── Transferred pieces: screen stepper, film reel, catalog plate, connected diagram ── */
+.cine__main .screen { position: relative; aspect-ratio: 1600 / 1000; overflow: hidden; }
+.cine__main .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s var(--ease-out), transform 1.2s var(--ease-out); transform: scale(1.03); }
+.cine__main .screen img.is-on { opacity: 1; transform: none; }
+.cine__steps { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: var(--space-xs) 0; list-style: none; }
+.cine__steps li > span, .cine__steps button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .9rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; font-size: var(--step--1); background: none; color: inherit; cursor: pointer; }
+.cine__steps button[aria-selected="true"] { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.expo__item--wide { position: relative; }
+.reel { position: absolute; right: -6%; top: 34%; width: clamp(7rem, 15%, 11rem); margin: 0; z-index: 2; }
+.reel__screen { position: relative; aspect-ratio: 9 / 16; border: 5px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); box-shadow: 0 30px 50px -24px rgb(11 11 11 / .6); }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel__toggle { position: absolute; left: 50%; bottom: .5rem; translate: -50% 0; min-height: 32px; padding: 0 .7rem; border: 0; border-radius: 999px; background: rgb(11 11 11 / .78); color: var(--porcelain); font-size: .6875rem; white-space: nowrap; cursor: pointer; }
+.reel__cap { display: flex; justify-content: space-between; gap: .5rem; margin-top: .4rem; font-size: .6875rem; color: var(--fg-muted); }
+@media (max-width: 56.25em) { .reel { position: static; width: 9rem; margin-top: var(--space-m); } }
+.dir--c .trio-plate { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); background: #F2F2F2; border-radius: 4px; }
+.dir--c .trio { padding: 0; background: none; }
+.trio__glide { display: block; width: 100%; max-width: 15.5rem; }
+.trio__glide .phone { max-width: none; }
+/* The campaign screen is a browser window, not the phone frame the shared .screen rule draws. */
+.cine__main .screen { border: 0; border-radius: 0; background: none; box-shadow: none; }
+
+/* ── Portfolio compositions ─────────────────────────────────────────────── */
+/* 001 holds both launches: Casa Gelso's screens, then Jetour's window and film, set to the right of the same axis. */
+.expo--a .reel__cap { flex-direction: column; align-items: flex-start; gap: .1rem; }
+.theme-dark .reel__screen { border-color: #0B0B0B; box-shadow: 0 30px 60px -20px #000; }
+
+/* 002: two websites, two different frames. KAI is one wide window with the menu page standing behind it;
+   SOLÉA HOUSE is a tall window with a second page laid over its lower corner. The panes drift apart a little
+   on scroll (--drift, set by js/directions/Directions.js), so the depth reads without a shadow doing all the work. */
+.expo--b { row-gap: clamp(3.5rem, 7vw, 6.5rem); }
+.expo__item--kai, .expo__item--solea, .expo__item--savane { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap, 1.5rem); }
+.duo__back, .duo__front, .layers__tall, .layers__front { translate: 0 var(--drift, 0px); }
+/* A dark window keeps visible controls in its bar, whichever room it stands in. */
+.win--dark .win__bar { color: var(--porcelain); }
+
+.expo__item--kai, .expo__item--savane { align-items: end; }
+.duo { grid-column: 1 / span 8; position: relative; padding-top: 10%; }
+.duo__front { position: relative; z-index: 2; width: 76%; }
+.duo__back { position: absolute; top: 0; right: 0; width: 52%; z-index: 1; box-shadow: 0 24px 50px -30px rgb(11 11 11 / .35); }
+.expo__item--kai .expo__copy, .expo__item--savane .expo__copy { grid-column: 9 / -1; margin-top: 0; padding-bottom: .5rem; }
+
+.expo__item--solea { align-items: center; }
+.layers { grid-column: 5 / -1; grid-row: 1; position: relative; padding-bottom: 11%; }
+.layers__tall { width: 40%; margin-left: auto; margin-right: 2%; }
+.layers__front { position: absolute; left: 0; bottom: 0; width: 70%; z-index: 2; }
+.expo__item--solea .expo__copy { grid-column: 1 / span 4; grid-row: 1; margin-top: 0; }
+
+/* The live-site action: the site's mono label voice, with the arrow that says it leaves for another site. */
+.btn--live { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .08em; text-transform: uppercase; gap: .5em; margin-top: .35rem; }
+.btn--live .arr { display: inline-block; transition: transform var(--dur-micro, .2s) ease; }
+
+@media (max-width: 56.25em) {
+  .expo--a .expo__item--wide { grid-column: 1 / -1; }
+  .duo { grid-column: 1 / -1; padding-top: 14%; }
+  .duo__front { width: 84%; }
+  .duo__back { width: 58%; }
+  .expo__item--kai .expo__copy, .expo__item--solea .expo__copy, .expo__item--savane .expo__copy { grid-column: 1 / -1; grid-row: auto; margin-top: var(--space-m); }
+  .layers { grid-column: 1 / -1; padding-bottom: 12%; }
+  .layers__tall { width: 50%; margin-right: 0; }
+  .layers__front { width: 80%; }
+}
+/* On a phone the menu page stands behind as it looks on a phone: a narrow screen, without a browser bar. */
+@media (max-width: 37.5em) {
+  .duo { padding-top: 0; padding-right: 0; }
+  .duo__front { width: 86%; margin-top: 16%; }
+  .duo__back { width: 32%; border-radius: 16px; border: 5px solid var(--ink); background: var(--ink); }
+  .duo__back .win__bar { display: none; }
+  .duo__back img { border-radius: 11px; }
+  .layers { padding-bottom: 14%; }
+  .layers__tall { width: 54%; }
+  .layers__front { width: 88%; }
+}
+@media (prefers-reduced-motion: reduce) { .duo__back, .duo__front, .layers__tall, .layers__front { translate: none; } }
+/* The gallery: Jetour follows Casa Gelso in the same wide frame, mirrored. */
+.gal__item--flip { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); margin-top: var(--space-xl); }
+.gal__item--flip > .win { order: 2; }
+@media (max-width: 56.25em) { .gal__item--flip { grid-template-columns: 1fr; } .gal__item--flip > .win { order: 0; } }

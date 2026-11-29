@@ -25,7 +25,7 @@ export function initSoundDesign() {
 function scenes() {
   const page = document.body.dataset.page;
   if (page !== 'home') { audio.scene(page === 'case' ? 'work' : 'top'); return; }
-  const map = [['#top', 'top'], ['#solutions', 'solutions'], ['#work', 'work'], ['#process', 'studio'], ['#studio', 'studio'], ['#contact', 'contact'], ['.site-footer', 'contact']]
+  const map = [['#top', 'top'], ['#anticipation', 'solutions'], ['#impression', 'work'], ['#invited', 'solutions'], ['#studio', 'studio'], ['#contact', 'contact'], ['.site-footer', 'contact']]
     .map(([sel, name]) => [$(sel), name]).filter(([node]) => node);
   if (!map.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {

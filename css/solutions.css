@@ -24,7 +24,6 @@
 @supports not (-webkit-text-stroke: 1px black) { .solutions__challenge { color: var(--fg-muted); } }
 .solutions__intro { display: grid; gap: var(--space-m); }
 .solutions__intro .lead { color: var(--fg); }
-.solutions__thesis { color: var(--fg-muted); max-width: 52ch; text-wrap: pretty; }
 
 /* ── Mosaic ─────────────────────────────────────────────────────────── */
 .sol-mosaic {
@@ -127,24 +126,24 @@ html:not(.js) .sol__toggle, html:not(.js) .sol-detail__close { display: none; }
 /* Spare motion "respond": letters near the pointer turn into outlines (script). It belonged to the
    former "Make it interactive" tile; no current tile uses it, and it is kept for a future one. */
 .sol--respond .ch {
-  color: rgb(243 242 239 / calc(1 - var(--h, 0)));
+  color: rgb(250 250 250 / calc(1 - var(--h, 0)));
   -webkit-text-stroke: 1.5px rgb(184 196 255 / var(--h, 0));
 }
 
 /* 003 Make an impression: the paper tile of the mosaic. Engaging it presses ink into it. */
 .sol--press {
   --bg: var(--porcelain); --bg-raised: var(--porcelain-2); --fg: var(--ink); --fg-muted: var(--graphite); --fg-subtle: var(--stone);
-  --rule-strong: rgba(10, 10, 11, .3); --accent: var(--signal-deep); --focus: var(--signal-deep);
+  --rule-strong: rgba(11, 11, 11, .3); --accent: var(--signal-deep); --focus: var(--signal-deep);
 }
 .sol--press::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); clip-path: inset(100% 0 0 0); transition: clip-path .7s var(--ease-in-out); }
-.sol--press .sol__line--payoff { text-shadow: 0 .012em 0 rgba(255, 255, 255, .9), 0 -.006em 0 rgba(10, 10, 11, .25); }
+.sol--press .sol__line--payoff { text-shadow: 0 .012em 0 rgba(255, 255, 255, .9), 0 -.006em 0 rgba(11, 11, 11, .25); }
 .sol--press.is-open, .sol--press:has(:focus-visible), .sol--press.is-live {
-  --fg: var(--porcelain); --fg-muted: var(--silver); --fg-subtle: var(--mist); --rule-strong: rgba(243, 242, 239, .32); --accent: var(--signal); --focus: var(--signal);
+  --fg: var(--porcelain); --fg-muted: var(--silver); --fg-subtle: var(--mist); --rule-strong: rgba(250, 250, 250, .32); --accent: var(--signal); --focus: var(--signal);
 }
 .sol--press.is-open::before, .sol--press:has(:focus-visible)::before, .sol--press.is-live::before { clip-path: inset(0 0 0 0); }
 .sol--press.is-open .sol__line--payoff, .sol--press:has(:focus-visible) .sol__line--payoff, .sol--press.is-live .sol__line--payoff { text-shadow: none; }
 @media (hover: hover) {
-  .sol--press:hover { --fg: var(--porcelain); --fg-muted: var(--silver); --fg-subtle: var(--mist); --rule-strong: rgba(243, 242, 239, .32); --accent: var(--signal); }
+  .sol--press:hover { --fg: var(--porcelain); --fg-muted: var(--silver); --fg-subtle: var(--mist); --rule-strong: rgba(250, 250, 250, .32); --accent: var(--signal); }
   .sol--press:hover::before { clip-path: inset(0 0 0 0); }
   .sol--press:hover .sol__line--payoff { text-shadow: none; }
 }
@@ -162,7 +161,7 @@ html:not(.js) .sol__toggle, html:not(.js) .sol-detail__close { display: none; }
 .sol--open .fit--r { clip-path: inset(-30% -6% -30% 50%); transform: rotateY(calc(var(--fold, 54deg) * -1)); }
 .sol__crease {
   position: absolute; left: 50%; top: -.05em; bottom: -.05em; width: 1px; margin-left: -.5px; background: var(--signal);
-  box-shadow: 0 0 14px 1px rgba(184, 196, 255, .5); transform: scaleY(.6); opacity: .9;
+  box-shadow: 0 0 14px 1px rgba(217, 119, 79, .5); transform: scaleY(.6); opacity: .9;
   transition: transform 1.2s var(--ease-out), opacity .9s ease .25s;
 }
 .sol--open.is-open .fit--half, .sol--open:has(:focus-visible) .fit--half, .sol--open.is-live .fit--half { transform: none; }

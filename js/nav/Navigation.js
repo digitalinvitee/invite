@@ -62,3 +62,10 @@ export function initNavigation() {
     menu.addEventListener('click', (e) => { if (e.target === menu) close(); });
   }
 }
+
+/* The language links remember the choice, so a later visit to the home page opens in the same language. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[data-lang-switch]');
+  if (!a) return;
+  try { localStorage.setItem('invite.lang', a.hreflang === 'ka' ? 'ka' : 'en'); } catch (err) { /* storage unavailable */ }
+});

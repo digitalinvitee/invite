@@ -169,10 +169,10 @@ export const solutions = [
     number: '004',
     title: ['You’re', 'invited'],
     category: 'Digital Invitations & Event Experiences',
-    summary: 'Beautifully designed digital invitations for weddings, celebrations and corporate events — with everything your guests need in one easy-to-share link.',
+    summary: 'Beautifully designed digital invitations for weddings, celebrations and corporate events, with everything your guests need in one easy-to-share link.',
     headline: 'An invitation worth opening.',
     about: [
-      'From weddings and birthdays to private and corporate events, we create interactive digital invitations that make every occasion feel special — and keep everything guests need in one place.'
+      'From weddings and birthdays to private and corporate events, we create interactive digital invitations that make every occasion feel special and keep everything guests need in one place.'
     ],
     why: [
       'One beautiful link brings together the invitation, event details, maps and RSVP. Guests know where to go and how to respond, while you keep track of replies without endless messages.'

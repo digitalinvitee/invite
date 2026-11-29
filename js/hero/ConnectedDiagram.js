@@ -18,23 +18,30 @@ import { $, $$, escapeHTML } from '../core/dom.js';
 import { motion } from '../core/motion.js';
 import { audio } from '../audio/AudioController.js';
 import { solutions } from '../solutions/solutions.js';
+import { strings } from '../i18n/index.js';
 
 /* The stages and the services each one points to (ids from js/solutions/solutions.js). */
 const STAGES = [
-  { name: 'Attention', text: 'Ads, motion and social creatives that put your product or offer in front of the people you want to reach.', services: ['get-noticed'] },
-  { name: 'Engagement', text: 'Launch experiences and interactive stories that build curiosity and explain what is coming.', services: ['build-anticipation'] },
-  { name: 'Action', text: 'Websites and invitations that make the next step easy: get in touch, find the details, reply.', services: ['make-an-impression', 'youre-invited'] }
+  { name: 'Attention', text: 'Teasers and launch campaigns that make people look up before the big day.', services: ['build-anticipation'] },
+  { name: 'Engagement', text: 'Websites and digital experiences that hold attention and build trust.', services: ['make-an-impression'] },
+  { name: 'Action', text: 'Invitations that make the reply easy: the details, the map and RSVP in one link.', services: ['youre-invited'] }
 ];
 const CX = 200, CY = 200, R = 118;            // must match the SVG in index.html
 const START = 150, SPAN = 240;                // a gauge that opens at the bottom: Attention at the lower left, over the top, to Action at the lower right
 const POS = [0, 0.5, 1];                      // where each stage sits along the ring (left to right)
 const SEQUENCE = [0, 1, 2, -1];               // the one-time pass; -1 is "all three on"
 
-const byId = new Map(solutions.map((s) => [s.id, s]));
+/* The home page shows three directions; each has its own section there. */
+const ANCHOR = { 'build-anticipation': 'anticipation', 'make-an-impression': 'impression', 'youre-invited': 'invited' };
+const offered = solutions.filter((s) => ANCHOR[s.id]).map((s, i) => ({ ...s, number: '00' + (i + 1) }));
+const byId = new Map(offered.map((s) => [s.id, s]));
 const sentence = (s) => { const t = s.title.join(' ').toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1).replace(/'/g, '’'); };
+/* Another language supplies its own stage copy and service names (js/i18n/ka.js); English reads from the data above. */
+const stageCopy = (i) => (strings.stages && strings.stages[i]) || STAGES[i];
+const serviceName = (s) => (strings.services && strings.services[s.id]) || sentence(s);
 const link = (id, dim = false) => {
   const s = byId.get(id);
-  return s ? `<a class="cx__link${dim ? ' is-dim' : ''}" href="#solution-${escapeHTML(s.id)}"><span class="cx__link-num">${escapeHTML(s.number)}</span><span class="cx__link-text">${escapeHTML(sentence(s))}</span><span aria-hidden="true">→</span></a>` : '';
+  return s ? `<a class="cx__link${dim ? ' is-dim' : ''}" href="#${ANCHOR[s.id]}"><span class="cx__link-num">${escapeHTML(s.number)}</span><span class="cx__link-text">${escapeHTML(serviceName(s))}</span><span aria-hidden="true">→</span></a>` : '';
 };
 const point = (deg) => {
   const a = (deg * Math.PI) / 180;
@@ -86,12 +93,12 @@ export function initConnectedDiagram() {
   const current = () => (preview >= 0 ? preview : pinned >= 0 ? pinned : auto);
   const fill = (i) => {
     num.textContent = i >= 0 ? `0${i + 1}` : '';
-    name.textContent = i >= 0 ? STAGES[i].name : defaults.name;
-    desc.textContent = i >= 0 ? STAGES[i].text : defaults.text;
+    name.textContent = i >= 0 ? stageCopy(i).name : defaults.name;
+    desc.textContent = i >= 0 ? stageCopy(i).text : defaults.text;
     // A stage lists its own services. On a phone the panel always lists all four, in the same place (the strip under the
     // figure is not shown there): the services of the chosen stage are lit and the others rest, so nothing below moves.
     links.innerHTML = phone.matches
-      ? solutions.map((s) => link(s.id, i >= 0 && !STAGES[i].services.includes(s.id))).join('')
+      ? offered.map((s) => link(s.id, i >= 0 && !STAGES[i].services.includes(s.id))).join('')
       : i >= 0 ? STAGES[i].services.map((id) => link(id)).join('') : '';
   };
   const writeInfo = (i, instant) => {

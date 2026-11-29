@@ -1,6 +1,8 @@
 # INVITÉ Studio website
 
-The INVITÉ Studio site: a homepage with the signal intro and six sections (01 hero, 02 Creative Solutions with its four services and their project catalogs, 03 Selected Work, 04 How we work, 05 The studio, 06 Start a project), two case studies (Casa Gelso, Jetour), privacy and legal notices, and a 404 page.
+The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; a work gallery, four case studies (Casa Gelso, Jetour, NEXORA, SAVANE), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
+
+The homepage sections added in the November 2026 refresh are styled in `css/sections.css` and moved by `js/home/HomeMotion.js`; `docs/REFRESH.md` explains the decisions.
 
 There is no build step. It is plain HTML, CSS and JavaScript (native ES modules). GSAP is kept in `vendor/`, and the fonts are self-hosted, so the site makes no requests to outside CDNs or font services.
 
@@ -16,7 +18,7 @@ npx http-server -p 8000 -c-1
 
 Run it in the project folder, then open http://localhost:8000. With Python installed, `python3 -m http.server 8000` works too, as does VS Code Live Server.
 
-**If you change anything in `js/`** (including `config.js`) or the fonts, refresh the offline copy so double-clicking shows your change: `python3 tools/build-offline.py`. The live site never loads the offline copy, so this only affects opening files from disk.
+**If you change anything in `js/`** (including `config.js`) or the fonts, refresh the offline copy so double-clicking shows your change: `node tools/build-offline.mjs` (or `python3 tools/build-offline.py`; both write the same files). The live site never loads the offline copy, so this only affects opening files from disk.
 
 Handy URL switches for testing:
 
@@ -37,13 +39,15 @@ index.html              homepage
 CNAME                   the custom domain for GitHub Pages (invitee.ge): keep it in the root of the published branch
 work/casa-gelso/        case study
 work/jetour/            case study
+work/nexora/            case study (studio concept: corporate event invitation, 003)
+work/savane/            case study (concept project: residential website, 002)
 privacy/  legal/        notices (DRAFTS, see below)
 404.html                "No signal" page; self-contained, assumes the site is at the domain root
 css/                    tokens.css (design tokens) → base → components → page styles
 js/main.js              entry point; each module starts independently
 js/offline.js           GENERATED single-file copy for opening pages from disk (see above)
 css/fonts-offline.css   GENERATED embedded fonts for the same case
-tools/build-offline.py  regenerates those two files
+tools/build-offline.mjs  regenerates those files (Node; tools/build-offline.py is the same in Python)
 js/config.js            THE file to edit before going live (email, WhatsApp, form, sound, socials)
 js/core/                quality presets, GPU scheduler, motion, storage, signal reveal
 js/intro/               the broken-TV intro (raw WebGL CRT)
@@ -63,9 +67,20 @@ assets/                 fonts (+ licences), images, video, icons, share images
 docs/                   AUDIT.md (what was found in the first site), ARCHITECTURE.md, DESIGN.md, REFINEMENT.md (what changed in this round, and what to decide)
 ```
 
-The header, menu and footer markup is repeated in every page (there is no templating). If you change navigation, update `index.html`, both `work/*/index.html`, `privacy/`, `legal/` and `404.html`.
+The header, menu and footer markup is repeated in every page (there is no templating). If you change navigation, update `index.html`, every `work/*/index.html`, `privacy/`, `legal/` and `404.html`.
+
+## Two languages: English and Georgian
+
+English pages are the source; the Georgian pages under `/ka/` are generated from them with
+`node tools/build-ka.mjs` (text in `i18n/ka/*.json` and `js/i18n/ka.js`, typography in `css/georgian.css`).
+After editing any English page, run `node tools/build-ka.mjs --check` and then `node tools/build-ka.mjs`.
+Details and the glossary: [docs/LOCALIZATION.md](docs/LOCALIZATION.md).
 
 ## Creative Solutions: four services and their project catalogs
+
+> `node tools/render-solutions.mjs --check` checks `projects.js` (images, case-study pages, services, addresses) and writes nothing; it works with the current homepage.
+>
+> **Not on the current homepage.** The homepage now presents the work as three sections (001 Launch campaigns, 002 Websites, 003 Invitations; see `docs/REFRESH.md`), so `index.html` no longer has the `<!-- solutions:… -->` markers. `node tools/render-solutions.mjs` stops with "Marker … not found" and writes nothing. The data files and this description are kept in case the catalogs return.
 
 **From attention to action.** The section presents four services, written from one data file, `js/solutions/solutions.js`:
 
@@ -91,7 +106,7 @@ A catalog is set in one of three layouts, chosen per service with `catalogLayout
 To add a project:
 
 1. Put a real cover image in `assets/img/work/<project>/` (`.webp` or `.jpg`; smaller versions are optional, for `coverSrcset`). **No image, no project.** Never use a stand-in picture for a project.
-2. In `js/solutions/projects.js`, copy the template at the bottom, fill it in and paste it into the list. Give it a `status` that is true: `'live'` (a working experience exists online), `'in-development'`, or `'concept'` (an INVITÉ idea, not client work; say so in `projectType`). Add `caseStudyUrl` only when that page exists in this site, and `liveUrl` only for a working `https://` address (it is used only for a `'live'` project).
+2. In `js/solutions/projects.js`, copy the template at the bottom, fill it in and paste it into the list. Give it a `status` that is true: `'live'` (a working experience exists online), `'in-development'`, or `'concept'` (an INVITÉ idea, not client work; say so in `projectType`). Add `caseStudyUrl` only when that page exists in this site, and `liveUrl` only for a working `https://` address (it is used for a `'live'` project, and for a `'concept'` that is a working demo, like SAVANE).
 3. Run `node tools/render-solutions.mjs` in the project folder. It checks the list (image files that do not exist, a case-study page that does not exist, an unknown service id, a duplicate id, a live address that is not `https://`) and **stops without touching `index.html`** if anything is wrong, saying what to fix. Otherwise it rewrites the tiles, details and catalogs in `index.html`.
 4. If you open pages straight from the folder (double-click) after changing anything in `js/`, also run `python3 tools/build-offline.py`. Editing only `projects.js` and running step 3 needs no offline step, because the catalog markup is written into `index.html`.
 
@@ -123,11 +138,13 @@ The catalog data (`projects.js`) and its markup builder (`catalog.js`) are used 
 
 Each service in `solutions.js` also has `projectStatus`, `projectUrl`, `previewImage` and `previewAlt`, all empty, so nothing is shown. They were the original way to link one demonstration from a service. With the catalog in place you normally leave them empty. If you set `projectStatus: 'live'` and `projectUrl: 'https://…'` (and run `node tools/render-solutions.mjs`), the Details also show that preview and an "Explore Experience ↗" link.
 
-## How we work: the four stages
+## How it works: the four steps
 
-The stages are a plain numbered list in `index.html` (`#process`, `data-method`): a number, a title, one sentence and a "You get" line each. Change the words there. The rail of names, the large stage number and the panel are built from that list by `js/method/StudioMethod.js` and styled under "How we work" in `css/home.css`, so nothing else needs to change; without JavaScript, and on a phone (under 40 em, where the stages read better as one sequence than as tabs), the list is simply shown in full. The composition is designed for exactly four stages (the line of light and the number are divided into quarters), so read `docs/REFINEMENT.md` before adding or removing one. After changing anything in `js/`, run `python3 tools/build-offline.py` if you open pages from the folder.
+The four steps are a plain numbered list in `index.html` (`#process`): a number, a name and one sentence each. Change the words there (and the Georgian in `i18n/ka/home.json`, then `node tools/build-ka.mjs`). The line of light that fills as the section scrolls by, and the step numbers that light in turn, come from `js/home/HomeMotion.js` and `css/sections.css`; across on a wide screen, down the left edge on a phone. Without JavaScript or with reduced motion the line is full and nothing moves. Any number of steps works; the grid has four columns, so change `.process__steps` in `css/sections.css` for a different count.
 
 ## Before going live: required
+
+The complete list of what needs your confirmation or real information is in `docs/OWNER-CHECKLIST.md`.
 
 1. **Test the contact form once, end to end** (see "Contact form: Google Apps Script" below). `studio.email` and `studio.whatsapp` in `js/config.js` are shown in the contact section and footer, and offered if a message cannot be sent; the WhatsApp fallback carries the visitor's message already written. Leave either empty to hide it.
 2. **Legal pages.** `privacy/index.html` and `legal/index.html` are drafts. Fill in every highlighted `<mark class="todo">` item (business name and form, address, ID number, privacy email, form provider, retention period). Then delete the `<meta name="robots" content="noindex">` line in each and add both URLs to `sitemap.xml`. Have someone qualified review them; they are not legal advice.
@@ -139,13 +156,13 @@ The files in the ZIP sit at its root (`index.html`, `CNAME`, `css/`, `js/`, `ass
 
 1. Keep the **`CNAME`** file. It contains one line, `invitee.ge`, and it is what keeps the custom domain attached to the site; a publish without it can drop the domain setting.
 2. `404.html` assumes the site is served at the domain root, which is the case on `invitee.ge`.
-3. After publishing, open https://invitee.ge/ in a private window (a first visit plays the intro), then `/work/casa-gelso/` and `/work/jetour/`, and send one real test through the contact form (see below).
+3. After publishing, open https://invitee.ge/ in a private window (a first visit plays the intro), then `/work/casa-gelso/`, `/work/jetour/`, `/work/nexora/` and `/work/savane/`, and send one real test through the contact form (see below).
 
 ## Contact form: Google Apps Script
 
 The form sends both "Start a project" and "Just say hello" to your Google Apps Script web app (`forms.appsScriptUrl` in `js/config.js`). The script saves each enquiry as a row in the **Inquiries** tab (Full Name, Email Address, Company or Brand, Project Type, Project Description, Estimated Budget, Project Timeline, Additional Notes, Submission Date & Time) and emails you. A "Just say hello" message is saved as Project Type **General Inquiry** with the message as its description.
 
-The project-type choices on the form are: Digital Advertising, Launch & Interactive Experience, Creative Website, Private or Corporate Event, Something Else and Not Sure Yet. "Start a project like this" (in each Details panel) and the "Start a project" button of each catalog preselect the matching one, and that text is what lands in **Project Type**. Rows saved before the service update keep their earlier values (for example "Interactive Experience"). The Apps Script does not check the value, so nothing has to change there; the optional `server/contact-worker.js` accepts both the new and the earlier choices.
+The project-type choices are the four cards of step 1, which is also the price calculator: Creative Website, Private or Corporate Event, Launch & Interactive Experience and Something Else. These are the values the sheet receives; visitors see shorter names (Website, Invitation, Campaign, Something else). The calculator estimate is sent as **Estimated Budget**. The "Plan your launch", "Start your website" and "Plan your invitation" buttons at the end of each homepage section preselect the matching value. "Start a project like this" (in each Details panel) and the "Start a project" button of each catalog preselect the matching one, and that text is what lands in **Project Type**. Rows saved before the service update keep their earlier values (for example "Interactive Experience"). The Apps Script does not check the value, so nothing has to change there; the optional `server/contact-worker.js` accepts both the new and the earlier choices.
 
 The form code (`js/contact/FormService.js` and `js/config.js`) is exactly as it was before this round, so the Apps Script keeps working without a change. The only edit in `js/contact/ContactForm.js` is on the page side: pressing Continue, Back or Send used to make the field you were in show its error message first, which moved the button out from under the pointer, so the press was lost. A small guard in `setupForm` now lets that press do its own check.
 
@@ -188,3 +205,30 @@ There are no cookies, no analytics and no third-party requests (apart from the f
 
 - Georgian is prepared but not translated. UI strings live in `js/i18n/en.js` and page copy is in the HTML. Archivo has no Georgian glyphs, so a Georgian version needs a Georgian-capable typeface (for example Noto Sans Georgian or FiraGO).
 - Testing was automated in headless Chromium with software WebGL (SwiftShader). Check on real devices before launch, especially iOS Safari and a low-end Android phone.
+
+## Birthdays: Ana's 37th
+
+The Birthdays group now shows a real invitation instead of the "designed on request" note: Ana's 37th
+(`https://digitalinvitee.github.io/ANAS-BIRTHDAY/`, in Georgian), with four real phone screens in
+`assets/img/work/ana-birthday/`. It is in `projects.js` (`eventType: 'Private Celebrations'`), the third phone of the
+homepage invitations, the *Open a live invitation* line, and the gallery's Birthdays group with its WhatsApp action.
+
+## November 2026: NEXORA and SAVANE
+
+Two projects were added to the portfolio, in both languages, without changing the structure of the site.
+
+| | NEXORA — Partner Summit 2026 | SAVANE Residences |
+|---|---|---|
+| Service | 003 / `youre-invited` (digital invitations and events) | 002 / `make-an-impression` (websites) |
+| Label | Studio concept, live (the site's own footer says NEXORA is fictional; its RSVP runs in presentation mode) | Concept project (a fictional development on labelled demo data; `status: 'concept'`) |
+| Homepage | Project block after the three phones in 003 (window and phone, Jetour's axis), plus a link in *Open a live invitation* | Third website in 002 (two windows, KAI's composition) |
+| Work gallery | *Corporate events* (phone) | *Make an impression* (wide window) |
+| Case study | `work/nexora/`, `ka/work/nexora/` | `work/savane/`, `ka/work/savane/` |
+| Images | `assets/img/work/nexora/` | `assets/img/work/savane/` |
+
+Every image is a real capture of the live site (desktop 1600 × 1000 and 960 × 600, phone 390 × 844 at 1× and 2×, WebP),
+taken in headless Chrome in November 2026; the share images `assets/img/og/og-nexora.jpg` and `og-savane.jpg` are built
+from those captures in the studio's type. Both projects are also in `js/solutions/projects.js`, which
+`render-solutions.mjs --check` validates. The case-study order is Casa Gelso → Jetour → NEXORA → SAVANE → Casa Gelso,
+and the footers of every page list all four. Georgian text is in `i18n/ka/nexora.json` and `savane.json`; where a case
+study quotes a site, it uses that site's own Georgian wording.

@@ -22,7 +22,7 @@
   padding: var(--space-m) var(--cat-pad); border-top: 1px solid var(--rule);
 }
 .sol-detail__foot::before { content: ""; order: 1; flex: 1; height: 1px; background: var(--rule); }
-.sol-detail__catalog { order: 2; flex: none; gap: .8em; --btn-border: rgba(184, 196, 255, .5); }
+.sol-detail__catalog { order: 2; flex: none; gap: .8em; --btn-border: rgba(217, 119, 79, .5); }
 .sol-detail__catalog:hover { --btn-border: var(--signal); }
 .sol-detail__catalog[aria-expanded="true"] { --btn-bg: var(--signal); --btn-fg: var(--ink); --btn-border: var(--signal); }
 .sol-detail__catalog[aria-expanded="true"]:hover { --btn-bg: var(--porcelain); --btn-border: var(--porcelain); }
@@ -88,12 +88,12 @@ html:not(.js) .catalog__filters { display: none; }
 /* The honest status of the project, on its picture */
 .pcard__status {
   position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: .5rem;
-  padding: .34rem .75rem .34rem .62rem; border: 1px solid rgba(243, 242, 239, .22); border-radius: var(--radius-pill);
-  background: rgba(10, 10, 11, .74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--porcelain);
+  padding: .34rem .75rem .34rem .62rem; border: 1px solid rgba(250, 250, 250, .22); border-radius: var(--radius-pill);
+  background: rgba(11, 11, 11, .74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--porcelain);
   font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .08em; text-transform: uppercase; line-height: 1;
 }
 .pcard__dot, .prow__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--signal); }
-.pcard__status--live .pcard__dot, .prow__status--live .prow__dot { background: var(--signal); box-shadow: 0 0 0 3px rgba(184, 196, 255, .2); }
+.pcard__status--live .pcard__dot, .prow__status--live .prow__dot { background: var(--signal); box-shadow: 0 0 0 3px rgba(217, 119, 79, .2); }
 .pcard__status--in-development .pcard__dot, .prow__status--in-development .prow__dot { background: linear-gradient(90deg, var(--signal) 50%, transparent 50%); }
 .pcard__status--concept .pcard__dot, .prow__status--concept .prow__dot { border-style: dashed; }
 
@@ -175,7 +175,7 @@ html:not(.js) .catalog__filters { display: none; }
 .spread:has(:focus-visible) .spread__plate::after { transform: none; }
 
 .spread__screen { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
-.spread__glide { overflow: hidden; border: 1px solid rgba(243, 242, 239, .16); border-radius: 8% / 3.7%; background: var(--ink-2); }
+.spread__glide { overflow: hidden; border: 1px solid rgba(250, 250, 250, .16); border-radius: 8% / 3.7%; background: var(--ink-2); }
 .spread__glide img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; }
 .spread__caption { padding-inline: var(--cat-pad); text-transform: none; letter-spacing: .02em; text-wrap: balance; }
 

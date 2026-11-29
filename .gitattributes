@@ -1,0 +1,9 @@
+# Keep the site's files with LF line endings in every checkout
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.mp4 binary
+*.webm binary

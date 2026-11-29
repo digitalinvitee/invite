@@ -1,0 +1,8 @@
+# The earlier release archive (a copy of an old version of the site)
+release/*.zip
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+node_modules/

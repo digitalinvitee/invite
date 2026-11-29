@@ -7,6 +7,7 @@
 
 import { $, $$ } from '../core/dom.js';
 import { motion } from '../core/motion.js';
+import { t } from '../i18n/index.js';
 
 export function initCaseStudy() {
   $$('[data-scenes]').forEach(initScenes);
@@ -66,7 +67,7 @@ function initFilm(root) {
 
   const playing = () => !video.paused && !video.ended;
   const label = () => {
-    toggle.textContent = playing() ? 'Pause film' : 'Play film';
+    toggle.textContent = playing() ? t('film.pause') : t('film.play');
     root.classList.toggle('is-playing', playing());
   };
   const play = () => {

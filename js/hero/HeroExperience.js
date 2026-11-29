@@ -18,7 +18,9 @@ export function initHero() {
     document.documentElement.classList.add('sr-ready');
     requestAnimationFrame(() => {
       title.classList.add('is-in');
-      title.addEventListener('animationend', () => title.classList.add('is-done'), { once: true });
+      const done = () => title.classList.add('is-done');
+      title.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 2200);   // never leave the headline masked, even if animationend does not fire
     });
   };
   if (fromIntro) window.addEventListener('intro:done', revealTitle, { once: true });

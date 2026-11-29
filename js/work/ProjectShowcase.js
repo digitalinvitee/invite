@@ -11,6 +11,7 @@
 import { $, $$, el, tablist } from '../core/dom.js';
 import { motion } from '../core/motion.js';
 import { audio } from '../audio/AudioController.js';
+import { t } from '../i18n/index.js';
 
 const PASS = [1, 2];                  // the Teaser is showing; the pass shows Brand reveal, then Invitation, and rests there
 const PASS_FIRST = 1100, PASS_EVERY = 1300;   // milliseconds
@@ -80,7 +81,7 @@ function initReel(root) {
   let visible = false;
 
   const playing = () => !video.paused && !video.ended;
-  const label = () => { toggle.textContent = playing() ? 'Pause film' : 'Play film'; root.classList.toggle('is-playing', playing()); };
+  const label = () => { toggle.textContent = playing() ? t('film.pause') : t('film.play'); root.classList.toggle('is-playing', playing()); };
   const play = () => {
     const started = video.play();
     if (started && typeof started.catch === 'function') {
