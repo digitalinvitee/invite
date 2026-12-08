@@ -112,6 +112,8 @@
   <div class="intro__controls">
     <button class="btn" type="button" data-sound-toggle aria-pressed="false"><span class="sound-dot" aria-hidden="true"></span><span data-sound-label>Sound off</span></button>
   </div>
+  <!-- Kept empty and hidden on purpose: a browser that still holds the older intro script in its cache looks for this hook and stops if it is missing. -->
+  <span data-intro-skip hidden></span>
 </dialog>
 <script>
   /* Opens the intro immediately. If the experience script never takes over (slow network, blocked
@@ -129,6 +131,12 @@
     try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
     dlg.addEventListener('cancel', function (e) { if (!window.__introOwned) { e.preventDefault(); release(); } });
     setTimeout(release, 6000);
+    /* The intro never runs this long. If it is still on screen at 10 s the script that took over has
+       failed, so the page is released whoever owns the intro. */
+    setTimeout(function () {
+      if (!d.classList.contains('intro-active')) return;
+      window.__introOwned = false; release();
+    }, 10000);
   })();
 </script>
 
