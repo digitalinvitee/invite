@@ -108,15 +108,14 @@
   <div class="intro__static" aria-hidden="true"><span class="intro__static-word">INVITÉ</span></div>
   <div class="intro__glass" aria-hidden="true"></div>
   <div class="intro__light" data-intro-light aria-hidden="true"></div>
-  <p class="intro__brand label" aria-hidden="true">INVITÉ Studio, Transmission</p>
+  <p class="intro__brand label" aria-hidden="true">INVITÉ Studio</p>
   <div class="intro__controls">
     <button class="btn" type="button" data-sound-toggle aria-pressed="false"><span class="sound-dot" aria-hidden="true"></span><span data-sound-label>Sound off</span></button>
-    <button class="btn" type="button" data-intro-skip autofocus>Skip intro</button>
   </div>
 </dialog>
 <script>
   /* Opens the intro immediately. If the experience script never takes over (slow network, blocked
-     scripts), Skip, Escape and a 6 s failsafe still release the page, and the intro then stays off
+     scripts), Escape and a 6 s failsafe still release the page, and the intro then stays off
      for this visit instead of starting late. */
   (function () {
     var d = document.documentElement, dlg = document.getElementById('intro');
@@ -128,7 +127,6 @@
     }
     dlg.hidden = false;
     try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
-    dlg.querySelector('[data-intro-skip]').addEventListener('click', release);
     dlg.addEventListener('cancel', function (e) { if (!window.__introOwned) { e.preventDefault(); release(); } });
     setTimeout(release, 6000);
   })();

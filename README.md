@@ -30,7 +30,7 @@ Handy URL switches for testing:
 | `?intro=off` | Skip the intro |
 | `?quality=low` / `medium` / `high` | Force a graphics preset (`low` uses the static fallbacks) |
 
-The intro never plays on a link to a section (`/#contact`), on the way back from another page of this site, or in a browser's back/forward. It always has **Skip intro** (Escape does the same; on a touch screen a tap anywhere does too) and a sound switch (sound stays off until the visitor turns it on). With reduced motion it shows one still frame, and a failsafe in `index.html` and in `js/intro/IntroExperience.js` releases the page if anything goes wrong, so the intro can never keep the site hidden.
+The intro never plays on a link to a section (`/#contact`), on the way back from another page of this site, or in a browser's back/forward. It has no Skip button (it is short); Escape, or on a touch screen a tap anywhere, still ends it early, and a sound switch (sound stays off until the visitor turns it on). With reduced motion it shows one still frame, and a failsafe in `index.html` and in `js/intro/IntroExperience.js` releases the page if anything goes wrong, so the intro can never keep the site hidden.
 
 ## Structure
 

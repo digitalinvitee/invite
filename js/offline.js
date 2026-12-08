@@ -498,7 +498,6 @@ class IntroExperience {
     // Before the visitor has clicked or typed anything the browser does not let a page overrule Escape: it closes the
     // dialog itself. Nothing is left on screen to animate away then, so the page is released at once.
     dialog.addEventListener('close', () => { if (this.running) this._finish(); });
-    $('[data-intro-skip]', dialog).addEventListener('click', () => this.skip());
     // On a touch screen the whole picture is a skip button: a tap anywhere except the two controls leaves the intro.
     dialog.addEventListener('click', (e) => {
       if (!this.running || e.target.closest('.intro__controls')) return;
