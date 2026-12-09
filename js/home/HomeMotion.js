@@ -15,9 +15,9 @@
    observer that ends them. With reduced motion only the measuring runs, and everything rests in its final state.
    ========================================================================== */
 
-import { motion } from '../core/motion.js';
-import { $, $$ } from '../core/dom.js';
-import { t } from '../i18n/index.js';
+import { motion } from '../core/motion.js?v=2612091800';
+import { $, $$ } from '../core/dom.js?v=2612091800';
+import { t } from '../i18n/index.js?v=2612091800';
 
 const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 

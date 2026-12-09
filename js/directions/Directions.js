@@ -3,7 +3,7 @@
    003 raises three phones that lean towards the pointer. Without GSAP, or with reduced motion, everything is simply there.
    The first screen of 001 and the wide window of 002 keep the signal reveal (.sr) that the rest of the site uses. */
 
-import { motion, getGsap } from '../core/motion.js';
+import { motion, getGsap } from '../core/motion.js?v=2612091800';
 
 export function initDirections() {
   const gsap = getGsap();

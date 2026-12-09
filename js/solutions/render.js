@@ -14,7 +14,7 @@
    loads) stays free of the project data (which only the build step reads).
    ========================================================================== */
 
-import { isLive } from './solutions.js';
+import { isLive } from './solutions.js?v=2612091800';
 
 export const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

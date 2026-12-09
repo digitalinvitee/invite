@@ -5,9 +5,9 @@
      reduced-motion visitors. The three figures light up at the cue times the live site uses.
    Without JavaScript the page is still complete: every step shows its own screenshot inline. */
 
-import { $, $$ } from '../core/dom.js';
-import { motion } from '../core/motion.js';
-import { t } from '../i18n/index.js';
+import { $, $$ } from '../core/dom.js?v=2612091800';
+import { motion } from '../core/motion.js?v=2612091800';
+import { t } from '../i18n/index.js?v=2612091800';
 
 export function initCaseStudy() {
   $$('[data-scenes]').forEach(initScenes);

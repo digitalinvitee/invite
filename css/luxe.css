@@ -86,7 +86,7 @@ html[lang="ka"] body .who__title { font-size: clamp(2rem, 1rem + 2.5vw, 3.75rem)
 /* the hero stands at an angle too, and follows the pointer more than before */
 @media (min-width: 64em) {
   .show__stage {
-    transform: perspective(1600px) rotateY(calc(-7deg + var(--ry, 0deg) * 2.6)) rotateX(calc(3deg + var(--rx, 0deg) * 2.6));
+    transform: perspective(1600px) rotateY(calc(var(--ry, 0deg) * 2.6)) rotateX(calc(var(--rx, 0deg) * 2.6));   /* level at rest, so it lines up with the tabs under it */
     box-shadow: 0 60px 100px -60px rgba(38, 28, 20, .45);
   }
 }
@@ -97,7 +97,11 @@ html[lang="ka"] body .who__title { font-size: clamp(2rem, 1rem + 2.5vw, 3.75rem)
   .scene--cam .scene__head, .scene--cam .scene__steps, .scene--cam .scene__foot,
   .svx ~ .scene .scene__head, .svx ~ .scene .scene__steps, .svx ~ .scene .scene__foot { grid-column: 8 / -1; }
   .scene--web .scene__view, .scene--cam .scene__view, .svx ~ .scene .scene__view { grid-column: 1 / span 6; grid-row: 1 / span 3; }
-  .scene--web .scene__view, .scene--cam .scene__view { --side: -1; }
+}
+/* where the services rail is shown (80em+), text on the right stops one column short, so the rail never covers it */
+@media (min-width: 80em) {
+  .scene--web .scene__head, .scene--web .scene__steps, .scene--web .scene__foot,
+  .scene--cam .scene__head, .scene--cam .scene__steps, .scene--cam .scene__foot { grid-column: 8 / span 4; }
 }
 
 /* — Rhythm: bands of travertine between the white — */

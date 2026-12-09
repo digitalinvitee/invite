@@ -31,6 +31,7 @@ const EXPORT_DEFAULT = /^export[ \t]+default[ \t]+/gm;
 const fail = (msg) => { console.error(msg); process.exit(1); };
 
 function resolve(fromId, spec) {
+  spec = spec.split('?')[0];   // the cache stamp (?v=…, tools/stamp.mjs) is for browsers, not for the bundle
   if (!spec.startsWith('.')) fail(`${fromId}: only relative imports are supported (${spec})`);
   const abs = path.resolve(path.dirname(path.join(JS, fromId)), spec);
   return path.relative(JS, abs).split(path.sep).join('/');
