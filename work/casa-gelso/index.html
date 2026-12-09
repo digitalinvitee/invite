@@ -9,6 +9,34 @@
 <link rel="alternate" hreflang="en" href="https://invitee.ge/work/casa-gelso/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/casa-gelso/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/casa-gelso/">
+<script>
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
+     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+     js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
+     another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
+     ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
+  (function () {
+    try {
+      var host = location.hostname;
+      if (!/^(www\.)?invitee\.ge$|^localhost$|^127\.0\.0\.1$/.test(host)) return;
+      if (navigator.webdriver || /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|telegram|viber|preview|embed/i.test(navigator.userAgent)) return;
+      var here = document.documentElement.lang === 'ka' ? 'ka' : 'en';
+      var test = new URLSearchParams(location.search).get('lang');
+      var want = test === 'ka' || test === 'en' ? test : null;
+      if (!want) {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin) return;
+        var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
+        want = saved === 'ka' || saved === 'en' ? saved
+             : Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tbilisi' ? 'ka' : 'en';
+      }
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.getAttribute('href')).pathname + location.hash);
+    } catch (e) { /* stay on this page */ }
+  })();
+</script>
 <meta name="theme-color" content="#FAFAFA">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="INVITÉ Studio">
@@ -81,9 +109,10 @@
     <a class="wordmark" href="../../" aria-label="INVITÉ Studio, home">INVITÉ<span class="wordmark__studio" aria-hidden="true">Studio</span></a>
     <nav class="primary-nav" aria-label="Primary">
       <ul>
-        <li><a href="../../#anticipation">Campaigns</a></li>
-        <li><a href="../../#impression">Websites</a></li>
-        <li><a href="../../#invited">Invitations</a></li>
+        <li><a href="../../websites/">Websites</a></li>
+        <li><a href="../../seo/">SEO</a></li>
+        <li><a href="../../campaigns/">Campaigns</a></li>
+        <li><a href="../../invitations/">Invitations</a></li>
         <li><a href="../../#prices">Prices</a></li>
         <li><a href="../../#contact">Contact</a></li>
       </ul>
@@ -103,9 +132,10 @@
   </div>
   <nav class="menu__nav" aria-label="Menu">
     <ol>
-      <li><a href="../../#anticipation" data-menu-link>Campaigns</a></li>
-      <li><a href="../../#impression" data-menu-link>Websites</a></li>
-      <li><a href="../../#invited" data-menu-link>Invitations</a></li>
+      <li><a href="../../websites/" data-menu-link>Websites</a></li>
+      <li><a href="../../seo/" data-menu-link>SEO</a></li>
+      <li><a href="../../campaigns/" data-menu-link>Campaigns</a></li>
+      <li><a href="../../invitations/" data-menu-link>Invitations</a></li>
       <li><a href="../../#prices" data-menu-link>Prices</a></li>
       <li><a href="../../#contact" data-menu-link>Contact</a></li>
     </ol>
@@ -163,7 +193,7 @@
   <!-- ═══ 01 Challenge ═══ -->
   <section class="case-section" aria-labelledby="s1">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s1"><span class="section-id__num">(01)</span><span>Challenge</span></h2>
+      <h2 class="label section-id case-section__id" id="s1"><span>Challenge</span></h2>
       <div class="case-section__body">
         <p class="case-statement">A new house had to be <em>anticipated</em> before it could be visited.</p>
         <div class="body">
@@ -176,7 +206,7 @@
   <!-- ═══ 02 Concept ═══ -->
   <section class="case-section" aria-labelledby="s2">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s2"><span class="section-id__num">(02)</span><span>Concept</span></h2>
+      <h2 class="label section-id case-section__id" id="s2"><span>Concept</span></h2>
       <div class="case-section__body">
         <p class="case-statement">One story in three acts: tease, reveal, <em>invite</em>.</p>
         <div class="body">
@@ -207,7 +237,7 @@
   <section class="case-section" aria-labelledby="s3">
     <div class="container">
       <div class="case-section__grid">
-        <h2 class="label section-id case-section__id" id="s3"><span class="section-id__num">(03)</span><span>Visual direction</span></h2>
+        <h2 class="label section-id case-section__id" id="s3"><span>Visual direction</span></h2>
         <div class="case-section__body">
           <p class="case-statement">Wine, ivory and a <em>hand-drawn</em> line, from the brand book.</p>
           <div class="body">
@@ -272,7 +302,7 @@
   <section class="case-section" aria-labelledby="s4">
     <div class="container">
       <div class="case-section__grid">
-        <h2 class="label section-id case-section__id" id="s4"><span class="section-id__num">(04)</span><span>Digital experience</span></h2>
+        <h2 class="label section-id case-section__id" id="s4"><span>Digital experience</span></h2>
         <div class="case-section__body">
           <p class="case-statement">Built to be <em>watched</em> first, then read, then answered.</p>
           <div class="body"><p>On a laptop the site plays like a short film; on a phone it reads like a sequence of stories. Scroll to follow a guest through it.</p></div>
@@ -352,7 +382,7 @@
   <!-- ═══ 05 Interactive features ═══ -->
   <section class="case-section" aria-labelledby="s5">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s5"><span class="section-id__num">(05)</span><span>Interaction details</span></h2>
+      <h2 class="label section-id case-section__id" id="s5"><span>Interaction details</span></h2>
       <div class="case-section__body">
         <ul class="feature-grid" role="list">
           <li class="feature"><h3>Three languages</h3><p>English, Georgian and Italian, switchable at any moment. The chosen language is remembered on the next visit.</p></li>
@@ -366,7 +396,7 @@
   <!-- ═══ 06 Technical execution ═══ -->
   <section class="case-section" aria-labelledby="s6">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s6"><span class="section-id__num">(06)</span><span>Technical execution</span></h2>
+      <h2 class="label section-id case-section__id" id="s6"><span>Technical execution</span></h2>
       <div class="case-section__body">
         <dl class="spec">
           <div><dt class="label">Build</dt><dd>Hand-written HTML, CSS and JavaScript. No framework, no build step.</dd></div>
@@ -383,7 +413,7 @@
   <!-- ═══ 07 Deliverables ═══ -->
   <section class="case-section" aria-labelledby="s7">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s7"><span class="section-id__num">(07)</span><span>Deliverables</span></h2>
+      <h2 class="label section-id case-section__id" id="s7"><span>Deliverables</span></h2>
       <div class="case-section__body">
         <ul class="deliverables">
           <li>Campaign concept and three-act narrative</li>

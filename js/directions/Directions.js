@@ -12,7 +12,36 @@ export function initDirections() {
     // The floating loop only runs while the phones are on screen.
     new IntersectionObserver(([e]) => trio.classList.toggle('is-live', e.isIntersecting), { rootMargin: '0px' }).observe(trio);
   }
-  if (!gsap || motion.reduced || !('IntersectionObserver' in window)) return;
+  // 001: the campaign timeline. Its signal only runs while the line is on screen, across the line's own width.
+  const flow = document.querySelector('[data-flow]');
+  const flowSteps = flow ? Array.from(flow.querySelectorAll('.flow__step')) : [];
+  if (flow && 'IntersectionObserver' in window) {
+    const measure = () => flow.style.setProperty('--flow-w', `${flow.offsetWidth}px`);
+    measure(); window.addEventListener('resize', measure, { passive: true });
+    new IntersectionObserver(([e]) => flow.classList.toggle('is-live', e.isIntersecting)).observe(flow);
+  }
+  // 001: the work rail. Whatever moves it (a swipe, or the pinned scroll below), the slide in view is the bright one
+  // and the line beside the title shows how far along the rail the visitor is.
+  const rail = document.querySelector('[data-rail]');
+  const railView = rail && rail.querySelector('[data-rail-view]');
+  const railTrack = rail && rail.querySelector('[data-rail-track]');
+  const slides = rail ? Array.from(rail.querySelectorAll('.slide')) : [];
+  const railAt = (p) => {
+    const i = Math.round(p * (slides.length - 1));
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    rail.style.setProperty('--rail-p', ((p * (slides.length - 1) + 1) / slides.length).toFixed(3));
+  };
+  if (rail && railView && slides.length) {
+    rail.classList.add('is-ready'); railAt(0);
+    railView.addEventListener('scroll', () => {
+      if (rail.classList.contains('is-pinned')) return;
+      const max = railView.scrollWidth - railView.clientWidth;
+      railAt(max > 0 ? railView.scrollLeft / max : 0);
+    }, { passive: true });
+    slides.forEach((s, k) => s.addEventListener('focusin', () => { if (!rail.classList.contains('is-pinned')) railAt(k / Math.max(1, slides.length - 1)); }));
+  }
+
+  if (!gsap || motion.reduced || !('IntersectionObserver' in window)) { flowSteps.forEach((s) => s.classList.add('is-lit')); return; }
   const small = window.matchMedia('(max-width: 56.25em)').matches;
 
   /* Two small helpers. scrub() hands over to ScrollTrigger when it is loaded and measures by itself when it is not:
@@ -50,6 +79,76 @@ export function initDirections() {
       gsap.to(text, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', delay: .25, stagger: .08 });
     });
   });
+
+  // 001: the timeline draws itself, and each step lights up as the line reaches it.
+  if (flow) {
+    const parts = flowSteps.map((s) => s.children);
+    const line = { v: 0 };
+    flow.style.setProperty('--flow-line', 0);
+    parts.forEach((p) => gsap.set(p, { y: 22, opacity: 0 }));
+    enter(flow, () => {
+      gsap.to(line, { v: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: () => flow.style.setProperty('--flow-line', line.v.toFixed(3)) });
+      flowSteps.forEach((step, i) => {
+        const at = .15 + i * .55;
+        gsap.delayedCall(at, () => step.classList.add('is-lit'));
+        gsap.to(parts[i], { y: 0, opacity: 1, duration: .8, ease: 'power3.out', delay: at, stagger: .07 });
+      });
+    });
+  }
+
+  // 001: the base price and the extras arrive one after another, each price counting up to its amount.
+  const offer = document.querySelector('[data-deal]');
+  if (offer) {
+    const rows = offer.querySelectorAll('.deal__base, .deal__add');
+    gsap.set(rows, { y: 18, opacity: 0 });
+    enter(offer, () => {
+      gsap.to(rows, { y: 0, opacity: 1, duration: .7, ease: 'power3.out', stagger: .07 });
+      rows.forEach((row, i) => {
+        const out = row.querySelector('[data-amount]'); const total = Number(out && out.dataset.amount);
+        if (!total) return;
+        const n = { v: 0 }; const done = out.innerHTML;
+        gsap.to(n, {
+          v: total, duration: 1.1, ease: 'power2.out', delay: .1 + i * .08,
+          onUpdate: () => { const v = Math.round(n.v); out.textContent = `${v >= 1000 ? `${Math.floor(v / 1000)} ${String(v % 1000).padStart(3, '0')}` : v} ₾`; },
+          onComplete: () => { out.innerHTML = done; },
+        });
+      });
+    });
+  }
+
+  // 001: on a large screen the rail pins and the page scroll moves it sideways, right to left. gsap.matchMedia
+  // builds the pin when the window is large enough and takes it down again when it is not (a resize, a phone turned),
+  // so a narrow window always gets the plain swipeable rail. Positions are measured again once the intro has gone,
+  // the fonts are in and the page has loaded, because each of those moves the rail down the page.
+  const ST = window.ScrollTrigger;
+  if (rail && railTrack && ST && gsap.matchMedia) {
+    const dist = () => {
+      const pad = parseFloat(getComputedStyle(railView).paddingLeft) || 0;
+      return Math.max(0, railTrack.scrollWidth - pad - (railView.clientWidth - 2 * pad));
+    };
+    gsap.matchMedia().add('(min-width: 56.26em) and (min-height: 40em)', () => {
+      rail.classList.add('is-pinned');
+      gsap.to(railTrack, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: rail, start: 'center center', end: () => `+=${dist()}`, pin: true, scrub: .6,
+          invalidateOnRefresh: true, refreshPriority: 1, onUpdate: (self) => railAt(self.progress),
+        },
+      });
+      return () => { rail.classList.remove('is-pinned'); railView.scrollLeft = 0; railAt(0); };
+    });
+    const remeasure = () => ST.refresh();
+    window.addEventListener('intro:done', remeasure);
+    window.addEventListener('load', remeasure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+    let introOn = document.documentElement.classList.contains('intro-active');   // only the moment the intro leaves counts
+    new MutationObserver(() => {
+      const on = document.documentElement.classList.contains('intro-active');
+      if (introOn && !on) remeasure();
+      introOn = on;
+    })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
 
   // 001: the second screen is unmasked from the bottom, then both drift at different speeds.
   const second = document.querySelector('.cine__second');

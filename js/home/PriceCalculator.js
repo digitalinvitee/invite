@@ -62,7 +62,7 @@ export function initPriceCalculator() {
     root.querySelectorAll('[data-calc-panel]').forEach((p) => { p.hidden = p.dataset.calcPanel !== type; });
     const panel = root.querySelector(`[data-calc-panel="${type}"]`);
 
-    let lo = 0, hi = 0, monthly = 0;
+    let lo = 0, hi = 0, monthly = 0, from = false;
     const lines = [];
     if (panel) {
       panel.querySelectorAll('input:checked').forEach((input) => {
@@ -71,7 +71,9 @@ export function initPriceCalculator() {
         const [a, b] = amountOf(label);
         if (input.hasAttribute('data-calc-monthly')) { monthly += a; lines.push([nameOf(label), word('month', { n: money(a) })]); return; }
         lo += a; hi += b;
-        lines.push([nameOf(label), a === b ? money(a) : word('range', { a: money(a), b: money(b) })]);
+        const open = !!label.querySelector('.is-from');
+        if (open) from = true;
+        lines.push([nameOf(label), open ? word('from', { n: money(a) }) : a === b ? money(a) : word('range', { a: money(a), b: money(b) })]);
       });
       panel.querySelectorAll('[data-calc-count]').forEach((row) => {
         const n = Number(row.querySelector('[data-calc-n]').textContent);
@@ -82,7 +84,7 @@ export function initPriceCalculator() {
       });
     }
 
-    const total = !lo ? '' : lo === hi ? money(lo) : word('range', { a: money(lo), b: money(hi) });
+    const total = !lo ? '' : from ? word('from', { n: money(lo) }) : lo === hi ? money(lo) : word('range', { a: money(lo), b: money(hi) });
     totalEl.textContent = total || word(type === 'other' ? 'other' : 'empty');
     totalEl.classList.toggle('is-empty', !total);
     monthlyEl.hidden = !monthly;

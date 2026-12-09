@@ -113,7 +113,6 @@ html:not(.js) .sound-toggle, html:not(.js) .menu-toggle { display: none; }
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 64px; padding-block: .6rem;
   font-size: clamp(2rem, 9vw, 3rem); font-weight: 500; letter-spacing: -.035em; text-decoration: none;
 }
-.menu__nav a::after { content: "0" counter(m); content: "0" counter(m) / ""; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; color: var(--mist); }
 .menu__foot { display: grid; gap: .75rem; padding: var(--space-l) var(--gutter) calc(var(--space-l) + env(safe-area-inset-bottom, 0px)); }
 .menu__foot .btn { width: 100%; }
 .menu__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 1rem; color: var(--mist); }
@@ -256,3 +255,41 @@ textarea.input { min-height: 120px; resize: vertical; line-height: 1.5; }
 .wa-cta--quiet { border-color: transparent; padding-left: .2rem; }
 .wa-cta--quiet:hover { border-color: var(--rule-strong); }
 @media (prefers-reduced-motion: reduce) { .wa-cta, .wa-cta__icon { transition: none; } .wa-cta:hover .wa-cta__icon { transform: none; } }
+
+/* WhatsApp, always at hand on a phone or tablet (js/contact/WhatsAppLinks.js) */
+.wa-float {
+  position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff;
+  box-shadow: 0 14px 30px -12px rgba(11, 11, 11, .45), 0 0 0 1px rgba(11, 11, 11, .06);
+  opacity: 0; visibility: hidden; transform: translateY(18px) scale(.9);
+  transition: opacity .35s var(--ease-out), transform .45s var(--ease-out), visibility 0s .45s;
+}
+.wa-float .wa-cta__icon { width: 30px; height: 30px; padding: 0; background: none; }
+.wa-float.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease-out), transform .45s var(--ease-out), visibility 0s; }
+.wa-float:active { transform: scale(.96); }
+.wa-float:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (min-width: 64em) { .wa-float { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; transform: none; } }
+
+/* Analytics consent (js/analytics/Analytics.js): a quiet bar at the bottom, shown once, only when an ID is set */
+.consent {
+  position: fixed; z-index: 70; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; max-width: min(38rem, calc(100vw - 32px));
+  padding: 1rem 1.1rem; border-radius: 18px; background: var(--ink); color: var(--porcelain);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .08) inset;
+  font-size: var(--step--1); line-height: 1.5;
+  opacity: 0; transform: translateY(16px); transition: opacity .35s var(--ease-out), transform .45s var(--ease-out);
+}
+.consent.is-shown { opacity: 1; transform: none; }
+.consent__text { flex: 1 1 18rem; }
+.consent__text a { color: inherit; text-underline-offset: .2em; }
+.consent__actions { display: flex; align-items: center; gap: .5rem 1rem; }
+.consent .btn--primary { background: var(--porcelain); color: var(--ink); border-color: var(--porcelain); }
+.consent__no { min-height: 44px; padding: 0 .25rem; border: 0; background: none; color: var(--mist); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.consent__no:hover { color: var(--porcelain); }
+.consent button:focus-visible, .consent a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+html.has-consent .wa-float { bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--consent-h, 150px)); }
+.footer__consent { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: none; }
+.footer__consent:hover { text-decoration: underline; }
+@media (max-width: 40em) { .consent { right: max(16px, env(safe-area-inset-right)); max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .consent { transition: none; transform: none; } }

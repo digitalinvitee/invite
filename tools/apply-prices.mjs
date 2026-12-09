@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data', 'prices.json');
-const PAGE = path.join(ROOT, 'index.html');
+/* every English page that shows prices (the Georgian pages are built from these) */
+const PAGES = ['index.html', 'websites/index.html', 'seo/index.html', 'campaigns/index.html', 'invitations/index.html']
+  .filter((p) => fs.existsSync(path.join(ROOT, p)));
 const CHECK = process.argv.includes('--check');
 
 const NBSP = '&nbsp;';
@@ -36,8 +38,10 @@ for (const [g, items] of Object.entries(data)) {
   for (const [name, value] of Object.entries(items)) prices.set(`${g}.${name}`, value);
 }
 
-const src = fs.readFileSync(PAGE, 'utf8');
-const seen = new Set(), unknown = [], changed = [];
+const seen = new Set(), unknown = [], changed = [], outputs = new Map();
+for (const page of PAGES) {
+const src = fs.readFileSync(path.join(ROOT, page), 'utf8');
+const before = changed.length;
 const out = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, text, close) => {
   if (!prices.has(key)) { unknown.push(key); return m; }
   seen.add(key);
@@ -46,19 +50,21 @@ const out = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<
   const amt = amount(prices.get(key));
   const hasAmount = /\sdata-amount="[^"]*"/;
   const nextOpen = hasAmount.test(open) ? open.replace(hasAmount, ` data-amount="${amt}"`) : open.replace(/>$/, ` data-amount="${amt}">`);
-  if (text !== next || nextOpen !== open) changed.push(`${key}: ${text.replace(/&nbsp;/g, ' ') || '(empty)'} to ${next.replace(/&nbsp;/g, ' ')}`);
+  if (text !== next || nextOpen !== open) changed.push(`${page} ${key}: ${text.replace(/&nbsp;/g, ' ') || '(empty)'} to ${next.replace(/&nbsp;/g, ' ')}`);
   return nextOpen + next + close;
 });
+if (changed.length > before) outputs.set(page, out);
+}
 
 const unused = [...prices.keys()].filter((k) => !seen.has(k));
-if (unknown.length) console.error(`index.html names prices that data/prices.json does not have: ${unknown.join(', ')}`);
+if (unknown.length) console.error(`a page names prices that data/prices.json does not have: ${unknown.join(', ')}`);
 if (unused.length) console.warn(`not shown on the page (fine if intended): ${unused.join(', ')}`);
 if (unknown.length) process.exit(1);
 
 if (CHECK) {
-  if (changed.length) { console.error(`index.html is out of date with data/prices.json:\n  ${changed.join('\n  ')}\nRun: node tools/apply-prices.mjs`); process.exit(1); }
-  console.log(`prices: ${seen.size} in index.html, all match data/prices.json`);
+  if (changed.length) { console.error(`pages are out of date with data/prices.json:\n  ${changed.join('\n  ')}\nRun: node tools/apply-prices.mjs`); process.exit(1); }
+  console.log(`prices: ${seen.size} in ${PAGES.length} pages, all match data/prices.json`);
 } else {
-  if (changed.length) fs.writeFileSync(PAGE, out);
-  console.log(changed.length ? `prices: updated ${changed.length}\n  ${changed.join('\n  ')}\nNow run: node tools/build-ka.mjs` : `prices: ${seen.size} in index.html, nothing to change`);
+  for (const [page, out] of outputs) fs.writeFileSync(path.join(ROOT, page), out);
+  console.log(changed.length ? `prices: updated ${changed.length}\n  ${changed.join('\n  ')}\nNow run: node tools/build-ka.mjs` : `prices: ${seen.size} in ${PAGES.length} pages, nothing to change`);
 }

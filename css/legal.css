@@ -12,14 +12,12 @@
 .legal-toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--header-h) + 1.5rem); }
 .legal-toc ol { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .45rem; counter-reset: toc; }
 .legal-toc li { counter-increment: toc; display: flex; gap: .6rem; font-size: var(--step--1); }
-.legal-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--step--2); color: var(--fg-subtle); padding-top: .2em; }
 .legal-toc a { text-decoration: none; color: var(--fg-muted); padding-block: .2rem; margin-block: -.2rem; }
 .legal-toc a:hover { color: var(--fg); }
 @media (pointer: coarse) {
   /* On a touch screen each entry becomes a full row to tap, with its number kept level with the text. */
   .legal-toc ol { gap: 0; }
   .legal-toc li { align-items: baseline; }
-  .legal-toc li::before { padding-top: 0; }
   .legal-toc a { padding-block: .6rem; margin-block: 0; }
 }
 .legal-body .prose { grid-column: 4 / span 7; }

@@ -20,6 +20,13 @@ export const config = {
     whatsappMessage: 'Hello INVITÉ, I have a project in mind.'
   },
 
+  /* Google Analytics 4: the Measurement ID from Analytics → Admin → Data streams (looks like G-XXXXXXXXXX).
+     Empty: nothing loads and no consent bar is shown. With an ID, visitors are asked once and Google's script
+     loads only after "Allow" (js/analytics/Analytics.js). The privacy notice (privacy/) describes it; update it if this changes. */
+  analytics: {
+    ga4: 'G-6V51F034NB'
+  },
+
   /* Contact Form Integration */
   forms: {
     provider: 'appsscript',

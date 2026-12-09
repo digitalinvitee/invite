@@ -4,13 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy notice | INVITÉ Studio</title>
-<meta name="description" content="What the INVITÉ Studio website collects, why, and what you can ask us to do about it. No cookies, no analytics, no advertising trackers.">
+<meta name="description" content="What the INVITÉ Studio website collects, why, and what you can ask us to do about it. No advertising trackers; visit statistics only if you allow them.">
 <!-- Draft: remove this line once every highlighted item below is completed. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://invitee.ge/privacy/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/privacy/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/privacy/">
+<script>
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
+     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+     js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
+     another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
+     ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
+  (function () {
+    try {
+      var host = location.hostname;
+      if (!/^(www\.)?invitee\.ge$|^localhost$|^127\.0\.0\.1$/.test(host)) return;
+      if (navigator.webdriver || /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|telegram|viber|preview|embed/i.test(navigator.userAgent)) return;
+      var here = document.documentElement.lang === 'ka' ? 'ka' : 'en';
+      var test = new URLSearchParams(location.search).get('lang');
+      var want = test === 'ka' || test === 'en' ? test : null;
+      if (!want) {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin) return;
+        var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
+        want = saved === 'ka' || saved === 'en' ? saved
+             : Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tbilisi' ? 'ka' : 'en';
+      }
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.getAttribute('href')).pathname + location.hash);
+    } catch (e) { /* stay on this page */ }
+  })();
+</script>
 <meta name="theme-color" content="#FAFAFA">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -41,9 +69,10 @@
     <a class="wordmark" href="../" aria-label="INVITÉ Studio, home">INVITÉ<span class="wordmark__studio" aria-hidden="true">Studio</span></a>
     <nav class="primary-nav" aria-label="Primary">
       <ul>
-        <li><a href="../#anticipation">Campaigns</a></li>
-        <li><a href="../#impression">Websites</a></li>
-        <li><a href="../#invited">Invitations</a></li>
+        <li><a href="../websites/">Websites</a></li>
+        <li><a href="../seo/">SEO</a></li>
+        <li><a href="../campaigns/">Campaigns</a></li>
+        <li><a href="../invitations/">Invitations</a></li>
         <li><a href="../#prices">Prices</a></li>
         <li><a href="../#contact">Contact</a></li>
       </ul>
@@ -63,9 +92,10 @@
   </div>
   <nav class="menu__nav" aria-label="Menu">
     <ol>
-      <li><a href="../#anticipation" data-menu-link>Campaigns</a></li>
-      <li><a href="../#impression" data-menu-link>Websites</a></li>
-      <li><a href="../#invited" data-menu-link>Invitations</a></li>
+      <li><a href="../websites/" data-menu-link>Websites</a></li>
+      <li><a href="../seo/" data-menu-link>SEO</a></li>
+      <li><a href="../campaigns/" data-menu-link>Campaigns</a></li>
+      <li><a href="../invitations/" data-menu-link>Invitations</a></li>
       <li><a href="../#prices" data-menu-link>Prices</a></li>
       <li><a href="../#contact" data-menu-link>Contact</a></li>
     </ol>
@@ -85,9 +115,9 @@
     <nav class="crumbs label" aria-label="Breadcrumb">
       <a href="../">INVITÉ</a><span aria-hidden="true">/</span><span aria-current="page">Privacy notice</span>
     </nav>
-    <p class="label">Draft, last updated 15 October 2026</p>
+    <p class="label">Draft, last updated 9 December 2026</p>
     <h1 class="display">Privacy notice</h1>
-    <p class="lead">What this website collects, why, and what you can ask us to do about it. The short version: no cookies, no analytics, no advertising trackers.</p>
+    <p class="lead">What this website collects, why, and what you can ask us to do about it. The short version: no advertising trackers, and visit statistics only if you allow them.</p>
     <p class="notice legal-draft"><span><strong>This notice is a draft.</strong> Highlighted items are being completed by the studio before it takes effect.</span></p>
   </header>
 
@@ -97,7 +127,7 @@
       <ol>
         <li><a href="#responsible">Who is responsible</a></li>
         <li><a href="#visiting">When you visit</a></li>
-        <li><a href="#storage">No cookies, no analytics</a></li>
+        <li><a href="#storage">Settings and analytics</a></li>
         <li><a href="#contact-form">When you contact us</a></li>
         <li><a href="#retention">How long we keep it</a></li>
         <li><a href="#rights">Your rights</a></li>
@@ -118,18 +148,22 @@
 
       <h2 id="visiting">When you visit</h2>
       <p>Like every website, this one is delivered by a hosting provider: <mark class="todo">GitHub Pages, operated by GitHub, Inc., USA (confirm, or name the host you use)</mark>. To deliver each page, the host receives the technical information your browser sends with every request, such as your IP address, the page requested, the time and your browser type, and may keep it in server logs for security and abuse prevention. We do not receive these logs and do not combine them with anything else.</p>
-      <p>Fonts, images, video and scripts are served from this website itself. Pages make no requests to font services, social networks, advertising networks or analytics services.</p>
+      <p>Fonts, images, video and scripts are served from this website itself. Pages make no requests to font services, social networks or advertising networks. The one exception is Google Analytics, and only if you allow it (see below).</p>
 
-      <h2 id="storage">No cookies, no analytics</h2>
-      <p>This website sets no cookies and uses no analytics, tracking pixels or advertising tools. It keeps two small settings in your own browser so the site behaves the way you left it:</p>
+      <h2 id="storage">Settings and analytics</h2>
+      <p>Without your consent this website sets no cookies and uses no analytics, tracking pixels or advertising tools. It keeps a few small settings in your own browser so the site behaves the way you left it:</p>
       <table class="store-table">
         <thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">How long</th></tr></thead>
         <tbody>
           <tr><td><code>invite.intro.seen</code></td><td>Remembers that you have seen the opening sequence, so your next visit plays a shorter version.</td><td>Until you clear this site's data</td></tr>
           <tr><td><code>invite.sound</code></td><td>Remembers whether you turned sound on or off.</td><td>Until you clear this site's data</td></tr>
+          <tr><td><code>invite.lang</code></td><td>Remembers the language you chose with the language switch, so the next visit opens in it.</td><td>Until you clear this site's data</td></tr>
+          <tr><td><code>invite.analytics</code></td><td>Remembers your answer to the analytics question, so it is asked only once.</td><td>Until you clear this site's data</td></tr>
         </tbody>
       </table>
       <p>These values stay on your device and are never sent to us. You can delete them at any time by clearing this site's data in your browser settings.</p>
+      <p>If you choose “Allow” in the bar that appears on your first visit, your browser also loads Google Analytics 4, a service of Google (Google Ireland Limited in the European Union, Google LLC elsewhere). It sets two cookies, <code>_ga</code> and <code>_ga_6V51F034NB</code>, kept for up to 2 years, and sends Google the pages you view, how you arrived, your approximate location, your device and browser type, and which buttons you press, such as WhatsApp, the price tabs or sending the contact form. Names, phone numbers, email addresses and message text are never sent, and Google Analytics 4 does not store IP addresses. We use the figures only to see which pages and services are useful.</p>
+      <p>The legal basis is your consent (GDPR Article 6(1)(a)). Google may process the data in the United States (<a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>). Google keeps the statistics for <mark class="todo">2 months, the Analytics default (confirm in Admin, Data retention)</mark>. You can change your answer at any time with “Analytics settings” at the bottom of every page; to remove cookies already set, clear this site's data in your browser.</p>
 
       <h2 id="contact-form">When you contact us</h2>
       <p>If you use the contact form, we receive what you type: your name and email address and, for a project brief, the kind of project and your description, plus anything optional you choose to add (company or brand, timeline, budget range, notes). We also record the date and time you sent it. A “Just say hello” message is filed as a general enquiry.</p>

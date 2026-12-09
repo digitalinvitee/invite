@@ -10,6 +10,24 @@ export function initHero() {
   if (!hero) return;
   const title = $('[data-hero-title]', hero);
 
+  // The highlighted word breaks up now and then like a bad TV signal (css/sections.css, .tv-word). Its copies for the
+  // red and cyan layers read the word from data-text, so the effect works in both languages without extra markup.
+  const word = title && $('em', title);
+  if (word) {
+    word.dataset.text = word.textContent; word.classList.add('tv-word');
+    // The effect makes the word an inline block, and a browser may then break the line between it and the full stop
+    // after it. The word and that punctuation are kept together on one line.
+    const next = word.nextSibling;
+    const punct = next && next.nodeType === 3 && /^[.,!?…]+/.exec(next.data);
+    if (punct) {
+      const pair = document.createElement('span');
+      pair.style.whiteSpace = 'nowrap';
+      word.replaceWith(pair);
+      next.data = next.data.slice(punct[0].length);
+      pair.append(word, punct[0]);
+    }
+  }
+
   // Headline: a signal reveal only when arriving from the intro (never delays first paint otherwise).
   const fromIntro = ['full', 'short', 'classic'].includes(document.documentElement.dataset.intro);
   const revealTitle = () => {

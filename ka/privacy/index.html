@@ -5,13 +5,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>კონფიდენციალურობის პოლიტიკა | INVITÉ Studio</title>
-<meta name="description" content="რას აგროვებს INVITÉ Studio-ს ვებსაიტი, რატომ და რისი მოთხოვნა შეგიძლიათ ჩვენგან. ქუქი-ფაილების, ანალიტიკისა და სარეკლამო ტრეკერების გარეშე.">
+<meta name="description" content="რას აგროვებს INVITÉ Studio-ს ვებსაიტი, რატომ და რისი მოთხოვნა შეგიძლიათ ჩვენგან. სარეკლამო ტრეკერების გარეშე; ვიზიტების სტატისტიკა მხოლოდ თქვენი თანხმობით.">
 
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://invitee.ge/ka/privacy/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/privacy/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/privacy/">
+<script>
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
+     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+     js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
+     another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
+     ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
+  (function () {
+    try {
+      var host = location.hostname;
+      if (!/^(www\.)?invitee\.ge$|^localhost$|^127\.0\.0\.1$/.test(host)) return;
+      if (navigator.webdriver || /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|telegram|viber|preview|embed/i.test(navigator.userAgent)) return;
+      var here = document.documentElement.lang === 'ka' ? 'ka' : 'en';
+      var test = new URLSearchParams(location.search).get('lang');
+      var want = test === 'ka' || test === 'en' ? test : null;
+      if (!want) {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin) return;
+        var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
+        want = saved === 'ka' || saved === 'en' ? saved
+             : Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tbilisi' ? 'ka' : 'en';
+      }
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.getAttribute('href')).pathname + location.hash);
+    } catch (e) { /* stay on this page */ }
+  })();
+</script>
 <meta name="theme-color" content="#FAFAFA">
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -45,9 +73,10 @@
     <a lang="en" class="wordmark" href="../" aria-label="INVITÉ Studio, მთავარი გვერდი">INVITÉ<span class="wordmark__studio" aria-hidden="true">Studio</span></a>
     <nav class="primary-nav" aria-label="მთავარი ნავიგაცია">
       <ul>
-        <li><a href="../#anticipation">ბრენდის წარდგენა</a></li>
-        <li><a href="../#impression">ვებსაიტები</a></li>
-        <li><a href="../#invited">მოსაწვევები</a></li>
+        <li><a href="../websites/">ვებსაიტები</a></li>
+        <li><a lang="en" href="../seo/">SEO</a></li>
+        <li><a href="../campaigns/">კამპანიები</a></li>
+        <li><a href="../invitations/">მოსაწვევები</a></li>
         <li><a href="../#prices">ფასები</a></li>
         <li><a href="../#contact">კონტაქტი</a></li>
       </ul>
@@ -67,9 +96,10 @@
   </div>
   <nav class="menu__nav" aria-label="მენიუ">
     <ol>
-      <li><a href="../#anticipation" data-menu-link>ბრენდის წარდგენა</a></li>
-      <li><a href="../#impression" data-menu-link>ვებსაიტები</a></li>
-      <li><a href="../#invited" data-menu-link>მოსაწვევები</a></li>
+      <li><a href="../websites/" data-menu-link>ვებსაიტები</a></li>
+      <li><a lang="en" href="../seo/" data-menu-link>SEO</a></li>
+      <li><a href="../campaigns/" data-menu-link>კამპანიები</a></li>
+      <li><a href="../invitations/" data-menu-link>მოსაწვევები</a></li>
       <li><a href="../#prices" data-menu-link>ფასები</a></li>
       <li><a href="../#contact" data-menu-link>კონტაქტი</a></li>
     </ol>
@@ -87,9 +117,9 @@
     <nav class="crumbs label" aria-label="ნავიგაციის ბილიკი">
       <a href="../">INVITÉ</a><span aria-hidden="true">/</span><span aria-current="page">კონფიდენციალურობის პოლიტიკა</span>
     </nav>
-    <p class="label">სამუშაო ვერსია, ბოლო განახლება: 2026 წლის 15 ოქტომბერი</p>
+    <p class="label">სამუშაო ვერსია, ბოლო განახლება: 2026 წლის 9 დეკემბერი</p>
     <h1 class="display">კონფიდენციალურობის პოლიტიკა</h1>
-    <p class="lead">რას აგროვებს ეს ვებსაიტი, რატომ და რისი მოთხოვნა შეგიძლიათ ჩვენგან. მოკლედ: ქუქი-ფაილების, ანალიტიკისა და სარეკლამო ტრეკერების გარეშე.</p>
+    <p class="lead">რას აგროვებს ეს ვებსაიტი, რატომ და რისი მოთხოვნა შეგიძლიათ ჩვენგან. მოკლედ: სარეკლამო ტრეკერების გარეშე, ვიზიტების სტატისტიკა კი მხოლოდ თქვენი თანხმობით.</p>
     <p class="notice legal-draft"><span><strong>ეს პოლიტიკა სამუშაო ვერსიაა.</strong> მონიშნულ ადგილებს სტუდია ძალაში შესვლამდე შეავსებს.</span></p>
   </header>
 
@@ -99,7 +129,7 @@
       <ol>
         <li><a href="#responsible">ვინ არის პასუხისმგებელი</a></li>
         <li><a href="#visiting">როცა საიტს სტუმრობთ</a></li>
-        <li><a href="#storage">ქუქი-ფაილებისა და ანალიტიკის გარეშე</a></li>
+        <li><a href="#storage">პარამეტრები და ანალიტიკა</a></li>
         <li><a href="#contact-form">როცა დაგვიკავშირდებით</a></li>
         <li><a href="#retention">რამდენ ხანს ვინახავთ</a></li>
         <li><a href="#rights">თქვენი უფლებები</a></li>
@@ -120,18 +150,22 @@
 
       <h2 id="visiting">როცა საიტს სტუმრობთ</h2>
       <p>ყველა ვებსაიტის მსგავსად, ამ საიტსაც ჰოსტინგ-პროვაიდერი ემსახურება: <mark class="todo">GitHub Pages, რომელსაც GitHub, Inc. (აშშ) მართავს (დაადასტურეთ ან მიუთითეთ თქვენი ჰოსტი)</mark>. თითოეული გვერდის მისაწოდებლად ჰოსტი იღებს ტექნიკურ ინფორმაციას, რომელსაც თქვენი ბრაუზერი ყოველ მოთხოვნასთან ერთად აგზავნის: მაგალითად, თქვენს IP მისამართს, მოთხოვნილ გვერდს, დროსა და ბრაუზერის ტიპს. უსაფრთხოებისა და ბოროტად გამოყენების პრევენციის მიზნით ის შეიძლება სერვერის ჟურნალებშიც ინახებოდეს. ამ ჟურნალებს ჩვენ არ ვიღებთ და სხვა ინფორმაციასთან არ ვაკავშირებთ.</p>
-      <p>შრიფტები, სურათები, ვიდეო და სკრიპტები თავად ამ ვებსაიტიდან იტვირთება. გვერდები არ აგზავნის მოთხოვნებს შრიფტების სერვისებზე, სოციალურ ქსელებზე, სარეკლამო ქსელებზე ან ანალიტიკის სერვისებზე.</p>
+      <p>შრიფტები, სურათები, ვიდეო და სკრიპტები თავად ამ ვებსაიტიდან იტვირთება. გვერდები არ აგზავნის მოთხოვნებს შრიფტების სერვისებზე, სოციალურ ქსელებზე ან სარეკლამო ქსელებზე. ერთადერთი გამონაკლისია Google Analytics და ისიც მხოლოდ თქვენი თანხმობით (იხ. ქვემოთ).</p>
 
-      <h2 id="storage">ქუქი-ფაილებისა და ანალიტიკის გარეშე</h2>
-      <p>ეს ვებსაიტი არ ათავსებს ქუქი-ფაილებს და არ იყენებს ანალიტიკას, თვალთვალის პიქსელებს ან სარეკლამო ინსტრუმენტებს. თქვენს ბრაუზერში ის ორ მცირე პარამეტრს ინახავს, რათა საიტი ისე იქცეოდეს, როგორც დატოვეთ:</p>
+      <h2 id="storage">პარამეტრები და ანალიტიკა</h2>
+      <p>თქვენი თანხმობის გარეშე ეს ვებსაიტი არ ათავსებს ქუქი-ფაილებს და არ იყენებს ანალიტიკას, თვალთვალის პიქსელებს ან სარეკლამო ინსტრუმენტებს. თქვენს ბრაუზერში ის რამდენიმე მცირე პარამეტრს ინახავს, რათა საიტი ისე იქცეოდეს, როგორც დატოვეთ:</p>
       <table class="store-table">
         <thead><tr><th scope="col">სახელი</th><th scope="col">რისთვის ემსახურება</th><th scope="col">რამდენ ხანს</th></tr></thead>
         <tbody>
           <tr><td lang="en"><code>invite.intro.seen</code></td><td>იმახსოვრებს, რომ გახსნის ანიმაცია უკვე ნახეთ, რათა მომდევნო ვიზიტზე უფრო მოკლე ვერსია ჩაირთოს.</td><td>სანამ ამ საიტის მონაცემებს არ გაასუფთავებთ</td></tr>
           <tr><td lang="en"><code>invite.sound</code></td><td>იმახსოვრებს, ხმა ჩართეთ თუ გამორთეთ.</td><td>სანამ ამ საიტის მონაცემებს არ გაასუფთავებთ</td></tr>
+          <tr><td lang="en"><code>invite.lang</code></td><td>იმახსოვრებს ენის გადამრთველით არჩეულ ენას, რომ შემდეგ ვიზიტზე ის გაიხსნას.</td><td>სანამ ამ საიტის მონაცემებს არ გაასუფთავებთ</td></tr>
+          <tr><td lang="en"><code>invite.analytics</code></td><td>იმახსოვრებს თქვენს პასუხს ანალიტიკის შეკითხვაზე, რომ ის მხოლოდ ერთხელ დაისვას.</td><td>სანამ ამ საიტის მონაცემებს არ გაასუფთავებთ</td></tr>
         </tbody>
       </table>
       <p>ეს მნიშვნელობები თქვენს მოწყობილობაში რჩება და ჩვენთან არასდროს იგზავნება. მათი წაშლა ნებისმიერ დროს შეგიძლიათ, თუ ბრაუზერის პარამეტრებში ამ საიტის მონაცემებს გაასუფთავებთ.</p>
+      <p>თუ პირველი ვიზიტისას გამოჩენილ ზოლში აირჩევთ „თანახმა ვარ“-ს, ბრაუზერი ჩატვირთავს Google Analytics 4-საც, Google-ის სერვისს (ევროკავშირში Google Ireland Limited, სხვაგან Google LLC). ის ათავსებს ორ ქუქი-ფაილს, <code>_ga</code> და <code>_ga_6V51F034NB</code>, რომლებიც 2 წლამდე ინახება, და Google-ს უგზავნის, რომელ გვერდებს ნახულობთ, საიდან მოხვედით, თქვენს მიახლოებით მდებარეობას, მოწყობილობისა და ბრაუზერის ტიპს და რომელ ღილაკებს აჭერთ, მაგალითად WhatsApp-ს, ფასების ჩანართებს ან საკონტაქტო ფორმის გაგზავნას. სახელი, ტელეფონის ნომერი, ელფოსტა და შეტყობინების ტექსტი არასოდეს იგზავნება, ხოლო Google Analytics 4 IP მისამართებს არ ინახავს. ციფრებს მხოლოდ იმისთვის ვიყენებთ, რომ დავინახოთ, რომელი გვერდები და სერვისებია სასარგებლო.</p>
+      <p>სამართლებრივი საფუძველია თქვენი თანხმობა (GDPR, მუხლი 6(1)(a)). Google-მა მონაცემები შეიძლება ამერიკის შეერთებულ შტატებში დაამუშაოს (<a href="https://policies.google.com/privacy" rel="noopener">Google-ის კონფიდენციალურობის პოლიტიკა</a>). Google სტატისტიკას ინახავს <mark class="todo">2 თვე, Analytics-ის ნაგულისხმევი პერიოდი (გადაამოწმეთ: Admin, Data retention)</mark>. პასუხის შეცვლა ნებისმიერ დროს შეგიძლიათ ყველა გვერდის ბოლოში არსებული ბმულით „ანალიტიკის პარამეტრები“; უკვე განთავსებული ქუქი-ფაილების წასაშლელად ბრაუზერში ამ საიტის მონაცემები გაასუფთავეთ.</p>
 
       <h2 id="contact-form">როცა დაგვიკავშირდებით</h2>
       <p>თუ საკონტაქტო ფორმას იყენებთ, ვიღებთ იმას, რასაც ჩაწერთ: თქვენს სახელს და ელფოსტას, ხოლო პროექტის ბრიფის შემთხვევაში პროექტის ტიპსა და აღწერას, ასევე ყველაფერს, რასაც სურვილისამებრ დაამატებთ (კომპანია ან ბრენდი, ვადა, სავარაუდო ბიუჯეტი, შენიშვნები). ასევე ვინახავთ გაგზავნის თარიღსა და დროს. შეტყობინება „უბრალოდ გვითხარით გამარჯობა“ ზოგად შეკითხვად ინახება.</p>

@@ -24,9 +24,8 @@ const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?ren
 const RULES = {
   project: [
     ['category', (v) => (v ? '' : t('form.category')), 'p-category-err', 0],
-    ['description', (v) => (v.trim().length >= 15 ? '' : t('form.description')), null, 1],
-    ['name', (v) => (v.trim() ? '' : t('form.name')), null, 3],
-    ['email', (v) => (!v.trim() ? t('form.email') : EMAIL.test(v.trim()) ? '' : t('form.emailFormat')), null, 3]
+    ['name', (v) => (v.trim() ? '' : t('form.name')), null, 2],
+    ['phone', (v) => ((v.match(/\d/g) || []).length >= 6 ? '' : t('form.phone')), null, 2]
   ],
   hello: [
     ['name', (v) => (v.trim() ? '' : t('form.name'))],
@@ -154,8 +153,9 @@ function setupForm(form, kind, connected) {
   const summary = (data) => {
     const shown = (name) => displayValue(form, name, data[name]);
     const lines = kind === 'project'
-      ? [t('form.draftProject'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftEmail')}: ${data.email}`, data.company ? `${t('form.draftCompany')}: ${data.company}` : null,
-        `${t('form.draftPlanning')}: ${shown('category')}`, data.timeline ? `${t('form.draftTimeline')}: ${shown('timeline')}` : null, data.budget ? `${t('form.draftBudget')}: ${shown('budget')}` : null, '', data.description, data.notes ? `\n${t('form.draftNotes')}: ${data.notes}` : null]
+      ? [t('form.draftProject'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftPhone')}: ${data.phone}`,
+        `${t('form.draftPlanning')}: ${shown('category')}`, data.timeline ? `${t('form.draftTimeline')}: ${data.timeline}` : null, data.guests ? `${t('form.draftGuests')}: ${data.guests}` : null,
+        data.budget ? `${t('form.draftBudget')}: ${shown('budget')}` : null, data.source ? `${t('form.draftSource')}: ${shown('source')}` : null, data.description ? `\n${data.description}` : null]
       : [t('form.draftHello'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftEmail')}: ${data.email}`, '', data.message];
     return lines.filter((l) => l !== null).join('\n');
   };
@@ -201,7 +201,11 @@ function setupForm(form, kind, connected) {
     let result;
     try { result = await send(kind, data); } finally { sending = false; setBusy(false); }
     if (captcha) captcha.reset();   // a token can only be used once
-    if (result.ok) { showSuccess(form, data); audio.play('chime'); return; }
+    if (result.ok) {
+      showSuccess(form, data); audio.play('chime');
+      window.dispatchEvent(new CustomEvent('invite:lead', { detail: { category: data.category || data.type || kind } }));   // counted by js/analytics/Analytics.js (no personal details)
+      return;
+    }
     // Say what actually happened; the answers stay in the form.
     const reason = { timeout: t('form.errorTimeout'), network: t('form.errorNetwork'), unreadable: t('form.errorNetwork') }[result.reason]
       || (result.reason === 'provider' && result.message ? t('form.errorRejected', { detail: String(result.message).slice(0, 160) }) : t('form.errorGeneric'));
@@ -306,11 +310,9 @@ function stepper(form, rules, check, valueOf) {
 
   const fillReview = () => {
     const none = t('form.reviewNone');
-    const desc = valueOf('description').trim();
     const rows = [
       [t('form.reviewType'), displayValue(form, 'category', valueOf('category')) || none, 0],
-      [t('form.reviewProject'), desc.length > 140 ? `${desc.slice(0, 140).trim()}…` : desc || none, 1],
-      [t('form.reviewTiming'), [displayValue(form, 'timeline', valueOf('timeline')), (valueOf('budget').match(/^[^.]*\./) || [valueOf('budget')])[0]].filter(Boolean).join(', ') || none, 2]
+      [t('form.reviewWhen'), [valueOf('timeline').trim(), valueOf('guests').trim(), (valueOf('budget').match(/^[^.]*\./) || [valueOf('budget')])[0]].filter(Boolean).join(', ') || none, 1]
     ];
     reviewList.replaceChildren(...rows.map(([label, value, step]) => el('div', { class: 'review__row' }, [
       el('dt', { text: label }),

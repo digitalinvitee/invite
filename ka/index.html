@@ -4,19 +4,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>INVITÉ Studio: ვებსაიტები, ბრენდის წარდგენა და ციფრული მოსაწვევები</title>
-<meta name="description" content="დამოუკიდებელი ციფრული სტუდია. ვქმნით ვებსაიტებს, ბრენდის წარდგენის კამპანიებსა და ციფრულ მოსაწვევებს ქართულად და ინგლისურად, პირველი იდეიდან მზა კოდამდე.">
+<title>ციფრული მოსაწვევები, ვებსაიტები და SEO — INVITÉ</title>
+<meta name="description" content="მოსაწვევები 75 ₾-დან, ვებსაიტები 570 ₾-დან, SEO და Google ბიზნეს პროფილი 155 ₾-დან. კერძო პირებისა და კომპანიებისთვის.">
 <link rel="canonical" href="https://invitee.ge/ka/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/">
+<script>
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
+     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+     js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
+     another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
+     ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
+  (function () {
+    try {
+      var host = location.hostname;
+      if (!/^(www\.)?invitee\.ge$|^localhost$|^127\.0\.0\.1$/.test(host)) return;
+      if (navigator.webdriver || /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|telegram|viber|preview|embed/i.test(navigator.userAgent)) return;
+      var here = document.documentElement.lang === 'ka' ? 'ka' : 'en';
+      var test = new URLSearchParams(location.search).get('lang');
+      var want = test === 'ka' || test === 'en' ? test : null;
+      if (!want) {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin) return;
+        var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
+        want = saved === 'ka' || saved === 'en' ? saved
+             : Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tbilisi' ? 'ka' : 'en';
+      }
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.getAttribute('href')).pathname + location.hash);
+    } catch (e) { /* stay on this page */ }
+  })();
+</script>
 <meta name="theme-color" content="#FAFAFA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="INVITÉ Studio">
 <meta property="og:locale" content="ka_GE">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="INVITÉ Studio: ვებსაიტები, ბრენდის წარდგენა და ციფრული მოსაწვევები">
-<meta property="og:description" content="ვებსაიტები, წარდგენები და მოსაწვევები, რომლებსაც იმახსოვრებენ. იქმნება ქართულად და ინგლისურად.">
+<meta property="og:title" content="ციფრული მოსაწვევები, ვებსაიტები და SEO — INVITÉ">
+<meta property="og:description" content="მოსაწვევები 75 ₾-დან, ვებსაიტები 570 ₾-დან, SEO და Google ბიზნეს პროფილი 155 ₾-დან. კერძო პირებისა და კომპანიებისთვის.">
 <meta property="og:url" content="https://invitee.ge/ka/">
 <meta property="og:image" content="https://invitee.ge/assets/img/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +56,6 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/bodoni-moda-italic-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/noto-sans-georgian-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/noto-serif-georgian-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../css/fonts.css">
@@ -37,8 +64,9 @@
 <link rel="stylesheet" href="../css/components.css">
 <link rel="stylesheet" href="../css/intro.css">
 <link rel="stylesheet" href="../css/home.css">
-<link rel="stylesheet" href="../css/directions.css">
 <link rel="stylesheet" href="../css/sections.css">
+<link rel="stylesheet" href="../css/screens.css">
+<link rel="stylesheet" href="../css/luxe.css">
 <link rel="stylesheet" href="../css/georgian.css">
 <script>
   /* Decide before first paint whether the signal intro plays: full (about 2.8 s, about 2 s on a phone) on a first visit, short
@@ -74,7 +102,7 @@
   "url": "https://invitee.ge/",
   "logo": "https://invitee.ge/assets/icons/icon-512.png",
   "image": "https://invitee.ge/assets/img/og/og-home.jpg",
-  "description": "დამოუკიდებელი კრეატიული ციფრული სტუდია, რომელიც მთელ მსოფლიოში მუშაობს. ქმნის ციფრულ რეკლამას, ბრენდისა და პროდუქტის წარდგენის კამპანიებს, ვებსაიტებს და ციფრულ მოსაწვევებს კერძო და კორპორატიული ღონისძიებებისთვის.",
+  "description": "ციფრული სტუდია თბილისში. ციფრული მოსაწვევები ქორწილის, ნიშნობის, ნათლობის, დაბადების დღისა და კორპორატიული ღონისძიებებისთვის; ვებსაიტები ნებისმიერი ბიზნესისთვის; სარეკლამო კამპანიები გახსნამდე და ღონისძიებამდე; SEO და Google ბიზნეს პროფილი. კერძო და იურიდიული პირებისთვის, ქართულ, ინგლისურ და რუსულ ენებზე.",
   "foundingDate": "2026",
   "founder": {
     "@type": "Person",
@@ -83,36 +111,161 @@
   "telephone": "+995 599 29 89 12",
   "areaServed": "Worldwide",
   "knowsLanguage": [
+    "ka",
     "en",
-    "ka"
+    "ru"
   ],
   "makesOffer": [
     {
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "ციფრული რეკლამა"
+        "name": "ციფრული მოსაწვევები"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 75,
+        "priceCurrency": "GEL"
       }
     },
     {
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "ბრენდისა და პროდუქტის წარდგენა"
+        "name": "სარეკლამო კამპანიები გახსნამდე და ღონისძიებამდე"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 590,
+        "priceCurrency": "GEL"
       }
     },
     {
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "ვებსაიტების შექმნა"
+        "name": "ვებსაიტები"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 570,
+        "priceCurrency": "GEL"
       }
     },
     {
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "ციფრული მოსაწვევები და ღონისძიებები"
+        "name": "SEO და Google ბიზნეს პროფილი"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 155,
+        "priceCurrency": "GEL"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "როგორ იხსნება მოსაწვევი?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ბმულით. სტუმარი ბმულს აჭერს WhatsApp-ში, Viber-ში, Messenger-ში ან SMS-ში და მოსაწვევი ტელეფონზე იხსნება. აპლიკაციის ჩამოტვირთვა არ სჭირდება."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ხანდაზმული სტუმრები შეძლებენ გახსნას?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "დიახ. თუ ბმულის გახსნა შეუძლიათ, მოსაწვევსაც გახსნიან."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "სად ვნახავ, ვინ მოდის?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "სტუმრების პასუხები ავტომატურად გროვდება ცხრილში, რომელიც ტელეფონიდანაც იხსნება: სახელი, მოდის თუ არა და რამდენი ადამიანით."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "შეიძლება გაგზავნის შემდეგ რამის შეცვლა?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "დიახ. ბმული იგივე რჩება, ცვლილებას კი ყველა სტუმარი მაშინვე ხედავს."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "რამდენი სტუმრისთვის კეთდება მოსაწვევი?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "შეზღუდვა არ არის. 20 სტუმარი თუ 1000, ფასი იგივეა."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "რამდენ ხანში მზადდება?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "მოსაწვევი — 24 საათიდან 10 დღემდე, ვებსაიტი — 7 დღიდან 4 კვირამდე. ზუსტ ვადას შეთავაზებაში მიიღებთ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "როგორ ვიხდი?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "საბანკო გადარიცხვით: 50% დაწყებისას, 50% ჩაბარებისას. იურიდიულ პირებს ვუგზავნით ინვოისს."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "დომენი და ჰოსტინგი ფასში შედის?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "არა. ისინი თქვენს სახელზე რეგისტრირდება და შეძენაში დაგეხმარებით. .ge დომენი ჩვეულებრივ 30–60 ₾ ღირს წელიწადში; ჰოსტინგის ხარჯს საიტის ტიპის მიხედვით შეთავაზებაში გეტყვით."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SEO-ით Google-ის პირველ ადგილზე მოვხვდები?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "პირველ ადგილს პატიოსნად ვერავინ დაგპირდებათ. ვაკეთებთ ყველაფერს, რომ Google-მა თქვენი ბიზნესი სწორად და სრულად აჩვენოს. Google ბიზნეს პროფილი დადასტურებისთანავე ჩანს, საიტის SEO-ს შედეგი კი ჩვეულებრივ 3–6 თვეში."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "საიტს მერე ვინ შეცვლის?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ცვლილებებს ჩვენ ვაკეთებთ: მოვლის პაკეტით (99 ₾/თვე) ან ცალკე შეკვეთით. თუ საიტს მართვის პანელი აქვს, ტექსტებს და ფოტოებს თვითონაც შეცვლით."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "რეკლამის ბიუჯეტი ფასში შედის?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "არა. Facebook-სა და Instagram-ზე რეკლამის თანხას პირდაპირ იხდით. ჩვენ ვამზადებთ რეკლამას და ვაყენებთ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ცვლილება რამდენჯერ შეიძლება?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ორი რაუნდი ცვლილება ყველა პაკეტში შედის. დამატებით ცვლილებას წინასწარ შევათანხმებთ."
       }
     }
   ]
@@ -179,9 +332,10 @@
     <a lang="en" class="wordmark" href="#top" aria-label="INVITÉ Studio, ზემოთ დაბრუნება">INVITÉ<span class="wordmark__studio" aria-hidden="true">Studio</span></a>
     <nav class="primary-nav" aria-label="მთავარი ნავიგაცია">
       <ul>
-        <li><a href="#anticipation">ბრენდის წარდგენა</a></li>
-        <li><a href="#impression">ვებსაიტები</a></li>
-        <li><a href="#invited">მოსაწვევები</a></li>
+        <li><a href="websites/">ვებსაიტები</a></li>
+        <li><a lang="en" href="seo/">SEO</a></li>
+        <li><a href="campaigns/">კამპანიები</a></li>
+        <li><a href="invitations/">მოსაწვევები</a></li>
         <li><a href="#prices">ფასები</a></li>
         <li><a href="#contact">კონტაქტი</a></li>
       </ul>
@@ -202,9 +356,10 @@
   </div>
   <nav class="menu__nav" aria-label="მენიუ">
     <ol>
-      <li><a href="#anticipation" data-menu-link>ბრენდის წარდგენა</a></li>
-      <li><a href="#impression" data-menu-link>ვებსაიტები</a></li>
-      <li><a href="#invited" data-menu-link>მოსაწვევები</a></li>
+      <li><a href="websites/" data-menu-link>ვებსაიტები</a></li>
+      <li><a lang="en" href="seo/" data-menu-link>SEO</a></li>
+      <li><a href="campaigns/" data-menu-link>კამპანიები</a></li>
+      <li><a href="invitations/" data-menu-link>მოსაწვევები</a></li>
       <li><a href="#prices" data-menu-link>ფასები</a></li>
       <li><a href="#contact" data-menu-link>კონტაქტი</a></li>
     </ol>
@@ -221,226 +376,433 @@
 
 <main id="main" tabindex="-1">
 
-  <section class="hero container" id="top" aria-labelledby="hero-title">
-    <div class="hero__grid">
-      <div class="hero__copy" data-hero-copy>
-        <p class="hero__eyebrow"><span class="hero__pulse" aria-hidden="true"></span><span>დამოუკიდებელი ციფრული სტუდია, ქართულად და ინგლისურად</span></p>
-        <h1 class="display chan__title" id="hero-title" data-hero-title>ციფრული ხედვა, მეტი <em>შესაძლებლობისთვის</em>.</h1>
-        <p class="lead chan__lead">თქვენი ბიზნესისა და იდეებისთვის ვქმნით ვებსაიტებს, ციფრულ კამპანიებსა და მოსაწვევებს, ყველაფერს, რაც ონლაინ სივრცეში თქვენი წარმოჩენისთვის გჭირდებათ.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#contact" data-start-project data-magnetic>პროექტის დაწყება</a>
+  <section class="top" id="top" aria-labelledby="hero-title">
+    <div class="container top__grid">
+      <div class="top__copy">
+        <h1 class="top__title" id="hero-title" data-hero-title>ვებსაიტები, SEO, ციფრული კამპანიები და ინტერაქტიული მოსაწვევები</h1>
+        <p class="top__lead">ვქმნით ვებსაიტებს, ვავითარებთ ციფრულ ხილვადობას SEO-ს საშუალებით, ვქმნით კრეატიულ ციფრულ კამპანიებსა და ინტერაქტიულ მოსაწვევებს 20-კაციანი დაბადების დღიდან 1000-კაციან კორპორატიულ ღონისძიებამდე.</p>
+        <div class="top__actions">
+          <a class="btn btn--primary" href="#prices" data-magnetic>ფასების ნახვა</a>
           <a class="wa-cta wa-cta--quiet" href="#contact" data-wa-text="გამარჯობა, INVITÉ! პროექტის იდეა მაქვს და მინდა, ვისაუბროთ."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მოგვწერეთ WhatsApp-ზე</span></a>
         </div>
+        <ul class="top__facts" role="list">
+          <li>ფიქსირებული ფასები</li>
+          <li>მზა ვერსიას ჯერ თქვენს ტელეფონზე ნახავთ</li>
+          <li>ქართულად, ინგლისურად და რუსულად</li>
+        </ul>
       </div>
-      <div class="chan" aria-label="სამი მიმართულება" data-hero-visual>
-        <a class="chan__item chan__item--a" href="#anticipation" data-cursor="see"> <span class="win win--dark"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-teaser-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 80vw" width="1600" height="1000" fetchpriority="high" decoding="async" alt=""></span> <span class="chan__name"><span class="chan__no" aria-hidden="true">01</span> ბრენდის წარდგენა</span> </a> <a class="chan__item chan__item--b" href="#impression" data-cursor="see"> <span class="win win--dark"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/kai/kai-shot-hero-960.webp" srcset="../assets/img/work/kai/kai-shot-hero-960.webp 960w, ../assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 900px) 26vw, 56vw" width="1600" height="1000" fetchpriority="high" decoding="async" alt=""></span> <span class="chan__name"><span class="chan__no" aria-hidden="true">02</span> ვებსაიტები</span> </a> <a class="chan__item chan__item--c" href="#invited" data-cursor="see"> <span class="phone"><img src="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp" srcset="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp 390w, ../assets/img/work/oto-da-tako/oto-m-invitation-780.webp 780w" sizes="(min-width: 900px) 150px, 30vw" width="390" height="844" decoding="async" alt=""></span> <span class="chan__name"><span class="chan__no" aria-hidden="true">03</span> მოსაწვევები</span> </a>
+      <div class="show" data-show>
+        <div class="show__stage" aria-hidden="true">
+          <div class="show__screen h-web is-on" data-show-screen><div class="dev dev--browser h-web__browser"><div lang="en" class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><span class="dev__url">kai.ge</span></div><div class="dev__screen"><img src="../assets/img/work/kai/kai-shot-hero-960.webp" srcset="../assets/img/work/kai/kai-shot-hero-960.webp 960w, ../assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 46vw, 92vw" width="1600" height="1000" fetchpriority="high" decoding="async" alt=""></div></div><div class="dev dev--phone h-web__phone"><div class="dev__screen"><img src="../assets/img/work/kai/kai-m-menu-390.webp" srcset="../assets/img/work/kai/kai-m-menu-390.webp 390w, ../assets/img/work/kai/kai-m-menu-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" decoding="async" alt=""></div></div><div class="ping ping--web" aria-hidden="true"><span class="ping__dot"></span><div class="ping__text"><p class="ping__title">ახალი ჯავშნის მოთხოვნა</p><p lang="en" class="ping__sub">kai.ge</p></div></div></div>
+          <div class="show__screen h-seo" data-show-screen><div class="dev dev--browser h-seo__browser"><div lang="en" class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><span class="dev__url">google.com</span></div><div class="dev__screen"><div class="gp is-full">
+  <div class="gp__search"><span class="gp__logo" aria-hidden="true"><b>G</b></span><span class="gp__q">სალონი ვაკეში</span></div>
+  <div class="gp__card">
+    <div class="gp__photos"><span></span><span></span><span></span></div>
+    <p class="gp__name">თქვენი ბიზნესი</p>
+    <p class="gp__rate"><b data-count="4.9">4,9</b> <span class="gp__stars">★★★★★</span> <span>(128)</span></p>
+    <p class="gp__kind">სილამაზის სალონი ვაკეში</p>
+    <p class="gp__open"><span>ღიაა</span> · იკეტება 20:00-ზე</p>
+    <ul class="gp__btns" role="list"><li>ზარი</li><li>მარშრუტი</li><li>საიტი</li></ul>
+    <svg class="gp__map" viewBox="0 0 300 120" aria-hidden="true"><path class="gp__roads" d="M0 84 C60 70 90 96 150 80 S240 40 300 52 M70 0 C78 40 64 80 84 120 M200 0 C190 50 214 80 206 120"/><path class="gp__route" d="M24 110 C70 96 96 98 120 86 S170 60 206 56"/><circle class="gp__pin" cx="206" cy="52" r="7"/></svg>
+  </div>
+</div></div></div><div class="ping ping--seo" aria-hidden="true"><span class="ping__dot"></span><div class="ping__text"><p class="ping__title">ზარი Google Maps-იდან</p><p class="ping__sub">+995 5•• ••• •12</p></div></div></div>
+          <div class="show__screen h-cam" data-show-screen><div class="dev dev--browser h-cam__browser"><div lang="en" class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><span class="dev__url">casagelso.ge</span></div><div class="dev__screen"><img data-src="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp" data-srcset="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-teaser-1600.webp 1600w" sizes="(min-width: 64em) 46vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div></div><div class="cd h-cam__cd" aria-hidden="true"><div class="cd__u"><b data-cd="d">12</b><p>დღე</p></div><div class="cd__u"><b data-cd="h">04</b><p>საათი</p></div><div class="cd__u"><b data-cd="m">37</b><p>წთ</p></div><div class="cd__u"><b data-cd="s">09</b><p>წმ</p></div></div><div class="ping ping--cam" aria-hidden="true"><span class="ping__dot"></span><div class="ping__text"><p class="ping__title">დღეს 24 ახალი რეგისტრაცია</p><p lang="en" class="ping__sub">casagelso.ge</p></div></div></div>
+          <div class="show__screen h-inv" data-show-screen><div class="dev dev--phone h-inv__phone"><div class="dev__screen"><img data-src="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp" data-srcset="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp 390w, ../assets/img/work/oto-da-tako/oto-m-invitation-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="dev dev--phone h-inv__phone2"><div class="dev__screen"><img data-src="../assets/img/work/ana-birthday/ana-m-rsvp-390.webp" data-srcset="../assets/img/work/ana-birthday/ana-m-rsvp-390.webp 390w, ../assets/img/work/ana-birthday/ana-m-rsvp-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="ping ping--inv" aria-hidden="true"><span class="ping__dot"></span><div class="ping__text"><p class="ping__title">ნინო: მოვალ</p><p lang="en" class="ping__sub">RSVP</p></div></div></div>
+        </div>
+        <ol class="show__index" role="list" aria-label="ჩვენი სერვისები">
+          <li><a href="#websites" data-show-link><span class="show__num" aria-hidden="true">01</span> <span class="show__name">ვებსაიტები</span><span class="show__bar" aria-hidden="true"><span></span></span></a></li>
+          <li><a href="#seo" data-show-link><span class="show__num" aria-hidden="true">02</span> <span class="show__name">SEO</span><span class="show__bar" aria-hidden="true"><span></span></span></a></li>
+          <li><a href="#campaigns" data-show-link><span class="show__num" aria-hidden="true">03</span> <span class="show__name">კამპანიები</span><span class="show__bar" aria-hidden="true"><span></span></span></a></li>
+          <li><a href="#invitations" data-show-link><span class="show__num" aria-hidden="true">04</span> <span class="show__name">მოსაწვევები</span><span class="show__bar" aria-hidden="true"><span></span></span></a></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section dir dir--a theme-dark" id="anticipation" aria-labelledby="anticipation-title">
-    <div class="container">
-      <header class="svc svc--a">
-        <div class="svc__top"><span class="svc__no">001</span><span class="svc__kind">ბრენდის წარდგენა: ტიზერები, რეკლამა და წარდგენის საიტები</span></div>
-        <div class="svc__body">
-          <h2 class="svc__title" id="anticipation-title"><span class="svc__l1">ციფრული</span> <span class="svc__l2">კამპანიები</span></h2>
-          <div class="svc__about">
-            <p class="svc__text">ხსნით მაღაზიას, სივრცეს ან ახალ კოლექციას? ვზრუნავთ, რომ გახსნამდე თქვენზე უკვე ლაპარაკობდნენ: ტიზერით, სოციალური ქსელების რეკლამით და საიტით, სადაც მთავარი წარდგენა ხდება.</p>
-            <p class="svc__for"><span class="label">ვისთვის</span> ბრენდებისთვის, მაღაზიებისა და სივრცეებისთვის, რომლებიც რაიმე ახალს წარადგენენ.</p>
-            <ul class="svc__tags" role="list" aria-label="რას ვქმნით">
-              <li>„სულ მალე“ გვერდები</li>
-              <li>წარდგენის ვებსაიტები</li>
-              <li>სარეკლამო ვიდეოები და ბანერები</li>
-              <li>რეკლამა სოციალური ქსელებისთვის</li>
-            </ul>
-          </div>
-        </div>
-      </header>
-      <article class="cine case" aria-labelledby="a-casa-title">
-        <div class="cine__screens" data-stepper data-cursor="case" data-cursor-href="work/casa-gelso/">
-          <div class="win win--dark cine__main sr" data-sr><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="screen" id="cine-screen">
-            <img class="is-on" data-step-img src="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-teaser-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso-ს ტიზერის გვერდი: ქუსლიანი ფეხსაცმლის ილუსტრაცია და წარწერა „Something is coming“.">
-            <img data-step-img src="../assets/img/work/casa-gelso/casa-shot-reveal-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-reveal-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-reveal-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso-ს ბრენდის გამოცხადების გვერდი: „Accessible Luxury“." aria-hidden="true">
-            <img data-step-img src="../assets/img/work/casa-gelso/casa-shot-invitation-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-invitation-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-invitation-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso-ს მოსაწვევის გვერდი." aria-hidden="true">
-            <img data-step-img src="../assets/img/work/casa-gelso/casa-shot-rsvp-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-rsvp-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-rsvp-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso-ს RSVP გვერდი: პასუხის მოკლე ფორმა." aria-hidden="true">
-          </div></div>
-          <a class="win win--dark cine__second" href="work/casa-gelso/" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/casa-gelso/casa-shot-collection-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-collection-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-collection-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 60vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></a>
-        </div>
-        <div class="cine__copy">
-          <p class="tagline">კლიენტის პროექტი, მოდის სახლის წარდგენა, თბილისი</p>
-          <h3 class="cine__title" id="a-casa-title" lang="en"><a lang="en" href="work/casa-gelso/">Casa Gelso</a></h3>
-          <p>თბილისში ლუქსური მოდის სახლი იხსნება. ერთი ამბავი სამ მოქმედებად და სამ ენაზე: ტიზერი, ბრენდის გამოცხადება და პირადი მოსაწვევი.</p>
-          <ol class="cine__steps" aria-label="მოქმედი საიტის ოთხი გვერდი" data-steps><li><span>ტიზერი</span></li><li><span>ბრენდის გამოცხადება</span></li><li><span>მოსაწვევი</span></li><li><span lang="en">RSVP</span></li></ol>
-          <div class="expo__actions">
-            <a class="btn btn--line" href="work/casa-gelso/">პროექტის მიმოხილვა<span class="sr-only">: Casa Gelso</span></a>
-            <a class="wa-cta" href="#contact" data-wa-text="გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე Casa Gelso (მოდის სახლის წარდგენის კამპანია) და მსგავსი წარდგენა მინდა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მსგავსი წარდგენა მინდა</span></a>
-          </div>
-        </div>
-      </article>
-      <div class="expo expo--a">
-        <article class="expo__item expo__item--wide expo__item--jetour" aria-labelledby="b-jetour-title">
-          <div class="jet">
-          <a class="win sr" data-sr data-cursor="case" href="work/jetour/" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/jetour/jetour-shot-hero-960.webp" srcset="../assets/img/work/jetour/jetour-shot-hero-960.webp 960w, ../assets/img/work/jetour/jetour-shot-hero-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></a>
-          <figure class="reel" data-reel>
-            <div class="reel__screen">
-              <video muted playsinline loop preload="none" width="540" height="960" poster="../assets/video/jetour-intro-poster.webp" aria-label="მოსაწვევის შესავალი ვიდეო: ახალი მოდელის ახლო კადრები სიბნელეში. უხმოდ, 16 წამი.">
-                <source src="../assets/video/jetour-intro-540.webm" type="video/webm">
-                <source src="../assets/video/jetour-intro-540.mp4" type="video/mp4">
-              </video>
-              <button class="reel__toggle" type="button" data-reel-toggle hidden>ვიდეოს ჩართვა</button>
-            </div>
-            <figcaption class="reel__cap"><span>შესავალი ვიდეო</span><span data-reel-time aria-hidden="true">0:00 / 0:16</span></figcaption>
-          </figure>
-          </div>
-          <div class="expo__copy">
-            <p class="tagline">კლიენტის პროექტი, ბრენდის ღონისძიება, JETOUR Georgia</p>
-            <h3 class="expo__title" id="b-jetour-title" lang="en"><a lang="en" href="work/jetour/">Jetour</a></h3>
-            <p>ღონისძიების ვებსაიტი, რომელიც ავტომობილის ეკრანივით მუშაობს: წამებამდე გათვლილი შესავალი ვიდეო, უკუთვლა რეალურ დროში, პროგრამა და RSVP.</p>
-            <div class="expo__actions">
-              <a class="btn btn--line" href="work/jetour/">პროექტის მიმოხილვა<span class="sr-only">: Jetour</span></a>
-              <a class="wa-cta" href="#contact" data-wa-text="გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე Jetour (ბრენდის ღონისძიების ვებსაიტი) და მსგავსი ღონისძიების ვებსაიტი მინდა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მსგავსი ღონისძიების ვებსაიტი მინდა</span></a>
-            </div>
-          </div>
-        </article>
+  <section class="section who container" id="for" aria-labelledby="for-title">
+    <div class="who__head">
+      <h2 class="who__title" id="for-title">ვმუშაობთ კერძო პირებთან და კომპანიებთან</h2>
+      <p class="who__text">ერთ სტუდიაში აკეთებთ ყველაფერს, რაც ღონისძიებას ან ბიზნესს ინტერნეტში სჭირდება. არ გიწევთ ცალ-ცალკე ეძებოთ დიზაინერი, პროგრამისტი და SEO სპეციალისტი.</p>
+    </div>
+    <div class="who__cols">
+      <div class="who__col">
+        <h3 class="who__name">კერძო პირებისთვის</h3>
+        <ul class="who__list" role="list">
+          <li>დაბადების დღე და იუბილე</li>
+          <li>ქორწილი და ნიშნობა</li>
+          <li>ნათლობა</li>
+          <li>დახურული საღამო და წვეულება</li>
+        </ul>
       </div>
-      <div class="dir__end">
-        <a class="btn btn--primary" href="#contact" data-start-project data-category="Launch &amp; Interactive Experience" data-magnetic>დავგეგმოთ თქვენი წარდგენა</a> <a class="btn btn--text" href="work/#build-anticipation">ყველა პროექტი<span class="sr-only">: ციფრული კამპანიები</span></a>
+      <div class="who__col">
+        <h3 class="who__name">კომპანიებისთვის (იურიდიული პირები)</h3>
+        <ul class="who__list" role="list">
+          <li>მოსაწვევი და რეგისტრაცია კორპორატიულზე, კონფერენციაზე, გახსნაზე, პრეზენტაციაზე</li>
+          <li>სარეკლამო კამპანია ღონისძიებამდე ან ახალი მაღაზიის, ბრენდის, პროდუქტის გაშვებამდე</li>
+          <li>ვებსაიტი</li>
+          <li>SEO და Google-ის ბიზნეს პროფილი</li>
+        </ul>
       </div>
     </div>
+    <p class="who__foot">20 სტუმარი თუ 1000 — სტუმრების რაოდენობა მოსაწვევის ფასს არ ცვლის. იურიდიულ პირებთან ვმუშაობთ ხელშეკრულებით და ინვოისით.</p>
   </section>
 
-  <section class="section dir dir--b" id="impression" aria-labelledby="impression-title">
-    <div class="container">
-      <header class="svc svc--b">
-        <div class="svc__top"><span class="svc__no">002</span><span class="svc__kind">ქართულად და ინგლისურად, ნებისმიერ ეკრანზე</span></div>
-        <div class="svc__body">
-          <h2 class="svc__title" id="impression-title"><span class="svc__l1">ბიზნეს</span> <span class="svc__l2">ვებსაიტები</span></h2>
-          <div class="svc__about">
-            <p class="svc__text">ვებსაიტი, რომელიც რამდენიმე წამში აჩვენებს, რას სთავაზობთ, და დარეკვას, დაჯავშნას ან შეკვეთას ამარტივებს. ქართულად და ინგლისურად, სწრაფად ნებისმიერ ტელეფონზე.</p>
-            <p class="svc__for"><span class="label">ვისთვის</span> სასტუმროებისთვის, რესტორნებისთვის, დეველოპერებისთვის, არქიტექტორებისა და კომპანიებისთვის, რომლებსაც ზარები, ჯავშნები და მოთხოვნები სჭირდებათ.</p>
-            <ul class="svc__tags" role="list" aria-label="რას ვქმნით">
-              <li>კომპანიის ვებსაიტები</li>
-              <li>უძრავი ქონება და არქიტექტურა</li>
-              <li>რესტორნები და სასტუმროები</li>
-              <li>ინდივიდუალური ფუნქციები</li>
-            </ul>
-          </div>
-        </div>
+  <section class="scene scene--web" id="websites" aria-labelledby="websites-title" data-scene data-state="0">
+    <div class="container scene__grid">
+      <header class="scene__head">
+        <p class="scene__kicker"><span class="scene__num" aria-hidden="true">01</span> <span>ვებსაიტები</span></p>
+        <h2 class="scene__title" id="websites-title" data-split>ვებსაიტი ნებისმიერი ბიზნესისთვის: სალონიდან სამშენებლო კომპანიამდე.</h2>
       </header>
-      <div class="expo expo--b">
-        <article class="expo__item expo__item--kai" aria-labelledby="b-kai-title">
-          <div class="duo">
-            <a class="win duo__back" data-cursor="live" data-depth="12" href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source media="(max-width: 37.5em)" srcset="../assets/img/work/kai/kai-m-menu-390.webp 390w, ../assets/img/work/kai/kai-m-menu-780.webp 780w" sizes="40vw" width="390" height="844"><img src="../assets/img/work/kai/kai-shot-menu-960.webp" srcset="../assets/img/work/kai/kai-shot-menu-960.webp 960w, ../assets/img/work/kai/kai-shot-menu-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 60vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></picture></a>
-            <a class="win win--dark duo__front sr" data-cursor="live" data-sr href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/kai/kai-shot-hero-960.webp" srcset="../assets/img/work/kai/kai-shot-hero-960.webp 960w, ../assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 88vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></a>
-          </div>
-          <div class="expo__copy">
-            <p class="tagline">სტუდიის კონცეფცია, რესტორნის ვებსაიტი</p>
-            <h3 class="expo__title" id="b-kai-title"><a href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener noreferrer"><span lang="en">KAI</span><span class="sr-only"> (იხსნება ახალ ჩანართში)</span></a></h3>
-            <p>რესტორნის ვებსაიტი იაპონური ესთეტიკით: დახვეწილი დიზაინი, ინტერაქტიული მენიუ და მოსახერხებელი დაჯავშნა.</p>
-            <div class="expo__actions">
-              <a class="btn btn--line btn--live" href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener noreferrer">პროექტის ნახვა<span class="sr-only">: KAI (იხსნება ახალ ჩანართში)</span></a>
-              <a class="wa-cta" href="#contact" data-wa-text="გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე KAI (რესტორნის ვებსაიტი) და მსგავსი ვებსაიტი მინდა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მსგავსი ვებსაიტი მინდა</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="expo__item expo__item--solea" aria-labelledby="b-solea-title">
-          <div class="layers">
-            <a class="win layers__tall" data-cursor="live" data-depth="-6" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/solea-house/solea-shot-gallery-469.webp" width="469" height="637" loading="lazy" decoding="async" alt=""></a>
-            <a class="win layers__front" data-cursor="live" data-depth="14" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/solea-house/solea-shot-hero-960.webp" srcset="../assets/img/work/solea-house/solea-shot-hero-960.webp 960w, ../assets/img/work/solea-house/solea-shot-hero-1600.webp 1600w" sizes="(min-width: 900px) 42vw, 84vw" width="1600" height="789" loading="lazy" decoding="async" alt=""></a>
-          </div>
-          <div class="expo__copy">
-            <p class="tagline">სტუდიის კონცეფცია, ბუტიკ-სასტუმროს ვებსაიტი</p>
-            <h3 class="expo__title" id="b-solea-title"><a href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener noreferrer"><span lang="en">SOLÉA HOUSE</span><span class="sr-only"> (იხსნება ახალ ჩანართში)</span></a></h3>
-            <p>ბუტიკ-სასტუმროს ვებსაიტი ხმელთაშუა ზღვის განწყობით: ჟურნალის სტილის დიზაინი, შთამბეჭდავი ფოტოები და მოსახერხებელი დაჯავშნა სტუმრისთვის.</p>
-            <div class="expo__actions">
-              <a class="btn btn--line btn--live" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener noreferrer">პროექტის ნახვა<span class="sr-only">: SOLÉA HOUSE (იხსნება ახალ ჩანართში)</span></a>
-              <a class="wa-cta" href="#contact" data-wa-text="გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე SOLÉA HOUSE (ბუტიკ-სასტუმროს ვებსაიტი) და მსგავსი ვებსაიტი მინდა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მსგავსი ვებსაიტი მინდა</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="expo__item expo__item--savane" aria-labelledby="b-savane-title">
-          <div class="duo">
-            <a class="win win--dark duo__back" data-cursor="case" data-cursor-href="work/savane/" data-depth="12" href="work/savane/" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><picture><source media="(max-width: 37.5em)" srcset="../assets/img/work/savane/savane-m-explorer-390.webp 390w, ../assets/img/work/savane/savane-m-explorer-780.webp 780w" sizes="40vw" width="390" height="844"><img src="../assets/img/work/savane/savane-shot-explorer-960.webp" srcset="../assets/img/work/savane/savane-shot-explorer-960.webp 960w, ../assets/img/work/savane/savane-shot-explorer-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 60vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></picture></a>
-            <a class="win duo__front sr" data-cursor="case" data-cursor-href="work/savane/" data-sr href="work/savane/" tabindex="-1" aria-hidden="true"><span class="win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/img/work/savane/savane-shot-hero-960.webp" srcset="../assets/img/work/savane/savane-shot-hero-960.webp 960w, ../assets/img/work/savane/savane-shot-hero-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 88vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></a>
-          </div>
-          <div class="expo__copy">
-            <p class="tagline">საკონცეფციო პროექტი, უძრავი ქონების ვებსაიტი, 2026</p>
-            <h3 class="expo__title" id="b-savane-title"><a lang="en" href="work/savane/"><span lang="en">SAVANE</span> Residences</a></h3>
-            <p>საცხოვრებელი კომპლექსის ვებსაიტის კონცეფცია: არქიტექტურა და ცხოვრების სტილი ერთ ამბად, გეგმები, შენობის 3D დათვალიერება და ბინების ძიება.</p>
-            <div class="expo__actions">
-              <a class="btn btn--line" href="work/savane/">პროექტის მიმოხილვა<span class="sr-only">: SAVANE Residences</span></a>
-              <a class="btn btn--text btn--live" href="https://digitalinvitee.github.io/savane/" target="_blank" rel="noopener noreferrer">მოქმედი საიტი<span class="sr-only">: SAVANE (იხსნება ახალ ჩანართში)</span></a>
-              <a class="wa-cta" href="#contact" data-wa-text="გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე SAVANE Residences (უძრავი ქონების ვებსაიტი) და მსგავსი ვებსაიტი მინდა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მსგავსი ვებსაიტი მინდა</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <p class="extras"><span class="label extras__label">დაამატეთ, როცა დაგჭირდებათ</span> <span class="extras__text">საიტის მოვლა გაშვების შემდეგ: განახლებები, სარეზერვო ასლები და მცირე ცვლილებები, თვიური გეგმით.</span></p>
-      <div class="dir__end">
-        <a class="btn btn--primary" href="#contact" data-start-project data-category="Creative Website" data-magnetic>შევქმნათ თქვენი ვებსაიტი</a> <a class="btn btn--text" href="work/#make-an-impression">ყველა პროექტი<span class="sr-only">: ბიზნეს ვებსაიტები</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section dir dir--c" id="invited" aria-labelledby="invited-title">
-    <div class="container">
-      <header class="svc svc--c">
-        <div class="svc__top"><span class="svc__no">003</span><span class="svc__kind">პროგრამა, რუკა და RSVP ერთ ბმულში</span></div>
-        <div class="svc__body">
-          <h2 class="svc__title" id="invited-title"><span class="svc__l1">ინტერაქტიული</span> <span class="svc__l2">მოსაწვევები</span></h2>
-          <div class="svc__about">
-            <p class="svc__text">ერთი ბმული ქაღალდის ბარათის ნაცვლად: პროგრამა, რუკა, დრესკოდი და პასუხის ღილაკი. სტუმრები ერთი შეხებით პასუხობენ, პასუხები კი თქვენთან ერთ სივრცეში გროვდება.</p>
-            <p class="svc__for"><span class="label">ვისთვის</span> ქორწილებისთვის, დაბადების დღეებისთვის, პარტნიორთა სამიტებისა და კორპორატიული ღონისძიებებისთვის.</p>
-            <ul class="svc__tags" role="list" aria-label="რა შეიძლება შეიცავდეს მოსაწვევი">
-              <li>პროგრამა და რუკა</li>
-              <li>დრესკოდი</li>
-              <li>უკუთვლა</li>
-              <li>RSVP და სტუმრების სია</li>
-            </ul>
-          </div>
-        </div>
-      </header>
-      <div class="trio-wrap" data-spread><div class="trio-plate" data-spread-plate>
-      <ul class="trio" role="list">
-        <li class="trio__item trio__item--1" data-spread-screen>
-          <a href="work/#corporate">
-            <span class="trio__glide" data-spread-glide><span class="phone"><img src="../assets/img/work/nexora/nexora-m-hero-390.webp" srcset="../assets/img/work/nexora/nexora-m-hero-390.webp 390w, ../assets/img/work/nexora/nexora-m-hero-780.webp 780w" sizes="(min-width: 900px) 240px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt=""></span></span> <span class="trio__name" data-spread-word>კორპორატიული ღონისძიებები</span> <span class="trio__note" data-spread-word>ბრენდის ლანსირება, დახურული ღონისძიებები, კონფერენციები</span> <span class="trio__all" data-spread-word>ყველას ნახვა<span class="sr-only">: კორპორატიული ღონისძიებები</span></span>
-          </a>
-        </li>
-        <li class="trio__item trio__item--2" data-spread-screen>
-          <a href="work/#weddings">
-            <span class="trio__glide" data-spread-glide><span class="phone"><img src="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp" srcset="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp 390w, ../assets/img/work/oto-da-tako/oto-m-invitation-780.webp 780w" sizes="(min-width: 900px) 240px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt=""></span></span> <span class="trio__name" data-spread-word>ქორწილები</span> <span class="trio__note" data-spread-word>საქორწილო მოსაწვევები RSVP-ით, შექმნილი წყვილისთვის</span> <span class="trio__all" data-spread-word>ყველას ნახვა<span class="sr-only">: ქორწილები</span></span>
-          </a>
-        </li>
-        <li class="trio__item trio__item--3" data-spread-screen>
-          <a href="work/#birthdays">
-            <span class="trio__glide" data-spread-glide><span class="phone"><img src="../assets/img/work/ana-birthday/ana-m-cover-390.webp" srcset="../assets/img/work/ana-birthday/ana-m-cover-390.webp 390w, ../assets/img/work/ana-birthday/ana-m-cover-780.webp 780w" sizes="(min-width: 900px) 240px, 44vw" width="390" height="844" loading="lazy" decoding="async" alt=""></span></span> <span class="trio__name" data-spread-word>დაბადების დღეები</span> <span class="trio__note" data-spread-word>მოსაწვევები პროგრამით, მუსიკითა და RSVP-ით</span> <span class="trio__all" data-spread-word>ყველას ნახვა<span class="sr-only">: დაბადების დღეები</span></span>
-          </a>
-        </li>
-      </ul>
+      <div class="scene__view"><div class="scene__stage v-web" aria-hidden="true">
+            <div class="dev dev--browser v-web__browser"><div lang="en" class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><span class="dev__url">kai.ge</span></div><div class="dev__screen"><img class="s0" src="../assets/img/work/kai/kai-shot-hero-960.webp" srcset="../assets/img/work/kai/kai-shot-hero-960.webp 960w, ../assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 44vw, 90vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""><img class="s2" src="../assets/img/work/savane/savane-shot-hero-960.webp" srcset="../assets/img/work/savane/savane-shot-hero-960.webp 960w, ../assets/img/work/savane/savane-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 44vw, 90vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div></div>
+            <div class="dev dev--phone v-web__phone"><div class="dev__screen"><img src="../assets/img/work/kai/kai-m-menu-390.webp" srcset="../assets/img/work/kai/kai-m-menu-390.webp 390w, ../assets/img/work/kai/kai-m-menu-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div>
+            <div class="snip v-web__snip" aria-hidden="true"><p lang="en" class="snip__url">savane.ge</p><p class="snip__title">SAVANE Residences: ბინები თბილისში</p><p class="snip__text">გეგმები, შენობის 3D დათვალიერება და ბინის ძებნა.</p></div>
       </div></div>
-      <div class="trio__foot">
-        <p class="trio__live">გახსენით მოქმედი მოსაწვევი: <a href="https://digitalinvitee.github.io/oto-da-tako/" rel="noopener">ოტო და თაკო</a>, <a href="https://digitalinvitee.github.io/giorgi-da-mariami/" rel="noopener">გიორგი და მარიამი</a>, <a href="https://digitalinvitee.github.io/davitidaketo/" rel="noopener">დავითი და ქეთო</a>, <a href="https://digitalinvitee.github.io/ANAS-BIRTHDAY/" rel="noopener">ანას 37-ე დაბადების დღე</a>, <a href="work/jetour/">Jetour</a>, <a href="work/nexora/">NEXORA</a></p>
-        <a class="wa-cta" href="#contact" data-wa-text="გამარჯობა, INVITÉ! თქვენს საიტზე საქორწილო მოსაწვევები ვნახე და მსგავსი მოსაწვევი მინდა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მსგავსი მოსაწვევი მინდა</span></a>
+      <ol class="scene__steps" role="list">
+        <li class="scene__step is-on" data-scene-step="0"><h3 class="scene__step-title">კლიენტი ჯერ ინტერნეტში გეძებთ.</h3><p>საიტი რამდენიმე წამში ეუბნება, რას აკეთებთ, რა ღირს და როგორ დაგიკავშირდეთ.</p></li>
+        <li class="scene__step" data-scene-step="1"><h3 class="scene__step-title">მორგებულია ყველა ეკრანზე.</h3><p>ტელეფონი, პლანშეტი და კომპიუტერი, სწრაფი ჩატვირთვით, ზარისა და მიწერის ღილაკებით.</p></li>
+        <li class="scene__step" data-scene-step="2"><h3 class="scene__step-title">მზადაა Google-ისთვის და თქვენია.</h3><p>საბაზისო SEO შედის, საიტი კი თქვენს სახელზეა, ყოველთვიური გადასახადის გარეშე.</p></li>
+      </ol>
+      <div class="scene__foot">
+        <p class="scene__price"><span class="price is-from" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></p>
+        <div class="scene__actions"><a class="btn btn--primary" href="#contact" data-start-project data-category="Website" data-magnetic>საიტის შეკვეთა</a><a class="scene__all" href="#prices-web" data-prices-tab="web">ყველა ფასი</a><a class="scene__all" href="websites/">დაწვრილებით</a></div>
+        <p class="scene__work">პროექტები: <a href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener">KAI</a>, <a href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener">SOLÉA HOUSE</a>, <a href="work/savane/">SAVANE</a></p>
       </div>
-      <div class="dir__end">
-        <a class="btn btn--primary" href="#contact" data-start-project data-category="Private or Corporate Event" data-magnetic>დავგეგმოთ თქვენი მოსაწვევი</a> <a class="btn btn--text" href="work/#youre-invited">ყველა მოსაწვევი<span class="sr-only">: ინტერაქტიული მოსაწვევები</span></a>
+    </div>
+  </section>
+
+  <section class="scene scene--seo" id="seo" aria-labelledby="seo-title" data-scene data-state="0">
+    <div class="container scene__grid">
+      <header class="scene__head">
+        <p class="scene__kicker"><span class="scene__num" aria-hidden="true">02</span> <span>SEO</span></p>
+        <h2 class="scene__title" id="seo-title" data-split>Google-ში ჩანდეს არა მარტო თქვენი მისამართი, არამედ ყველაფერი.</h2>
+      </header>
+      <div class="scene__view"><div class="scene__stage v-seo" aria-hidden="true">
+            <div class="dev dev--browser v-seo__browser"><div lang="en" class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><span class="dev__url">google.com</span></div><div class="dev__screen"><div class="gp">
+  <div class="gp__search"><span class="gp__logo" aria-hidden="true"><b>G</b></span><span class="gp__q">სალონი ვაკეში</span></div>
+  <div class="gp__card">
+    <div class="gp__photos"><span></span><span></span><span></span></div>
+    <p class="gp__name">თქვენი ბიზნესი</p>
+    <p class="gp__rate"><b data-count="4.9">4,9</b> <span class="gp__stars">★★★★★</span> <span>(128)</span></p>
+    <p class="gp__kind">სილამაზის სალონი ვაკეში</p>
+    <p class="gp__open"><span>ღიაა</span> · იკეტება 20:00-ზე</p>
+    <ul class="gp__btns" role="list"><li>ზარი</li><li>მარშრუტი</li><li>საიტი</li></ul>
+    <svg class="gp__map" viewBox="0 0 300 120" aria-hidden="true"><path class="gp__roads" d="M0 84 C60 70 90 96 150 80 S240 40 300 52 M70 0 C78 40 64 80 84 120 M200 0 C190 50 214 80 206 120"/><path class="gp__route" d="M24 110 C70 96 96 98 120 86 S170 60 206 56"/><circle class="gp__pin" cx="206" cy="52" r="7"/></svg>
+  </div>
+</div></div></div>
+      </div></div>
+      <ol class="scene__steps" role="list">
+        <li class="scene__step is-on" data-scene-step="0"><h3 class="scene__step-title">ბევრ ბიზნესს მხოლოდ სახელი და წერტილი უჩანს.</h3><p>კლიენტი ვერ ხედავს საათებს, ფასებს და ტელეფონს და კონკურენტთან მიდის.</p></li>
+        <li class="scene__step" data-scene-step="1"><h3 class="scene__step-title">ვავსებთ თქვენს Google პროფილს.</h3><p>საათები, ტელეფონი, საიტი, ფოტოები, სერვისები და ფასები, შეფასების ბმული.</p></li>
+        <li class="scene__step" data-scene-step="2"><h3 class="scene__step-title">გპოულობენ ძებნით.</h3><p>მეტი ზარი და მარშრუტი პირდაპირ Google-იდან. საიტის SEO-ს შედეგი ჩვეულებრივ 3–6 თვეში ჩანს.</p></li>
+      </ol>
+      <div class="scene__foot">
+        <p class="scene__price"><span class="price is-from" data-price="seo.profile" data-amount="155">155&nbsp;₾</span></p>
+        <div class="scene__actions"><a class="btn btn--primary" href="#contact" data-start-project data-category="SEO" data-magnetic>SEO-ს შეკვეთა</a><a class="scene__all" href="#prices-seo" data-prices-tab="seo">ყველა ფასი</a><a class="scene__all" href="seo/">დაწვრილებით</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="scene scene--cam theme-dark" id="campaigns" aria-labelledby="campaigns-title" data-scene data-state="0">
+    <div class="container scene__grid">
+      <header class="scene__head">
+        <p class="scene__kicker"><span class="scene__num" aria-hidden="true">03</span> <span>კამპანიები</span></p>
+        <h2 class="scene__title" id="campaigns-title" data-split>სარეკლამო კამპანია გახსნამდე და ღონისძიებამდე.</h2>
+      </header>
+      <div class="scene__view"><div class="scene__stage v-cam" aria-hidden="true">
+            <div class="dev dev--browser v-cam__browser"><div lang="en" class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><span class="dev__url">casagelso.ge</span></div><div class="dev__screen"><img class="s0" src="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-teaser-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-teaser-1600.webp 1600w" sizes="(min-width: 64em) 44vw, 90vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""><img class="s2" src="../assets/img/work/casa-gelso/casa-shot-invitation-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-invitation-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-invitation-1600.webp 1600w" sizes="(min-width: 64em) 44vw, 90vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div></div>
+            <div class="cd v-cam__cd" aria-hidden="true"><div class="cd__u"><b data-cd="d">12</b><p>დღე</p></div><div class="cd__u"><b data-cd="h">04</b><p>საათი</p></div><div class="cd__u"><b data-cd="m">37</b><p>წთ</p></div><div class="cd__u"><b data-cd="s">09</b><p>წმ</p></div></div>
+            <div class="v-cam__posts" aria-hidden="true"><div class="dev dev--phone v-cam__post"><div class="dev__screen"><img src="../assets/img/work/casa-gelso/casa-m-teaser-390.webp" srcset="../assets/img/work/casa-gelso/casa-m-teaser-390.webp 390w, ../assets/img/work/casa-gelso/casa-m-teaser-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="dev dev--phone v-cam__post"><div class="dev__screen"><img src="../assets/img/work/casa-gelso/casa-m-reveal-390.webp" srcset="../assets/img/work/casa-gelso/casa-m-reveal-390.webp 390w, ../assets/img/work/casa-gelso/casa-m-reveal-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="dev dev--phone v-cam__post"><div class="dev__screen"><img src="../assets/img/work/casa-gelso/casa-m-ad-390.webp" srcset="../assets/img/work/casa-gelso/casa-m-ad-390.webp 390w, ../assets/img/work/casa-gelso/casa-m-ad-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div></div>
+            <div class="gl v-cam__list" aria-hidden="true"><p class="gl__head">სტუმრების სია <b data-count-to="48">48</b></p><ul class="gl__rows" role="list"><li><p>ნინო</p><span class="gl__mark">✓</span></li><li><p>გიორგი და ანა</p><span class="gl__mark">✓</span></li><li><p>მარიამი</p><span class="gl__mark">✓</span></li><li><p>ლევანი</p><span class="gl__mark is-no">–</span></li><li><p>თამარი</p><span class="gl__mark">✓</span></li></ul></div>
+      </div></div>
+      <ol class="scene__steps" role="list">
+        <li class="scene__step is-on" data-scene-step="0"><h3 class="scene__step-title">რამდენიმე კვირით ადრე: Coming Soon გვერდი.</h3><p>უკუთვლა და რეგისტრაცია, რომ ხალხმა იცოდეს, სად და როდის.</p></li>
+        <li class="scene__step" data-scene-step="1"><h3 class="scene__step-title">ვიზუალები Instagram-ისა და Facebook-ისთვის.</h3><p>პოსტები, სთორები და ანიმაციური ვიზუალები, საიტთან ერთ სტილში.</p></li>
+        <li class="scene__step" data-scene-step="2"><h3 class="scene__step-title">გახსნის დღეს: მოსაწვევი და სია.</h3><p>სტუმრები რეგისტრირდებიან და იცით, ვინ დაინტერესდა და როგორ დაუკავშირდეთ.</p></li>
+      </ol>
+      <div class="scene__foot">
+        <p class="scene__price"><span class="price is-from" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p>
+        <div class="scene__actions"><a class="btn btn--primary" href="#contact" data-start-project data-category="Campaign" data-magnetic>კამპანიის დაგეგმვა</a><a class="scene__all" href="#prices-cam" data-prices-tab="cam">ყველა ფასი</a><a class="scene__all" href="campaigns/">დაწვრილებით</a></div>
+        <p class="scene__work">პროექტები: <a href="work/casa-gelso/">Casa Gelso</a>, <a href="work/jetour/">Jetour</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--inv" id="invitations" aria-labelledby="invitations-title" data-scene data-state="0">
+    <div class="container scene__grid">
+      <header class="scene__head">
+        <p class="scene__kicker"><span class="scene__num" aria-hidden="true">04</span> <span>მოსაწვევები</span></p>
+        <h2 class="scene__title" id="invitations-title" data-split>ციფრული მოსაწვევი: ერთი ბმული ყველა სტუმრისთვის.</h2>
+      </header>
+      <div class="scene__view"><div class="scene__stage v-inv" aria-hidden="true">
+            <div class="dev dev--phone v-inv__phone"><div class="dev__screen"><div class="chat s0" aria-hidden="true"><p class="chat__day">დღეს</p><div class="chat__msg"><div class="chat__card"><img src="../assets/img/work/oto-da-tako/oto-m-opening-390.webp" srcset="../assets/img/work/oto-da-tako/oto-m-opening-390.webp 390w, ../assets/img/work/oto-da-tako/oto-m-opening-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""><p class="chat__title">ოთო და თაკო · მოსაწვევი</p><p lang="en" class="chat__url">digitalinvitee.github.io</p></div><p class="chat__text">ვქორწინდებით! გთხოვთ, შეგვატყობინოთ, მოხვალთ თუ არა.</p></div></div><img class="s1" src="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp" srcset="../assets/img/work/oto-da-tako/oto-m-invitation-390.webp 390w, ../assets/img/work/oto-da-tako/oto-m-invitation-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""><img class="s2" src="../assets/img/work/ana-birthday/ana-m-rsvp-390.webp" srcset="../assets/img/work/ana-birthday/ana-m-rsvp-390.webp 390w, ../assets/img/work/ana-birthday/ana-m-rsvp-780.webp 780w" sizes="(min-width: 64em) 220px, 40vw" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div>
+            <div class="gl v-inv__list" aria-hidden="true"><p class="gl__head">სტუმრების სია <b data-count-to="48">48</b></p><ul class="gl__rows" role="list"><li><p>ნინო</p><span class="gl__mark">✓</span></li><li><p>გიორგი და ანა</p><span class="gl__mark">✓</span></li><li><p>მარიამი</p><span class="gl__mark">✓</span></li><li><p>ლევანი</p><span class="gl__mark is-no">–</span></li><li><p>თამარი</p><span class="gl__mark">✓</span></li></ul></div>
+      </div></div>
+      <ol class="scene__steps" role="list">
+        <li class="scene__step is-on" data-scene-step="0"><h3 class="scene__step-title">იგზავნება ბმულით.</h3><p>WhatsApp-ში, Viber-ში, Messenger-ში ან SMS-ით. იხსნება ნებისმიერ ტელეფონზე, აპლიკაციის გარეშე.</p></li>
+        <li class="scene__step" data-scene-step="1"><h3 class="scene__step-title">პროგრამა, რუკა, მუსიკა და უკუთვლა.</h3><p>რუკის ღილაკი სტუმარს პირდაპირ ადგილზე მიიყვანს.</p></li>
+        <li class="scene__step" data-scene-step="2"><h3 class="scene__step-title">სტუმარი ერთი შეხებით გპასუხობთ.</h3><p>სია თავისით ივსება. 20 სტუმარი თუ 1000, ფასი იგივეა.</p></li>
+      </ol>
+      <div class="scene__foot">
+        <p class="scene__price"><span class="price is-from" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p>
+        <div class="scene__actions"><a class="wa-cta wa-cta--solid" href="#contact" data-wa-text="გამარჯობა INVITÉ! მინდა მოსაწვევის შეკვეთა."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მოსაწვევის შეკვეთა WhatsApp-ზე</span></a><a class="scene__all" href="#prices-inv" data-prices-tab="inv">ყველა ფასი</a><a class="scene__all" href="invitations/">დაწვრილებით</a></div>
+        <p class="scene__work">ცოცხალი მოსაწვევები: <a href="https://digitalinvitee.github.io/oto-da-tako/" target="_blank" rel="noopener">ოთო და თაკო</a>, <a href="https://digitalinvitee.github.io/giorgi-da-mariami/" target="_blank" rel="noopener">გიორგი და მარიამი</a>, <a href="https://digitalinvitee.github.io/davitidaketo/" target="_blank" rel="noopener">დავითი და ქეთო</a>, <a href="https://digitalinvitee.github.io/ANAS-BIRTHDAY/" target="_blank" rel="noopener">ანას დაბადების დღე</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" id="work" aria-labelledby="work-title" data-works>
+    <div class="works__pin">
+      <div class="container works__head">
+        <h2 class="works__title" id="work-title" data-split>რჩეული ნამუშევრები</h2>
+        <a class="works__all" href="work/">ყველა ნამუშევარი</a>
+      </div>
+      <div class="works__view" data-works-view>
+        <ol class="works__track" role="list" data-works-track>
+          <li class="wcard"><a class="wcard__link" href="work/casa-gelso/" data-cursor="case">
+            <div class="wcard__media"><img src="../assets/img/work/casa-gelso/casa-shot-reveal-960.webp" srcset="../assets/img/work/casa-gelso/casa-shot-reveal-960.webp 960w, ../assets/img/work/casa-gelso/casa-shot-reveal-1600.webp 1600w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 lang="en" class="wcard__name">Casa Gelso</h3><p class="wcard__kind">გახსნის კამპანია</p>
+          </a></li>
+          <li class="wcard"><a class="wcard__link" href="work/savane/" data-cursor="case">
+            <div class="wcard__media"><img src="../assets/img/work/savane/savane-shot-hero-960.webp" srcset="../assets/img/work/savane/savane-shot-hero-960.webp 960w, ../assets/img/work/savane/savane-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 lang="en" class="wcard__name">SAVANE Residences</h3><p class="wcard__kind">უძრავი ქონების ვებსაიტი</p>
+          </a></li>
+          <li class="wcard"><a class="wcard__link" href="work/jetour/" data-cursor="case">
+            <div class="wcard__media"><img src="../assets/img/work/jetour/jetour-shot-hero-960.webp" srcset="../assets/img/work/jetour/jetour-shot-hero-960.webp 960w, ../assets/img/work/jetour/jetour-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 lang="en" class="wcard__name">Jetour</h3><p class="wcard__kind">ღონისძიების კამპანია და მოსაწვევი</p>
+          </a></li>
+          <li class="wcard"><a class="wcard__link" href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener" data-cursor="live">
+            <div class="wcard__media"><img src="../assets/img/work/kai/kai-shot-hero-960.webp" srcset="../assets/img/work/kai/kai-shot-hero-960.webp 960w, ../assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 lang="en" class="wcard__name">KAI</h3><p class="wcard__kind">რესტორნის ვებსაიტი</p>
+          </a></li>
+          <li class="wcard"><a class="wcard__link" href="work/nexora/" data-cursor="case">
+            <div class="wcard__media"><img src="../assets/img/work/nexora/nexora-shot-hero-960.webp" srcset="../assets/img/work/nexora/nexora-shot-hero-960.webp 960w, ../assets/img/work/nexora/nexora-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 lang="en" class="wcard__name">NEXORA</h3><p class="wcard__kind">კორპორატიული ღონისძიების მოსაწვევი</p>
+          </a></li>
+          <li class="wcard"><a class="wcard__link" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener" data-cursor="live">
+            <div class="wcard__media"><img src="../assets/img/work/solea-house/solea-shot-hero-960.webp" srcset="../assets/img/work/solea-house/solea-shot-hero-960.webp 960w, ../assets/img/work/solea-house/solea-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 lang="en" class="wcard__name">SOLÉA HOUSE</h3><p class="wcard__kind">სასტუმროს ვებსაიტი</p>
+          </a></li>
+          <li class="wcard wcard--phone"><a class="wcard__link" href="https://digitalinvitee.github.io/oto-da-tako/" target="_blank" rel="noopener" data-cursor="live">
+            <div class="wcard__media"><img src="../assets/img/work/oto-da-tako/oto-m-opening-390.webp" srcset="../assets/img/work/oto-da-tako/oto-m-opening-390.webp 390w, ../assets/img/work/oto-da-tako/oto-m-opening-780.webp 780w" sizes="(min-width: 64em) 38vw, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+            <h3 class="wcard__name">ოთო და თაკო</h3><p class="wcard__kind">საქორწილო მოსაწვევი</p>
+          </a></li>
+        </ol>
+      </div>
+      <div class="container works__bar" aria-hidden="true"><span data-works-bar></span></div>
+    </div>
+  </section>
+
+  <section class="section pricing" id="prices" aria-labelledby="prices-title" data-pricing>
+    <div class="container">
+      <div class="pricing__head">
+        <h2 class="pricing__title" id="prices-title" data-split>ფასები</h2>
+        <p class="pricing__lead">ფიქსირებული ფასები. 50%-ს იხდით დაწყებისას, დანარჩენს — მას შემდეგ, რაც მზა ვერსიას ტელეფონზე ნახავთ.</p>
+      </div>
+      <div class="ptabs" role="tablist" aria-label="ფასები სერვისების მიხედვით" hidden data-ptabs>
+        <button class="ptabs__tab" type="button" role="tab" id="ptab-web" aria-controls="prices-web" aria-selected="true">ვებსაიტები</button>
+        <button lang="en" class="ptabs__tab" type="button" role="tab" id="ptab-seo" aria-controls="prices-seo" aria-selected="false" tabindex="-1">SEO</button>
+        <button class="ptabs__tab" type="button" role="tab" id="ptab-cam" aria-controls="prices-cam" aria-selected="false" tabindex="-1">კამპანიები</button>
+        <button class="ptabs__tab" type="button" role="tab" id="ptab-inv" aria-controls="prices-inv" aria-selected="false" tabindex="-1">მოსაწვევები</button>
+        <span class="ptabs__ink" aria-hidden="true"></span>
+      </div>
+      <div class="ptab plans" id="prices-web" role="tabpanel" aria-labelledby="ptab-web" data-ptab="web">
+        <h3 class="ptab__name">ვებსაიტები</h3>
+        <ul class="plans__list" role="list">
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">ერთგვერდიანი</h4></div>
+            <p class="plan__inc">ერთი გვერდი: თქვენს შესახებ, სერვისები, ფასები, ფოტოები, რუკა, კონტაქტი</p>
+            <p class="plan__time">7 დღე</p>
+            <p class="plan__price"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">ბიზნეს საიტი</h4></div>
+            <p class="plan__inc">5 გვერდამდე: მთავარი, სერვისები, ფასები, ფოტოები ან პროექტები, კონტაქტი</p>
+            <p class="plan__time">14 დღე</p>
+            <p class="plan__price"><span class="price" data-price="web.business" data-amount="1190">1&nbsp;190&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">დამატებითი ფუნქციებით</h4></div>
+            <p class="plan__inc">ონლაინ ჯავშანი, კატალოგი, ბლოგი, მართვის პანელი, რამდენიმე ენა</p>
+            <p class="plan__time">3–4 კვირა</p>
+            <p class="plan__price"><span class="price is-from" data-price="web.features" data-amount="1990">1&nbsp;990&nbsp;₾</span></p>
+          </li>
+        </ul>
+        <div class="plans__foot">
+          <h4 class="plans__sub">დამატებით</h4>
+          <dl class="plans__adds">
+            <div><dt>დამატებითი ენა</dt><dd><span class="price" data-price="web.extra-language" data-amount="99">99&nbsp;₾</span></dd></div>
+            <div><dt>მოვლა: მცირე ცვლილებები, განახლებები და ტექნიკური კონტროლი</dt><dd><span class="price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</span></dd></div>
+          </dl>
+        </div>
+        <p class="plans__note">დომენი და ჰოსტინგი თქვენს სახელზე რეგისტრირდება; შეძენაში დაგეხმარებით.</p>
+      </div>
+      <div class="ptab plans" id="prices-seo" role="tabpanel" aria-labelledby="ptab-seo" data-ptab="seo">
+        <h3 lang="en" class="ptab__name">SEO</h3>
+        <ul class="plans__list" role="list">
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">Google ბიზნეს პროფილი</h4></div>
+            <p class="plan__inc">შექმნა ან დადასტურება, ყველა ველი, ფოტოები, შეფასების ბმული და QR კოდი</p>
+            <p class="plan__time">3 დღე</p>
+            <p class="plan__price"><span class="price" data-price="seo.profile" data-amount="155">155&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">საიტის SEO</h4></div>
+            <p class="plan__inc">საძიებო სიტყვები, სათაურები და აღწერები, schema, sitemap, Search Console</p>
+            <p class="plan__time">5 დღე</p>
+            <p class="plan__price"><span class="price" data-price="seo.site" data-amount="290">290&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">სრული პაკეტი</h4></div>
+            <p class="plan__inc">Google ბიზნეს პროფილი + საიტის SEO</p>
+            <p class="plan__time">7 დღე</p>
+            <p class="plan__price"><span class="price" data-price="seo.full" data-amount="390">390&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">ყოველთვიური SEO</h4></div>
+            <p class="plan__inc">4 პოსტი Google პროფილზე, პასუხები შეფასებებზე, ახალი ფოტოები, ყოველთვიური ანგარიში</p>
+            <p class="plan__time">ყოველთვე</p>
+            <p class="plan__price"><span class="price is-month" data-price="seo.monthly" data-amount="199">199&nbsp;₾</span></p>
+          </li>
+        </ul>
+
+        <p class="plans__note">Google-ის პირველ ადგილს პატიოსნად ვერავინ დაგპირდებათ. გპირდებით, რომ Google-ს ექნება თქვენზე სრული და სწორი ინფორმაცია. Google-ის დადასტურებას ზოგჯერ რამდენიმე დღე სჭირდება; საიტის SEO-ს შედეგი ჩვეულებრივ 3–6 თვეში ჩანს.</p>
+      </div>
+      <div class="ptab plans" id="prices-cam" role="tabpanel" aria-labelledby="ptab-cam" data-ptab="cam">
+        <h3 class="ptab__name">კამპანიები</h3>
+        <ul class="plans__list" role="list">
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">თიზერი</h4></div>
+            <p class="plan__inc">Coming Soon გვერდი უკუთვლით და რეგისტრაციით + 5 ვიზუალი Instagram-ისა და Facebook-ისთვის (პოსტი და სთორი)</p>
+            <p class="plan__time">5 დღე</p>
+            <p class="plan__price"><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">გაშვება</h4></div>
+            <p class="plan__inc">თიზერის ყველაფერი + 3 ანიმაციური ვიზუალი (რილსი ან ბანერი) + მოსაწვევი რეგისტრაციით გახსნაზე</p>
+            <p class="plan__time">7–10 დღე</p>
+            <p class="plan__price"><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">სრული კამპანია</h4></div>
+            <p class="plan__inc">გაშვების ყველაფერი + რეკლამის დაყენება Facebook-სა და Instagram-ზე</p>
+            <p class="plan__time">14 დღე</p>
+            <p class="plan__price"><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p>
+          </li>
+        </ul>
+        <div class="plans__foot">
+          <h4 class="plans__sub">ცალკე</h4>
+          <dl class="plans__adds">
+            <div><dt>Coming Soon გვერდი</dt><dd><span class="price" data-price="brand.page" data-amount="450">450&nbsp;₾</span></dd></div>
+            <div><dt>5 ვიზუალი</dt><dd><span class="price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</span></dd></div>
+            <div><dt>3 ანიმაციური ვიზუალი</dt><dd><span class="price" data-price="brand.animated" data-amount="290">290&nbsp;₾</span></dd></div>
+          </dl>
+        </div>
+        <p class="plans__note">რეკლამის ბიუჯეტი, ანუ Facebook-სა და Instagram-ზე გადასახდელი თანხა, ფასში არ შედის: მას პირდაპირ იხდით.</p>
+      </div>
+      <div class="ptab plans" id="prices-inv" role="tabpanel" aria-labelledby="ptab-inv" data-ptab="inv">
+        <h3 class="ptab__name">მოსაწვევები</h3>
+        <ul class="plans__list" role="list">
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">მარტივი</h4><p class="plan__use">დაბადების დღე, მცირე წვეულება</p></div>
+            <p class="plan__inc">ერთი გვერდი: თარიღი, დრო, ადგილი, რუკა, დასწრების დადასტურება</p>
+            <p class="plan__time">24 საათი</p>
+            <p class="plan__price"><span class="price" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">მზა დიზაინი</h4><p class="plan__use">ქორწილი, ნიშნობა, ნათლობა, იუბილე</p></div>
+            <p class="plan__inc">ჩვენი დიზაინი თქვენი მონაცემებით: პროგრამა, რუკა, უკუთვლა, მუსიკა, ფოტოები, სტუმრების სია</p>
+            <p class="plan__time">2 დღე</p>
+            <p class="plan__price"><span class="price" data-price="events.ready" data-amount="129">129&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">ინდივიდუალური დიზაინი</h4></div>
+            <p class="plan__inc">ყველაფერი, რაც მზა დიზაინშია, ოღონდ დიზაინი, ფერები და შრიფტები თქვენთვის იქმნება</p>
+            <p class="plan__time">5–7 დღე</p>
+            <p class="plan__price"><span class="price" data-price="events.custom" data-amount="249">249&nbsp;₾</span></p>
+          </li>
+          <li class="plan">
+            <div class="plan__head"><h4 class="plan__name">კორპორატიული</h4><p class="plan__use">კონფერენცია, წვეულება, გახსნა</p></div>
+            <p class="plan__inc">კომპანიის სტილი და ლოგო, რეგისტრაციის ფორმა, სტუმრების სია Excel-ში, ორი ენა</p>
+            <p class="plan__time">5–10 დღე</p>
+            <p class="plan__price"><span class="price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</span></p>
+          </li>
+        </ul>
+        <div class="plans__foot">
+          <h4 class="plans__sub">დამატებით</h4>
+          <dl class="plans__adds">
+            <div><dt>დამატებითი ენა</dt><dd><span class="price" data-price="events.extra-language" data-amount="39">39&nbsp;₾</span></dd></div>
+            <div><dt>ინდივიდუალური ილუსტრაცია (მაგ., წყვილის ან დარბაზის)</dt><dd><span class="price" data-price="events.illustration" data-amount="99">99&nbsp;₾</span></dd></div>
+          </dl>
+        </div>
+        <p class="plans__note">დასწრების დადასტურება ყველა პაკეტში შედის. სტუმრების რაოდენობა ფასს არ ცვლის.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reasons" id="why" aria-labelledby="why-title">
+    <div class="container reasons__grid">
+      <h2 class="reasons__title" id="why-title" data-split>რატომ INVITÉ</h2>
+      <ul class="reasons__list" role="list">
+        <li class="reasons__item"><h3 class="reasons__name">ჯერ ნახავთ, მერე იხდით სრულად.</h3><p>50% დაწყებისას, დანარჩენი — როცა მზა ვერსიას ტელეფონზე ნახავთ და დაადასტურებთ.</p></li>
+        <li class="reasons__item"><h3 class="reasons__name">სწრაფად.</h3><p>მოსაწვევი — 24 საათიდან, ვებსაიტი — 7 დღიდან.</p></li>
+        <li class="reasons__item"><h3 class="reasons__name">ყველაფერი ერთ სტუდიაში.</h3><p>მოსაწვევი, კამპანია, საიტი და SEO: ერთი კონტაქტი, ერთი ანგარიში.</p></li>
+        <li class="reasons__item"><h3 class="reasons__name">თქვენი საკუთრება.</h3><p>საიტი და დომენი თქვენს სახელზეა, ყოველთვიური აბონენტის გარეშე.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section process process--five" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="process__head">
+        <h2 class="process__title" id="process-title">5 ნაბიჯი შეკვეთიდან მზა შედეგამდე</h2>
+      </div>
+      <div class="process__body" data-process>
+        <div class="process__track" aria-hidden="true"><div class="process__fill"></div></div>
+        <ol class="process__steps" role="list">
+          <li class="process__step"><span class="process__num" aria-hidden="true">1</span><h3 class="process__name">მოგვწერეთ.</h3><p>WhatsApp-ზე ან ფორმით: რა გჭირდებათ და რა თარიღისთვის.</p></li>
+          <li class="process__step"><span class="process__num" aria-hidden="true">2</span><h3 class="process__name">მიიღებთ შეთავაზებას 24 საათში.</h3><p>წერილობით: რა შედის, ვადა და ზუსტი ფასი.</p></li>
+          <li class="process__step"><span class="process__num" aria-hidden="true">3</span><h3 class="process__name">ვიწყებთ.</h3><p>იხდით 50%-ს და ვიწყებთ მუშაობას.</p></li>
+          <li class="process__step"><span class="process__num" aria-hidden="true">4</span><h3 class="process__name">ამოწმებთ ტელეფონზე.</h3><p>მზა ვერსიას თქვენს ტელეფონზე ნახავთ; ცვლილებებს ვასწორებთ.</p></li>
+          <li class="process__step"><span class="process__num" aria-hidden="true">5</span><h3 class="process__name">ვუშვებთ.</h3><p>იხდით დარჩენილ 50%-ს, ვაგზავნით მოსაწვევს ან ვუშვებთ საიტს.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq container" id="faq" aria-labelledby="faq-title">
+    <h2 class="faq__title" id="faq-title">ხშირი კითხვები</h2>
+    <div class="faq__list">
+      <details class="faq__item"><summary class="faq__q">როგორ იხსნება მოსაწვევი?</summary><p class="faq__a">ბმულით. სტუმარი ბმულს აჭერს WhatsApp-ში, Viber-ში, Messenger-ში ან SMS-ში და მოსაწვევი ტელეფონზე იხსნება. აპლიკაციის ჩამოტვირთვა არ სჭირდება.</p></details>
+      <details class="faq__item"><summary class="faq__q">ხანდაზმული სტუმრები შეძლებენ გახსნას?</summary><p class="faq__a">დიახ. თუ ბმულის გახსნა შეუძლიათ, მოსაწვევსაც გახსნიან.</p></details>
+      <details class="faq__item"><summary class="faq__q">სად ვნახავ, ვინ მოდის?</summary><p class="faq__a">სტუმრების პასუხები ავტომატურად გროვდება ცხრილში, რომელიც ტელეფონიდანაც იხსნება: სახელი, მოდის თუ არა და რამდენი ადამიანით.</p></details>
+      <details class="faq__item"><summary class="faq__q">შეიძლება გაგზავნის შემდეგ რამის შეცვლა?</summary><p class="faq__a">დიახ. ბმული იგივე რჩება, ცვლილებას კი ყველა სტუმარი მაშინვე ხედავს.</p></details>
+      <details class="faq__item"><summary class="faq__q">რამდენი სტუმრისთვის კეთდება მოსაწვევი?</summary><p class="faq__a">შეზღუდვა არ არის. 20 სტუმარი თუ 1000, ფასი იგივეა.</p></details>
+      <details class="faq__item"><summary class="faq__q">რამდენ ხანში მზადდება?</summary><p class="faq__a">მოსაწვევი — 24 საათიდან 10 დღემდე, ვებსაიტი — 7 დღიდან 4 კვირამდე. ზუსტ ვადას შეთავაზებაში მიიღებთ.</p></details>
+      <details class="faq__item"><summary class="faq__q">როგორ ვიხდი?</summary><p class="faq__a">საბანკო გადარიცხვით: 50% დაწყებისას, 50% ჩაბარებისას. იურიდიულ პირებს ვუგზავნით ინვოისს.</p></details>
+      <details class="faq__item"><summary class="faq__q">დომენი და ჰოსტინგი ფასში შედის?</summary><p class="faq__a">არა. ისინი თქვენს სახელზე რეგისტრირდება და შეძენაში დაგეხმარებით. .ge დომენი ჩვეულებრივ 30–60 ₾ ღირს წელიწადში; ჰოსტინგის ხარჯს საიტის ტიპის მიხედვით შეთავაზებაში გეტყვით.</p></details>
+      <details class="faq__item"><summary class="faq__q">SEO-ით Google-ის პირველ ადგილზე მოვხვდები?</summary><p class="faq__a">პირველ ადგილს პატიოსნად ვერავინ დაგპირდებათ. ვაკეთებთ ყველაფერს, რომ Google-მა თქვენი ბიზნესი სწორად და სრულად აჩვენოს. Google ბიზნეს პროფილი დადასტურებისთანავე ჩანს, საიტის SEO-ს შედეგი კი ჩვეულებრივ 3–6 თვეში.</p></details>
+      <details class="faq__item"><summary class="faq__q">საიტს მერე ვინ შეცვლის?</summary><p class="faq__a">ცვლილებებს ჩვენ ვაკეთებთ: მოვლის პაკეტით (99 ₾/თვე) ან ცალკე შეკვეთით. თუ საიტს მართვის პანელი აქვს, ტექსტებს და ფოტოებს თვითონაც შეცვლით.</p></details>
+      <details class="faq__item"><summary class="faq__q">რეკლამის ბიუჯეტი ფასში შედის?</summary><p class="faq__a">არა. Facebook-სა და Instagram-ზე რეკლამის თანხას პირდაპირ იხდით. ჩვენ ვამზადებთ რეკლამას და ვაყენებთ.</p></details>
+      <details class="faq__item"><summary class="faq__q">ცვლილება რამდენჯერ შეიძლება?</summary><p class="faq__a">ორი რაუნდი ცვლილება ყველა პაკეტში შედის. დამატებით ცვლილებას წინასწარ შევათანხმებთ.</p></details>
     </div>
   </section>
 
   <section class="section contact theme-dark" id="contact" aria-labelledby="contact-title">
-    <span id="prices" class="anchor" aria-hidden="true"></span>
     <div class="container contact__grid">
       <div class="contact__head">
         <p class="label section-id"><span>პროექტის დაწყება</span></p>
-        <h2 class="display contact__title" id="contact-title" data-split>მოგვიყევით, რას <em>გეგმავთ</em>.</h2>
+        <h2 class="display contact__title" id="contact-title" data-split>მოგვწერეთ — პასუხს <em>24 საათში</em> მიიღებთ.</h2>
         <div class="contact__lead">
-          <p class="lead">აირჩიეთ, რა გჭირდებათ, და ფასს მაშინვე ნახავთ. შემდეგ ოთხ მოკლე ნაბიჯში გამოგვიგზავნეთ, ქართულად ან ინგლისურად, ჩვენ კი მკაფიო გეგმით გიპასუხებთ.</p>
+          <p class="lead">მოგვწერეთ, რა გჭირდებათ, და მიიღებთ ზუსტ ფასს და ვადას. კონსულტაცია უფასოა.</p>
           <div class="contact__fast">
             <a class="wa-cta wa-cta--solid" href="#contact" data-wa-text="გამარჯობა, INVITÉ! პროექტის იდეა მაქვს და მინდა, ვისაუბროთ."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მოგვწერეთ WhatsApp-ზე</span></a>
-            <span class="contact__or">ან დაგეგმეთ და ფასი ნახეთ ქვემოთ</span>
+            <a class="btn btn--line contact__form-link" href="#panel-project">შეავსეთ ფორმა</a>
           </div>
+          <dl class="contact__lines">
+            <div><dt lang="en">WhatsApp</dt><dd><a href="https://wa.me/995599298912" target="_blank" rel="noopener">+995 599 29 89 12</a></dd></div>
+            <div><dt lang="en">Instagram</dt><dd><a lang="en" href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener">@invitee.ge</a></dd></div>
+          </dl>
         </div>
       </div>
 
@@ -455,114 +817,119 @@
         <div id="panel-project" role="tabpanel" aria-labelledby="tab-project">
           <form class="form form--steps" data-form="project" novalidate>
             <div class="steps-head" data-steps-head hidden>
-              <p class="steps-head__count" aria-live="polite"><span class="label">ნაბიჯი <span data-step-num>1</span> / 4</span> <span class="steps-head__name" data-step-name>პროექტი და ფასი</span></p>
-              <ol class="steps-head__bar" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+              <p class="steps-head__count" aria-live="polite"><span class="label">ნაბიჯი <span data-step-num>1</span> / 3</span> <span class="steps-head__name" data-step-name>რა გჭირდებათ</span></p>
+              <ol class="steps-head__bar" aria-hidden="true"><li></li><li></li><li></li></ol>
             </div>
 
-            <fieldset class="step calc" data-step="1" data-step-name="პროექტი და ფასი" aria-describedby="p-category-err" data-calc>
+            <fieldset class="step calc" data-step="1" data-step-name="რა გჭირდებათ" aria-describedby="p-category-err" data-calc>
               <legend class="step__q" tabindex="-1">რა გჭირდებათ? ფასს არჩევისთანავე ნახავთ.</legend>
               <div class="calc__types">
-                <label class="calc-type"><input type="radio" name="category" value="Creative Website" data-calc-type="web" required><span class="calc-type__body"><span class="calc-type__name">ვებსაიტი</span><span class="calc-type__note">ბიზნესისთვის, სასტუმროსთვის, რესტორნისთვის ან საცხოვრებელი პროექტისთვის</span></span></label>
-                <label class="calc-type"><input type="radio" name="category" value="Private or Corporate Event" data-calc-type="events"><span class="calc-type__body"><span class="calc-type__name">მოსაწვევი</span><span class="calc-type__note">ქორწილისთვის, დაბადების დღისთვის ან კორპორატიული ღონისძიებისთვის</span></span></label>
-                <label class="calc-type"><input type="radio" name="category" value="Launch &amp; Interactive Experience" data-calc-type="brand"><span class="calc-type__body"><span class="calc-type__name">კამპანია</span><span class="calc-type__note">წარდგენისთვის, გახსნისთვის ან ახალი კოლექციისთვის</span></span></label>
-                <label class="calc-type"><input type="radio" name="category" value="Something Else" data-calc-type="other"><span class="calc-type__body"><span class="calc-type__name">სხვა</span><span class="calc-type__note">ან ჯერ არ იცით: ფასს მოკლე საუბრის შემდეგ შევაფასებთ</span></span></label>
+                <label class="calc-type"><input type="radio" name="category" value="Invitation" data-calc-type="events" required><span class="calc-type__body"><span class="calc-type__name">მოსაწვევი</span><span class="calc-type__note">დაბადების დღე, ქორწილი, ნათლობა ან კორპორატიული</span></span></label>
+                <label class="calc-type"><input type="radio" name="category" value="Campaign" data-calc-type="brand"><span class="calc-type__body"><span class="calc-type__name">კამპანია</span><span class="calc-type__note">გახსნამდე, ღონისძიებამდე ან გაშვებამდე</span></span></label>
+                <label class="calc-type"><input type="radio" name="category" value="Website" data-calc-type="web"><span class="calc-type__body"><span class="calc-type__name">ვებსაიტი</span><span class="calc-type__note">ნებისმიერი ბიზნესისთვის, სალონიდან დეველოპერამდე</span></span></label>
+                <label class="calc-type"><input type="radio" name="category" value="SEO" data-calc-type="seo"><span class="calc-type__body"><span class="calc-type__name">SEO და Google</span><span class="calc-type__note">Google ბიზნეს პროფილი და საიტის SEO</span></span></label>
               </div>
               <p class="field__error" id="p-category-err" aria-live="polite"></p>
               <div class="calc__form">
 
-              <div class="calc-panel" data-calc-panel="web">
-                <fieldset class="calc-group">
-                  <legend class="label calc__q"><span class="calc__no" aria-hidden="true">ა</span> როგორი ვებსაიტი?</legend>
-                  <label class="calc-opt"><input type="radio" name="calc-web-type" checked><span class="calc-opt__body"><span class="calc-opt__name">ერთგვერდიანი ვებსაიტი</span><span class="calc-opt__note">ყველაფერი ერთ გვერდზე: ვინ ხართ, რას სთავაზობთ და როგორ დაგიკავშირდნენ.</span><output class="calc-opt__price" data-price="web.onepage" data-amount="570">570&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-web-type"><span class="calc-opt__body"><span class="calc-opt__name">ბიზნეს ვებსაიტი</span><span class="calc-opt__note">რამდენიმე გვერდი: მთავარი, სერვისები, ჩვენ შესახებ და კონტაქტი.</span><output class="calc-opt__price" data-price="web.business" data-amount="1400">1&nbsp;400&nbsp;₾</output></span></label>
-                </fieldset>
-                <fieldset class="calc-group">
-                  <legend class="label calc__q"><span class="calc__no" aria-hidden="true">ბ</span> საიტის მოვლა გაშვების შემდეგ, თვეში</legend>
-                  <div class="calc-chips">
-                    <label class="calc-chip"><input type="radio" name="calc-web-care" checked data-calc-none><span>არ მჭირდება</span></label>
-                    <label class="calc-chip"><input type="radio" name="calc-web-care" data-calc-monthly><span><span class="calc-chip__name">საბაზისო მოვლა</span> <output class="calc-chip__price" data-price="web.care-basic" data-amount="120">120&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="radio" name="calc-web-care" data-calc-monthly><span><span class="calc-chip__name">გაფართოებული მოვლა</span> <output class="calc-chip__price" data-price="web.care-extended" data-amount="290">290&nbsp;₾</output></span></label>
-                  </div>
-                </fieldset>
-                <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>ყოველი დამატებითი ენა</span> <output class="calc-count__price" data-price="web.extra-language" data-amount="100">100&nbsp;₾</output></span>
-                  <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="ერთი ენით ნაკლები"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="ერთი ენით მეტი"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
-                </div>
-              </div>
-
               <div class="calc-panel" data-calc-panel="events">
                 <fieldset class="calc-group">
-                  <legend class="label calc__q"><span class="calc__no" aria-hidden="true">ა</span> როგორი მოსაწვევი?</legend>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type" checked><span class="calc-opt__body"><span class="calc-opt__name">დაბადების დღის მოსაწვევი</span><span class="calc-opt__note">თარიღი, ადგილი და დეტალები ერთ ეკრანზე, გასაზიარებლად მზად.</span><output class="calc-opt__price" data-price="events.birthday" data-amount="90">90&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">მზა დიზაინი</span><span class="calc-opt__note">ჩვენი დიზაინი, თქვენი სახელებით, თარიღითა და დეტალებით.</span><output class="calc-opt__price" data-price="events.ready" data-amount="149">149&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">ინდივიდუალური დიზაინი</span><span class="calc-opt__note">ფერები და დეტალები, თქვენი ღონისძიებისთვის შექმნილი.</span><output class="calc-opt__price" data-price="events.custom" data-amount="299">299&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">დახურული საღამოს მოსაწვევი</span><span class="calc-opt__note">კერძო ვახშმისა თუ საღამოსთვის: პროგრამა, დრესკოდი და რუკა, თქვენი სტუმრებისთვის შექმნილი.</span><output class="calc-opt__price" data-price="events.private" data-amount="500">500&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">კორპორატიული წვეულების მოსაწვევი</span><span class="calc-opt__note">პროგრამა, რეგისტრაცია და თქვენი ბრენდი, კომპანიის ღონისძიებისთვის.</span><output class="calc-opt__price" data-price="events.corporate" data-amount="1100">1&nbsp;100&nbsp;₾</output></span></label>
+                  <legend class="label calc__q">რომელი მოსაწვევი?</legend>
+                  <label class="calc-opt"><input type="radio" name="calc-events-type" checked><span class="calc-opt__body"><span class="calc-opt__name">მარტივი</span><span class="calc-opt__note">ერთი გვერდი: თარიღი, დრო, ადგილი, რუკა, დასწრების დადასტურება</span><output class="calc-opt__price" data-price="events.simple" data-amount="75">75&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">მზა დიზაინი</span><span class="calc-opt__note">ჩვენი დიზაინი თქვენი მონაცემებით: პროგრამა, რუკა, უკუთვლა, მუსიკა, ფოტოები, სტუმრების სია</span><output class="calc-opt__price" data-price="events.ready" data-amount="129">129&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">ინდივიდუალური დიზაინი</span><span class="calc-opt__note">ყველაფერი, რაც მზა დიზაინშია, ოღონდ დიზაინი, ფერები და შრიფტები თქვენთვის იქმნება</span><output class="calc-opt__price" data-price="events.custom" data-amount="249">249&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">კორპორატიული</span><span class="calc-opt__note">კომპანიის სტილი და ლოგო, რეგისტრაციის ფორმა, სტუმრების სია Excel-ში, ორი ენა</span><output class="calc-opt__price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</output></span></label>
                 </fieldset>
                 <fieldset class="calc-group">
-                  <legend class="label calc__q"><span class="calc__no" aria-hidden="true">ბ</span> დამატებით</legend>
+                  <legend class="label calc__q">დაამატეთ</legend>
                   <div class="calc-chips">
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">პასუხების სია</span> <output class="calc-chip__price" data-price="events.replies" data-amount="49">49&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">ინდივიდუალური ილუსტრაცია</span> <output class="calc-chip__price" data-price="events.illustrations" data-amount="149">149&nbsp;₾</output></span></label>
+                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">ინდივიდუალური ილუსტრაცია (მაგ., წყვილის ან დარბაზის)</span> <output class="calc-chip__price" data-price="events.illustration" data-amount="99">99&nbsp;₾</output></span></label>
                   </div>
                 </fieldset>
                 <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>ყოველი დამატებითი ენა</span> <output class="calc-count__price" data-price="events.extra-language" data-amount="50">50&nbsp;₾</output></span>
+                  <span class="calc-count__name"><span>ყოველი დამატებითი ენა</span> <output class="calc-count__price" data-price="events.extra-language" data-amount="39">39&nbsp;₾</output></span>
                   <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="ერთი ენით ნაკლები"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="ერთი ენით მეტი"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
                 </div>
               </div>
 
               <div class="calc-panel" data-calc-panel="brand">
                 <fieldset class="calc-group">
-                  <legend class="label calc__q"><span class="calc__no" aria-hidden="true">ა</span> რა უნდა შედიოდეს კამპანიაში?</legend>
+                  <legend class="label calc__q">რომელი პაკეტი?</legend>
+                  <label class="calc-opt"><input type="radio" name="calc-brand-type" checked><span class="calc-opt__body"><span class="calc-opt__name">თიზერი</span><span class="calc-opt__note">Coming Soon გვერდი უკუთვლით და რეგისტრაციით + 5 ვიზუალი Instagram-ისა და Facebook-ისთვის (პოსტი და სთორი)</span><output class="calc-opt__price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-brand-type"><span class="calc-opt__body"><span class="calc-opt__name">გაშვება</span><span class="calc-opt__note">თიზერის ყველაფერი + 3 ანიმაციური ვიზუალი (რილსი ან ბანერი) + მოსაწვევი რეგისტრაციით გახსნაზე</span><output class="calc-opt__price" data-price="brand.launch" data-amount="990">990&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-brand-type"><span class="calc-opt__body"><span class="calc-opt__name">სრული კამპანია</span><span class="calc-opt__note">გაშვების ყველაფერი + რეკლამის დაყენება Facebook-სა და Instagram-ზე</span><output class="calc-opt__price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-brand-type" data-calc-none><span class="calc-opt__body"><span class="calc-opt__name">მხოლოდ ცალკეული ნაწილები</span><span class="calc-opt__note">აირჩიეთ ქვემოთ.</span></span></label>
+                </fieldset>
+                <fieldset class="calc-group">
+                  <legend class="label calc__q">ან დაამატეთ ცალკე</legend>
                   <div class="calc-chips calc-chips--wide">
-                    <label class="calc-chip"><input type="checkbox" name="calc-add" checked><span><span class="calc-chip__name">ვიზუალები სოციალური ქსელებისთვის</span> <output class="calc-chip__price" data-price="brand.visuals" data-amount="290">290&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">ანიმაციური ბანერები</span> <output class="calc-chip__price" data-price="brand.banner" data-amount="390">390&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">სარეკლამო ვიდეო</span> <output class="calc-chip__price" data-price="brand.video" data-amount="990">990&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">„სულ მალე“ გვერდი</span> <output class="calc-chip__price" data-price="brand.page" data-amount="590">590&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">ახალი პროდუქტის წარდგენის ვებსაიტი</span> <output class="calc-chip__price" data-price="brand.website" data-amount="990">990&nbsp;₾</output></span></label>
+                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">Coming Soon გვერდი</span> <output class="calc-chip__price" data-price="brand.page" data-amount="450">450&nbsp;₾</output></span></label>
+                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">5 ვიზუალი</span> <output class="calc-chip__price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</output></span></label>
+                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">3 ანიმაციური ვიზუალი</span> <output class="calc-chip__price" data-price="brand.animated" data-amount="290">290&nbsp;₾</output></span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="calc-panel" data-calc-panel="web">
+                <fieldset class="calc-group">
+                  <legend class="label calc__q">როგორი ვებსაიტი?</legend>
+                  <label class="calc-opt"><input type="radio" name="calc-web-type" checked><span class="calc-opt__body"><span class="calc-opt__name">ერთგვერდიანი</span><span class="calc-opt__note">ერთი გვერდი: თქვენს შესახებ, სერვისები, ფასები, ფოტოები, რუკა, კონტაქტი</span><output class="calc-opt__price" data-price="web.onepage" data-amount="570">570&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-web-type"><span class="calc-opt__body"><span class="calc-opt__name">ბიზნეს საიტი</span><span class="calc-opt__note">5 გვერდამდე: მთავარი, სერვისები, ფასები, ფოტოები ან პროექტები, კონტაქტი</span><output class="calc-opt__price" data-price="web.business" data-amount="1190">1&nbsp;190&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-web-type"><span class="calc-opt__body"><span class="calc-opt__name">დამატებითი ფუნქციებით</span><span class="calc-opt__note">ონლაინ ჯავშანი, კატალოგი, ბლოგი, მართვის პანელი, რამდენიმე ენა</span><output class="calc-opt__price is-from" data-price="web.features" data-amount="1990">1&nbsp;990&nbsp;₾</output></span></label>
+                </fieldset>
+                <fieldset class="calc-group">
+                  <legend class="label calc__q">საიტის მოვლა გაშვების შემდეგ, თვეში</legend>
+                  <div class="calc-chips">
+                    <label class="calc-chip"><input type="radio" name="calc-web-care" checked data-calc-none><span>არ მჭირდება</span></label>
+                    <label class="calc-chip"><input type="radio" name="calc-web-care" data-calc-monthly><span><span class="calc-chip__name">მოვლა: მცირე ცვლილებები, განახლებები და ტექნიკური კონტროლი</span> <output class="calc-chip__price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</output></span></label>
                   </div>
                 </fieldset>
                 <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>ყოველი დამატებითი ვიზუალი</span> <output class="calc-count__price" data-price="brand.extra-visual" data-amount="60">60&nbsp;₾</output></span>
-                  <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="ერთი ვიზუალით ნაკლები"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="ერთი ვიზუალით მეტი"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
-                </div>
-                <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>ყოველი დამატებითი ფორმატი</span> <output class="calc-count__price" data-price="brand.extra-size" data-amount="40">40&nbsp;₾</output></span>
-                  <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="ერთი ფორმატით ნაკლები"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="ერთი ფორმატით მეტი"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
-                </div>
-                <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>ყოველი დამატებითი ენა</span> <output class="calc-count__price" data-price="brand.extra-language" data-amount="100">100&nbsp;₾</output></span>
+                  <span class="calc-count__name"><span>ყოველი დამატებითი ენა</span> <output class="calc-count__price" data-price="web.extra-language" data-amount="99">99&nbsp;₾</output></span>
                   <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="ერთი ენით ნაკლები"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="ერთი ენით მეტი"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
                 </div>
+              </div>
+
+              <div class="calc-panel" data-calc-panel="seo">
+                <fieldset class="calc-group">
+                  <legend class="label calc__q">რა გჭირდებათ?</legend>
+                  <label class="calc-opt"><input type="radio" name="calc-seo-type" checked><span class="calc-opt__body"><span class="calc-opt__name">Google ბიზნეს პროფილი</span><span class="calc-opt__note">შექმნა ან დადასტურება, ყველა ველი, ფოტოები, შეფასების ბმული და QR კოდი</span><output class="calc-opt__price" data-price="seo.profile" data-amount="155">155&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-seo-type"><span class="calc-opt__body"><span class="calc-opt__name">საიტის SEO</span><span class="calc-opt__note">საძიებო სიტყვები, სათაურები და აღწერები, schema, sitemap, Search Console</span><output class="calc-opt__price" data-price="seo.site" data-amount="290">290&nbsp;₾</output></span></label>
+                  <label class="calc-opt"><input type="radio" name="calc-seo-type"><span class="calc-opt__body"><span class="calc-opt__name">სრული პაკეტი</span><span class="calc-opt__note">Google ბიზნეს პროფილი + საიტის SEO</span><output class="calc-opt__price" data-price="seo.full" data-amount="390">390&nbsp;₾</output></span></label>
+                </fieldset>
+                <fieldset class="calc-group">
+                  <legend class="label calc__q">შემდეგ ყოველთვე</legend>
+                  <div class="calc-chips">
+                    <label class="calc-chip"><input type="radio" name="calc-seo-care" checked data-calc-none><span>არ მჭირდება</span></label>
+                    <label class="calc-chip"><input type="radio" name="calc-seo-care" data-calc-monthly><span><span class="calc-chip__name">ყოველთვიური SEO</span> <output class="calc-chip__price is-month" data-price="seo.monthly" data-amount="199">199&nbsp;₾</output></span></label>
+                  </div>
+                </fieldset>
               </div>
               </div>
               <input type="hidden" name="budget" data-calc-budget>
               <a class="calc__bar" href="#calc-sum" data-calc-bar hidden><span class="calc__bar-label">სავარაუდო ფასი</span> <span class="calc__bar-total" data-calc-bar-total></span> <span class="calc__bar-go">ნახვა</span></a>
             </fieldset>
 
-            <fieldset class="step" data-step="2" data-step-name="თქვენი პროექტი">
-              <legend class="step__q" tabindex="-1"><label for="p-description">მოგვიყევით თქვენი პროექტის შესახებ.</label></legend>
-              <div class="field">
-                <textarea class="input" id="p-description" name="description" rows="5" required aria-describedby="p-description-hint p-description-err" placeholder="რა არის, ვისთვის არის და რა შედეგი უნდა მოიტანოს?"></textarea>
-                <p class="field__hint" id="p-description-hint">რამდენიმე წინადადება საკმარისია.</p>
-                <p class="field__error" id="p-description-err" aria-live="polite"></p>
+            <fieldset class="step" data-step="2" data-step-name="თარიღი და სტუმრები">
+              <legend class="step__q" tabindex="-1">როდის და რამდენი სტუმრისთვის? <span class="field__opt">არასავალდებულო</span></legend>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="p-timeline">თარიღი ან ვადა</label>
+                  <input class="input" id="p-timeline" name="timeline" type="text" autocomplete="off" placeholder="მაგალითად, 14 ივნისი ან ერთ თვეში">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="p-guests">სტუმრების რაოდენობა</label>
+                  <input class="input" id="p-guests" name="guests" type="text" inputmode="numeric" autocomplete="off" placeholder="მაგალითად, 120">
+                </div>
               </div>
-            </fieldset>
-
-            <fieldset class="step" data-step="3" data-step-name="ვადა">
-              <legend class="step__q" tabindex="-1">როდის გჭირდებათ? <span class="field__opt">სურვილისამებრ</span></legend>
-              <fieldset class="chips">
-                <legend class="field__label">სავარაუდო ვადა</legend>
-                <label class="chip"><input type="radio" name="timeline" value="Within a month"><span>ერთი თვის განმავლობაში</span></label>
-                <label class="chip"><input type="radio" name="timeline" value="1–3 months"><span>1-3 თვე</span></label>
-                <label class="chip"><input type="radio" name="timeline" value="3–6 months"><span>3-6 თვე</span></label>
-                <label class="chip"><input type="radio" name="timeline" value="Not sure yet"><span>ჯერ არ ვიცი</span></label>
-              </fieldset>
+              <div class="field">
+                <label class="field__label" for="p-description">კიდევ რამე, რაც უნდა ვიცოდეთ?</label>
+                <textarea class="input" id="p-description" name="description" rows="3" placeholder="რისთვის გჭირდებათ, რა სტილი მოგწონთ, ბმულები მაგალითებზე."></textarea>
+              </div>
               <p class="field__hint step__note">პირველ ნაბიჯში მიღებული ფასი ბრიფთან ერთად გამოიგზავნება; საბოლოო ფასზე წერილობით ვთანხმდებით.</p>
             </fieldset>
 
-            <fieldset class="step" data-step="4" data-step-name="საკონტაქტო ინფორმაცია">
+            <fieldset class="step" data-step="3" data-step-name="საკონტაქტო ინფორმაცია">
               <legend class="step__q" tabindex="-1">სად გიპასუხოთ?</legend>
               <div class="review" data-review hidden>
                 <p class="label">თქვენი ბრიფი</p>
@@ -575,22 +942,18 @@
                   <p class="field__error" id="p-name-err" aria-live="polite"></p>
                 </div>
                 <div class="field">
-                  <label class="field__label" for="p-email">ელფოსტა</label>
-                  <input class="input" id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="p-email-err">
-                  <p class="field__error" id="p-email-err" aria-live="polite"></p>
+                  <label class="field__label" for="p-phone">ტელეფონი ან WhatsApp</label>
+                  <input class="input" id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-phone-err">
+                  <p class="field__error" id="p-phone-err" aria-live="polite"></p>
                 </div>
               </div>
-              <div class="field">
-                <label class="field__label" for="p-company">კომპანია ან ბრენდი <span class="field__opt">სურვილისამებრ</span></label>
-                <input class="input" id="p-company" name="company" type="text" autocomplete="organization">
-              </div>
-              <details class="form__more">
-                <summary>შენიშვნების დამატება <span class="field__opt">სურვილისამებრ</span></summary>
-                <div class="field">
-                  <label class="field__label" for="p-notes">დამატებითი შენიშვნები</label>
-                  <textarea class="input" id="p-notes" name="notes" rows="3" placeholder="ბმულები, მაგალითები, ენები, ყველაფერი, რაც გამოგვადგება."></textarea>
-                </div>
-              </details>
+              <fieldset class="chips">
+                <legend class="field__label">როგორ გაგვიცანით? <span class="field__opt">არასავალდებულო</span></legend>
+                <label class="chip"><input type="radio" name="source" value="Instagram"><span lang="en">Instagram</span></label>
+                <label class="chip"><input type="radio" name="source" value="Facebook"><span lang="en">Facebook</span></label>
+                <label class="chip"><input type="radio" name="source" value="Google"><span lang="en">Google</span></label>
+                <label class="chip"><input type="radio" name="source" value="A friend"><span>მეგობარი</span></label>
+              </fieldset>
             </fieldset>
 
             <div class="hp-field" aria-hidden="true"><label for="p-website">დატოვეთ ეს ველი ცარიელი</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -599,9 +962,9 @@
               <div class="form__submit steps-nav">
                 <button class="btn btn--ghost" type="button" data-step-back hidden>უკან</button>
                 <button class="btn btn--primary" type="button" data-step-next hidden>გაგრძელება</button>
-                <button class="btn btn--primary btn--send" type="submit" data-submit><span data-submit-label>ბრიფის გაგზავნა</span></button>
+                <button class="btn btn--primary btn--send" type="submit" data-submit><span data-submit-label>გაგზავნა</span></button>
               </div>
-              <p class="form__privacy">სავალდებულოა: რა გჭირდებათ, მოკლე აღწერა, თქვენი სახელი და ელფოსტა. თქვენს მონაცემებს მხოლოდ ამ მოთხოვნაზე პასუხის გასაცემად ვიყენებთ. <a href="privacy/">კონფიდენციალურობის პოლიტიკა</a>.</p>
+              <p class="form__privacy">სავალდებულოა: რა გჭირდებათ, თქვენი სახელი და ტელეფონის ნომერი. მონაცემებს მხოლოდ ამ მოთხოვნაზე პასუხისთვის ვიყენებთ. <a href="privacy/">კონფიდენციალურობის პოლიტიკა</a>.</p>
             </div>
           </form>
         </div>
@@ -659,15 +1022,6 @@
         </div>
       </aside>
       <div class="contact__more">
-        <div class="contact__next">
-          <p class="label">როგორ ვმუშაობთ</p>
-          <ol class="mt-l">
-            <li><span><b>მოგვიყევით,</b> რას გეგმავთ. როგორც წესი, მოკლე საუბარიც საკმარისია.</span></li>
-            <li><span><b>შეთავაზება:</b> მოცულობა, ვადა და ღირებულება, წერილობით.</span></li>
-            <li><span><b>დიზაინი და დეველოპმენტი,</b> მოქმედი ვერსიით თქვენსავე ტელეფონში.</span></li>
-            <li><span><b>გაშვება,</b> ტელეფონებსა და კომპიუტერებზე შემოწმების შემდეგ.</span></li>
-          </ol>
-        </div>
         <div class="contact__direct" data-direct hidden>
           <p class="label">გირჩევნიათ პირდაპირ მოგვწეროთ?</p>
           <a class="link" data-email-link href="#" hidden></a>

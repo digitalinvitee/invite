@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Quiet luxury layer (homepage and service pages; loaded last).
+   Light, large type; each service on its own coloured backdrop with soft studio light;
+   text and screens alternate sides; the devices stand in 3D and turn with the scroll and the pointer
+   (angles from js/screens/Screens.js: --rax --ray --rang, and --lx --ly for the light).
+   ========================================================================== */
+
+:root {
+  --lux-shadow:
+    0 1px 0 rgba(255, 255, 255, .7) inset,
+    0 0 0 1px rgba(38, 28, 20, .06),
+    0 22px 34px -22px rgba(38, 28, 20, .28),
+    0 70px 110px -50px rgba(38, 28, 20, .42);
+  --sc-shadow: var(--lux-shadow);
+  --sc-panel: #E4DED4;
+  --sc-panel-dark: #2E2023;
+}
+
+/* — Type: light and large; the size carries the weight — */
+.top__title, .scene__title, .pricing__title, .works__title, .reasons__title, .process__title,
+.who__title, .svx__title, .others__title, .ask__title, .contact__title, .faq__title {
+  font-weight: 300; font-stretch: 100%;
+}
+.top__title { font-size: clamp(2.75rem, 1.1rem + 4.4vw, 6.25rem); letter-spacing: -.058em; line-height: .95; max-width: 10.5em; }
+.scene__title { font-size: clamp(2.25rem, 1rem + 3.2vw, 4.75rem); letter-spacing: -.05em; line-height: .98; }
+.pricing__title, .works__title, .reasons__title, .who__title, .ask__title { letter-spacing: -.05em; line-height: .98; }
+.svx__title { letter-spacing: -.058em; line-height: .95; }
+.who__title { font-size: clamp(2.5rem, 1.2rem + 3.4vw, 5rem); }
+.scene__step-title, .reasons__name, .who__name, .others__name { font-weight: 450; }
+.scene__price, .svx__price, .others__price { font-weight: 300; letter-spacing: -.035em; }
+.scene__num, .show__num { color: var(--signal-deep); font-weight: 500; }
+
+html[lang="ka"] body :is(.top__title, .scene__title, .pricing__title, .works__title, .reasons__title, .process__title,
+  .who__title, .svx__title, .others__title, .ask__title, .contact__title, .faq__title) { font-weight: 400; letter-spacing: -.02em; }
+html[lang="ka"] body .top__title { font-size: clamp(2.25rem, 1rem + 3.1vw, 4.5rem); line-height: 1.08; }
+html[lang="ka"] body .scene__title { font-size: clamp(1.875rem, 1rem + 2.2vw, 3.5rem); line-height: 1.12; }
+html[lang="ka"] body .who__title { font-size: clamp(2rem, 1rem + 2.5vw, 3.75rem); line-height: 1.12; }
+
+/* — "Who we work with": a quiet, centred pause between the hero and the services — */
+@media (min-width: 64em) {
+  .who { row-gap: clamp(3rem, 5vw, 4.5rem); padding-block: clamp(6rem, 10vw, 10rem); }
+  .who__head { grid-column: 2 / span 10; text-align: center; }
+  .who__title { margin-inline: auto; max-width: 14em; }
+  .who__text { margin-inline: auto; }
+  .who__cols { grid-column: 3 / span 8; }
+  .who__foot { grid-column: 3 / span 8; text-align: center; margin-inline: auto; }
+}
+
+/* — Each service on its own backdrop colour — */
+.scene--web { --sc-panel: #E3DBCF; }                    /* travertine */
+.scene--seo { --sc-panel: #D9DED3; }                    /* sage stone */
+.scene--inv { --sc-panel: #E9DDD6; }                    /* powder clay */
+.scene--cam.theme-dark { background: #22161A; --sc-panel: #301F24; --rule: rgba(255, 240, 230, .14); }   /* saperavi */
+.top { background: radial-gradient(70% 60% at 78% 30%, rgba(227, 219, 207, .55), transparent 70%); }
+
+/* — Studio light on every stage: a soft lamp that follows the pointer, and a floor that darkens towards the front — */
+.scene__stage, .show__stage {
+  background:
+    radial-gradient(85% 70% at var(--lx, 32%) var(--ly, 8%), rgba(255, 255, 255, .62), rgba(255, 255, 255, 0) 68%) no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(38, 28, 20, .08)) no-repeat,
+    var(--grain) 0 0 / 160px auto,
+    var(--sc-panel);
+}
+.show__stage { --sc-panel: #E6E0D6; }
+.theme-dark .scene__stage {
+  background:
+    radial-gradient(80% 65% at var(--lx, 32%) var(--ly, 8%), rgba(255, 226, 190, .16), rgba(255, 226, 190, 0) 66%) no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .3)) no-repeat,
+    var(--grain) 0 0 / 160px auto,
+    var(--sc-panel);
+}
+
+/* — 3D: the stage is a room; each object turns on its own centre, in one shared perspective — */
+.scene__stage { perspective: 1500px; perspective-origin: 50% 40%; }
+.scene__stage > * { rotate: var(--rax, 0) var(--ray, 1) 0 var(--rang, 0deg); }
+.scene__stage > .snip, .scene__stage > .gl, .scene__stage > .cd { rotate: var(--rax, 0) var(--ray, 1) 0 calc(var(--rang, 0deg) * 1.5); }
+.dev--phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, .07) inset, 0 26px 40px -24px rgba(20, 14, 10, .5), 0 80px 100px -50px rgba(20, 14, 10, .55); }
+/* a glass sheen that slides across the screens as they turn */
+.scene .dev--browser .dev__screen::after, .scene .dev--phone .dev__screen::after, .show .dev--browser .dev__screen::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .22) 46%, rgba(255, 255, 255, 0) 60%);
+  background-size: 260% 100%; background-position: calc(50% + var(--sheen, 0) * 60%) 0;
+  mix-blend-mode: soft-light;
+}
+
+/* the hero stands at an angle too, and follows the pointer more than before */
+@media (min-width: 64em) {
+  .show__stage {
+    transform: perspective(1600px) rotateY(calc(-7deg + var(--ry, 0deg) * 2.6)) rotateX(calc(3deg + var(--rx, 0deg) * 2.6));
+    box-shadow: 0 60px 100px -60px rgba(38, 28, 20, .45);
+  }
+}
+
+/* — Zigzag: text and screen change sides from one service to the next — */
+@media (min-width: 64em) {
+  .scene--web .scene__head, .scene--web .scene__steps, .scene--web .scene__foot,
+  .scene--cam .scene__head, .scene--cam .scene__steps, .scene--cam .scene__foot,
+  .svx ~ .scene .scene__head, .svx ~ .scene .scene__steps, .svx ~ .scene .scene__foot { grid-column: 8 / -1; }
+  .scene--web .scene__view, .scene--cam .scene__view, .svx ~ .scene .scene__view { grid-column: 1 / span 6; grid-row: 1 / span 3; }
+  .scene--web .scene__view, .scene--cam .scene__view { --side: -1; }
+}
+
+/* — Rhythm: bands of travertine between the white — */
+.pricing { background: var(--porcelain-2); }
+.reasons { background: var(--porcelain); }
+.process { background: #E6E0D6; }
+
+/* — Hairlines in brass where something is current — */
+.scene__step::after, .process__fill { background: var(--signal-deep); }
+.theme-dark .scene__step::after { background: var(--signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__stage > *, .scene__stage > .snip, .scene__stage > .gl, .scene__stage > .cd { rotate: none !important; }
+  .show__stage { transform: none !important; }
+}

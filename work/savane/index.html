@@ -9,6 +9,34 @@
 <link rel="alternate" hreflang="en" href="https://invitee.ge/work/savane/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/savane/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/savane/">
+<script>
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
+     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+     js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
+     another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
+     ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
+  (function () {
+    try {
+      var host = location.hostname;
+      if (!/^(www\.)?invitee\.ge$|^localhost$|^127\.0\.0\.1$/.test(host)) return;
+      if (navigator.webdriver || /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|telegram|viber|preview|embed/i.test(navigator.userAgent)) return;
+      var here = document.documentElement.lang === 'ka' ? 'ka' : 'en';
+      var test = new URLSearchParams(location.search).get('lang');
+      var want = test === 'ka' || test === 'en' ? test : null;
+      if (!want) {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin) return;
+        var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
+        want = saved === 'ka' || saved === 'en' ? saved
+             : Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tbilisi' ? 'ka' : 'en';
+      }
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.getAttribute('href')).pathname + location.hash);
+    } catch (e) { /* stay on this page */ }
+  })();
+</script>
 <meta name="theme-color" content="#FAFAFA">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="INVITÉ Studio">
@@ -81,9 +109,10 @@
     <a class="wordmark" href="../../" aria-label="INVITÉ Studio, home">INVITÉ<span class="wordmark__studio" aria-hidden="true">Studio</span></a>
     <nav class="primary-nav" aria-label="Primary">
       <ul>
-        <li><a href="../../#anticipation">Campaigns</a></li>
-        <li><a href="../../#impression">Websites</a></li>
-        <li><a href="../../#invited">Invitations</a></li>
+        <li><a href="../../websites/">Websites</a></li>
+        <li><a href="../../seo/">SEO</a></li>
+        <li><a href="../../campaigns/">Campaigns</a></li>
+        <li><a href="../../invitations/">Invitations</a></li>
         <li><a href="../../#prices">Prices</a></li>
         <li><a href="../../#contact">Contact</a></li>
       </ul>
@@ -103,9 +132,10 @@
   </div>
   <nav class="menu__nav" aria-label="Menu">
     <ol>
-      <li><a href="../../#anticipation" data-menu-link>Campaigns</a></li>
-      <li><a href="../../#impression" data-menu-link>Websites</a></li>
-      <li><a href="../../#invited" data-menu-link>Invitations</a></li>
+      <li><a href="../../websites/" data-menu-link>Websites</a></li>
+      <li><a href="../../seo/" data-menu-link>SEO</a></li>
+      <li><a href="../../campaigns/" data-menu-link>Campaigns</a></li>
+      <li><a href="../../invitations/" data-menu-link>Invitations</a></li>
       <li><a href="../../#prices" data-menu-link>Prices</a></li>
       <li><a href="../../#contact" data-menu-link>Contact</a></li>
     </ol>
@@ -166,7 +196,7 @@
   <!-- ═══ 01 Overview ═══ -->
   <section class="case-section" aria-labelledby="s1">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s1"><span class="section-id__num">(01)</span><span>Overview</span></h2>
+      <h2 class="label section-id case-section__id" id="s1"><span>Overview</span></h2>
       <div class="case-section__body">
         <p class="case-statement">A development presented as a <em>place to live</em>, not a price list.</p>
         <div class="body">
@@ -198,7 +228,7 @@
   <section class="case-section" aria-labelledby="s2">
     <div class="container">
       <div class="case-section__grid">
-        <h2 class="label section-id case-section__id" id="s2"><span class="section-id__num">(02)</span><span>The digital experience</span></h2>
+        <h2 class="label section-id case-section__id" id="s2"><span>The digital experience</span></h2>
         <div class="case-section__body">
           <p class="case-statement">From the façade to a single <em>apartment</em> in a few moves.</p>
           <div class="body"><p>Scroll through the site as a visitor meets it. Each screen was captured from the live concept.</p></div>
@@ -278,7 +308,7 @@
   <!-- ═══ 04 Key features ═══ -->
   <section class="case-section" aria-labelledby="s3">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s3"><span class="section-id__num">(03)</span><span>Key features</span></h2>
+      <h2 class="label section-id case-section__id" id="s3"><span>Key features</span></h2>
       <div class="case-section__body">
         <ul class="feature-grid" role="list">
           <li class="feature"><h3>3D building explorer</h3><p>A 3D model built with Three.js: drag to turn, scroll or pinch to zoom, tap a floor to select it. Where 3D cannot run, a 2D elevation of the building takes its place.</p></li>
@@ -296,7 +326,7 @@
   <!-- ═══ 05 Design direction ═══ -->
   <section class="case-section" aria-labelledby="s4">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s4"><span class="section-id__num">(04)</span><span>Design direction</span></h2>
+      <h2 class="label section-id case-section__id" id="s4"><span>Design direction</span></h2>
       <div class="case-section__body">
         <p class="case-statement">Ivory, forest green and stone, set like an <em>architecture book</em>.</p>
         <div class="body">
@@ -322,7 +352,7 @@
   <!-- ═══ 06 Business value ═══ -->
   <section class="case-section" aria-labelledby="s5">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s5"><span class="section-id__num">(05)</span><span>Business value</span></h2>
+      <h2 class="label section-id case-section__id" id="s5"><span>Business value</span></h2>
       <div class="case-section__body">
         <p class="case-statement">One destination for the <em>story</em> and the figures.</p>
         <ul class="feature-grid feature-grid--2" role="list">
@@ -339,7 +369,7 @@
   <!-- ═══ 07 Who this website is for ═══ -->
   <section class="case-section" aria-labelledby="s6">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s6"><span class="section-id__num">(06)</span><span>Who this website is for</span></h2>
+      <h2 class="label section-id case-section__id" id="s6"><span>Who this website is for</span></h2>
       <div class="case-section__body">
         <p class="case-statement">For anyone who needs a building to be <em>understood</em> before it is visited.</p>
         <dl class="spec">
@@ -362,7 +392,7 @@
   <section class="case-section" aria-labelledby="s7">
     <div class="container">
       <div class="case-section__grid">
-        <h2 class="label section-id case-section__id" id="s7"><span class="section-id__num">(07)</span><span>Desktop and mobile</span></h2>
+        <h2 class="label section-id case-section__id" id="s7"><span>Desktop and mobile</span></h2>
         <div class="case-section__body">
           <p class="case-statement">The whole building in the <em>palm of a hand</em>.</p>
           <div class="body"><p>On a phone the model still turns and the floors stack beside it, the search becomes a simple list and a consultation button stays at the foot of the screen. Georgian is one tap away.</p></div>

@@ -63,7 +63,8 @@ export function initNavigation() {
   }
 }
 
-/* The language links remember the choice, so a later visit to the home page opens in the same language. */
+/* The language links remember the choice; the small script in each page head then opens that language on later visits
+   (before a choice it goes by location: Georgia gets Georgian, everywhere else English). */
 document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[data-lang-switch]');
   if (!a) return;

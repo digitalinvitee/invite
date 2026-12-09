@@ -59,7 +59,8 @@ export function toAppsScript(kind, data) {
     description, message: description,
     budget: isProject ? (data.budget || '') : '',
     timeline: isProject ? (data.timeline || '') : '',
-    notes: isProject ? (data.notes || '') : '',
+    phone: data.phone || '', guests: isProject ? (data.guests || '') : '', source: isProject ? (data.source || '') : '',
+    notes: isProject ? [data.notes, data.phone && `Phone: ${data.phone}`, data.guests && `Guests: ${data.guests}`, data.source && `Found us: ${data.source}`].filter(Boolean).join(' · ') : '',
     website: ''   // honeypot: filled-in submissions never leave the browser (see ContactForm.js)
   };
 }

@@ -10,6 +10,34 @@
 <link rel="alternate" hreflang="en" href="https://invitee.ge/work/nexora/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/nexora/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/nexora/">
+<script>
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
+     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+     js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
+     another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
+     ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
+  (function () {
+    try {
+      var host = location.hostname;
+      if (!/^(www\.)?invitee\.ge$|^localhost$|^127\.0\.0\.1$/.test(host)) return;
+      if (navigator.webdriver || /bot|crawl|spider|slurp|google|lighthouse|facebookexternalhit|whatsapp|telegram|viber|preview|embed/i.test(navigator.userAgent)) return;
+      var here = document.documentElement.lang === 'ka' ? 'ka' : 'en';
+      var test = new URLSearchParams(location.search).get('lang');
+      var want = test === 'ka' || test === 'en' ? test : null;
+      if (!want) {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin) return;
+        var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
+        want = saved === 'ka' || saved === 'en' ? saved
+             : Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tbilisi' ? 'ka' : 'en';
+      }
+      if (want === here) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.getAttribute('href')).pathname + location.hash);
+    } catch (e) { /* stay on this page */ }
+  })();
+</script>
 <meta name="theme-color" content="#0B0B0B">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="INVITÉ Studio">
@@ -104,9 +132,10 @@
     <a lang="en" class="wordmark" href="../../" aria-label="INVITÉ Studio, მთავარი გვერდი">INVITÉ<span class="wordmark__studio" aria-hidden="true">Studio</span></a>
     <nav class="primary-nav" aria-label="მთავარი ნავიგაცია">
       <ul>
-        <li><a href="../../#anticipation">ბრენდის წარდგენა</a></li>
-        <li><a href="../../#impression">ვებსაიტები</a></li>
-        <li><a href="../../#invited">მოსაწვევები</a></li>
+        <li><a href="../../websites/">ვებსაიტები</a></li>
+        <li><a lang="en" href="../../seo/">SEO</a></li>
+        <li><a href="../../campaigns/">კამპანიები</a></li>
+        <li><a href="../../invitations/">მოსაწვევები</a></li>
         <li><a href="../../#prices">ფასები</a></li>
         <li><a href="../../#contact">კონტაქტი</a></li>
       </ul>
@@ -126,9 +155,10 @@
   </div>
   <nav class="menu__nav" aria-label="მენიუ">
     <ol>
-      <li><a href="../../#anticipation" data-menu-link>ბრენდის წარდგენა</a></li>
-      <li><a href="../../#impression" data-menu-link>ვებსაიტები</a></li>
-      <li><a href="../../#invited" data-menu-link>მოსაწვევები</a></li>
+      <li><a href="../../websites/" data-menu-link>ვებსაიტები</a></li>
+      <li><a lang="en" href="../../seo/" data-menu-link>SEO</a></li>
+      <li><a href="../../campaigns/" data-menu-link>კამპანიები</a></li>
+      <li><a href="../../invitations/" data-menu-link>მოსაწვევები</a></li>
       <li><a href="../../#prices" data-menu-link>ფასები</a></li>
       <li><a href="../../#contact" data-menu-link>კონტაქტი</a></li>
     </ol>
@@ -185,7 +215,7 @@
 
   <section class="case-section" aria-labelledby="s1">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s1"><span class="section-id__num">(01)</span><span>მიმოხილვა</span></h2>
+      <h2 class="label section-id case-section__id" id="s1"><span>მიმოხილვა</span></h2>
       <div class="case-section__body">
         <p class="case-statement">მოსაწვევი, რომელიც პატარა <em>ღონისძიების საიტივით</em> მუშაობს.</p>
         <div class="body">
@@ -216,7 +246,7 @@
   <section class="case-section" aria-labelledby="s2">
     <div class="container">
       <div class="case-section__grid">
-        <h2 class="label section-id case-section__id" id="s2"><span class="section-id__num">(02)</span><span>საიტი მოქმედებაში</span></h2>
+        <h2 class="label section-id case-section__id" id="s2"><span>საიტი მოქმედებაში</span></h2>
         <div class="case-section__body">
           <p class="case-statement">პირველი შთაბეჭდილებიდან <em>დადასტურებულ ადგილამდე</em> ერთი სქროლით.</p>
           <div class="body"><p>გვერდი ისეა აწყობილი, როგორც სტუმარი ფიქრობს: ჩემთვისაა? როდის და სად? რა მოხდება? როგორ ვუპასუხო? გადაათვალიერეთ ისე, როგორც მას სტუმარი ხედავს.</p></div>
@@ -281,7 +311,7 @@
 
   <section class="case-section" aria-labelledby="s3">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s3"><span class="section-id__num">(03)</span><span>მთავარი ფუნქციები</span></h2>
+      <h2 class="label section-id case-section__id" id="s3"><span>მთავარი ფუნქციები</span></h2>
       <div class="case-section__body">
         <ul class="feature-grid" role="list">
           <li class="feature"><h3>ქართული და ინგლისური</h3><p>ძირითადი ენა ქართულია, ინგლისურზე გადასვლა ერთი შეხებით შეიძლება. ყველა ტექსტი, წარწერა და შეტყობინება ორივე ენისთვისაა დაწერილი, არჩევანი კი შემდეგ ვიზიტზეც ახსოვს.</p></li>
@@ -297,7 +327,7 @@
 
   <section class="case-section" aria-labelledby="s4">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s4"><span class="section-id__num">(04)</span><span>დიზაინის მიმართულება</span></h2>
+      <h2 class="label section-id case-section__id" id="s4"><span>დიზაინის მიმართულება</span></h2>
       <div class="case-section__body">
         <p class="case-statement">ღამის ლურჯი, თბილი სპილოსძვლისფერი და <em>ერთი</em> ნარინჯისფერი სიგნალი.</p>
         <div class="body">
@@ -323,7 +353,7 @@
 
   <section class="case-section" aria-labelledby="s5">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s5"><span class="section-id__num">(05)</span><span>რას აძლევს ბიზნესს</span></h2>
+      <h2 class="label section-id case-section__id" id="s5"><span>რას აძლევს ბიზნესს</span></h2>
       <div class="case-section__body">
         <p class="case-statement">მკაფიო სტუმრისთვის, <em>სასარგებლო</em> ორგანიზატორისთვის.</p>
         <ul class="feature-grid feature-grid--2" role="list">
@@ -339,7 +369,7 @@
 
   <section class="case-section" aria-labelledby="s6">
     <div class="container case-section__grid">
-      <h2 class="label section-id case-section__id" id="s6"><span class="section-id__num">(06)</span><span>ვისთვისაა ეს ვებსაიტი</span></h2>
+      <h2 class="label section-id case-section__id" id="s6"><span>ვისთვისაა ეს ვებსაიტი</span></h2>
       <div class="case-section__body">
         <p class="case-statement">ყველასთვის, ვინც <em>ბიზნეს სტუმრებს</em> იწვევს.</p>
         <dl class="spec">
@@ -360,7 +390,7 @@
   <section class="case-section" aria-labelledby="s7">
     <div class="container">
       <div class="case-section__grid">
-        <h2 class="label section-id case-section__id" id="s7"><span class="section-id__num">(07)</span><span>კომპიუტერი და ტელეფონი</span></h2>
+        <h2 class="label section-id case-section__id" id="s7"><span>კომპიუტერი და ტელეფონი</span></h2>
         <div class="case-section__body">
           <p class="case-statement">ერთი და იგივე მოსაწვევი ლეპტოპსა და <em>ტელეფონზე</em>.</p>
           <div class="body"><p>ტელეფონზე დეტალები სათაურის ქვეშ ლაგდება, ეკრანის ბოლოში კი პატარა ზოლი თარიღითა და RSVP ღილაკით რჩება. ძირითადი ენა ქართულია, ინგლისურზე გადასვლა ერთი შეხებით შეიძლება.</p></div>

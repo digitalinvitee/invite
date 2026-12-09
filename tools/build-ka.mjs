@@ -41,7 +41,11 @@ const PAGES = [
   { src: 'work/casa-gelso/index.html', dict: 'casa-gelso' },
   { src: 'work/jetour/index.html', dict: 'jetour' },
   { src: 'work/nexora/index.html', dict: 'nexora' },
-  { src: 'work/savane/index.html', dict: 'savane' }
+  { src: 'work/savane/index.html', dict: 'savane' },
+  { src: 'websites/index.html', dict: 'websites' },
+  { src: 'seo/index.html', dict: 'seo' },
+  { src: 'campaigns/index.html', dict: 'campaigns' },
+  { src: 'invitations/index.html', dict: 'invitations' }
 ];
 /* Pages that exist in both languages (their relative links keep working inside ka/). */
 const PAGE_TARGETS = new Set(PAGES.map((p) => p.src.replace(/(^|\/)index\.html$/, '').replace(/\/$/, '')));
@@ -268,7 +272,7 @@ function finish(html, page) {
     const fix = (a) => {
       if (!a || !a.hasValue) return;
       const v = a.value;
-      const parts = a.name === 'srcset' ? v.split(',') : [v];
+      const parts = /srcset$/.test(a.name) ? v.split(',') : [v];
       const out = parts.map((part) => {
         const m = part.match(/^(\s*)(\S+)(.*)$/s);
         if (!m) return part;
@@ -283,7 +287,7 @@ function finish(html, page) {
     const isSwitch = !!attr(el, 'data-lang-switch');
     if ((el.name === 'a' && !isSwitch) || el.name === 'link') fix(attr(el, 'href'));
     if (['script', 'img', 'source', 'video', 'audio', 'track'].includes(el.name)) fix(attr(el, 'src'));
-    if (['img', 'source'].includes(el.name)) fix(attr(el, 'srcset'));
+    if (['img', 'source'].includes(el.name)) { fix(attr(el, 'srcset')); fix(attr(el, 'data-src')); fix(attr(el, 'data-srcset')); }
     if (el.name === 'video') fix(attr(el, 'poster'));
 
     if (el.name === 'link') {
@@ -382,8 +386,21 @@ if (MODE === 'extract') {
       if (!has) { files.get(target)[u.key] = ''; added++; }
     }
   }
+  /* a text that a page dictionary already has and another page now uses too moves to common.json
+     (unless two pages translate it differently: then each keeps its own) */
+  let moved = 0;
+  const commonDict = files.get('common');
+  for (const [key, n] of count) {
+    if (n < 2 || Object.hasOwn(commonDict, key)) continue;
+    const holders = PAGES.map((p) => p.dict).filter((d, i, a) => a.indexOf(d) === i && Object.hasOwn(files.get(d), key) && files.get(d)[key] !== '');
+    const values = new Set(holders.map((d) => files.get(d)[key]));
+    if (!holders.length || values.size > 1) continue;
+    commonDict[key] = [...values][0];
+    for (const p of PAGES) delete files.get(p.dict)[key];
+    moved++;
+  }
   for (const [name, data] of files) writeDict(name, data);
-  console.log(`extract: ${added} new text(s) added`);
+  console.log(`extract: ${added} new text(s) added${moved ? `, ${moved} shared text(s) moved to common.json` : ''}`);
   for (const r of results) if (r.orphans.length) { console.log(`\n${r.page.src}: text outside any element that this tool can translate:`); r.orphans.forEach((o) => console.log('  ' + o)); }
   process.exit(0);
 }
