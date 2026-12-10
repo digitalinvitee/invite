@@ -8,7 +8,7 @@
    from data/prices.json by tools/apply-prices.mjs. The words around the numbers are hidden spans in the estimate card,
    translated by the Georgian build like any other text. Calculator inputs are named calc-…; the form leaves them out. */
 
-import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612101315';
+import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612101328';
 
 const NBSP = ' ';
 const money = (n) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP)}${NBSP}₾`;

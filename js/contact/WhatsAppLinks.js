@@ -5,7 +5,7 @@
    Here each link becomes a wa.me chat with the studio number from js/config.js (the same helper the
    footer and the contact form use). With no number set, the link keeps its href to the contact form. */
 
-import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612101315';
+import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612101328';
 
 export function initWhatsAppLinks() {
   if (!whatsappNumber()) return;

@@ -459,3 +459,38 @@ html[lang] body.front .site-footer :is(h1, h2, h3, p) em { color: var(--x-ink); 
 .front .x-g2 { gap: 1.6cqw; }
 .front .x-gloc { display: flex; align-items: center; gap: 1.2cqw; margin-top: -.4cqw; font-size: 2.1cqw; color: var(--x-text); }
 .front .x-g2 .x-gloc svg { width: 2.5cqw; height: 2.5cqw; flex: none; color: var(--x-mid); }
+
+/* phone: all four in the collage, the same arrangement as on a laptop, scaled down */
+@media (max-width: 40em) {
+  .front .x-col { aspect-ratio: 644 / 640; background: none; overflow: visible; margin-top: 40px; }
+  .front .x-col__seo, .front .x-col__web, .front .x-col__l1, .front .x-col__l2 { display: block; }
+  .front .x-col__l1, .front .x-col__l2 { display: inline-flex; }
+  .front .x-col__cam { left: 26%; top: 4%; width: 74%; }
+  .front .x-col__inv { left: 0; right: auto; top: 20%; width: 28%; padding: 4px; border-radius: 18px; }
+  .front .x-col__inv img { border-radius: 14px; }
+  .front .x-col__web { left: 38%; top: 54%; width: 58%; }
+  .front .x-col__seo { left: auto; right: 0; top: 41%; width: 31%; padding: 3.2cqw; }
+  .front .x-col__l3 { left: calc(26% + 8px); right: auto; top: 1%; }
+  .front .x-col__l4 { left: 6px; right: auto; top: 16.5%; }
+  .front .x-col__l2 { left: calc(69% + 6px); top: 37.5%; }
+  .front .x-col__l1 { left: calc(38% + 8px); top: 50.5%; }
+  .front .x-lb { height: 20px; padding: 0 8px; gap: 5px; font-size: 10px; }
+  .front .x-chr { height: 18px; padding: 0 7px; }
+  .front .x-chr::before { width: 5px; height: 5px; box-shadow: 9px 0 var(--x-rule), 18px 0 var(--x-rule); margin-right: 18px; }
+  .front .x-chr span { font-size: 8px; padding: 1px 6px; }
+  .front .x-col__q { height: 7cqw; font-size: 3cqw; padding: 0 2.4cqw; gap: 1.4cqw; }
+  .front .x-col__q svg { width: 3cqw; height: 3cqw; }
+  .front .x-col__name { font-size: 4.2cqw; margin-top: 2.4cqw; }
+  .front .x-col__stars { font-size: 3cqw; }
+  .front .x-col__kind { font-size: 2.9cqw; }
+}
+@media (max-width: 40em) {
+  .front .x-col { aspect-ratio: 644 / 600; }
+  .front .x-col__seo { top: 38%; width: 30%; padding: 2.6cqw; }
+  .front .x-col__l2 { left: calc(70% + 6px); top: 34.5%; }
+  .front .x-col__q { font-size: 2.5cqw; padding: 0 1.8cqw; gap: 1cqw; overflow: hidden; }
+  .front .x-col__ph { aspect-ratio: 2 / 1; margin-top: 1.8cqw; }
+  .front .x-col__name { font-size: 3.4cqw; margin-top: 1.8cqw; white-space: nowrap; }
+  .front .x-col__kind { font-size: 2.5cqw; }
+  html[lang="ka"] .front .x-col__kind { display: none; }
+}
