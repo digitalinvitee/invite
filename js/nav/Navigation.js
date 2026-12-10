@@ -1,6 +1,6 @@
 /* Header states, section tracking and the accessible mobile menu (native <dialog>). */
 
-import { $, $$ } from '../core/dom.js?v=2612101340';
+import { $, $$ } from '../core/dom.js?v=2612101350';
 
 export function initNavigation() {
   const header = $('[data-header]');

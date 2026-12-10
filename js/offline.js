@@ -3733,11 +3733,24 @@ function subjectFor(kind, data) {
 function toAppsScript(kind, data) {
   const isProject = kind === 'project';
   const projectType = isProject ? (data.category || '') : 'General Inquiry';
-  const description = isProject ? (data.description || '') : (data.message || '');
+  /* The project form asks for a phone, not an email, and its description is optional, but the script
+     needs an email and a description. So the description carries everything the visitor chose (with the
+     phone on top, as it is the way to answer), and the studio's own address stands in for the email. */
+  const description = isProject
+    ? [
+        data.phone && `Phone: ${data.phone}`,
+        projectType && `Service: ${projectType}`,
+        data.budget && `Package / budget: ${data.budget}`,
+        data.timeline && `Date / timeline: ${data.timeline}`,
+        data.guests && `Guests: ${data.guests}`,
+        data.source && `Found us: ${data.source}`,
+        data.description && `\n${data.description}`
+      ].filter(Boolean).join('\n') || 'Project enquiry'
+    : (data.message || '');
   return {
     kind,
     name: data.name || '', fullName: data.name || '',
-    email: data.email || '',
+    email: data.email || config.studio.email || '',
     company: isProject ? (data.company || '') : '',
     category: projectType, projectType,
     description, message: description,
