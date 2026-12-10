@@ -3,9 +3,8 @@
    Each module starts independently: if one fails, the rest of the page still works.
    ========================================================================== */
 
-import { audio } from './audio/AudioController.js?v=2612101328';
-import { initNavigation } from './nav/Navigation.js?v=2612101328';
-import { initSignalReveal } from './core/reveal.js?v=2612101328';
+import { initNavigation } from './nav/Navigation.js?v=2612101340';
+import { initSignalReveal } from './core/reveal.js?v=2612101340';
 
 const page = document.body.dataset.page;
 
@@ -15,37 +14,35 @@ function safe(name, fn) {
 }
 
 function start() {
-  safe('audio', () => audio.init());
   safe('navigation', () => initNavigation());
 
   if (page === 'home') {
     // The intro module is imported first so it can take over from the inline fallback quickly.
-    safe('intro', () => import('./intro/IntroExperience.js?v=2612101328').then((m) => m.initIntro()));
-    safe('home-motion', () => import('./home/HomeMotion.js?v=2612101328').then((m) => m.initHomeMotion()));
-    safe('contact', () => import('./contact/ContactForm.js?v=2612101328').then((m) => m.initContactForm()));
-    safe('prices', () => import('./home/PriceCalculator.js?v=2612101328').then((m) => m.initPriceCalculator()));
-    safe('screens', () => import('./screens/Screens.js?v=2612101328').then((m) => m.initScreens()));
-    safe('front', () => import('./home/Front.js?v=2612101328').then((m) => m.initFront()));
+    safe('intro', () => import('./intro/IntroExperience.js?v=2612101340').then((m) => m.initIntro()));
+    safe('home-motion', () => import('./home/HomeMotion.js?v=2612101340').then((m) => m.initHomeMotion()));
+    safe('contact', () => import('./contact/ContactForm.js?v=2612101340').then((m) => m.initContactForm()));
+    safe('prices', () => import('./home/PriceCalculator.js?v=2612101340').then((m) => m.initPriceCalculator()));
+    safe('screens', () => import('./screens/Screens.js?v=2612101340').then((m) => m.initScreens()));
+    safe('front', () => import('./home/Front.js?v=2612101340').then((m) => m.initFront()));
   }
 
   if (page === 'gallery') {
-    safe('gallery', () => import('./work/Gallery.js?v=2612101328').then((m) => m.initGallery()));
+    safe('gallery', () => import('./work/Gallery.js?v=2612101340').then((m) => m.initGallery()));
   }
 
   if (page === 'service') {
-    safe('screens', () => import('./screens/Screens.js?v=2612101328').then((m) => m.initScreens()));
+    safe('screens', () => import('./screens/Screens.js?v=2612101340').then((m) => m.initScreens()));
   }
 
   if (page === 'case') {
-    safe('case', () => import('./work/CaseStudy.js?v=2612101328').then((m) => m.initCaseStudy()));
+    safe('case', () => import('./work/CaseStudy.js?v=2612101340').then((m) => m.initCaseStudy()));
   }
 
-  safe('whatsapp', () => import('./contact/WhatsAppLinks.js?v=2612101328').then((m) => { m.initWhatsAppLinks(); m.initWhatsAppFloat(); }));
-  safe('footer', () => import('./footer/Footer.js?v=2612101328').then((m) => m.initFooter()));
-  safe('analytics', () => import('./analytics/Analytics.js?v=2612101328').then((m) => m.initAnalytics()));
-  safe('sound', () => import('./audio/SoundDesign.js?v=2612101328').then((m) => m.initSoundDesign()));
+  safe('whatsapp', () => import('./contact/WhatsAppLinks.js?v=2612101340').then((m) => { m.initWhatsAppLinks(); m.initWhatsAppFloat(); }));
+  safe('footer', () => import('./footer/Footer.js?v=2612101340').then((m) => m.initFooter()));
+  safe('analytics', () => import('./analytics/Analytics.js?v=2612101340').then((m) => m.initAnalytics()));
   safe('reveal', () => initSignalReveal());
-  safe('motion', () => import('./motion/Motion.js?v=2612101328').then((m) => m.initMotion()));
+  safe('motion', () => import('./motion/Motion.js?v=2612101340').then((m) => m.initMotion()));
 }
 
 // The site can start from these modules or, for pages opened straight from a folder, from the
