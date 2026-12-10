@@ -2,35 +2,29 @@
    Homepage motion: the small things that make the page feel made by hand.
    Look: css/sections.css › "Motion helpers".
 
-   Split titles   Titles marked data-split rise word by word out of a mask the first time they are seen.
    Service titles The outline line of each service title fills with ink as its section passes (--fill), and the
                   solid line is measured so it fills its own column in either language (--fit).
    Process        The line of light under "How it works" follows the scroll, and each step lights as it is reached.
    Why            The four lines of light are drawn when the list comes into view.
    Scroll line    A 2 px line under the header shows how far down the page you are.
-   Cursor tag     Over work that opens something, a small tag follows a mouse pointer ("View case study", "Open site ↗").
-   Magnetic       Primary buttons marked data-magnetic lean a few pixels towards a mouse pointer.
+
+   Headline reveals, the cursor seal and the magnetic buttons live in js/motion/Motion.js (every page).
 
    Nothing here hides content unless it is about to show it: start states are set by this script, right before the
    observer that ends them. With reduced motion only the measuring runs, and everything rests in its final state.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612091800';
-import { $, $$ } from '../core/dom.js?v=2612091800';
-import { t } from '../i18n/index.js?v=2612091800';
-
-const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+import { motion } from '../core/motion.js?v=2612101315';
+import { $, $$ } from '../core/dom.js?v=2612101315';
 
 export function initHomeMotion() {
   fitServiceTitles();
   if (motion.reduced) return;
-  splitTitles();
   serviceFill();
   processLine();
   whyLines();
   arrivals();
   scrollLine();
-  if (finePointer()) { cursorTag(); magnetic(); }
 }
 
 /* ── Service titles: measure the solid line so it fills its column ──────── */
@@ -59,46 +53,6 @@ function fitServiceTitles() {
     if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', run);
   } else run();
   if (document.readyState !== 'complete') window.addEventListener('load', run, { once: true });
-}
-
-/* ── Split titles ────────────────────────────────────────────────────── */
-function splitTitles() {
-  const titles = $$('[data-split]');
-  if (!titles.length || !('IntersectionObserver' in window)) return;
-  titles.forEach((title) => {
-    let i = 0;
-    const walk = (node) => {
-      Array.from(node.childNodes).forEach((child) => {
-        if (child.nodeType === 3) {
-          const parts = child.textContent.split(/(\s+)/);
-          if (parts.length < 2 && !child.textContent.trim()) return;
-          const frag = document.createDocumentFragment();
-          parts.forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            const outer = document.createElement('span');
-            const inner = document.createElement('span');
-            outer.className = 'split-w';
-            inner.style.setProperty('--i', String(i++));
-            inner.textContent = part;
-            outer.appendChild(inner);
-            frag.appendChild(outer);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1 && !child.classList.contains('split-w')) {
-          walk(child);
-        }
-      });
-    };
-    walk(title);
-    title.dataset.split = 'ready';
-  });
-  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    io.unobserve(entry.target);
-    entry.target.dataset.split = 'in';
-  }), { rootMargin: '0px 0px -12% 0px' });
-  titles.forEach((title) => io.observe(title));
 }
 
 /* ── Scroll-linked pieces share one listener and one frame ──────────── */
@@ -192,58 +146,4 @@ function scrollLine() {
   let q = false;
   window.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; update(); }); } }, { passive: true });
   update();
-}
-
-/* ── Cursor tag ──────────────────────────────────────────────────────── */
-function cursorTag() {
-  const targets = $$('[data-cursor]');
-  if (!targets.length) return;
-  const tag = document.createElement('span');
-  tag.className = 'cursor-tag';
-  tag.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(tag);
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
-  const loop = () => {
-    x += (tx - x) * .22; y += (ty - y) * .22;
-    tag.style.transform = `translate3d(${(x + 16).toFixed(1)}px, ${(y + 18).toFixed(1)}px, 0)`;
-    raf = (on || Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(loop) : 0;
-  };
-  const label = (kind) => {
-    const text = t(`cursor.${kind}`) || '';
-    const arrow = kind === 'live' ? '↗' : '→';
-    return `${text} <span class="arr">${arrow}</span>`;
-  };
-  targets.forEach((el) => {
-    el.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      tag.innerHTML = label(el.dataset.cursor);
-      if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
-      on = true; tag.classList.add('is-on');
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    el.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
-    el.addEventListener('pointerleave', () => { on = false; tag.classList.remove('is-on'); });
-  });
-  // The Casa Gelso screen is a tab panel, not a link: a click on the picture itself opens the case study.
-  $$('[data-cursor-href]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, [role="tab"]')) return;
-      window.location.href = el.dataset.cursorHref;
-    });
-  });
-  window.addEventListener('scroll', () => { if (on) { on = false; tag.classList.remove('is-on'); } }, { passive: true });
-}
-
-/* ── Magnetic buttons ────────────────────────────────────────────────── */
-function magnetic() {
-  $$('[data-magnetic]').forEach((btn) => {
-    btn.style.transition = 'transform .5s cubic-bezier(.16, 1, .3, 1), background-color .16s ease, color .16s ease, border-color .16s ease';
-    btn.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      btn.style.transform = `translate(${(dx * 10).toFixed(1)}px, ${(dy * 8).toFixed(1)}px)`;
-    });
-    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-  });
 }

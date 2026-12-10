@@ -9,7 +9,7 @@
    Prices    one panel per service, chosen with tabs.
    With less motion asked for, nothing plays by itself: states change only on scroll or on a choice. */
 
-import { motion } from '../core/motion.js?v=2612091800';
+import { motion } from '../core/motion.js?v=2612101315';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -23,7 +23,6 @@ export function initScreens() {
   scenes();
   countdowns();
   pricing();
-  heroTitle();
   works();
   rail();
   scrollLayer();
@@ -300,35 +299,6 @@ function rollPrices(panel) {
     };
     requestAnimationFrame(step);
   });
-}
-
-/* ── Hero title: the words rise out of a mask once the intro has handed over ── */
-function heroTitle() {
-  const title = $('[data-hero-title]');
-  if (!title || reduced()) return;
-  let n = 0;
-  const walk = (node) => Array.from(node.childNodes).forEach((c) => {
-    if (c.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      c.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(document.createTextNode(part)); return; }
-        const o = document.createElement('span'), i = document.createElement('span');
-        o.className = 'split-w'; i.textContent = part; i.style.setProperty('--i', String(n++));
-        o.append(i); frag.append(o);
-      });
-      c.replaceWith(frag);
-    } else if (c.nodeType === 1) walk(c);
-  });
-  walk(title);
-  title.dataset.split = 'ready';
-  let done = false;
-  const go = () => { if (done) return; done = true; requestAnimationFrame(() => requestAnimationFrame(() => { title.dataset.split = 'in'; })); };
-  const intro = document.documentElement.getAttribute('data-intro');
-  if (intro && intro !== 'none' && document.querySelector('[data-intro-screen]')) {
-    window.addEventListener('intro:done', go, { once: true });
-    setTimeout(go, 7000);   // never leave the title hidden
-  } else go();
 }
 
 /* ── Work: on a laptop the section holds still while the row slides past ── */

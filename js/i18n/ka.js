@@ -9,7 +9,7 @@ export default {
   sound: { on: 'ხმა ჩართულია', off: 'ხმა გამორთულია' },
 
   film: { play: 'ვიდეოს ჩართვა', pause: 'ვიდეოს პაუზა' },
-  cursor: { case: 'პროექტის მიმოხილვა', live: 'საიტის გახსნა', see: 'ნამუშევრების ნახვა' },
+  cursor: { case: 'პროექტის მიმოხილვა', live: 'საიტის გახსნა', see: 'ნამუშევრების ნახვა', caseShort: 'ნახვა', liveShort: 'გახსნა' },
   method: { stages: 'ოთხი ეტაპი' },
   catalog: { statusAll: 'ნაჩვენებია ყველა {count} პროექტი', statusSome: 'ნაჩვენებია {shown} პროექტი {count}-დან: {group}' },
 

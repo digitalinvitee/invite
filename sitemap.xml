@@ -2,27 +2,27 @@
 <!-- English and Georgian versions of each page, linked to each other. Privacy and legal notices are left out while
      they are drafts (noindex). Add them, in both languages, once completed. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://invitee.ge/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/"/></url>
-  <url><loc>https://invitee.ge/ka/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/ka/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/"/></url>
-  <url><loc>https://invitee.ge/websites/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/websites/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/websites/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/websites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/websites/"/></url>
-  <url><loc>https://invitee.ge/ka/websites/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/ka/websites/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/websites/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/websites/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/websites/"/></url>
-  <url><loc>https://invitee.ge/seo/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/seo/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/seo/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/seo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/seo/"/></url>
-  <url><loc>https://invitee.ge/ka/seo/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/ka/seo/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/seo/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/seo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/seo/"/></url>
@@ -34,11 +34,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/campaigns/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/campaigns/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/campaigns/"/></url>
-  <url><loc>https://invitee.ge/invitations/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/invitations/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/invitations/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/invitations/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/invitations/"/></url>
-  <url><loc>https://invitee.ge/ka/invitations/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://invitee.ge/ka/invitations/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/invitations/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/invitations/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/invitations/"/></url>

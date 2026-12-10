@@ -1,7 +1,7 @@
 /* WhatsApp links from js/config.js (studio.whatsapp and studio.whatsappMessage).
    wa.me opens the chat in the WhatsApp app on phones and in WhatsApp Web on computers. */
 
-import { config } from '../config.js?v=2612091800';
+import { config } from '../config.js?v=2612101315';
 
 /* The number as written in the config, e.g. "+995 599 29 89 12" ('' when not set). */
 export function whatsappNumber() {

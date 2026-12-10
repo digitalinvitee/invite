@@ -6,7 +6,7 @@ export default {
   sound: { on: 'Sound on', off: 'Sound off' },
 
   film: { play: 'Play film', pause: 'Pause film' },
-  cursor: { case: 'View case study', live: 'Open site', see: 'See the work' },
+  cursor: { case: 'View case study', live: 'Open site', see: 'See the work', caseShort: 'View', liveShort: 'Open site' },
   method: { stages: 'The four stages' },
   catalog: { statusAll: 'Showing all {count} projects', statusSome: 'Showing {shown} of {count} projects: {group}' },
 

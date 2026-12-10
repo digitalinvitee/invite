@@ -7,21 +7,21 @@
 
 :root {
   /* — Palette — */
-  --porcelain: #F5F4F1;   /* gallery white, a breath of warmth */
-  --porcelain-2: #ECE9E3;   /* travertine, light */
-  --porcelain-3: #DED9D0;   /* travertine */
-  --ink: #1A1714;   /* espresso */
-  --ink-2: #221E1A;
-  --ink-3: #2E2924;
-  --silver: #D8D2C8;
-  --graphite: #4B463F;   /* text on white only */
-  --mist: #ADA69B;   /* quiet text on espresso */
-  --stone: #6F695F;   /* quiet text on white */
-  --signal: #C6A770;   /* brass, on espresso */
-  --sand: #D3CCC0;
-  --burgundy: #86693A;   /* brass, deep */
-  --olive: #9A9286;
-  --signal-deep: #80653A;   /* brass as text on white (5:1) */
+  --porcelain: #FAFAFA;   /* gallery white, a breath of warmth */
+  --porcelain-2: #EFEFEF;   /* travertine, light */
+  --porcelain-3: #E2E2E2;   /* travertine */
+  --ink: #0B0B0B;   /* espresso */
+  --ink-2: #151515;
+  --ink-3: #262626;
+  --silver: #D4D4D4;
+  --graphite: #4A4A4A;   /* text on white only */
+  --mist: #A3A3A3;   /* quiet text on espresso */
+  --stone: #6B6B6B;   /* quiet text on white */
+  --signal: #D9774F;   /* brass, on espresso */
+  --sand: #CFCFCF;
+  --burgundy: #A8482A;   /* brass, deep */
+  --olive: #8F8F8F;
+  --signal-deep: #A8482A;   /* brass as text on white (5:1) */
   --danger: #B3261E;
   --danger-on-dark: #FFB4A8;
   --ok: #2E6B4E;
@@ -33,15 +33,15 @@
   --fg: var(--ink);
   --fg-muted: var(--graphite);
   --fg-subtle: var(--stone);
-  --rule: rgba(26, 23, 20, .13);
-  --rule-strong: rgba(26, 23, 20, .3);
+  --rule: rgba(11, 11, 11, .14);
+  --rule-strong: rgba(11, 11, 11, .32);
   --accent: var(--signal-deep);
   --focus: var(--signal-deep);
   --danger-fg: var(--danger);
   --ok-fg: var(--ok);
 
   /* — Type families — */
-  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-crt: "VT323", ui-monospace, monospace;

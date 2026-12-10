@@ -141,7 +141,7 @@
   "Basic SEO is included, and the website is in your name, with no monthly fee.": "საბაზისო SEO შედის, საიტი კი თქვენს სახელზეა, ყოველთვიური გადასახადის გარეშე.",
   "<span>02</span> <span>SEO</span>": "<span>02</span> <span>SEO</span>",
   "Google should show everything about you, not just your address.": "Google-ში ჩანდეს არა მარტო თქვენი მისამართი, არამედ ყველაფერი.",
-  "Many businesses show only a name and a pin.": "ბევრ ბიზნესს მხოლოდ სახელი და წერტილი უჩანს.",
+  "Many businesses show only a name and a pin.": "ბევრ ბიზნესს მხოლოდ სახელი და ლოკაცია უჩანს.",
   "Customers can’t see the hours, prices or phone number, and go to a competitor.": "კლიენტი ვერ ხედავს საათებს, ფასებს და ტელეფონს და კონკურენტთან მიდის.",
   "We fill in your Google profile.": "ვავსებთ თქვენს Google პროფილს.",
   "Hours, phone, website, photos, services and prices, and a link for reviews.": "საათები, ტელეფონი, საიტი, ფოტოები, სერვისები და ფასები, შეფასების ბმული.",
@@ -273,5 +273,6 @@
   "Studio concept": "სტუდიის კონცეფცია",
   "Georgian (default), English": "ქართული (ძირითადი), ინგლისური",
   "Noto Sans Georgian": "=",
-  "Georgian text, the default language.": "ქართული ტექსტი, ძირითადი ენა"
+  "Georgian text, the default language.": "ქართული ტექსტი, ძირითადი ენა",
+  "More calls and route requests straight from Google.": "მეტი ზარი და მარშრუტი პირდაპირ Google-იდან."
 }

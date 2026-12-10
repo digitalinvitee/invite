@@ -327,7 +327,7 @@
   "Order a website": "საიტის შეკვეთა",
   "Google Business Profile and website SEO": "Google ბიზნეს პროფილი და საიტის SEO",
   "SEO and": "SEO და",
-  "Many businesses have only a name and a pin on the map on Google. Customers can’t see the opening hours, prices, photos or phone number, and go to a competitor.": "ბევრ ბიზნესს Google-ში მხოლოდ სახელი და წერტილი რუკაზე აქვს. კლიენტი ვერ ხედავს საათებს, ფასებს, ფოტოებს და ტელეფონს და კონკურენტთან მიდის.",
+  "Many businesses have only a name and a pin on the map on Google. Customers can’t see the opening hours, prices, photos or phone number, and go to a competitor.": "ბევრ ბიზნესს Google-ში მხოლოდ სახელი და ლოკაცია რუკაზე აქვს. კლიენტი ვერ ხედავს საათებს, ფასებს, ფოტოებს და ტელეფონს და კონკურენტთან მიდის.",
   "What customers see when you show up fully": "რას ხედავს კლიენტი, როცა სრულად ჩანხართ",
   "Opening hours, phone, website and photos on one screen": "სამუშაო საათებს, ტელეფონს, საიტს და ფოტოებს ერთ ეკრანზე",
   "Your services and prices": "სერვისებს და ფასებს",
@@ -450,5 +450,16 @@
   "<a>Order a website</a><a>All prices</a><a>Learn more</a>": "<a>საიტის შეკვეთა</a><a>ყველა ფასი</a><a>დაწვრილებით</a>",
   "<a>Order SEO</a><a>All prices</a><a>Learn more</a>": "<a>SEO-ს შეკვეთა</a><a>ყველა ფასი</a><a>დაწვრილებით</a>",
   "<a>Plan a campaign</a><a>All prices</a><a>Learn more</a>": "<a>კამპანიის დაგეგმვა</a><a>ყველა ფასი</a><a>დაწვრილებით</a>",
-  "Learn more": "დაწვრილებით"
+  "Learn more": "დაწვრილებით",
+  "Websites, SEO, digital campaigns and interactive <em>invitations</em>": "ვებსაიტები, SEO, ციფრული კამპანიები და ინტერაქტიული <em>მოსაწვევები</em>",
+  "Instagram story": "Instagram-ის სთორი",
+  "Invitation and RSVP": "მოსაწვევი და RSVP",
+  "Ana’s birthday": "ანას დაბადების დღე",
+  "In which languages do you work?": "რომელ ენებზე მუშაობთ?",
+  "We make websites, campaigns and invitations in any language: Georgian, English, Russian or any other language your guests or customers speak.": "ვებსაიტებს, კამპანიებს და მოსაწვევებს ვაკეთებთ ნებისმიერ ენაზე: ქართულად, ინგლისურად, რუსულად ან სხვა ენაზე, რომელზეც თქვენი სტუმრები ან მომხმარებლები საუბრობენ.",
+  "Vake, Tbilisi": "ვაკე, თბილისი",
+  "yourbusiness.ge": "=",
+  "Websites, digital invitations and SEO in Tbilisi | INVITÉ": "საიტის დამზადება, ციფრული მოსაწვევები და SEO თბილისში | INVITÉ",
+  "Website development from 570 ₾, digital invitations from 75 ₾, SEO and Google Business Profile from 155 ₾. A studio in Tbilisi for individuals and companies.": "საიტის დამზადება 570 ₾-დან, ციფრული მოსაწვევები 75 ₾-დან, SEO და Google ბიზნეს პროფილი 155 ₾-დან. სტუდია თბილისში, კერძო პირებისა და კომპანიებისთვის.",
+  "Digital studio in Tbilisi, Georgia: website development for any business, digital invitations for weddings, engagements, christenings, birthdays and corporate events, ad campaigns before openings and events, SEO and Google Business Profile. For individuals and companies, in any language.": "ციფრული სტუდია თბილისში: საიტის დამზადება ნებისმიერი ბიზნესისთვის, ციფრული მოსაწვევები ქორწილის, ნიშნობის, ნათლობის, დაბადების დღისა და კორპორატიული ღონისძიებებისთვის, სარეკლამო კამპანიები გახსნისა და ღონისძიების წინ, SEO და Google ბიზნეს პროფილი. კერძო პირებისა და კომპანიებისთვის, ნებისმიერ ენაზე."
 }

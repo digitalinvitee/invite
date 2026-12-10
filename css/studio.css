@@ -1,0 +1,106 @@
+/* ==========================================================================
+   INVITÉ studio layer (every page, after the page styles, before motion.css).
+   White paper, black ink and one orange. Orange is a surface here (the live screen, the
+   invitations chapter, the marquee, the footer), never a highlighted word.
+   Type: Mona Sans with Noto Sans Georgian, both variable in width, so every headline
+   on the site speaks in one condensed voice in either language.
+   ========================================================================== */
+
+:root {
+  --orange: #D9774F;
+  --sc-panel: #EAEAEA;
+  --sc-panel-dark: #1A1A1A;
+  --lux-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 18px 40px -18px rgba(0, 0, 0, .28), 0 50px 90px -50px rgba(0, 0, 0, .32);
+  --sc-shadow: var(--lux-shadow);
+  --d-weight: 640; --d-width: 82%; --d-track: -.034em; --d-lead: .9;
+}
+html:root[lang] { --font-mono: var(--font-sans); }
+html[lang="ka"] body { --d-weight: 620; --d-width: 80%; --d-track: -.012em; --d-lead: 1.04; }
+body { font-weight: 400; font-stretch: 100%; }
+
+/* ── One voice for every headline ─────────────────────────────────────── */
+html[lang] body :is(.top__title, .svx__title, .scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .gal__head h1, .footer__statement, .display) {
+  font-family: var(--font-sans); font-weight: var(--d-weight); font-stretch: var(--d-width); font-style: normal;
+  letter-spacing: var(--d-track); line-height: var(--d-lead); text-wrap: balance;
+}
+html[lang] body .top__title { font-size: clamp(2.75rem, .6rem + 10vw, 10.5rem); max-width: none; }
+html[lang] body .svx__title { font-size: clamp(2.75rem, .6rem + 8.4vw, 9.5rem); max-width: 13em; }
+html[lang] body :is(.scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .gal__head h1) { font-size: clamp(2.5rem, .7rem + 5.8vw, 7.5rem); }
+html[lang] body .footer__statement { font-size: clamp(2.25rem, .8rem + 4.6vw, 6rem); max-width: 14ch; }
+html[lang] body .contact__title { max-width: 16ch; }
+html[lang="ka"] body .top__title { font-size: clamp(2.2rem, .5rem + 7.2vw, 8rem); }
+html[lang="ka"] body .svx__title { font-size: clamp(2.1rem, .5rem + 5.6vw, 6.5rem); }
+html[lang="ka"] body :is(.scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .gal__head h1) { font-size: clamp(2rem, .6rem + 4vw, 5.25rem); }
+html[lang="ka"] body .footer__statement { font-size: clamp(1.9rem, .7rem + 3.2vw, 4.25rem); }
+/* no single word set apart: the whole headline carries the weight */
+html[lang] body :is(.display, h1, h2, h3) em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit; letter-spacing: inherit; line-height: inherit; padding: 0; font-variation-settings: normal; }
+/* small text is set in the text face, in sentence case */
+html[lang] body :is(.label, .section-id, .scene__kicker, .hero__eyebrow, .wcard__kind, .footer__meta, .footer__tools a, .footer__tools button, .btn--live, .show__num) { font-family: var(--font-sans); text-transform: none; letter-spacing: -.005em; }
+.cd { font-variant-numeric: tabular-nums; }
+
+/* ── Buttons: orange pills ────────────────────────────────────────────── */
+.btn { border-radius: 999px; font-weight: 600; }
+.btn--primary, .theme-dark .btn--primary { --btn-bg: var(--orange); --btn-fg: var(--ink); --btn-border: var(--orange); }
+.btn--primary:hover { --btn-bg: var(--ink); --btn-fg: var(--porcelain); --btn-border: var(--ink); }
+.theme-dark .btn--primary:hover { --btn-bg: var(--porcelain); --btn-fg: var(--ink); --btn-border: var(--porcelain); }
+
+/* ── First screen: the headline across the page, the live screen under it on orange ── */
+.top { background: none; }
+.show__stage { --sc-panel: var(--orange); }
+.show__bar span { background: var(--ink); }
+@media (min-width: 64em) {
+  .top__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; column-gap: var(--grid-gap); align-items: start; }
+  .top__copy { display: contents; }
+  .top__title { grid-column: 1 / -1; grid-row: 1; }
+  .top__lead { grid-column: 1 / span 4; grid-row: 2; margin-top: clamp(2.5rem, 4vw, 4rem); font-size: clamp(1.05rem, .9rem + .3vw, 1.25rem); }
+  .top__actions { grid-column: 1 / span 4; grid-row: 3; }
+  .top__facts { grid-column: 1 / span 4; grid-row: 4; flex-direction: column; align-items: flex-start; }
+  .show { grid-column: 6 / -1; grid-row: 2 / span 3; margin-top: clamp(2.5rem, 4vw, 4rem); }
+}
+
+/* ── Marquee of the studio's projects (built by js/motion/Motion.js) ─── */
+.marq { position: relative; overflow: hidden; background: var(--orange); color: var(--ink); padding-block: clamp(.8rem, .5rem + 1vw, 1.4rem); }
+.marq__track { display: flex; width: max-content; will-change: transform; }
+.marq__group { display: flex; align-items: center; flex: none; }
+.marq span { font-size: clamp(2.25rem, 1rem + 4.4vw, 5.75rem); font-weight: 700; font-stretch: 80%; letter-spacing: -.03em; line-height: 1.05; padding-inline: clamp(.9rem, 1.8vw, 2rem); white-space: nowrap; }
+.marq i { flex: none; width: clamp(.75rem, .5rem + .8vw, 1.25rem); aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+
+/* ── Chapters: white, grey, black, orange ─────────────────────────────── */
+.scene--web { background: var(--porcelain); --sc-panel: #E9E9E7; }
+.scene--seo { background: var(--porcelain-2); --sc-panel: #FAFAFA; }
+.scene--cam.theme-dark { background: var(--ink); --sc-panel: #1B1B1B; }
+.scene--inv, .site-footer.theme-dark {
+  background: var(--orange); color: var(--ink); --bg: var(--orange); --fg: var(--ink); --fg-muted: rgba(11, 11, 11, .76); --fg-subtle: rgba(11, 11, 11, .64);
+  --rule: rgba(11, 11, 11, .2); --rule-strong: rgba(11, 11, 11, .42); --signal: var(--ink); --signal-deep: var(--ink); --accent: var(--ink); --focus: var(--ink);
+}
+.scene--inv { --sc-panel: #F7F7F5; }
+:is(.scene--inv, .site-footer) .btn--primary { --btn-bg: var(--ink); --btn-fg: var(--porcelain); --btn-border: var(--ink); }
+:is(.scene--inv, .site-footer) .btn--primary:hover { --btn-bg: var(--porcelain); --btn-fg: var(--ink); --btn-border: var(--porcelain); }
+
+/* A chapter opens with its title across the page; its steps and its screen sit under it, on alternate sides. */
+@media (min-width: 64em) {
+  .scene__grid { grid-template-rows: auto auto 1fr; align-items: start; }
+  .scene.scene .scene__head { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(2.5rem, 4vw, 4.5rem); }
+  .scene.scene .scene__steps { grid-column: 1 / span 4; grid-row: 2; }
+  .scene.scene .scene__foot { grid-column: 1 / span 4; grid-row: 3; }
+  .scene.scene .scene__view { grid-column: 6 / -1; grid-row: 2 / span 2; }
+  .scene.scene:is(.scene--web, .scene--cam) :is(.scene__steps, .scene__foot), .svx ~ .scene.scene :is(.scene__steps, .scene__foot) { grid-column: 9 / -1; }
+  .scene.scene:is(.scene--web, .scene--cam) .scene__view, .svx ~ .scene.scene .scene__view { grid-column: 1 / span 7; }
+}
+@media (min-width: 80em) {
+  .scene.scene .scene__head { padding-right: 4.5rem; }
+  .scene.scene:is(.scene--web, .scene--cam) :is(.scene__steps, .scene__foot), .svx ~ .scene.scene :is(.scene__steps, .scene__foot) { grid-column: 9 / span 3; }
+}
+
+.pricing { background: var(--porcelain); }
+.ptabs__ink { background: var(--orange); }
+.reasons { background: var(--porcelain-2); }
+.reasons__item { border-top: 2px solid var(--ink); }
+.reasons__name { font-weight: 650; }
+.process { background: var(--porcelain); }
+.process__fill { background: var(--orange); }
+.process__step.is-lit .process__num { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+
+/* ── The end of every page: orange, and the studio's name as large as the page allows ── */
+.site-footer.theme-dark { border-top: 0; overflow: clip; }
+.site-footer .signal-line { display: none; }

@@ -22,8 +22,9 @@
    languages share one set of numerals, one set of brand names and one rhythm of punctuation. */
 @font-face {
   font-family: "Noto Sans Georgian";
-  src: url("../assets/fonts/noto-sans-georgian-var.woff") format("woff");
-  font-weight: 400 700;
+  src: url("../assets/fonts/noto-sans-georgian-wdth-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
   font-style: normal;
   font-display: swap;
   unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F, U+201C, U+201E;
@@ -42,7 +43,7 @@
 html[lang="ka"] {
   /* The Latin face stays first, so every Latin letter and digit looks as it does on the English pages and the
      ch unit keeps its meaning; Georgian letters, which those faces do not have, fall through to Noto. */
-  --font-sans: "Archivo", "Noto Sans Georgian", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Sylfaen, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Mona Sans", "Noto Sans Georgian", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Sylfaen, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Bodoni Moda", "Noto Serif Georgian", Sylfaen, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", "Noto Sans Georgian", ui-monospace, "SFMono-Regular", Menlo, Consolas, Sylfaen, monospace;
 

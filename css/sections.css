@@ -468,31 +468,14 @@ ol.flow {
 .contact__title { max-width: 12ch; }
 
 /* ── Motion helpers (js/home/HomeMotion.js) ─────────────────────────────── */
-/* Split titles: each word rises out of its own mask. The script adds the spans and the start state together. */
-.split-w { display: inline-block; vertical-align: top; overflow: clip; overflow-clip-margin: .12em; padding: .06em .04em .14em; margin: -.06em -.04em -.14em; }
-/* Inside the italic accent the em keeps line-height 0 (so the larger italic cannot open the line); its word masks need a line of their own. */
-em .split-w { line-height: .96; vertical-align: baseline; }
-.split-w > span { display: inline-block; transform: translateY(var(--rise, 0)); transition: transform 1.05s var(--ease-out); transition-delay: calc(var(--i, 0) * 38ms); }
-[data-split="ready"] .split-w > span { --rise: 112%; }
-
 /* The line of light under the header: how far down the page you are. */
 .scroll-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal-deep); transform: scaleX(var(--sp, 0)); transform-origin: left; pointer-events: none; z-index: 1; }
 
-/* The tag that follows the pointer over work that opens something. */
-.cursor-tag {
-  position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none;
-  display: inline-flex; align-items: center; gap: .45em; padding: .55rem .95rem; border-radius: var(--radius-pill);
-  background: var(--porcelain); color: var(--ink); box-shadow: 0 10px 30px -12px rgb(11 11 11 / .45);
-  font-size: .8125rem; font-weight: 500; letter-spacing: -.005em; white-space: nowrap;
-  opacity: 0; scale: .6; transition: opacity .25s ease, scale .45s var(--ease-out);
-}
-.cursor-tag.is-on { opacity: 1; scale: 1; }
-.cursor-tag .arr { color: var(--signal-deep); }
 [data-cursor] { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
-  .offer__item::before, .why__item::before, .process__num, .split-w > span { transition: none; }
-  .cursor-tag, .scroll-line { display: none; }
+  .offer__item::before, .why__item::before, .process__num { transition: none; }
+  .scroll-line { display: none; }
 }
 
 /* ── Price calculator: step 1 of the project brief (#contact, dark) ─────────
