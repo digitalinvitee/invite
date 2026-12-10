@@ -17,7 +17,7 @@
      page instead of JSON; that is reported as a failure, not a success.
    ========================================================================== */
 
-import { config } from '../config.js?v=2612101350';
+import { config } from '../config.js?v=2612101356';
 
 const APPS_SCRIPT = /^https:\/\/script\.google(usercontent)?\.com\//;
 

@@ -14,10 +14,10 @@
      sounds. The pad waits while the intro plays and fades in after it.
    ========================================================================== */
 
-import { store } from '../core/store.js?v=2612101350';
-import { config } from '../config.js?v=2612101350';
-import { t } from '../i18n/index.js?v=2612101350';
-import { Soundscape } from './Soundscape.js?v=2612101350';
+import { store } from '../core/store.js?v=2612101356';
+import { config } from '../config.js?v=2612101356';
+import { t } from '../i18n/index.js?v=2612101356';
+import { Soundscape } from './Soundscape.js?v=2612101356';
 
 class AudioController {
   constructor() {
