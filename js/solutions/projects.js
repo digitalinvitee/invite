@@ -369,7 +369,7 @@ export const projects = [
      real, captured from the live site at phone size (390 × 844, at 1× and 2×) and on desktop (1600 × 1000). */
   {
     id: 'nexora',
-    name: 'NEXORA — Partner Summit 2026',
+    name: 'NEXORA Partner Summit 2026',
     industry: 'Corporate',
     eventType: 'Corporate',
     services: ['youre-invited'],

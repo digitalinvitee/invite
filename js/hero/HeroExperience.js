@@ -1,9 +1,9 @@
 /* Hero: calm after the storm. The headline arrives through the signal once the
    intro hands over; Fig. 01, the connected experience, sits to the side. */
 
-import { initConnectedDiagram } from './ConnectedDiagram.js?v=2612101356';
-import { motion } from '../core/motion.js?v=2612101356';
-import { $ } from '../core/dom.js?v=2612101356';
+import { initConnectedDiagram } from './ConnectedDiagram.js?v=2612110912';
+import { motion } from '../core/motion.js?v=2612110912';
+import { $ } from '../core/dom.js?v=2612110912';
 
 export function initHero() {
   const hero = $('.hero');

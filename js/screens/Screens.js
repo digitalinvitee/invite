@@ -9,7 +9,7 @@
    Prices    one panel per service, chosen with tabs.
    With less motion asked for, nothing plays by itself: states change only on scroll or on a choice. */
 
-import { motion } from '../core/motion.js?v=2612101356';
+import { motion } from '../core/motion.js?v=2612110912';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
