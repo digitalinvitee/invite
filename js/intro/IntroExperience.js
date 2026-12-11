@@ -19,16 +19,16 @@
    picture skips it, as the Skip button does.
    ========================================================================== */
 
-import { CRT } from './crt.js?v=2612110912';
-import { paintWord, paintOSD, clear } from './broadcast.js?v=2612110912';
-import { audio } from '../audio/AudioController.js?v=2612110912';
-import { gpu } from '../core/gpu.js?v=2612110912';
-import { quality } from '../core/quality.js?v=2612110912';
-import { motion, getGsap, rafLoop } from '../core/motion.js?v=2612110912';
-import { waitForFonts, CRT_FONTS } from '../core/fonts.js?v=2612110912';
-import { store } from '../core/store.js?v=2612110912';
-import { t } from '../i18n/index.js?v=2612110912';
-import { $ } from '../core/dom.js?v=2612110912';
+import { CRT } from './crt.js?v=2612110921';
+import { paintWord, paintOSD, clear } from './broadcast.js?v=2612110921';
+import { audio } from '../audio/AudioController.js?v=2612110921';
+import { gpu } from '../core/gpu.js?v=2612110921';
+import { quality } from '../core/quality.js?v=2612110921';
+import { motion, getGsap, rafLoop } from '../core/motion.js?v=2612110921';
+import { waitForFonts, CRT_FONTS } from '../core/fonts.js?v=2612110921';
+import { store } from '../core/store.js?v=2612110921';
+import { t } from '../i18n/index.js?v=2612110921';
+import { $ } from '../core/dom.js?v=2612110921';
 
 const whenIdle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1200));
 const nextFrames = (n) => new Promise((resolve) => { const step = () => (--n <= 0 ? resolve() : requestAnimationFrame(step)); requestAnimationFrame(step); });

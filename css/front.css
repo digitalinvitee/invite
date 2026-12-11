@@ -494,3 +494,13 @@ html[lang] body.front .site-footer :is(h1, h2, h3, p) em { color: var(--x-ink); 
   .front .x-col__kind { font-size: 2.5cqw; }
   html[lang="ka"] .front .x-col__kind { display: none; }
 }
+
+/* project rows move on their own on every screen, as on a laptop (reduced motion keeps the swipe row) */
+@media (prefers-reduced-motion: no-preference) {
+  .front .x-mq { overflow: hidden; padding-left: 0; padding-right: 0; scroll-snap-type: none; }
+  .front .x-mq__s[aria-hidden] { display: flex; }
+  .front .x-mq__t { animation: x-mq var(--d, 60s) linear infinite; }
+}
+@media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
+  .front .x-mq__t { animation-duration: calc(var(--d, 60s) * .55); }
+}

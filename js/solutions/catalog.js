@@ -30,8 +30,8 @@
    Without the script the drawer is simply visible under the details.
    ========================================================================== */
 
-import { projectsFor, STATUS_LABEL } from './projects.js?v=2612110912';
-import { esc, safeUrl } from './render.js?v=2612110912';
+import { projectsFor, STATUS_LABEL } from './projects.js?v=2612110921';
+import { esc, safeUrl } from './render.js?v=2612110921';
 
 /* Filters appear only when a catalog is big enough to need them, and only for the groups that have
    a project in it, so a filter can never lead to an empty list. A service sorts its catalog by
