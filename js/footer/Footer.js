@@ -1,9 +1,9 @@
 /* Footer: contact links (email, WhatsApp, socials) from config, and the closing line of light. */
 
-import { config } from '../config.js?v=2612131022';
-import { $, el } from '../core/dom.js?v=2612131022';
-import { motion } from '../core/motion.js?v=2612131022';
-import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612131022';
+import { config } from '../config.js?v=2612131024';
+import { $, el } from '../core/dom.js?v=2612131024';
+import { motion } from '../core/motion.js?v=2612131024';
+import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612131024';
 
 export function initFooter() {
   const contact = $('[data-footer-contact]');
