@@ -30,14 +30,14 @@
       movement and nothing plays by itself.
    ========================================================================== */
 
-import { solutions } from './solutions.js?v=2612131027';
-import { renderExtras } from './render.js?v=2612131027';
-import { initConnectedLaunch } from './ConnectedLaunch.js?v=2612131027';
-import { initCatalogSpreads } from './CatalogSpreads.js?v=2612131027';
-import { motion } from '../core/motion.js?v=2612131027';
-import { $, $$ } from '../core/dom.js?v=2612131027';
-import { audio } from '../audio/AudioController.js?v=2612131027';
-import { t, language } from '../i18n/index.js?v=2612131027';
+import { solutions } from './solutions.js?v=2612131029';
+import { renderExtras } from './render.js?v=2612131029';
+import { initConnectedLaunch } from './ConnectedLaunch.js?v=2612131029';
+import { initCatalogSpreads } from './CatalogSpreads.js?v=2612131029';
+import { motion } from '../core/motion.js?v=2612131029';
+import { $, $$ } from '../core/dom.js?v=2612131029';
+import { audio } from '../audio/AudioController.js?v=2612131029';
+import { t, language } from '../i18n/index.js?v=2612131029';
 
 /* Links to the five services that existed before the three-service update still land somewhere useful.
    "Bring people together" was about invitations and replies, which is now service 004. */
