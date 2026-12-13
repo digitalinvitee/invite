@@ -12,8 +12,8 @@
    to play it, and it is cleared again when the reveal ends.
    ========================================================================== */
 
-import { getGsap, motion } from '../core/motion.js?v=2612131032';
-import { $, $$ } from '../core/dom.js?v=2612131032';
+import { getGsap, motion } from '../core/motion.js?v=2612132042';
+import { $, $$ } from '../core/dom.js?v=2612132042';
 
 const EASE = 'power3.out';
 

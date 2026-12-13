@@ -383,8 +383,8 @@ export const projects = [
     previewTone: '#111b2a',
     screens: [
       {
-        image: 'assets/img/work/nexora/nexora-m-hero-780.webp',
-        srcset: 'assets/img/work/nexora/nexora-m-hero-390.webp 390w, assets/img/work/nexora/nexora-m-hero-780.webp 780w',
+        image: 'assets/img/work/nexora/nexora-m-gala-780.webp',
+        srcset: 'assets/img/work/nexora/nexora-m-gala-390.webp 390w, assets/img/work/nexora/nexora-m-gala-780.webp 780w',
         size: [390, 844],
         label: 'Invitation',
         alt: 'The first screen of the NEXORA invitation on a phone: Annual Partner Summit 2026 over a lit glass building at dusk, with the date, time, venue and a Confirm attendance button.'

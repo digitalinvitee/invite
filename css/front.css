@@ -504,3 +504,12 @@ html[lang] body.front .site-footer :is(h1, h2, h3, p) em { color: var(--x-ink); 
 @media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
   .front .x-mq__t { animation-duration: calc(var(--d, 60s) * .55); }
 }
+/* invitations: the second set only exists for the loop */
+.front .x-trio > .x-trio__dup { display: none; }
+/* on phones the three invitations run right to left on their own, like the project rows; nobody has to swipe */
+@media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
+  .front .x-inv { overflow-x: clip; }
+  .front .x-trio { width: max-content; gap: 0; margin: 32px 0 0; padding: 0; overflow: visible; scroll-snap-type: none; animation: x-mq 26s linear infinite; }
+  .front .x-trio > a, .front .x-trio > a:nth-child(2) { margin-right: 16px; scroll-snap-align: none; }
+  .front .x-trio > .x-trio__dup { display: block; }
+}
