@@ -104,3 +104,13 @@ html[lang] body :is(.label, .section-id, .scene__kicker, .hero__eyebrow, .wcard_
 /* ── The end of every page: orange, and the studio's name as large as the page allows ── */
 .site-footer.theme-dark { border-top: 0; overflow: clip; }
 .site-footer .signal-line { display: none; }
+
+/* ── Invitations page: the collection, one row per kind of event ──────── */
+.works--col .col__nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(1.25rem, 2.5vw, 2rem); }
+.works--col .col__nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 1.1rem; border: 1px solid var(--rule); border-radius: 999px; color: inherit; text-decoration: none; font-size: var(--step--1); font-weight: 500; transition: background-color .25s, color .25s; }
+.works--col .col__nav a:hover, .works--col .col__nav a:focus-visible { background: var(--porcelain); color: var(--ink); }
+.works--col .col__group { scroll-margin-top: calc(var(--header-h, 4rem) + 1rem); }
+.works--col .col__sub { margin-top: clamp(2.5rem, 5vw, 4rem); font-size: var(--step-2); font-weight: 600; letter-spacing: -.03em; }
+.works--col .col__sub + .works__view { margin-top: clamp(1rem, 2vw, 1.5rem); }
+.works--col .wcard--phone .wcard__media { aspect-ratio: 390 / 700; }
+.works--col .wcard__media img { inset: 0; width: 100%; height: 100%; translate: none; }
