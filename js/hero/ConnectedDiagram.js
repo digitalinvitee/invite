@@ -14,11 +14,11 @@
    - With sound on, each stage has a note.
    ========================================================================== */
 
-import { $, $$, escapeHTML } from '../core/dom.js?v=2612132042';
-import { motion } from '../core/motion.js?v=2612132042';
-import { audio } from '../audio/AudioController.js?v=2612132042';
-import { solutions } from '../solutions/solutions.js?v=2612132042';
-import { strings } from '../i18n/index.js?v=2612132042';
+import { $, $$, escapeHTML } from '../core/dom.js?v=2612141640';
+import { motion } from '../core/motion.js?v=2612141640';
+import { audio } from '../audio/AudioController.js?v=2612141640';
+import { solutions } from '../solutions/solutions.js?v=2612141640';
+import { strings } from '../i18n/index.js?v=2612141640';
 
 /* The stages and the services each one points to (ids from js/solutions/solutions.js). */
 const STAGES = [

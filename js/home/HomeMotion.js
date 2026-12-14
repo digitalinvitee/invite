@@ -14,8 +14,8 @@
    observer that ends them. With reduced motion only the measuring runs, and everything rests in its final state.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612132042';
-import { $, $$ } from '../core/dom.js?v=2612132042';
+import { motion } from '../core/motion.js?v=2612141640';
+import { $, $$ } from '../core/dom.js?v=2612141640';
 
 export function initHomeMotion() {
   fitServiceTitles();
