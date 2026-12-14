@@ -91,7 +91,7 @@ html[lang="ka"] body.inv-page .inv-how__item h3 { font-size: 23px; line-height: 
 
 /* ── phone ── */
 @media (max-width: 40em) {
-  .inv-page .inv-hero { padding: 24px 0 64px; }
+  .inv-page .inv-hero { padding: 96px 0 64px; }
   .inv-page .inv-crumbs { margin-bottom: 24px; }
   .inv-page .inv-hero__price { margin-top: 24px; font-size: 26px; }
   .inv-page .x-hero__actions .x-btn { width: 100%; }

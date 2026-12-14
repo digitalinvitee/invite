@@ -20,8 +20,8 @@
    as its accessible name.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612141702';
-import { t } from '../i18n/index.js?v=2612141702';
+import { motion } from '../core/motion.js?v=2612141705';
+import { t } from '../i18n/index.js?v=2612141705';
 
 const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
