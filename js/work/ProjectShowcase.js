@@ -8,10 +8,10 @@
    JETOUR. The real intro film (muted, 16 s) plays only while it is on screen, and never by itself for visitors who
    ask for reduced motion or a data saver. It always has a Pause / Play button and a running time. */
 
-import { $, $$, el, tablist } from '../core/dom.js?v=2612141705';
-import { motion } from '../core/motion.js?v=2612141705';
-import { audio } from '../audio/AudioController.js?v=2612141705';
-import { t } from '../i18n/index.js?v=2612141705';
+import { $, $$, el, tablist } from '../core/dom.js?v=2612141751';
+import { motion } from '../core/motion.js?v=2612141751';
+import { audio } from '../audio/AudioController.js?v=2612141751';
+import { t } from '../i18n/index.js?v=2612141751';
 
 const PASS = [1, 2];                  // the Teaser is showing; the pass shows Brand reveal, then Invitation, and rests there
 const PASS_FIRST = 1100, PASS_EVERY = 1300;   // milliseconds
