@@ -12,9 +12,9 @@
      project_open     a project card or link               { project }
    No names, phone numbers or message text are ever sent. */
 
-import { config } from '../config.js?v=2612141643';
-import { store } from '../core/store.js?v=2612141643';
-import { t } from '../i18n/index.js?v=2612141643';
+import { config } from '../config.js?v=2612141702';
+import { store } from '../core/store.js?v=2612141702';
+import { t } from '../i18n/index.js?v=2612141702';
 
 const KEY = 'analytics';
 let id = '';

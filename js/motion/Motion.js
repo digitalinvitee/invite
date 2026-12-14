@@ -20,8 +20,8 @@
    as its accessible name.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612141643';
-import { t } from '../i18n/index.js?v=2612141643';
+import { motion } from '../core/motion.js?v=2612141702';
+import { t } from '../i18n/index.js?v=2612141702';
 
 const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
@@ -41,7 +41,6 @@ export function initMotion() {
     root.classList.add('m-ready');
     rows();
     flaps();
-    marquee();
     ends();
     scroll();
     if (fine()) { press(); cursor(); magnets(); ripple(); }
@@ -426,41 +425,6 @@ function flaps() {
     sec.prepend(flap);
     return { sec, flap };
   }).filter(Boolean);
-}
-
-/* ── The studio's projects run past under the first screen; scrolling pushes them and tilts them ── */
-function marquee() {
-  const after = $('.top') || $('.svx');
-  const names = Array.from(new Set($$('.wcard__name').map((n) => n.textContent.trim()).filter(Boolean)));
-  if (!after || names.length < 3) return;
-  const band = document.createElement('div');
-  band.className = 'marq'; band.setAttribute('aria-hidden', 'true');
-  const track = document.createElement('div');
-  track.className = 'marq__track';
-  const group = () => {
-    const g = document.createElement('div');
-    g.className = 'marq__group';
-    names.concat(names).forEach((n) => { const s = document.createElement('span'); s.textContent = n; g.append(s, document.createElement('i')); });
-    return g;
-  };
-  track.append(group(), group());
-  band.append(track);
-  after.after(band);
-  let x = 0, v = 0, dir = -1, last = 0, lastY = window.scrollY, raf = 0, on = false;
-  const tick = (now) => {
-    const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
-    last = now;
-    const y = window.scrollY, dy = y - lastY;
-    lastY = y;
-    if (dt) v += ((dy / dt) - v) * .1;
-    if (Math.abs(dy) > 1) dir = dy > 0 ? -1 : 1;
-    x += dir * (60 + Math.min(1600, Math.abs(v)) * .4) * dt;
-    const w = track.firstChild.offsetWidth;
-    if (w) { x %= w; if (x > 0) x -= w; }
-    track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) skewX(${clamp(v * -.006, -9, 9).toFixed(2)}deg)`;
-    raf = on ? requestAnimationFrame(tick) : 0;
-  };
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); } }).observe(band);
 }
 
 /* ── The end of the page: the studio's name rises as the footer arrives ── */

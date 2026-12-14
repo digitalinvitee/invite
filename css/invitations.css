@@ -1,0 +1,124 @@
+/* Invitations page in the homepage's design (front.css): Archivo headings, FiraGO text and all Georgian,
+   JetBrains Mono for small labels, paper / band / ink chapters, phones in x-fon frames.
+   The first screen shows three real invitations; "how it works" shows its three screens side by side.
+   Loaded after front.css on invitations/ only; everything is scoped to body.inv-page. */
+
+/* ── first screen ── */
+.inv-page .inv-hero { padding: 40px 0 120px; }
+.inv-page .inv-crumbs { margin-bottom: 40px; }
+.inv-page .inv-crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; font: 12px/1.45 var(--x-mono); color: var(--x-mid); }
+.inv-page .inv-crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--x-rule); }
+.inv-page .inv-crumbs a { color: inherit; text-decoration: none; }
+.inv-page .inv-crumbs a[aria-current] { color: var(--x-ink); }
+.inv-page .inv-hero__price { margin-top: 32px; font: 600 32px/1 var(--x-disp); letter-spacing: -.03em; }
+
+.inv-page .inv-stack { grid-column: 7 / 13; position: relative; height: 640px; }
+.inv-page .inv-stack .x-fon { position: absolute; top: 50%; left: 50%; }
+.inv-page .inv-stack .x-fon { padding: 7px; border-radius: 34px; }
+.inv-page .inv-stack .x-fon img { border-radius: 27px; }
+.inv-page .inv-stack__c { width: 280px; z-index: 3; translate: -50% -50%; }
+.inv-page .inv-stack__l { width: 224px; z-index: 1; translate: calc(-50% - 190px) calc(-50% + 30px); rotate: -7deg; }
+.inv-page .inv-stack__r { width: 224px; z-index: 2; translate: calc(-50% + 190px) calc(-50% + 30px); rotate: 7deg; }
+
+/* ── how it works: three screens ── */
+.inv-page .inv-how { padding: 144px 0 160px; border-top: 1px solid var(--x-rule); }
+.inv-page .inv-how .x-h2 { margin: 0 auto; text-align: center; }
+.inv-page .inv-how__list { list-style: none; margin: 104px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; }
+.inv-page .inv-how__item { display: flex; flex-direction: column; }
+.inv-page .inv-how__item > :not(.x-fon, .inv-how__pair) { max-width: 300px; }
+.inv-page .inv-how__fon { width: min(100%, 272px); margin: 0 auto; padding: 7px; border-radius: 34px; }
+.inv-page .inv-how__fon > img { border-radius: 27px; }
+.inv-page .inv-how__item:nth-child(2) .inv-how__fon { width: min(100%, 300px); margin-top: -24px; }
+.inv-page .inv-how__n { margin-top: 40px; font: 12px/1.45 var(--x-mono); color: var(--x-or); }
+.inv-page .inv-how__item h3 { margin-top: 12px; font: 600 26px/1.12 var(--x-disp); letter-spacing: -.02em; text-wrap: balance; }
+.inv-page .inv-how__item h3 + p { margin-top: 12px; font-size: 17px; line-height: 1.55; color: var(--x-text); }
+.inv-page .inv-how__item:nth-child(2) .inv-how__n { margin-top: 64px; }
+
+/* the chat that delivers the link */
+.inv-page .inv-chat { box-sizing: border-box; display: flex; flex-direction: column; aspect-ratio: 390 / 844; padding: 22px 12px; border-radius: 27px; background: #E7E1D8; overflow: hidden; }
+.inv-page .inv-chat__day { align-self: center; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .7); font: 11px/1.4 var(--x-mono); color: var(--x-text); }
+.inv-page .inv-chat__msg { margin-top: auto; margin-left: 14%; padding: 6px 6px 10px; border-radius: 16px 16px 4px 16px; background: #D7F2C8; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
+.inv-page .inv-chat__card { overflow: hidden; border-radius: 11px; background: rgba(255, 255, 255, .75); }
+.inv-page .inv-chat__card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 38%; }
+.inv-page .inv-chat__title { padding: 8px 10px 0; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.inv-page .inv-chat__url { padding: 2px 10px 9px; font: 10.5px/1.4 var(--x-mono); color: var(--x-mid); }
+.inv-page .inv-chat__text { padding: 8px 6px 0; font-size: 13.5px; line-height: 1.4; }
+
+/* the guest list beside the reply screen */
+.inv-page .inv-how__pair { position: relative; }
+.inv-page .inv-gl { position: absolute; right: -12px; bottom: 56px; z-index: 2; width: 184px; padding: 14px 16px 10px; background: var(--x-paper); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(16, 16, 16, .45); }
+.inv-page .inv-gl__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--x-band); font-size: 13px; font-weight: 600; }
+.inv-page .inv-gl__head b { font: 600 20px/1 var(--x-disp); color: var(--x-or); }
+.inv-page .inv-gl__rows { list-style: none; margin: 0; padding: 0; }
+.inv-page .inv-gl__rows li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--x-band); font-size: 13px; }
+.inv-page .inv-gl__rows li:last-child { border-bottom: 0; }
+.inv-page .inv-gl__rows i { font-style: normal; font-weight: 600; color: #3C8A4A; }
+.inv-page .inv-gl__rows i.is-no { color: var(--x-mid); }
+
+/* ── the rest of the page in the same voice ── */
+html[lang] body.inv-page :is(.pricing__title, .works__title, .faq__title, .others__title, .ask__title) {
+  font-family: var(--x-disp); font-weight: 600; font-stretch: 100%; letter-spacing: -.045em; line-height: .95;
+  font-size: clamp(44px, 5.6vw, 88px);
+}
+html[lang] body.inv-page .ask__title { font-size: clamp(36px, 4.2vw, 64px); }
+html[lang] body.inv-page :is(.plan__name, .col__sub, .others__name) { font-family: var(--x-disp); font-weight: 600; font-stretch: 100%; letter-spacing: -.02em; }
+.inv-page .plan__name { font-size: 24px; }
+.inv-page .col__sub { font-size: 28px; }
+.inv-page .others__name { font-size: 26px; }
+.inv-page :is(.plan__time, .plans__sub, .col__nav a, .wcard__kind) { font-family: var(--x-mono); font-size: 12px; }
+.inv-page :is(.pricing__lead, .plan__inc, .plan__use, .faq__a, .others__text) { font-family: var(--x-body); }
+.inv-page .faq__q { font-family: var(--x-body); font-weight: 500; }
+.inv-page .wcard__name { font-family: var(--x-disp); font-weight: 600; letter-spacing: -.02em; }
+
+.inv-page .pricing { padding: 144px 0 160px; background: var(--x-band); }
+.inv-page .works { padding-top: 144px; }
+.inv-page :is(.faq, .others) { padding-block: 144px; }
+
+/* Georgian: FiraGO only, no capitals */
+html[lang="ka"] body.inv-page :is(.pricing__title, .works__title, .faq__title, .others__title, .ask__title, .plan__name, .col__sub, .others__name, .wcard__name, .inv-how__item h3, .inv-hero__price) {
+  font-family: var(--x-body); font-weight: 700; letter-spacing: -.02em;
+}
+html[lang="ka"] body.inv-page :is(.pricing__title, .works__title, .faq__title, .others__title, .ask__title) { line-height: 1.05; font-size: clamp(38px, 4.6vw, 72px); }
+html[lang="ka"] body.inv-page .inv-how__item h3 { font-size: 23px; line-height: 1.2; }
+
+/* ── laptop and smaller ── */
+@media (max-width: 64em) {
+  .inv-page .x-hero__copy, .inv-page .inv-stack { grid-column: 1 / -1; }
+  .inv-page .inv-stack { height: 560px; margin-top: 56px; }
+  .inv-page .inv-how__list { column-gap: 24px; }
+  .inv-page .inv-gl { right: -8px; width: 160px; }
+}
+
+/* ── phone ── */
+@media (max-width: 40em) {
+  .inv-page .inv-hero { padding: 24px 0 64px; }
+  .inv-page .inv-crumbs { margin-bottom: 24px; }
+  .inv-page .inv-hero__price { margin-top: 24px; font-size: 26px; }
+  .inv-page .x-hero__actions .x-btn { width: 100%; }
+  .inv-page .inv-stack { height: 118vw; margin-top: 40px; }
+  .inv-page .inv-stack__c { width: 48vw; }
+  .inv-page .inv-stack__l, .inv-page .inv-stack__r { width: 36vw; }
+  .inv-page .inv-stack__l { translate: calc(-50% - 27vw) calc(-50% + 5vw); }
+  .inv-page .inv-stack__r { translate: calc(-50% + 27vw) calc(-50% + 5vw); }
+  .inv-page .inv-stack .x-fon { padding: 5px; border-radius: 26px; }
+  .inv-page .inv-stack .x-fon img { border-radius: 21px; }
+
+  .inv-page .inv-how { padding: 64px 0 72px; }
+  .inv-page .inv-how .x-h2 { text-align: left; margin: 0; }
+  .inv-page .inv-how__list { margin-top: 48px; grid-template-columns: 1fr; row-gap: 72px; }
+  .inv-page .inv-how__fon, .inv-page .inv-how__item:nth-child(2) .inv-how__fon { width: 66vw; margin: 0 auto; }
+  .inv-page .inv-how__item:nth-child(2) .inv-how__n, .inv-page .inv-how__n { margin-top: 28px; }
+  .inv-page .inv-how__item > :not(.x-fon, .inv-how__pair) { max-width: none; }
+  .inv-page .inv-gl { right: 0; bottom: 40px; width: 150px; padding: 10px 12px 6px; }
+  .inv-page .inv-how__item h3 { font-size: 22px; }
+  .inv-page .inv-how__item h3 + p { font-size: 15px; }
+
+  .inv-page .pricing, .inv-page :is(.faq, .others) { padding-block: 64px 72px; }
+  .inv-page .works { padding-top: 64px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inv-page .inv-stack .x-fon { transition: translate .6s cubic-bezier(.2, .8, .2, 1), rotate .6s cubic-bezier(.2, .8, .2, 1); }
+  .inv-page .inv-stack:hover .inv-stack__l { translate: calc(-50% - 215px) calc(-50% + 30px); rotate: -9deg; }
+  .inv-page .inv-stack:hover .inv-stack__r { translate: calc(-50% + 215px) calc(-50% + 30px); rotate: 9deg; }
+}
