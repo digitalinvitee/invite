@@ -20,10 +20,10 @@
    visible at once and there is no arrival to play. The choice is made when the page loads.
    ========================================================================== */
 
-import { $, $$, el, tablist } from '../core/dom.js?v=2612152132';
-import { motion, getGsap } from '../core/motion.js?v=2612152132';
-import { audio } from '../audio/AudioController.js?v=2612152132';
-import { t } from '../i18n/index.js?v=2612152132';
+import { $, $$, el, tablist } from '../core/dom.js?v=2612152140';
+import { motion, getGsap } from '../core/motion.js?v=2612152140';
+import { audio } from '../audio/AudioController.js?v=2612152140';
+import { t } from '../i18n/index.js?v=2612152140';
 
 const NS = 'process';
 

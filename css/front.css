@@ -469,3 +469,28 @@ html[lang] body.front .ct .contact__title { font-size: clamp(32px, 3.9vw, 60px);
 .front .ct__form :is(.form__submit, .form__privacy) { margin: 0; }
 @media (max-width: 64em) { .front .ct { grid-template-columns: 1fr; gap: 44px; } }
 @media (max-width: 40em) { .front .ct__form .form__foot { grid-template-columns: 1fr; } .front .ct__form .btn--send { width: 100%; } }
+
+/* ── homepage, the three services: a smaller title, one light line under it, always in the same place.
+   Project captions are written the same way: the name, the kind of work under it. No italics. ── */
+.front .x-run { align-items: baseline; padding-bottom: 0; }
+.front .x-run .x-run__name,
+html[lang="ka"] .front .x-run .x-run__name { font-size: clamp(34px, 4.2vw, 62px); line-height: 1.12; letter-spacing: -.015em; }
+.front .x-run .x-run__price { padding: 0; font: 400 17px/1.3 var(--x-body); }
+.front .x-run + .x-h2,
+html[lang="ka"] .front .x-run + .x-h2 { max-width: none; margin: 10px 0 0; text-align: left; font: 400 clamp(16px, 1.32vw, 19px) / 1.5 var(--x-body); letter-spacing: 0; color: var(--x-text); text-wrap: pretty; }
+.front .x-dark .x-run + .x-h2,
+html[lang="ka"] .front .x-dark .x-run + .x-h2 { color: rgba(247, 247, 245, .82); }
+.front .x-mi .x-mi__c, .front .x-trio .x-mi__c { display: block; }
+.front .x-mi__c .x-mi__n,
+html[lang="ka"] .front .x-mi__c .x-mi__n { font: 600 18px/1.3 var(--x-body); letter-spacing: 0; }
+.front .x-mi__c .x-mi__t { margin-top: 2px; font: 400 14px/1.45 var(--x-body); }
+.front .x-chr span { font-family: var(--x-body); font-size: 11px; }
+.front:has(.x-run) main em,
+html[lang="en"] body.front:has(.x-run) :is(h1, h2, h3, p) em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+@media (max-width: 40em) {
+  .front .x-run .x-run__name,
+  html[lang="ka"] .front .x-run .x-run__name { font-size: 30px; }
+  .front .x-run .x-run__price { font-size: 16px; }
+  .front .x-mi__c .x-mi__n, html[lang="ka"] .front .x-mi__c .x-mi__n { font-size: 16px; }
+  .front .x-chr span { font-size: 9px; }
+}
