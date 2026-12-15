@@ -321,49 +321,6 @@ export const projects = [
     coverAlt: 'The cover of Ana’s birthday invitation: her name, the age and the date in rose script over an illustrated evening party.',
     liveUrl: 'https://digitalinvitee.github.io/ANAS-BIRTHDAY/'
   },
-  /* A birthday invitation template in English. Its address is a placeholder and its reply form shows a thank-you
-     without saving the answer, so it is labelled as a template, not a client invitation. */
-  {
-    id: 'mary-21',
-    name: 'Mary’s 21st',
-    eventType: 'Private Celebrations',
-    services: ['youre-invited'],
-    status: 'live',
-    projectType: 'Birthday invitation template',
-    language: 'English',
-    year: '2026',
-    description: 'A birthday invitation template styled as a newspaper front page: “Breaking News”, the date, time and dress code, a photo page, a song, a reply form and a countdown.',
-    deliverables: ['Newspaper-style cover', 'Details and dress code', 'Photo page', 'Music', 'Reply form', 'Countdown'],
-    previewTone: '#2a2522',
-    screens: [
-      {
-        image: 'assets/img/work/mary-21/mary-m-cover-780.webp',
-        srcset: 'assets/img/work/mary-21/mary-m-cover-390.webp 390w, assets/img/work/mary-21/mary-m-cover-780.webp 780w',
-        size: [390, 844],
-        label: 'Cover',
-        alt: 'The cover of the birthday invitation: Breaking News in blackletter, Mary is turning 21, on cream newsprint.'
-      },
-      {
-        image: 'assets/img/work/mary-21/mary-m-details-780.webp',
-        srcset: 'assets/img/work/mary-21/mary-m-details-390.webp 390w, assets/img/work/mary-21/mary-m-details-780.webp 780w',
-        size: [390, 844],
-        label: 'Details',
-        alt: 'The details page: the date, the time and the venue in framed newspaper columns.'
-      },
-      {
-        image: 'assets/img/work/mary-21/mary-m-rsvp-780.webp',
-        srcset: 'assets/img/work/mary-21/mary-m-rsvp-390.webp 390w, assets/img/work/mary-21/mary-m-rsvp-780.webp 780w',
-        size: [390, 844],
-        label: 'Reply',
-        alt: 'The reply form: a name field, two attendance choices, a message and a submit button.'
-      }
-    ],
-    coverImage: 'assets/img/work/mary-21/mary-m-cover-780.webp',
-    coverSrcset: 'assets/img/work/mary-21/mary-m-cover-390.webp 390w, assets/img/work/mary-21/mary-m-cover-780.webp 780w',
-    coverSize: [780, 1688],
-    coverAlt: 'The cover of Mary’s 21st birthday invitation, laid out like a newspaper front page with the headline Breaking News.',
-    liveUrl: 'https://digitalinvitee.github.io/mary-s-21-birthday-/'
-  },
   /* A corporate event invitation. NEXORA and its summit are fictional (the site's own footer says so): a studio
      concept that works end to end, except that its RSVP runs in presentation mode and stores nothing. Its screens are
      real, captured from the live site at phone size (390 × 844, at 1× and 2×) and on desktop (1600 × 1000). */

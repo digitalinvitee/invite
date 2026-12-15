@@ -2,7 +2,7 @@
    Pictures come from the published invitations (assets/img/play). "flap" is the top flap's outline and
    "seal" the wax seal [centre x, centre y, width], both in parts of the picture's own width and height. */
 
-import { whatsappUrl } from '../core/whatsapp.js?v=2612151049';
+import { whatsappUrl } from '../core/whatsapp.js?v=2612151052';
 
 const IMG = new URL('../../assets/img/play/', import.meta.url).href;
 const LIVE = 'https://digitalinvitee.github.io/';

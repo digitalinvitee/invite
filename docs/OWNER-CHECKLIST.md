@@ -51,10 +51,7 @@ missing, the site either leaves it out or shows an honest placeholder.
 17. **Davit & Keto** (added to Weddings) shows the couple's names, the date and the restaurant ("Lisi Mere"). Confirm both
     agree to it being shown. Its own site loads about 18 MB of PNG images (several are 2-2.5 MB each), so it opens slowly on
     mobile data; compressing them to WebP would make it several times lighter.
-18. **Mary's 21st** (added to Birthdays) is labelled "Invitation template": its address is a placeholder ("123 Anywhere
-    St.") and its reply form does not save answers. If it was made for a real client, change the label. Its photos are
-    files named after Pinterest and Instagram, and its music is a commercial song (Harry Styles): confirm you may use
-    them before promoting it. The portfolio shows only its cover, details and reply screens, not the photo page.
+18. **Mary's 21st** was removed from the site on 15 December 2026, at the owner's request.
 
 19. **Price calculator: confirm the names and prices.** The calculator is step 1 of the project brief (contact section).
     Prices come from `data/prices.json`, set by the studio (see `docs/REFRESH.md`). Options:
