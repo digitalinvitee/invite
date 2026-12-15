@@ -20,8 +20,8 @@
    as its accessible name.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612151057';
-import { t } from '../i18n/index.js?v=2612151057';
+import { motion } from '../core/motion.js?v=2612151138';
+import { t } from '../i18n/index.js?v=2612151138';
 
 const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
@@ -52,7 +52,7 @@ export function initMotion() {
 /* letter by letter: the headline of a page's first screen */
 const CHARS = '[data-hero-title], .svx__title, .gal__head h1, .case-hero h1, [data-page="legal"] main h1';
 /* line by line: the paragraph under that headline, and every section title further down */
-const WORDS = '.x-hero__lead, .x-h2, .x-tk__h, .top__lead, .svx__lead, .gal__head .lead, .case-hero .lead, .scene__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .footer__statement';
+const WORDS = '.cp-h1, .cp-h2, .x-hero__lead, .x-h2, .x-tk__h, .top__lead, .svx__lead, .gal__head .lead, .case-hero .lead, .scene__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .footer__statement';
 /* read with the scroll */
 const SCRUB = '.who__title';
 const PRESS = 340;   // how much heavier a letter gets right under the pointer

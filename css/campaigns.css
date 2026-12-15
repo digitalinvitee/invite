@@ -1,0 +1,335 @@
+/* Campaigns page, written for businesses: one dark first screen where the wait itself can be dragged, then plain
+   sheets with a book serif for headings. No cards, no pills. Script: js/campaigns/CampaignPage.js.
+   Everything is scoped to body.cam-page. */
+
+/* Latin and figures beside Noto Serif Georgian (Fraunces, SIL Open Font License) */
+@font-face { font-family: "Fraunces"; src: url("../assets/fonts/fraunces-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+/* Jetour's own faces, the same as in its invitation: Orbitron for the name and figures, Rajdhani for units (both SIL Open Font License) */
+@font-face { font-family: "Orbitron"; src: url("../assets/fonts/orbitron-latin-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("../assets/fonts/rajdhani-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+body.cam-page { --cp-serif: "Noto Serif Georgian", "Fraunces", Georgia, "Times New Roman", serif; --cp-ink: #17120F; --cp-text: clamp(17px, 1.32vw, 20px); --cp-mid: clamp(21px, 1.9vw, 29px); --cp-pad: clamp(20px, 5vw, 72px); }
+.cam-page main :is(h1, h2, h3, p, ul, ol, dl, dd, dt, figure) { margin: 0; padding: 0; }
+.cam-page main :is(ul, ol) { list-style: none; }
+.cam-page main { font-variant-numeric: lining-nums; font-family: "FiraGO", system-ui, sans-serif; background: #fff; color: var(--cp-ink); }
+.cp-wrap { box-sizing: border-box; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--cp-pad); }
+html[lang] body.cam-page :is(.cp-h1, .cp-h2, .cp-h3) { font-family: var(--cp-serif); font-weight: 400; text-wrap: balance; color: inherit; }
+html[lang] body.cam-page .cp-h1 { font-size: clamp(36px, 5vw, 80px); line-height: 1.14; letter-spacing: -.018em; }
+html[lang] body.cam-page .cp-h2 { max-width: 15em; font-size: clamp(31px, 3.5vw, 60px); line-height: 1.17; letter-spacing: -.016em; }
+html[lang] body.cam-page .cp-h3 { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.3; }
+.cam-page .cp-lead { max-width: 32em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.6; text-wrap: pretty; }
+/* a case opens with the client's name, set as large as on a poster */
+html[lang] body.cam-page .cp-case { max-width: none; font-size: clamp(25px, 2.7vw, 42px); line-height: 1.28; letter-spacing: -.01em; }
+.cp-case > span:first-child { display: block; margin: 0 0 .16em -.04em; font-family: "Fraunces", Georgia, serif; font-size: clamp(60px, 10.4vw, 164px); line-height: .98; letter-spacing: -.045em; }
+.cam-page .theme-dark { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.cam-page .cp-sec { padding: clamp(84px, 10vw, 152px) 0; }
+.cam-page .cp-head { display: grid; grid-template-columns: 7fr 5fr; gap: 28px 64px; align-items: end; }
+.cam-page main :is(a, button, summary, input, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+.cam-page .cp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 36px; }
+.cam-page .cp-btn { display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 30px; background: #F4EEE6; color: #17120F; font-weight: 500; font-size: 16px; text-decoration: none; transition: background-color .25s; }
+.cam-page .cp-btn:hover { background: #fff; }
+.cam-page .cp-link, .cam-page .cp-more a, .cam-page .cp-others a { color: inherit; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.cam-page .cp-more { margin-top: 56px; }
+.cam-page .cp-more a { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* ── the wait ── */
+.cp-hero { position: relative; isolation: isolate; min-height: min(920px, 100svh); display: grid; overflow: hidden; background: #000; color: #F6EFE8; }
+.cp-hero__pic { position: absolute; inset: 0; z-index: -1; --cx: 53%; --cy: 66%; -webkit-mask: radial-gradient(ellipse calc(13vmax + var(--o, 0) * 112vmax) calc(9vmax + var(--o, 0) * 100vmax) at var(--cx) var(--cy), #000 22%, transparent 100%); mask: radial-gradient(ellipse calc(13vmax + var(--o, 0) * 112vmax) calc(9vmax + var(--o, 0) * 100vmax) at var(--cx) var(--cy), #000 22%, transparent 100%); }
+.cam-page .cp-hero__pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 60% 50%; }
+.cp-hero__in { display: grid; grid-template-rows: 1fr auto; gap: 40px; padding-top: 132px; padding-bottom: 40px; }
+.cp-hero__copy { max-width: none; }
+.cp-hero .cp-h1 > span { display: block; text-wrap: balance; }
+@media (min-width: 64.01em) { .cp-hero .cp-h1 > span { white-space: nowrap; }
+  /* the picture stands a little to the right, so the headline does not cross the face */
+  .cp-hero__pic { --cx: 64%; }
+  .cam-page .cp-hero__pic img { translate: 11.5% 0; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); } }
+.cam-page .cp-hero__lead { margin-top: 28px; max-width: 28em; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.6; text-wrap: pretty; }
+.cam-page .cp-hero__price { font: 400 clamp(26px, 2.2vw, 34px)/1 var(--cp-serif); color: inherit; }
+.cp-wait { display: grid; grid-template-columns: auto 1fr; gap: 6px 36px; align-items: baseline; }
+.cam-page .cp-wait__day { font: 400 clamp(20px, 1.8vw, 27px)/1.3 var(--cp-serif); min-width: 11.5em; }
+.cam-page .cp-wait__say { font-size: var(--cp-text); line-height: 1.5; min-height: 1.5em; }
+.cp-wait__range { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 48px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.cp-wait__range:active { cursor: grabbing; }
+.cp-wait__range::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(90deg, #F6EFE8 var(--p, 0%), rgba(246, 239, 232, .42) 0); }
+.cp-wait__range::-moz-range-track { height: 1px; background: rgba(246, 239, 232, .42); }
+.cp-wait__range::-moz-range-progress { height: 1px; background: #F6EFE8; }
+.cp-wait__range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -15px; border: 0; border-radius: 50%; background: #F6EFE8; }
+.cp-wait__range::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #F6EFE8; }
+.cam-page .cp-wait__hint { grid-column: 1 / -1; margin-top: -8px; font-size: 15px; opacity: .78; transition: opacity .4s; }
+.cp-hero.is-touched .cp-wait__hint { opacity: 0; }
+
+.cp-hero::before { content: ""; position: absolute; inset: auto 0 0; height: 46%; z-index: -1; background: linear-gradient(0deg, rgba(6, 4, 5, .82), transparent); pointer-events: none; }
+
+/* ── the four parts ── */
+.cam-page .cp-parts { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; margin-top: 88px; align-items: start; }
+.cp-part { border-top: 1px solid rgba(23, 18, 15, .2); }
+.cp-part:last-child { border-bottom: 1px solid rgba(23, 18, 15, .2); }
+.cp-part button { display: block; width: 100%; padding: 22px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-part__t { display: block; font: 400 var(--cp-mid)/1.35 var(--cp-serif); transition: color .25s; }
+.cp-part__p { display: block; margin-top: 10px; max-width: 31em; font-size: var(--cp-text); line-height: 1.6; }
+.cp-part:not(.is-on) .cp-part__t { color: #6B625C; }
+.cp-part:not(.is-on) button:hover .cp-part__t { color: var(--cp-ink); }
+@media (min-width: 64.01em) { .js .cp-part:not(.is-on) .cp-part__p { display: none; } }
+.cp-parts__view { position: sticky; top: 96px; display: grid; background: #EFE8DE; }
+.cam-page .cp-parts__view > * { grid-area: 1 / 1; display: block; width: 100%; max-width: none; height: auto; visibility: hidden; }
+.cam-page .cp-parts__view > :is(.is-on, .is-was) { visibility: visible; }
+.cam-page .cp-parts__view > .is-on { z-index: 1; }
+
+/* Casa Gelso's teaser, as it runs on its own site: five drawings with a line each, then the date breaks in like a bad
+   television signal. The script builds it over the still picture and sets .is-play while it is in view. --t is the length of
+   one drawing, --s the moment of the date. The signal (tv…) is the same as in the campaign. */
+.cam-page .cp-tz { --t: 2.2s; --s: calc(var(--t) * 5); position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; background: #F2ECE4; color: #4F181F; cursor: pointer; }
+.cam-page .cp-tz > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cam-page .cp-tz.is-play > img { visibility: hidden; }
+.cp-tz__f, .cp-tz__d, .cp-tz__d > i { position: absolute; inset: 0; }
+.cp-tz:not(.is-play) :is(.cp-tz__f, .cp-tz__d) { visibility: hidden; }
+.cp-tz__f { opacity: 0; animation: tz-frame calc(var(--t) + .35s) calc(var(--t) * var(--i)) linear both; }
+.cam-page .cp-tz__f img { display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--at); animation: tz-near calc(var(--t) + .35s) calc(var(--t) * var(--i)) linear both; }
+.cp-tz__f span { position: absolute; max-width: 5.4em; font: 400 clamp(19px, 5cqw, 38px)/1.06 "Fraunces", Georgia, serif; letter-spacing: -.03em; animation: tz-line var(--t) calc(var(--t) * var(--i)) ease-out both; }
+.cp-tz__d { display: grid; place-items: center; overflow: hidden; background: #F2ECE4; text-align: center; animation: tz-cut .01s var(--s) both; }
+.cp-tz__d > div { position: relative; z-index: 8; animation: tvContentBreak 1.15s var(--s) steps(1, end) both, tvContentBreak 1.15s calc(var(--s) + 3.6s) steps(1, end); }
+.cp-tz__d b { display: block; font: 400 27cqw/.86 "Fraunces", Georgia, serif; letter-spacing: -.065em; font-variant-numeric: lining-nums; }
+.cp-tz__d small { display: block; font: 500 max(10px, 2cqw)/1.4 "FiraGO", sans-serif; letter-spacing: .4em; margin-right: -.4em; text-transform: uppercase; }
+.cp-tz__d small:first-child { margin-bottom: 2cqw; }
+.cp-tz__d b + small { margin-top: 3.4cqw; }
+.cp-tz__d > i { opacity: 0; pointer-events: none; }
+.cp-tz__d > .cp-tz__n { inset: 0 -6%; }
+.cp-tz__n { z-index: 5; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: tvNoise 1.15s var(--s) steps(8, end), tvNoise 1.15s calc(var(--s) + 3.6s) steps(8, end); }
+.cp-tz__l { z-index: 6; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(79, 24, 31, .11) 4px, transparent 6px); animation: tvScan 1.15s var(--s) linear, tvScan 1.15s calc(var(--s) + 3.6s) linear; }
+.cp-tz__d > :is(.cp-tz__a, .cp-tz__b) { z-index: 7; background: #4F181F; mix-blend-mode: multiply; }
+.cp-tz__d > .cp-tz__a { inset: 27% 0 auto; height: 7%; animation: tvSliceA 1.15s var(--s) steps(7, end), tvSliceA 1.15s calc(var(--s) + 3.6s) steps(7, end); }
+.cp-tz__d > .cp-tz__b { inset: 66% 0 auto; height: 4%; animation: tvSliceB 1.15s var(--s) steps(6, end), tvSliceB 1.15s calc(var(--s) + 3.6s) steps(6, end); }
+.cp-tz:not(.is-play) * { animation: none !important; }
+@keyframes tz-frame { 0% { opacity: 0; } 16%, 86% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tz-near { from { scale: 1.07; } to { scale: 1; } }
+@keyframes tz-line { 0%, 14% { opacity: 0; translate: 0 12px; } 36%, 84% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -8px; } }
+@keyframes tz-cut { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tvContentBreak{
+ 0%{ transform: translate3d(0,0,0); filter: none; opacity: 0; }
+ 8%{ opacity: 1; transform: translate3d(-2px,0,0); filter: blur(.4px); }
+ 16%{ transform: translate3d(5px,-1px,0) skewX(-2deg); filter: blur(1px); }
+ 24%{ transform: translate3d(-7px,2px,0) skewX(3deg); filter: contrast(1.3); }
+ 32%{ transform: translate3d(3px,0,0) scaleY(.97); filter: blur(2px); }
+ 44%{ transform: translate3d(-4px,1px,0) skewX(-1deg); filter: contrast(1.5); }
+ 55%{ transform: translate3d(2px,0,0); filter: blur(.7px); }
+ 68%{ transform: translate3d(-1px,0,0); filter: none; }
+ 100%{ transform: none; filter: none; opacity: 1; }
+}
+@keyframes tvNoise{
+ 0%{ opacity: .05; }
+ 10%{ opacity: .75; transform: translateX(-2%); }
+ 22%{ opacity: .32; transform: translateX(3%); }
+ 36%{ opacity: .88; transform: translateX(-4%); }
+ 52%{ opacity: .22; transform: translateX(2%); }
+ 70%{ opacity: .56; transform: translateX(-1%); }
+ 88%{ opacity: .12; transform: none; }
+ 100%{ opacity: 0; }
+}
+@keyframes tvScan{
+ 0%{ opacity: .05; transform: scaleY(1); }
+ 25%{ opacity: .65; transform: scaleY(1.02); }
+ 50%{ opacity: .38; transform: scaleY(.98); }
+ 72%{ opacity: .22; }
+ 100%{ opacity: 0; }
+}
+@keyframes tvSliceA{
+ 0%{ opacity: 0; transform: translateX(0) scaleX(1); }
+ 18%{ opacity: .24; transform: translateX(-7%) scaleX(1.18); }
+ 33%{ opacity: .5; transform: translateX(9%) scaleX(.78); }
+ 48%{ opacity: .2; transform: translateX(-4%) scaleX(1.08); }
+ 68%{ opacity: .36; transform: translateX(5%) scaleX(.92); }
+ 100%{ opacity: 0; transform: none; }
+}
+@keyframes tvSliceB{
+ 0%{ opacity: 0; transform: translateX(0); }
+ 24%{ opacity: .34; transform: translateX(8%) skewX(-4deg); }
+ 42%{ opacity: .18; transform: translateX(-11%) skewX(2deg); }
+ 62%{ opacity: .28; transform: translateX(5%); }
+ 100%{ opacity: 0; transform: none; }
+}
+
+.cam-page .cp-part__img { display: none; }
+
+/* ── Casa Gelso: the paper and wine of its own brand book ── */
+.cam-page .cp-casa { background: #F9EFE3; color: #4F181F; }
+.cp-strip { display: flex; gap: 20px; margin-top: 72px; padding: 0 var(--cp-pad); overflow-x: auto; scrollbar-width: none; }
+.cp-strip::-webkit-scrollbar { display: none; }
+.cam-page .cp-strip img { flex: none; display: block; width: auto; max-width: none; height: clamp(360px, 43vw, 640px); clip-path: inset(4px 0); }
+.cam-page .cp-strip__note { margin-top: 44px; font: 400 clamp(23px, 2.5vw, 38px)/1.36 var(--cp-serif); letter-spacing: -.008em; max-width: 24em; text-wrap: balance; }
+.cam-page .cp-acts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 56px; margin-top: 96px; }
+.cam-page .cp-acts3 h3 { font: 400 var(--cp-mid)/1.35 var(--cp-serif); }
+.cam-page .cp-acts3 p { margin-top: 12px; font-size: var(--cp-text); line-height: 1.6; text-wrap: pretty; }
+html[lang] body.cam-page .cp-ask .cp-h3 { font-size: clamp(27px, 3vw, 46px); line-height: 1.24; letter-spacing: -.012em; }
+.cam-page .cp-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; margin-top: 112px; align-items: start; }
+.cam-page .cp-ask__q > p { margin-top: 14px; max-width: 28em; font-size: var(--cp-text); line-height: 1.6; }
+.cp-ask__b { display: grid; margin-top: 26px; }
+.cp-ask__b button { display: flex; align-items: center; justify-content: space-between; min-height: 72px; padding: 0; border: 0; border-bottom: 1px solid rgba(79, 24, 31, .28); background: none; color: inherit; font: 400 clamp(26px, 2.3vw, 36px)/1.2 var(--cp-serif); letter-spacing: -.015em; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-ask__b button::after { content: ""; width: 20px; height: 20px; box-sizing: border-box; border: 1px solid currentColor; transition: background-color .2s, box-shadow .2s; }
+.cp-ask__b button[aria-pressed="true"]::after { background: currentColor; box-shadow: inset 0 0 0 4px #F9EFE3; }
+.cp-sheet { padding: clamp(24px, 2.8vw, 44px); background: #fff; color: #17120F; }
+.cp-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cp-sheet caption { padding-bottom: 28px; text-align: left; font: 400 var(--cp-mid)/1.35 var(--cp-serif); }
+.cp-sheet :is(th, td) { padding: 0 16px 0 0; border-bottom: 1px solid #DAD3CC; text-align: left; vertical-align: middle; font-weight: 400; }
+.cp-sheet th { height: 40px; border-color: #17120F; font-size: 15px; color: #6B625C; }
+.cp-sheet td { height: 76px; font: 400 var(--cp-mid)/1.3 var(--cp-serif); letter-spacing: -.01em; }
+.cp-sheet :is(th, td):first-child { width: 28%; }
+.cam-page .cp-sheet > p { margin-top: 22px; font-size: var(--cp-text); line-height: 1.6; }
+
+/* ── Jetour: the dark of its film ── */
+.cam-page .cp-jet { background: #000; color: #F6EFE8; }
+.cam-page .cp-film { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 80px; }
+.cam-page .cp-film img { display: block; width: 100%; max-width: none; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+.cam-page .cp-film p { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+.cam-page .cp-film b { display: block; margin-bottom: 8px; font: 700 clamp(25px, 3.1vw, 50px)/1.1 "Orbitron", "FiraGO", sans-serif; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cam-page .cp-film i { margin-left: .1em; font: 700 .46em/1 "Rajdhani", "FiraGO", sans-serif; letter-spacing: .06em; color: #E9A27A; }
+html[lang] body.cam-page .cp-jet .cp-case { font-family: "FiraGO", system-ui, sans-serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 34px); letter-spacing: 0; }
+.cp-jet .cp-case > span:first-child { margin: 0 0 .26em -.05em; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: clamp(49px, 8.4vw, 134px); line-height: 1; letter-spacing: -.03em; }
+.cam-page .cp-jet .cp-got dt { font: 500 var(--cp-mid)/1.35 "FiraGO", system-ui, sans-serif; }
+.cam-page .cp-got { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 72px; margin-top: 80px; }
+.cam-page .cp-got dt { font: 400 var(--cp-mid)/1.35 var(--cp-serif); }
+.cam-page .cp-got dd { margin-top: 12px; max-width: 32em; font-size: var(--cp-text); line-height: 1.6; }
+
+/* ── prices: one chart. Every bar is a thing we make; it starts under the first campaign that includes it and runs to the end, so it
+   is seen at once that each campaign holds everything in the one before. From dark to lit red, like the first screen. ── */
+.cam-page .cp-tar { margin-top: clamp(48px, 6vw, 96px); }
+.cp-tar__cols, .cp-tar__rows, .cp-tar__go { display: grid; grid-template-columns: repeat(3, 1fr); }
+.cp-tar__c { position: relative; padding: 20px 24px 36px 0; border-top: 1px solid rgba(23, 18, 15, .28); }
+.cp-tar__c::before { content: ""; position: absolute; inset: -2px 0 auto; height: 3px; background: var(--cp-ink); scale: 0 1; transform-origin: 0 50%; transition: scale .45s cubic-bezier(.6, 0, .2, 1); }
+.cp-tar__t button { padding: 0; border: 0; background: none; color: inherit; text-align: left; font: 400 var(--cp-mid)/1.3 var(--cp-serif); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-tar__t button::after { content: ""; position: absolute; inset: 0; }
+.cam-page .cp-tar__t button:focus-visible { outline: 0; }
+.cp-tar__t button:focus-visible::after { outline: 2px solid currentColor; outline-offset: 3px; }
+.cam-page .cp-tar__n { margin-top: 10px; font: 400 clamp(29px, 6.2vw, 100px)/1.08 var(--cp-serif); letter-spacing: -.035em; white-space: nowrap; }
+.cam-page .cp-tar__n .price { font: inherit; color: inherit; letter-spacing: inherit; }
+.cam-page .cp-tar__d { margin-top: 10px; font-size: var(--cp-text); }
+.cp-tar__c > * { transition: color .3s; }
+.cam-page .cp-tar__rows { row-gap: 6px; }
+.cp-tar__rows li { box-sizing: border-box; display: flex; align-items: center; min-height: clamp(60px, 5.4vw, 84px); padding: 12px 24px; color: #fff; font-size: var(--cp-text); font-weight: 500; line-height: 1.35; transition: background-color .35s, color .35s; }
+.cp-tar__rows [data-from="1"] { grid-column: 1 / -1; background: #17120F; }
+.cp-tar__rows [data-from="2"] { grid-column: 2 / -1; background: #741313; }
+.cp-tar__rows [data-from="3"] { grid-column: 3 / -1; background: #CF1D12; }
+.cp-tar[data-on="1"] .cp-tar__rows li:not([data-from="1"]), .cp-tar[data-on="2"] .cp-tar__rows [data-from="3"] { background: #F0ECE7; color: #6B625C; }
+.cp-tar__go { margin-top: 28px; }
+.cam-page .cp-tar__go .cp-btn { min-height: 48px; padding: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: background-color .3s, color .3s, padding .3s; }
+.cp-tar[data-on="1"] [data-col="1"]::before, .cp-tar[data-on="2"] [data-col="2"]::before, .cp-tar[data-on="3"] [data-col="3"]::before { scale: 1; }
+.cam-page :is(.cp-tar[data-on="1"] [data-go="1"], .cp-tar[data-on="2"] [data-go="2"], .cp-tar[data-on="3"] [data-go="3"]) .cp-btn { padding: 0 30px; background: var(--cp-ink); color: #fff; text-decoration: none; }
+.cam-page .cp-sep { margin-top: clamp(72px, 8vw, 128px); }
+.cam-page .cp-sep dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; margin-top: 32px; }
+.cam-page .cp-sep dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(23, 18, 15, .28); font-size: var(--cp-text); line-height: 1.4; }
+.cam-page .cp-sep .price { font: 400 var(--cp-mid)/1.2 var(--cp-serif); letter-spacing: -.02em; white-space: nowrap; }
+.cam-page .cp-note { margin-top: 32px; max-width: 40em; font-size: 16px; line-height: 1.6; }
+
+/* ── questions ── */
+.cam-page .cp-faq { padding-top: 0; }
+.cp-faq__in { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+.cp-faq details { border-bottom: 1px solid rgba(23, 18, 15, .2); }
+.cp-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 84px; list-style: none; cursor: pointer; font: 400 var(--cp-mid)/1.35 var(--cp-serif); }
+.cp-faq summary::-webkit-details-marker { display: none; }
+.cp-faq summary::after { content: "+"; font: 400 26px/1 var(--cp-serif); }
+.cp-faq details[open] summary::after { content: "–"; }
+.cam-page .cp-faq details p { padding: 0 48px 24px 0; max-width: 38em; font-size: var(--cp-text); line-height: 1.6; }
+
+/* ── the end, running into the footer ── */
+.cam-page .cp-end { background: #000; color: #F6EFE8; }
+.cam-page .cp-end .cp-lead { margin-top: 24px; }
+.cam-page .cp-others { margin-top: 88px; }
+.cam-page .cp-others ul { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.cam-page .cp-others a { display: inline-flex; min-height: 44px; align-items: center; }
+html[lang] body.cam-page .site-footer.theme-dark { --bg: #000; --fg-subtle: #F6EFE8; --rule-strong: rgba(246, 239, 232, .42); --focus: #F6EFE8; --accent: #F6EFE8; --porcelain: #000; --ink: #F6EFE8; --fg: #F6EFE8; --fg-muted: #F6EFE8; --rule: rgba(246, 239, 232, .28); --signal: #F6EFE8; --x-ink: #F6EFE8; --x-text: #F6EFE8; --x-mid: #F6EFE8; background: #000; color: #F6EFE8; }
+
+html[lang="ka"] body.cam-page .site-footer :is(.label, .label span, .footer__tools a, .footer__tools button) { word-spacing: normal !important; }   /* FiraGO here, not the mono face */
+
+/* no ring after the mouse on this page */
+body.cam-page .seal { display: none; }
+
+/* ── motion: every movement tells a part of the story ──
+   The lamp is switched on when the page opens, the drawings are painted in, the film lights up frame by frame and its
+   figures run, the answer is written into the table, and at the end the whole car stands in the light.
+   Hidden starting states exist only under .cp-anim, which the script sets; nothing here runs with reduced motion. */
+@property --o { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --d { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+/* Jetour's second campaign, JETOUR CLUB: on the opening day they all arrive */
+.cp-end { position: relative; isolation: isolate; overflow: hidden; }
+@media (min-width: 48.01em) { .cam-page .cp-end { display: grid; align-items: center; min-height: min(900px, 100svh); } html[lang] body.cam-page .cp-end .cp-h2 { max-width: 7.5em; } .cam-page .cp-end .cp-lead { max-width: 24em; } }
+.cp-end__pic { position: absolute; inset: 0; z-index: -1; --o: 1; -webkit-mask: radial-gradient(ellipse calc(8vmax + var(--o) * 112vmax) calc(6vmax + var(--o) * 100vmax) at 66% 64%, #000 22%, transparent 100%); mask: radial-gradient(ellipse calc(8vmax + var(--o) * 112vmax) calc(6vmax + var(--o) * 100vmax) at 66% 64%, #000 22%, transparent 100%); }
+.cp-end__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #000, transparent 30%), linear-gradient(90deg, #000 12%, rgba(0, 0, 0, .7) 34%, transparent 60%); }
+.cam-page .cp-end__pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cp-hero__pic { animation: cp-lamp 1.5s .35s linear both; }
+  @keyframes cp-lamp { 0%, 14% { opacity: 0; } 17% { opacity: .75; } 24% { opacity: .08; } 46% { opacity: .12; } 50% { opacity: .9; } 57% { opacity: .35; } 100% { opacity: 1; } }
+
+  .cam-page .cp-parts__view > .is-on.is-new { animation: cp-wipe .9s cubic-bezier(.7, 0, .2, 1) both; }
+  @keyframes cp-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .cp-part.is-new .cp-part__p { animation: cp-in .6s .15s ease-out both; }
+  @keyframes cp-in { from { opacity: 0; translate: 0 10px; } }
+
+  .cp-anim .cp-strip img { -webkit-mask: linear-gradient(195deg, transparent calc(100% - var(--d)), #000 calc(140% - var(--d))); mask: linear-gradient(195deg, transparent calc(100% - var(--d)), #000 calc(140% - var(--d))); transition: --d 2.2s cubic-bezier(.35, 0, .3, 1); }
+  .cp-anim .cp-strip img.is-in { --d: 140%; }
+
+  .cp-anim .cp-film img { opacity: 0; }
+  .cp-anim .cp-film p { opacity: 0; }
+  .cp-anim .cp-film li.is-in img { animation: cp-lamp 1.3s linear both; }
+  .cp-anim .cp-film li.is-in p { opacity: 1; transition: opacity .5s .45s; }
+
+  .cp-tar__rows li { transition: background-color .35s, color .35s, clip-path 1.1s cubic-bezier(.6, 0, .2, 1); clip-path: inset(0); }
+  .cp-tar__rows li:nth-child(2) { transition-delay: 0s, 0s, .12s; } .cp-tar__rows li:nth-child(3) { transition-delay: 0s, 0s, .24s; } .cp-tar__rows li:nth-child(4) { transition-delay: 0s, 0s, .36s; } .cp-tar__rows li:nth-child(5) { transition-delay: 0s, 0s, .48s; }
+  .cp-anim .cp-tar:not(.is-in) .cp-tar__rows li { clip-path: inset(0 100% 0 0); }
+
+  .cp-end__pic { transition: --o 3s cubic-bezier(.4, 0, .2, 1); }
+  .cp-anim .cp-end:not(.is-in) .cp-end__pic { --o: 0; }
+}
+.cp-ask__b button::after { flex: none; }
+.cp-type { border-right: 1px solid currentColor; }
+
+/* ── tablet ── */
+@media (max-width: 64em) {
+  .cam-page .cp-head { grid-template-columns: 1fr; }
+  .cam-page .cp-parts { grid-template-columns: 1fr; gap: 40px; margin-top: 56px; }
+  .cp-parts__view { display: none; }
+  .cam-page .cp-part__img { display: block; width: 100%; max-width: 640px; height: auto; margin: 4px 0 28px; }
+  .cp-part button { cursor: default; }
+  .cp-part:not(.is-on) .cp-part__t { color: inherit; }
+}
+/* ── phone ── */
+@media (max-width: 48em) {
+  .cp-hero { min-height: 100svh; }
+  .cp-hero__pic { --cx: 56%; --cy: 64%; }
+  .cp-hero__in { padding-top: 104px; padding-bottom: 32px; }
+  .cam-page .cp-hero__lead { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+  .cam-page .cp-hero .cp-acts { flex-wrap: nowrap; gap: 16px; }
+  .cam-page .cp-hero .cp-btn { min-height: 52px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+  .cam-page .cp-hero__price { font-size: 21px; white-space: nowrap; }
+  .cam-page .cp-acts { margin-top: 20px; gap: 16px 24px; }
+  .cp-wait { grid-template-columns: 1fr; }
+  .cam-page .cp-wait__say { min-height: 3em; }
+  .cam-page :is(.cp-acts3, .cp-got, .cp-faq__in, .cp-ask) { grid-template-columns: 1fr; }
+  .cam-page .cp-acts3 { margin-top: 64px; }
+  .cam-page .cp-ask { margin-top: 80px; }
+  .cp-sheet { padding: 22px 18px 26px; }
+  .cp-sheet :is(th, td):first-child { width: 34%; }
+  .cam-page .cp-film { grid-template-columns: 1fr 1fr; gap: 28px 10px; margin-top: 52px; }
+  .cam-page .cp-strip { margin-top: 48px; }
+  .cam-page .cp-strip img { height: 400px; }
+  .cp-tar__c { padding: 14px 8px 22px 0; }
+  .cp-tar__t { height: 46px; font-size: 16px; line-height: 1.3; }
+  .cp-tar__t button { display: block; font-size: 16px; }
+  .cam-page .cp-tar__n { margin-top: 4px; font-size: clamp(25px, 7.7vw, 40px); }
+  .cam-page .cp-tar__d { margin-top: 4px; font-size: 15px; }
+  .cam-page .cp-tar__rows { display: grid; grid-template-columns: 1fr; row-gap: 4px; }
+  .cam-page .cp-tar__rows li { grid-column: auto; min-height: 60px; padding: 10px 16px; }
+  .cp-tar__go { grid-template-columns: 1fr; margin-top: 16px; }
+  .cp-tar[data-on="1"] [data-go]:not([data-go="1"]), .cp-tar[data-on="2"] [data-go]:not([data-go="2"]), .cp-tar[data-on="3"] [data-go]:not([data-go="3"]) { display: none; }
+  .cam-page .cp-tar__go .cp-btn { width: 100%; justify-content: center; min-height: 58px; }
+  .cam-page .cp-sep dl { grid-template-columns: 1fr; margin-top: 20px; }
+  .cam-page .cp-sep { margin-top: 48px; }
+  .cam-page .cp-others { margin-top: 64px; }
+  html[lang] body.cam-page .cp-h1 { font-size: clamp(30px, 8.9vw, 46px); line-height: 1.2; }
+  .cam-page .cp-film i { font-size: .62em; }
+  .cam-page .cp-end { padding-bottom: 118vw; }
+  .cp-end__pic { inset: auto 0 0; height: 124vw; -webkit-mask: none; mask: none; }
+  .cp-end__pic::after { background: linear-gradient(0deg, #000, transparent 22%, transparent 66%, #000 98%); }
+  .cam-page .cp-end__pic img { object-position: 50% 82%; }
+}
+@media (prefers-reduced-motion: reduce) { .cam-page main * { transition: none !important; } }
