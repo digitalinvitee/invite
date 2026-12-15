@@ -1,0 +1,14 @@
+/* Footer: one short row, the same on every page. Name, three contacts with icons, the two legal links. */
+html[lang] body .foot { position: relative; z-index: 1; margin: 0; padding: 0; background: #0B0B0B; color: #fff; border-top: 1px solid rgba(255, 255, 255, .16); font: 500 16px/1.4 "Mona Sans", "Noto Sans Georgian", system-ui, sans-serif; font-stretch: 100%; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+html[lang] body .foot * { font-family: inherit; letter-spacing: 0; word-spacing: normal !important; }
+html[lang] body .foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 36px clamp(20px, 4.45vw, 64px) calc(36px + env(safe-area-inset-bottom, 0px)); }
+html[lang] body .foot :is(p, ul) { margin: 0; padding: 0; list-style: none; max-width: none; color: inherit; }
+html[lang] body .foot__links { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+html[lang] body .foot :is(a, button) { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; }
+html[lang] body .foot svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html[lang] body .foot__small { display: flex; flex-wrap: wrap; gap: 0 22px; }
+html[lang] body .foot__small :is(a, button) { font-size: 14px; color: #C9C9C6; }
+@media (hover: hover) { html[lang] body .foot :is(a, button):hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; } }
+html[lang] body .foot :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 64em) { html[lang] body .foot__in { flex-direction: column; align-items: flex-start; gap: 14px; } }
+@media (max-width: 40em) { html[lang] body .foot__in { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); } html[lang] body .foot__links { flex-direction: column; gap: 0; } }

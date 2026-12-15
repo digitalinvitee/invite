@@ -11,8 +11,8 @@
    · Navigation links tap softly; the menu opens and closes with a breath of air.
    ========================================================================== */
 
-import { audio } from './AudioController.js?v=2612151138';
-import { $, $$ } from '../core/dom.js?v=2612151138';
+import { audio } from './AudioController.js?v=2612152123';
+import { $, $$ } from '../core/dom.js?v=2612152123';
 
 const OWN_SOUNDS = '.sol, [data-cx], [data-journey], [data-steps], .intro, [data-sound-toggle]';
 
@@ -25,7 +25,7 @@ export function initSoundDesign() {
 function scenes() {
   const page = document.body.dataset.page;
   if (page !== 'home') { audio.scene(page === 'case' ? 'work' : 'top'); return; }
-  const map = [['#top', 'top'], ['#websites', 'work'], ['#seo', 'solutions'], ['#campaigns', 'solutions'], ['#invitations', 'solutions'], ['#prices', 'studio'], ['#studio', 'studio'], ['#contact', 'contact'], ['.site-footer', 'contact']]
+  const map = [['#top', 'top'], ['#websites', 'work'], ['#campaigns', 'solutions'], ['#invitations', 'solutions'], ['#prices', 'studio'], ['#studio', 'studio'], ['#contact', 'contact'], ['.foot', 'contact']]
     .map(([sel, name]) => [$(sel), name]).filter(([node]) => node);
   if (!map.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {

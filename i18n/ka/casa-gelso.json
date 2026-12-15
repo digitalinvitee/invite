@@ -124,5 +124,6 @@
   "Mobile RSVP form ending with the Casa Gelso signature.": "RSVP ფორმა მობილურზე, Casa Gelso-ს ხელმოწერით დასრულებული.",
   "<a>Next case: Jetour</a> <a>Replay intro</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Jetour</a> <a>ინტროს გამეორება</a> <a>ქართული</a>",
   "Validated in the browser, with a hidden honeypot field against bots, then posted to a Google Apps Script web app that writes each reply to the client's Google Sheet.": "ბრაუზერში მოწმდება, ბოტებისგან დასაცავად ფარული ველით, შემდეგ კი იგზავნება Google Apps Script-ის ვებაპლიკაციაში, რომელიც თითოეულ პასუხს კლიენტის Google Sheet-ში წერს.",
-  "Hello INVITÉ! I saw the Casa Gelso launch campaign on your website and I would like a similar launch.": "გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე Casa Gelso-ს წარდგენის კამპანია და მსგავსი წარდგენა მინდა."
+  "Hello INVITÉ! I saw the Casa Gelso launch campaign on your website and I would like a similar launch.": "გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე Casa Gelso-ს წარდგენის კამპანია და მსგავსი წარდგენა მინდა.",
+  "<a>Next case: Jetour</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Jetour</a> <a>ქართული</a>"
 }

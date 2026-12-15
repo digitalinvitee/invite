@@ -42,7 +42,6 @@ const PAGES = [
   { src: 'work/nexora/index.html', dict: 'nexora' },
   { src: 'work/savane/index.html', dict: 'savane' },
   { src: 'websites/index.html', dict: 'websites' },
-  { src: 'seo/index.html', dict: 'seo' },
   { src: 'campaigns/index.html', dict: 'campaigns' },
   { src: 'invitations/index.html', dict: 'invitations' }
 ];
@@ -287,7 +286,7 @@ function finish(html, page) {
     if ((el.name === 'a' && !isSwitch) || el.name === 'link') fix(attr(el, 'href'));
     if (['script', 'img', 'source', 'video', 'audio', 'track'].includes(el.name)) fix(attr(el, 'src'));
     if (['img', 'source'].includes(el.name)) { fix(attr(el, 'srcset')); fix(attr(el, 'data-src')); fix(attr(el, 'data-srcset')); }
-    if (el.name === 'video') fix(attr(el, 'poster'));
+    if (el.name === 'video') ['poster', 'data-src', 'data-src-ka', 'data-poster-ka'].forEach((n) => fix(attr(el, n)));
 
     if (el.name === 'link') {
       const r = attrValue(el, 'rel');

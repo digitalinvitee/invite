@@ -384,8 +384,6 @@
   "We launch": "ვუშვებთ",
   "You pay the remaining 50%, and we send the invitation or launch the website.": "იხდით დარჩენილ 50%-ს, ვაგზავნით მოსაწვევს ან ვუშვებთ საიტს.",
   "Tell us what you need, and you will get an exact price and timeline. The consultation is free.": "მოგვწერეთ, რა გჭირდებათ, და მიიღებთ ზუსტ ფასს და ვადას. კონსულტაცია უფასოა.",
-  "WhatsApp": "=",
-  "Instagram": "=",
   "@invitee.ge": "=",
   "Birthday, wedding, christening or a company event": "დაბადების დღე, ქორწილი, ნათლობა ან კორპორატიული",
   "Before an opening, an event or a launch": "გახსნამდე, ღონისძიებამდე ან გაშვებამდე",
@@ -467,5 +465,18 @@
   "Website development from 570 ₾, digital invitations from 75 ₾, SEO and Google Business Profile from 155 ₾. A studio in Tbilisi for individuals and companies.": "საიტის დამზადება 570 ₾-დან, ციფრული მოსაწვევები 75 ₾-დან, SEO და Google ბიზნეს პროფილი 155 ₾-დან. სტუდია თბილისში, კერძო პირებისა და კომპანიებისთვის.",
   "Digital studio in Tbilisi, Georgia: website development for any business, digital invitations for weddings, engagements, christenings, birthdays and corporate events, ad campaigns before openings and events, SEO and Google Business Profile. For individuals and companies, in any language.": "ციფრული სტუდია თბილისში: საიტის დამზადება ნებისმიერი ბიზნესისთვის, ციფრული მოსაწვევები ქორწილის, ნიშნობის, ნათლობის, დაბადების დღისა და კორპორატიული ღონისძიებებისთვის, სარეკლამო კამპანიები გახსნისა და ღონისძიების წინ, SEO და Google ბიზნეს პროფილი. კერძო პირებისა და კომპანიებისთვის, ნებისმიერ ენაზე.",
   "All invitations": "ყველა მოსაწვევი",
-  "See the invitation catalogue": "ნახეთ მოსაწვევების კატალოგი"
+  "See the invitation catalogue": "ნახეთ მოსაწვევების კატალოგი",
+  "Websites, digital invitations and campaigns in Tbilisi | INVITÉ": "საიტის დამზადება, ციფრული მოსაწვევები და კამპანიები თბილისში | INVITÉ",
+  "Websites, digital campaigns and interactive <em>invitations</em>": "ვებსაიტები, ციფრული კამპანიები და ინტერაქტიული <em>მოსაწვევები</em>",
+  "We create websites, creative digital campaigns and interactive invitations for anything from a 20-guest birthday to a 1,000-guest corporate event.": "ვქმნით ვებსაიტებს, კრეატიულ ციფრულ კამპანიებსა და ინტერაქტიულ მოსაწვევებს 20-კაციანი დაბადების დღიდან 1000-კაციან კორპორატიულ ღონისძიებამდე.",
+  "Domain and hosting included": "დომენი და ჰოსტინგი ფასში შედის",
+  "Both are in the price. The website is in your name, with no monthly fee.": "ცალკე არაფრის ყიდვა არ გჭირდებათ. საიტი თქვენს სახელზეა, ყოველთვიური გადასახადის გარეშე.",
+  "The domain and hosting are included in the price of every website.": "დომენი და ჰოსტინგი ყველა საიტის ფასში შედის.",
+  "Website development from 570 ₾, domain and hosting included, digital invitations from 75 ₾, ad campaigns from 590 ₾. A studio in Tbilisi for individuals and companies.": "საიტის დამზადება 570 ₾-დან, დომენისა და ჰოსტინგის ჩათვლით, ციფრული მოსაწვევები 75 ₾-დან, სარეკლამო კამპანიები 590 ₾-დან. სტუდია თბილისში, კერძო პირებისა და კომპანიებისთვის.",
+  "Digital studio in Tbilisi, Georgia: website development for any business, digital invitations for weddings, engagements, christenings, birthdays and corporate events, ad campaigns before openings and events. For individuals and companies, in any language.": "ციფრული სტუდია თბილისში: საიტის დამზადება ნებისმიერი ბიზნესისთვის, ციფრული მოსაწვევები ქორწილის, ნიშნობის, ნათლობის, დაბადების დღისა და კორპორატიული ღონისძიებებისთვის, სარეკლამო კამპანიები გახსნისა და ღონისძიების წინ. კერძო პირებისა და კომპანიებისთვის, ნებისმიერ ენაზე.",
+  "Fixed prices.": "ფიქსირებული ფასები.",
+  "The consultation is free.": "კონსულტაცია უფასოა.",
+  "Campaign": "კამპანია",
+  "Date and details, if you know them": "თარიღი და დეტალები, თუ უკვე იცით",
+  "We use your details only to reply to you. <a>Privacy notice</a>.": "მონაცემებს მხოლოდ თქვენთვის პასუხის გასაცემად ვიყენებთ. <a>კონფიდენციალურობის პოლიტიკა</a>."
 }

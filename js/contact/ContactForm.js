@@ -1,21 +1,16 @@
 /* ==========================================================================
-   Contact — two entry points ("Start a project" / "Just say hello"),
-   client-side validation, loading / error / success states, honeypot and
-   time-trap spam protection, and an honest not-connected state.
-
-   The project brief is a four-step flow (type → description → timing and
-   budget → contact details, with a review of the earlier answers). Every field
-   stays in the one form, so answers are kept when moving back and forth, and
-   without the script all four steps simply show as one form.
+   Contact: two short forms ("Start a project" / "Just say hello"), client-side
+   validation, loading / error / success states, honeypot and time-trap spam
+   protection, and an honest not-connected state.
    ========================================================================== */
 
-import { config } from '../config.js?v=2612151138';
-import { $, $$, el, tablist, loadScript } from '../core/dom.js?v=2612151138';
-import { t, language } from '../i18n/index.js?v=2612151138';
-import { isConfigured, send } from './FormService.js?v=2612151138';
-import { audio } from '../audio/AudioController.js?v=2612151138';
-import { motion } from '../core/motion.js?v=2612151138';
-import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612151138';
+import { config } from '../config.js?v=2612152123';
+import { $, $$, el, tablist, loadScript } from '../core/dom.js?v=2612152123';
+import { t, language } from '../i18n/index.js?v=2612152123';
+import { isConfigured, send } from './FormService.js?v=2612152123';
+import { audio } from '../audio/AudioController.js?v=2612152123';
+import { motion } from '../core/motion.js?v=2612152123';
+import { whatsappUrl } from '../core/whatsapp.js?v=2612152123';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_FILL_MS = 2500;   // humans take longer than this; most bots do not
@@ -23,9 +18,9 @@ const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?ren
 
 const RULES = {
   project: [
-    ['category', (v) => (v ? '' : t('form.category')), 'p-category-err', 0],
-    ['name', (v) => (v.trim() ? '' : t('form.name')), null, 2],
-    ['phone', (v) => ((v.match(/\d/g) || []).length >= 6 ? '' : t('form.phone')), null, 2]
+    ['category', (v) => (v ? '' : t('form.category')), 'p-category-err'],
+    ['name', (v) => (v.trim() ? '' : t('form.name'))],
+    ['phone', (v) => ((v.match(/\d/g) || []).length >= 6 ? '' : t('form.phone'))]
   ],
   hello: [
     ['name', (v) => (v.trim() ? '' : t('form.name'))],
@@ -46,20 +41,6 @@ export function initContactForm() {
     notice.hidden = false;
   }
 
-  // Direct email and WhatsApp, once configured
-  const direct = $('[data-direct]');
-  if (direct) {
-    const link = $('[data-email-link]', direct), wa = $('[data-whatsapp-link]', direct);
-    if (config.studio.email && link) { link.href = `mailto:${config.studio.email}`; link.textContent = config.studio.email; link.hidden = false; }
-    if (whatsappNumber() && wa) {
-      wa.href = whatsappUrl();
-      $('[data-whatsapp-number]', wa).textContent = whatsappNumber();
-      wa.setAttribute('aria-label', t('form.whatsappLink', { number: whatsappNumber() }));
-      wa.hidden = false;
-    }
-    direct.hidden = !(config.studio.email || whatsappNumber());
-  }
-
   // Tabs: two entry points
   const tabs = $$('[role="tab"]', root);
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
@@ -72,7 +53,6 @@ export function initContactForm() {
     if (category && project) {
       const radio = Array.from(project.elements.category || []).find((r) => r.value === category);
       if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
-      if (project._steps) project._steps.go(0, { focus: false });
     }
   }));
 
@@ -140,13 +120,9 @@ function setupForm(form, kind, connected) {
     });
   });
 
-  const steps = kind === 'project' && form.classList.contains('form--steps') ? stepper(form, rules, (...a) => check(...a), valueOf) : null;
-  form._steps = steps;
-
   const collect = () => {
     const data = {};
-    // calc-… are the price calculator's own choices; their result arrives in the budget field
-    new FormData(form).forEach((v, k) => { if (k !== 'website' && !k.startsWith('calc-')) data[k] = String(v).trim(); });
+    new FormData(form).forEach((v, k) => { if (k !== 'website') data[k] = String(v).trim(); });
     return data;
   };
 
@@ -174,11 +150,9 @@ function setupForm(form, kind, connected) {
     e.preventDefault();
     if (sending) return;
     errorBox.hidden = true;
-    if (steps && !steps.atLast()) { steps.next(); return; }
     const results = rules.map(([name, rule, errId]) => check(name, rule, errId));
     const firstBad = rules.find((r, i) => !results[i]);
     if (firstBad) {
-      if (steps && firstBad[3] != null) steps.go(firstBad[3], { focus: false });
       const f = field(firstBad[0]);
       (f instanceof RadioNodeList ? f[0] : f).focus();
       return;
@@ -230,12 +204,11 @@ function showSuccess(form, data) {
   form.reset();
   form.querySelectorAll('.field__error').forEach((p) => { p.textContent = ''; });
   form.querySelectorAll('[aria-invalid]').forEach((f) => f.setAttribute('aria-invalid', 'false'));
-  if (form._steps) form._steps.go(0, { focus: false });
   const box = el('div', { class: 'form-success', role: 'status', tabindex: '-1' }, [
     el('p', { class: 'label label--accent', text: t('form.successLabel') }),
     el('h3', { text: t('form.successTitle', { name: first }) }),
     el('p', { text: t('form.successText', { email: data.email }) }),
-    el('button', { class: 'btn btn--ghost', type: 'button', text: t('form.successAgain'), onclick: () => { box.remove(); form.hidden = false; if (form._steps) form._steps.go(0); else form.querySelector('input').focus(); } })
+    el('button', { class: 'btn btn--ghost', type: 'button', text: t('form.successAgain'), onclick: () => { box.remove(); form.hidden = false; form.querySelector('input').focus(); } })
   ]);
   form.hidden = true;
   form.after(box);
@@ -270,99 +243,13 @@ function showNotConnected(form, data, text, kind) {
 
 /* What an answer is called on screen. The value that is sent is always the English one the studio reads; on a translated
    page the visitor sees (in the review and in the prepared message) the label of the chip they chose. In English the
-   two are the same text, so nothing changes there. The project-type cards are the exception: their short name differs
-   from the value in both languages, so the review shows the name the visitor clicked. */
+   two are the same text, so nothing changes there. */
 function displayValue(form, name, value) {
   if (!value) return value;
   const radio = Array.from(form.elements[name] || []).find((r) => r.value === value);
   const label = radio && radio.closest('label');
-  const short = label && label.querySelector('.calc-type__name');
-  if (short) return short.textContent.trim();
   if (language === 'en') return value;
   return label ? label.textContent.trim() : value;
-}
-
-/* ── The four-step project brief ────────────────────────────────────── */
-function stepper(form, rules, check, valueOf) {
-  const steps = $$('[data-step]', form);
-  const head = $('[data-steps-head]', form);
-  const num = $('[data-step-num]', form), name = $('[data-step-name]', form);
-  const bar = $$('.steps-head__bar li', form);
-  const back = $('[data-step-back]', form), next = $('[data-step-next]', form), submit = $('[data-submit]', form);
-  const review = $('[data-review]', form), reviewList = $('[data-review-list]', form);
-  const last = steps.length - 1;
-  let current = 0;
-
-  head.hidden = false;
-  form.classList.add('is-stepped');
-
-  const validate = (i) => {
-    const own = rules.filter((r) => r[3] === i);
-    const results = own.map(([n, rule, errId]) => check(n, rule, errId));
-    const bad = own.find((r, k) => !results[k]);
-    if (bad) {
-      const f = form.elements[bad[0]];
-      (f instanceof RadioNodeList ? f[0] : f).focus();
-      return false;
-    }
-    return true;
-  };
-
-  const fillReview = () => {
-    const none = t('form.reviewNone');
-    const rows = [
-      [t('form.reviewType'), displayValue(form, 'category', valueOf('category')) || none, 0],
-      [t('form.reviewWhen'), [valueOf('timeline').trim(), valueOf('guests').trim(), (valueOf('budget').match(/^[^.]*\./) || [valueOf('budget')])[0]].filter(Boolean).join(', ') || none, 1]
-    ];
-    reviewList.replaceChildren(...rows.map(([label, value, step]) => el('div', { class: 'review__row' }, [
-      el('dt', { text: label }),
-      el('dd', {}, [el('span', { text: value }), el('button', { class: 'review__edit', type: 'button', onclick: () => go(step) }, [t('form.reviewEdit'), el('span', { class: 'sr-only', text: ` ${label.toLowerCase()}` })])])
-    ])));
-    review.hidden = false;
-  };
-
-  function go(i, { focus = true } = {}) {
-    const from = current;
-    current = Math.max(0, Math.min(last, i));
-    if (focus && current !== from) audio.play(current > from ? 'next' : 'back');
-    steps.forEach((s, n) => {
-      const show = n === current;
-      if (show && s.hidden) { s.classList.remove('is-entering'); void s.offsetWidth; s.classList.add('is-entering'); }
-      s.hidden = !show;
-    });
-    num.textContent = String(current + 1);
-    name.textContent = steps[current].dataset.stepName || '';
-    bar.forEach((li, n) => { li.classList.toggle('is-done', n < current); li.classList.toggle('is-current', n === current); });
-    back.hidden = current === 0;
-    next.hidden = current === last;
-    submit.hidden = current !== last;
-    if (current === last) fillReview();
-    if (focus) {
-      const q = $('.step__q', steps[current]);
-      if (q) q.focus({ preventScroll: true });
-      const top = form.getBoundingClientRect().top;
-      if (top < 0 || top > innerHeight * 0.6) form.scrollIntoView({ block: 'start', behavior: motion.reduced ? 'auto' : 'smooth' });
-    }
-  }
-
-  next.addEventListener('click', () => api.next());
-  back.addEventListener('click', () => go(current - 1));
-  // Enter in a single-line field or a choice moves on (in the last step it sends, as usual).
-  form.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || current === last) return;
-    const tgt = e.target;
-    if (tgt.tagName === 'TEXTAREA' || tgt.tagName === 'BUTTON' || tgt.tagName === 'SUMMARY') return;
-    e.preventDefault();
-    api.next();
-  });
-
-  const api = {
-    go,
-    atLast: () => current === last,
-    next: () => { if (validate(current)) go(current + 1); }
-  };
-  go(0, { focus: false });
-  return api;
 }
 
 /* Optional Cloudflare Turnstile for the 'custom' endpoint. The script loads only once the visitor

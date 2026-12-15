@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data', 'prices.json');
 /* every English page that shows prices (the Georgian pages are built from these) */
-const PAGES = ['index.html', 'websites/index.html', 'seo/index.html', 'campaigns/index.html', 'invitations/index.html']
+const PAGES = ['index.html', 'websites/index.html', 'campaigns/index.html', 'invitations/index.html']
   .filter((p) => fs.existsSync(path.join(ROOT, p)));
 const CHECK = process.argv.includes('--check');
 
@@ -46,7 +46,7 @@ const out = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<
   if (!prices.has(key)) { unknown.push(key); return m; }
   seen.add(key);
   const next = format(prices.get(key));
-  /* data-amount carries the plain number for the price calculator (js/home/PriceCalculator.js) */
+  /* data-amount carries the plain number */
   const amt = amount(prices.get(key));
   const hasAmount = /\sdata-amount="[^"]*"/;
   const nextOpen = hasAmount.test(open) ? open.replace(hasAmount, ` data-amount="${amt}"`) : open.replace(/>$/, ` data-amount="${amt}">`);

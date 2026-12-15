@@ -11,7 +11,6 @@
      flaps()   a dark section that follows a light one is closed by an envelope flap that lifts as you reach it.
      scroll()  one scroll listener: rows, flaps, sections that come forward as sheets, a sentence that is
                read with the scroll.
-     cursor()  a brass seal follows the mouse; over a project it becomes a label.
      magnets() main buttons lean towards the pointer.
      ripple()  a project picture ripples once, like paper settling, when the mouse arrives.
 
@@ -20,8 +19,7 @@
    as its accessible name.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612151138';
-import { t } from '../i18n/index.js?v=2612151138';
+import { motion } from '../core/motion.js?v=2612152123';
 
 const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
@@ -41,9 +39,8 @@ export function initMotion() {
     root.classList.add('m-ready');
     rows();
     flaps();
-    ends();
     scroll();
-    if (fine()) { press(); cursor(); magnets(); ripple(); }
+    if (fine()) { press(); magnets(); ripple(); }
     if (waited && fonts) fonts.then(resplit);   // the real letters arrived after the split: measure the lines again
   });
 }
@@ -269,11 +266,7 @@ function type() {
     }));
   };
   if (hero) {
-    const intro = root.getAttribute('data-intro');
-    if (intro && intro !== 'none' && $('[data-intro-screen]')) {
-      window.addEventListener('intro:done', enter, { once: true });
-      setTimeout(enter, 7000);   // never leave the first screen hidden
-    } else enter();
+    enter();
   }
 
   /* everything else plays when it comes into view, once */
@@ -411,7 +404,7 @@ const paper = (el) => {
 };
 let flapList = [];
 function flaps() {
-  flapList = $$('.scene--cam, .scene--inv, .works, .contact, .ask, .case-cta, .site-footer').map((sec) => {
+  flapList = $$('.scene--cam, .scene--inv, .works, .ask, .case-cta').map((sec) => {
     let prev = sec.previousElementSibling;
     while (prev && prev.tagName === 'MAIN') prev = prev.lastElementChild;
     if (!prev) return null;
@@ -425,17 +418,6 @@ function flaps() {
     sec.prepend(flap);
     return { sec, flap };
   }).filter(Boolean);
-}
-
-/* ── The end of the page: the studio's name rises as the footer arrives ── */
-function ends() {
-  const foot = $('.site-footer');
-  if (!foot) return;
-  tasks.push((vh) => {
-    const r = foot.getBoundingClientRect();
-    if (r.top > vh) return;
-    foot.style.setProperty('--fp', clamp((vh - r.top) / Math.min(r.height, vh)).toFixed(3));
-  });
 }
 
 /* ── One scroll listener ──────────────────────────────────────────────── */
@@ -475,44 +457,6 @@ function scroll() {
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request, { passive: true });
   request();
-}
-
-/* ── The seal: a brass dot that follows the mouse and names what it is over ── */
-function cursor() {
-  const seal = document.createElement('div');
-  seal.className = 'seal'; seal.setAttribute('aria-hidden', 'true');
-  seal.innerHTML = '<span class="seal__disc"></span><span class="seal__label"></span>';
-  document.body.append(seal);
-  const label = $('.seal__label', seal);
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, shown = false;
-  const loop = () => {
-    x += (tx - x) * .2; y += (ty - y) * .2;
-    seal.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(loop) : 0;
-  };
-  const state = (el) => {
-    const at = el && el.closest ? el : null;
-    const tag = at ? at.closest('[data-cursor]') : null;
-    const link = !tag && at ? at.closest('a, button, summary, [role="tab"], label, input, select, textarea, .t-w[data-g]') : null;
-    const field = !!link && link.matches('input, select, textarea');
-    seal.classList.toggle('is-tag', !!tag);
-    seal.classList.toggle('is-link', !!link && !field);
-    seal.classList.toggle('is-hidden', field || !!(at && at.closest('.ev')));   // no ring around the wax seals
-    seal.classList.toggle('is-alt', !!(at && at.closest('.scene--inv, .site-footer, .marq, .show__stage')));
-    if (tag) label.textContent = t(`cursor.${tag.dataset.cursor}Short`) || t(`cursor.${tag.dataset.cursor}`) || '';
-  };
-  window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    tx = e.clientX; ty = e.clientY;
-    if (!shown) { shown = true; x = tx; y = ty; seal.classList.add('is-on'); }
-    state(e.target);
-    if (!raf) raf = requestAnimationFrame(loop);
-  }, { passive: true });
-  /* the page can move under a still pointer */
-  window.addEventListener('scroll', () => { if (shown) state(document.elementFromPoint(tx, ty)); }, { passive: true });
-  root.addEventListener('pointerleave', () => { shown = false; seal.classList.remove('is-on'); });
-  document.addEventListener('pointerdown', () => seal.classList.add('is-down'));
-  document.addEventListener('pointerup', () => seal.classList.remove('is-down'));
 }
 
 /* ── Magnetic buttons ─────────────────────────────────────────────────── */

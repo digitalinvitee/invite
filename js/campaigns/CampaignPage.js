@@ -96,7 +96,7 @@ function teaser(still) {
 
 function parts() {
   const box = $('[data-parts]'); if (!box) return;
-  if (!calm) [$('.cp-part__img', box), $('.cp-parts__view img', box)].forEach((img) => { if (img) teaser(img); });
+  if (!calm) [$('.cp-part__img', box), $('.cp-parts__view img', box)].forEach((img) => { if (img && img.src.includes('/casa-gelso/')) teaser(img); });
   const items = $$('.cp-part', box), shots = Array.from($('.cp-parts__view', box).children);
   let at = 0;
   const show = (n) => {

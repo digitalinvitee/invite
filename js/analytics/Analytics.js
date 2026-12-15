@@ -12,9 +12,9 @@
      project_open     a project card or link               { project }
    No names, phone numbers or message text are ever sent. */
 
-import { config } from '../config.js?v=2612151138';
-import { store } from '../core/store.js?v=2612151138';
-import { t } from '../i18n/index.js?v=2612151138';
+import { config } from '../config.js?v=2612152123';
+import { store } from '../core/store.js?v=2612152123';
+import { t } from '../i18n/index.js?v=2612152123';
 
 const KEY = 'analytics';
 let id = '';
@@ -90,7 +90,7 @@ function ask() {
 
 /* "Analytics settings" in the footer, next to the privacy notice */
 function settingsLink() {
-  const privacy = document.querySelector('.site-footer a[href$="privacy/"]');
+  const privacy = document.querySelector('.foot a[href$="privacy/"]');
   if (!privacy || document.querySelector('[data-consent-open]')) return;
   const b = document.createElement('button');
   b.type = 'button';

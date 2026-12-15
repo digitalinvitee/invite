@@ -151,7 +151,6 @@ html[lang="ka"] body.inv-page .site-footer :is(.label, .label span, .footer__too
 @media (max-width: 35em) { .inv-page .footer__col:last-child { grid-column: 1 / -1; } }
 
 /* no ring after the mouse on this page */
-body.inv-page .seal { display: none; }
 
 /* ── tablet ── */
 @media (max-width: 64em) {

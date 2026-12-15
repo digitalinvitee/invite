@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Websites, digital invitations and SEO in Tbilisi | INVITÉ</title>
-<meta name="description" content="Website development from 570 ₾, digital invitations from 75 ₾, SEO and Google Business Profile from 155 ₾. A studio in Tbilisi for individuals and companies.">
+<title>Websites, digital invitations and campaigns in Tbilisi | INVITÉ</title>
+<meta name="description" content="Website development from 570 ₾, domain and hosting included, digital invitations from 75 ₾, ad campaigns from 590 ₾. A studio in Tbilisi for individuals and companies.">
 <link rel="canonical" href="https://invitee.ge/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/">
@@ -42,8 +42,8 @@
 <meta property="og:site_name" content="INVITÉ Studio">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ka_GE">
-<meta property="og:title" content="Websites, digital invitations and SEO in Tbilisi | INVITÉ">
-<meta property="og:description" content="Website development from 570 ₾, digital invitations from 75 ₾, SEO and Google Business Profile from 155 ₾. A studio in Tbilisi for individuals and companies.">
+<meta property="og:title" content="Websites, digital invitations and campaigns in Tbilisi | INVITÉ">
+<meta property="og:description" content="Website development from 570 ₾, domain and hosting included, digital invitations from 75 ₾, ad campaigns from 590 ₾. A studio in Tbilisi for individuals and companies.">
 <meta property="og:url" content="https://invitee.ge/">
 <meta property="og:image" content="https://invitee.ge/assets/img/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,42 +55,19 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=2612151138">
-<link rel="stylesheet" href="css/tokens.css?v=2612151138">
-<link rel="stylesheet" href="css/base.css?v=2612151138">
-<link rel="stylesheet" href="css/components.css?v=2612151138">
-<link rel="stylesheet" href="css/intro.css?v=2612151138">
-<link rel="stylesheet" href="css/home.css?v=2612151138">
-<link rel="stylesheet" href="css/sections.css?v=2612151138">
-<link rel="stylesheet" href="css/screens.css?v=2612151138">
-<link rel="stylesheet" href="css/luxe.css?v=2612151138">
-<link rel="stylesheet" href="css/studio.css?v=2612151138">
-<link rel="stylesheet" href="css/motion.css?v=2612151138">
-<link rel="stylesheet" href="css/front.css?v=2612151138">
-<script>
-  /* Decide before first paint whether the signal intro plays: full (about 2.8 s, about 2 s on a phone) on a first visit, short
-     (about 1.2 s) for returning visitors and on reload. It stays off for links to a section (#contact), for
-     the way back from another page of this site, and with ?intro=off. ?intro=classic plays the earlier
-     5.7 s version for comparison. Kept inline so there is no flash.
-     (Reduced motion still gets the intro, as a still frame: see js/intro/IntroExperience.js.) */
-  (function () {
-    var d = document.documentElement;
-    d.className = d.className.replace('no-js', 'js');
-    var mode = 'none';
-    try {
-      var q = new URLSearchParams(location.search).get('intro');
-      var seen = null; try { seen = localStorage.getItem('invite.intro.seen'); } catch (e) {}
-      var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-      var internal = false;
-      try { var r = document.referrer && new URL(document.referrer); internal = !!r && r.origin === location.origin && r.pathname !== location.pathname; } catch (e) {}
-      mode = q === 'off' ? 'none' : q === 'full' ? 'full' : q === 'short' ? 'short' : q === 'classic' ? 'classic'
-           : location.hash.length > 1 || nav.type === 'back_forward' || internal ? 'none'
-           : seen ? 'short' : 'full';
-    } catch (e) { mode = 'none'; }
-    d.setAttribute('data-intro', mode);
-    if (mode !== 'none') d.classList.add('intro-active');
-  })();
-</script>
+<link rel="stylesheet" href="css/fonts.css?v=2612152123">
+<link rel="stylesheet" href="css/tokens.css?v=2612152123">
+<link rel="stylesheet" href="css/base.css?v=2612152123">
+<link rel="stylesheet" href="css/components.css?v=2612152123">
+<link rel="stylesheet" href="css/home.css?v=2612152123">
+<link rel="stylesheet" href="css/sections.css?v=2612152123">
+<link rel="stylesheet" href="css/screens.css?v=2612152123">
+<link rel="stylesheet" href="css/luxe.css?v=2612152123">
+<link rel="stylesheet" href="css/studio.css?v=2612152123">
+<link rel="stylesheet" href="css/motion.css?v=2612152123">
+<link rel="stylesheet" href="css/front.css?v=2612152123">
+<link rel="stylesheet" href="css/footer.css?v=2612152123">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,7 +78,7 @@
   "url": "https://invitee.ge/",
   "logo": "https://invitee.ge/assets/icons/icon-512.png",
   "image": "https://invitee.ge/assets/img/og/og-home.jpg",
-  "description": "Digital studio in Tbilisi, Georgia: website development for any business, digital invitations for weddings, engagements, christenings, birthdays and corporate events, ad campaigns before openings and events, SEO and Google Business Profile. For individuals and companies, in any language.",
+  "description": "Digital studio in Tbilisi, Georgia: website development for any business, digital invitations for weddings, engagements, christenings, birthdays and corporate events, ad campaigns before openings and events. For individuals and companies, in any language.",
   "foundingDate": "2026",
   "founder": {
     "@type": "Person",
@@ -156,18 +133,6 @@
         "minPrice": 570,
         "priceCurrency": "GEL"
       }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "SEO and Google Business Profile"
-      },
-      "priceSpecification": {
-        "@type": "PriceSpecification",
-        "minPrice": 155,
-        "priceCurrency": "GEL"
-      }
     }
   ],
   "address": {
@@ -195,42 +160,10 @@
     },
     {
       "@type": "Question",
-      "name": "How do I pay?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "How many times can I ask for changes?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Two rounds of changes are included in every package. Any further changes are agreed in advance."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does the invitation open?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on their phone. There is no app to download."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are the domain and hosting included in the price?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. They are registered in your name, and we help you buy them. A .ge domain usually costs 30–60 ₾ a year; we tell you the hosting cost in the offer, depending on the type of website."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will SEO put me in first place on Google?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No one can honestly promise you first place. We do everything so that Google shows your business correctly and completely. A Google Business Profile shows as soon as it is verified; website SEO usually shows results in 3–6 months."
       }
     },
     {
@@ -246,7 +179,7 @@
 </script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="js/main.js?v=2612151138"></script>
+<script type="module" src="js/main.js?v=2612152123"></script>
 <script>
   /* Opened straight from a folder (file://)? Browsers block modules and web fonts there, so load
      the single-file copy of the scripts and the embedded fonts instead (made by tools/build-offline.py).
@@ -260,43 +193,6 @@
 <body data-page="home" class="front">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ═══ Signature intro: the broken television ═══ -->
-<dialog class="intro" id="intro" hidden aria-labelledby="intro-title" aria-describedby="intro-status">
-  <h2 class="sr-only" id="intro-title">Opening transmission</h2>
-  <p class="sr-only" id="intro-status" aria-live="polite">A broken television tunes in and shows the name INVITÉ.</p>
-  <div class="intro__screen" data-intro-screen aria-hidden="true"></div>
-  <div class="intro__static" aria-hidden="true"><span class="intro__static-word">INVITÉ</span></div>
-  <div class="intro__glass" aria-hidden="true"></div>
-  <div class="intro__light" data-intro-light aria-hidden="true"></div>
-  <p class="intro__brand label" aria-hidden="true">INVITÉ Studio</p>
-  <!-- Kept empty and hidden on purpose: a browser that still holds the older intro script in its cache looks for this hook and stops if it is missing. -->
-  <span data-intro-skip hidden></span>
-</dialog>
-<script>
-  /* Opens the intro immediately. If the experience script never takes over (slow network, blocked
-     scripts), Escape and a 6 s failsafe still release the page, and the intro then stays off
-     for this visit instead of starting late. */
-  (function () {
-    var d = document.documentElement, dlg = document.getElementById('intro');
-    if (!dlg || d.getAttribute('data-intro') === 'none') return;
-    function release() {
-      if (window.__introOwned) return;
-      try { dlg.close(); } catch (e) {}
-      dlg.hidden = true; d.classList.remove('intro-active'); d.setAttribute('data-intro', 'none');
-    }
-    dlg.hidden = false;
-    try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
-    dlg.addEventListener('cancel', function (e) { if (!window.__introOwned) { e.preventDefault(); release(); } });
-    setTimeout(release, 6000);
-    /* The intro never runs this long. If it is still on screen at 10 s the script that took over has
-       failed, so the page is released whoever owns the intro. */
-    setTimeout(function () {
-      if (!d.classList.contains('intro-active')) return;
-      window.__introOwned = false; release();
-    }, 10000);
-  })();
-</script>
-
 <!-- ═══ Header ═══ -->
 <header class="site-header" data-header>
   <div class="site-header__inner container">
@@ -304,7 +200,6 @@
     <nav class="primary-nav" aria-label="Primary">
       <ul>
         <li><a href="websites/">Websites</a></li>
-        <li><a href="seo/">SEO</a></li>
         <li><a href="campaigns/">Campaigns</a></li>
         <li><a href="invitations/">Invitations</a></li>
         <li><a href="#prices">Prices</a></li>
@@ -327,7 +222,6 @@
   <nav class="menu__nav" aria-label="Menu">
     <ol>
       <li><a href="websites/" data-menu-link>Websites</a></li>
-      <li><a href="seo/" data-menu-link>SEO</a></li>
       <li><a href="campaigns/" data-menu-link>Campaigns</a></li>
       <li><a href="invitations/" data-menu-link>Invitations</a></li>
       <li><a href="#prices" data-menu-link>Prices</a></li>
@@ -337,7 +231,6 @@
   <div class="menu__foot">
     <a class="btn btn--primary" href="#contact" data-menu-link data-start-project>Let’s talk</a>
     <div class="menu__row">
-      <button type="button" data-replay-intro>Replay intro</button>
       <a href="ka/" hreflang="ka" lang="ka" data-lang-switch>ქართული</a>
     </div>
   </div>
@@ -349,8 +242,8 @@
   <section class="x-hero" id="top" aria-labelledby="hero-title">
     <div class="x-wrap x-g x-hero__grid">
       <div class="x-hero__copy">
-        <h1 class="x-hero__title" id="hero-title" data-hero-title>Websites, SEO, digital campaigns and interactive <em>invitations</em></h1>
-        <p class="x-hero__lead">We build websites, grow your visibility online through SEO, and create creative digital campaigns and interactive invitations for anything from a 20-guest birthday to a 1,000-guest corporate event.</p>
+        <h1 class="x-hero__title" id="hero-title" data-hero-title>Websites, digital campaigns and interactive <em>invitations</em></h1>
+        <p class="x-hero__lead">We create websites, creative digital campaigns and interactive invitations for anything from a 20-guest birthday to a 1,000-guest corporate event.</p>
         <div class="x-hero__actions">
           <a class="x-btn x-btn--ink" href="#prices" data-magnetic>See prices</a>
           <a class="x-btn x-btn--line" href="#contact" data-wa-text="Hello INVITÉ! I have a project in mind and would like to talk."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"/></svg><span>Message us on WhatsApp</span></a>
@@ -358,18 +251,11 @@
       </div>
       <div class="x-col">
         <div class="x-win x-col__cam"><div class="x-chr" aria-hidden="true"></div><img src="assets/img/work/jetour/jetour-shot-hero-960.webp" srcset="assets/img/work/jetour/jetour-shot-hero-960.webp 960w, assets/img/work/jetour/jetour-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 40vw, 90vw" width="1600" height="1000" fetchpriority="high" decoding="async" alt=""></div>
-        <div class="x-win x-col__seo" aria-hidden="true">
-          <p class="x-col__q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>salon in Vake</span></p>
-          <img class="x-col__ph" src="assets/img/work/seo/seo-salon-interior-800.jpg" width="800" height="533" decoding="async" alt=""><p class="x-col__name">Your business</p>
-          <p class="x-col__stars">★★★★★</p>
-          <p class="x-col__kind">Beauty salon in Vake</p>
-        </div>
         <div class="x-win x-col__web"><div class="x-chr" aria-hidden="true"><span>kai.ge</span></div><img src="assets/img/work/kai/kai-shot-hero-960.webp" srcset="assets/img/work/kai/kai-shot-hero-960.webp 960w, assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 30vw, 60vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
         <div class="x-fon x-col__inv"><img src="assets/img/work/oto-da-tako/oto-m-opening-780.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></div>
         <a class="x-lb x-col__l1" href="#websites" data-n="01">Websites</a>
-        <a class="x-lb x-col__l2" href="#seo" data-n="02">SEO</a>
-        <a class="x-lb x-col__l3" href="#campaigns" data-n="03">Campaigns</a>
-        <a class="x-lb x-col__l4" href="#invitations" data-n="04">Invitations</a>
+        <a class="x-lb x-col__l3" href="#campaigns" data-n="02">Campaigns</a>
+        <a class="x-lb x-col__l4" href="#invitations" data-n="03">Invitations</a>
       </div>
     </div>
   </section>
@@ -382,35 +268,13 @@
     </div>
     <div class="x-mq" role="region" aria-label="Websites"><div class="x-mq__t" style="--d:56s"><div class="x-mq__s"><a class="x-mi" href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener"><div class="x-mi__f"><div class="x-win"><div class="x-chr" aria-hidden="true"><span>kai.ge</span></div><img src="assets/img/work/kai/kai-shot-hero-960.webp" srcset="assets/img/work/kai/kai-shot-hero-960.webp 960w, assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 640px, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div><div class="x-fon x-mi__ph" aria-hidden="true"><img src="assets/img/work/kai/kai-m-menu-390.webp" srcset="assets/img/work/kai/kai-m-menu-390.webp 390w, assets/img/work/kai/kai-m-menu-780.webp 780w" sizes="128px" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="x-mi__c"><p class="x-mi__n">KAI</p><p class="x-mi__t">Restaurant website</p></div></a><a class="x-mi" href="https://digitalinvitee.github.io/savane/" target="_blank" rel="noopener"><div class="x-mi__f"><div class="x-win"><div class="x-chr" aria-hidden="true"><span>savane.ge</span></div><img src="assets/img/work/savane/savane-shot-hero-960.webp" srcset="assets/img/work/savane/savane-shot-hero-960.webp 960w, assets/img/work/savane/savane-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 640px, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div><div class="x-fon x-mi__ph" aria-hidden="true"><img src="assets/img/work/savane/savane-m-hero-390.webp" srcset="assets/img/work/savane/savane-m-hero-390.webp 390w, assets/img/work/savane/savane-m-hero-780.webp 780w" sizes="128px" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="x-mi__c"><p class="x-mi__n">SAVANE</p><p class="x-mi__t">Real estate website</p></div></a><a class="x-mi" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener"><div class="x-mi__f"><div class="x-win"><div class="x-chr" aria-hidden="true"></div><img src="assets/img/work/solea-house/solea-shot-hero-960.webp" srcset="assets/img/work/solea-house/solea-shot-hero-960.webp 960w, assets/img/work/solea-house/solea-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 640px, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div></div><div class="x-mi__c"><p class="x-mi__n">SOLÉA HOUSE</p><p class="x-mi__t">Hotel website</p></div></a></div><div class="x-mq__s" aria-hidden="true"><a class="x-mi" href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener" tabindex="-1"><div class="x-mi__f"><div class="x-win"><div class="x-chr" aria-hidden="true"><span>kai.ge</span></div><img src="assets/img/work/kai/kai-shot-hero-960.webp" srcset="assets/img/work/kai/kai-shot-hero-960.webp 960w, assets/img/work/kai/kai-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 640px, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div><div class="x-fon x-mi__ph" aria-hidden="true"><img src="assets/img/work/kai/kai-m-menu-390.webp" srcset="assets/img/work/kai/kai-m-menu-390.webp 390w, assets/img/work/kai/kai-m-menu-780.webp 780w" sizes="128px" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="x-mi__c"><p class="x-mi__n">KAI</p><p class="x-mi__t">Restaurant website</p></div></a><a class="x-mi" href="https://digitalinvitee.github.io/savane/" target="_blank" rel="noopener" tabindex="-1"><div class="x-mi__f"><div class="x-win"><div class="x-chr" aria-hidden="true"><span>savane.ge</span></div><img src="assets/img/work/savane/savane-shot-hero-960.webp" srcset="assets/img/work/savane/savane-shot-hero-960.webp 960w, assets/img/work/savane/savane-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 640px, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div><div class="x-fon x-mi__ph" aria-hidden="true"><img src="assets/img/work/savane/savane-m-hero-390.webp" srcset="assets/img/work/savane/savane-m-hero-390.webp 390w, assets/img/work/savane/savane-m-hero-780.webp 780w" sizes="128px" width="390" height="844" loading="lazy" decoding="async" alt=""></div></div><div class="x-mi__c"><p class="x-mi__n">SAVANE</p><p class="x-mi__t">Real estate website</p></div></a><a class="x-mi" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener" tabindex="-1"><div class="x-mi__f"><div class="x-win"><div class="x-chr" aria-hidden="true"></div><img src="assets/img/work/solea-house/solea-shot-hero-960.webp" srcset="assets/img/work/solea-house/solea-shot-hero-960.webp 960w, assets/img/work/solea-house/solea-shot-hero-1600.webp 1600w" sizes="(min-width: 64em) 640px, 80vw" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div></div><div class="x-mi__c"><p class="x-mi__n">SOLÉA HOUSE</p><p class="x-mi__t">Hotel website</p></div></a></div></div></div>
     <div class="x-wrap x-g x-foot">
-      <ul class="x-rules" role="list"><li><h3>Customers look you up online first</h3><p>In a few seconds your website tells them what you do, what it costs and how to reach you.</p></li><li><h3>Fitted to every screen</h3><p>Phone, tablet and computer, with fast loading and buttons to call or write.</p></li><li><h3>Ready for Google, and yours to keep</h3><p>Basic SEO is included, and the website is in your name, with no monthly fee.</p></li></ul>
-      <div class="x-cta"><a class="x-btn x-btn--ink" href="#contact" data-start-project data-category="Website" data-magnetic>Order a website</a><ul class="x-links" role="list"><li><a href="#prices-web" data-prices-tab="web">All prices</a></li><li><a href="websites/">Learn more</a></li></ul></div>
+      <ul class="x-rules" role="list"><li><h3>Customers look you up online first</h3><p>In a few seconds your website tells them what you do, what it costs and how to reach you.</p></li><li><h3>Fitted to every screen</h3><p>Phone, tablet and computer, with fast loading and buttons to call or write.</p></li><li><h3>Domain and hosting included</h3><p>Both are in the price. The website is in your name, with no monthly fee.</p></li></ul>
+      <div class="x-cta"><a class="x-btn x-btn--ink" href="#contact" data-start-project data-category="Website" data-magnetic>Order a website</a><ul class="x-links" role="list"><li><a href="websites/">Learn more</a></li></ul></div>
     </div>
   </section>
 
-  <!-- ═══ 02 · SEO ═══ -->
-  <section class="x-sec x-seo" id="seo" aria-labelledby="seo-title">
-    <div class="x-wrap x-g">
-      <div class="x-full"><div class="x-run"><p class="x-run__name">SEO</p><p class="x-run__price"><span class="price is-from" data-price="seo.profile" data-amount="155">155&nbsp;₾</span></p></div></div>
-      <h2 class="x-h2 x-seo__h" id="seo-title">Google should show everything about you, not just your address</h2>
-      <div class="x-seo__l">
-        <ol class="x-steps" role="list">
-          <li><h3>Many businesses show only a name and a pin</h3><p>Customers can’t see the hours, prices or phone number, and go to a competitor.</p></li>
-          <li class="is-on"><h3>We fill in your Google profile</h3><p>Hours, phone, website, photos, services and prices, and a link for reviews.</p></li>
-          <li><h3>People find you by searching</h3><p>More calls and route requests straight from Google.</p></li>
-        </ol>
-        <div class="x-cta2"><a class="x-btn x-btn--ink" href="#contact" data-start-project data-category="SEO" data-magnetic>Order SEO</a><ul class="x-links" role="list"><li><a href="#prices-seo" data-prices-tab="seo">All prices</a></li><li><a href="seo/">Learn more</a></li></ul></div>
-      </div>
-      <div class="x-seo__fig" aria-hidden="true">
-        <p class="x-g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>salon in Vake</span></p>
-        <div class="x-g2"><div class="x-g2__map"><svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice"><rect width="300" height="220" fill="#E8E8E6"/><path d="M18 150h70v52H18zM205 20h80v46h-80z" fill="#D6DDCF"/><g fill="none" stroke="#FFFFFF" stroke-linecap="round"><path d="M-20 168L320 70" stroke-width="16"/><path d="M96 -20L138 240" stroke-width="11"/><path d="M214 -20L238 240" stroke-width="8"/><path d="M-20 52Q150 104 320 30" stroke-width="6"/><path d="M-20 214L320 196" stroke-width="5"/></g><path d="M165 116c-11-13-17-22-17-30a17 17 0 0 1 34 0c0 8-6 17-17 30z" fill="#101010"/><circle cx="165" cy="86" r="6" fill="#F7F7F5"/></svg></div><p class="x-gn">Your business</p><p class="x-gloc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Vake, Tbilisi</span></p></div>
-        <div class="x-g3"><div class="x-gph"><img src="assets/img/work/seo/seo-salon-interior-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt=""><img src="assets/img/work/seo/seo-salon-stylist-480.jpg" width="480" height="320" loading="lazy" decoding="async" alt=""><img src="assets/img/work/seo/seo-salon-entrance-480.jpg" width="480" height="320" loading="lazy" decoding="async" alt=""></div><div><p class="x-gn">Your business</p><p class="x-gs">★★★★★</p><p class="x-gk">Beauty salon in Vake</p></div><ul class="x-ginfo" role="list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Vake, Tbilisi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>yourbusiness.ge</span></li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 03 · Campaigns ═══ -->
+  <!-- ═══ 02 · Campaigns ═══ -->
   <section class="x-sec x-dark theme-dark" id="campaigns" aria-labelledby="campaigns-title">
-    <svg class="x-flap" aria-hidden="true" viewBox="0 0 1440 96" preserveAspectRatio="none"><polygon points="0,0 1440,0 720,96"/></svg>
     <div class="x-wrap">
       <div class="x-run"><p class="x-run__name">Campaigns</p><p class="x-run__price"><span class="price is-from" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p></div>
       <h2 class="x-h2" id="campaigns-title">An ad campaign before your opening or event</h2>
@@ -422,11 +286,11 @@
         <li><h3>Visuals for Instagram and Facebook</h3><p>Posts, stories and animated visuals, in one style with the website.</p></li>
         <li><h3>On the day: the invitation and the list</h3><p>Guests register, and you know who is interested and how to reach them.</p></li>
       </ol>
-      <div class="x-cta"><a class="x-btn x-btn--paper" href="#contact" data-start-project data-category="Campaign" data-magnetic>Plan a campaign</a><ul class="x-links" role="list"><li><a href="#prices-cam" data-prices-tab="cam">All prices</a></li><li><a href="campaigns/">Learn more</a></li></ul></div>
+      <div class="x-cta"><a class="x-btn x-btn--paper" href="#contact" data-start-project data-category="Campaign" data-magnetic>Plan a campaign</a><ul class="x-links" role="list"><li><a href="campaigns/">Learn more</a></li></ul></div>
     </div>
   </section>
 
-  <!-- ═══ 04 · Invitations ═══ -->
+  <!-- ═══ 03 · Invitations ═══ -->
   <section class="x-sec x-inv" id="invitations" aria-labelledby="invitations-title">
     <div class="x-wrap">
       <div class="x-run"><p class="x-run__name">Invitations</p><p class="x-run__price"><span class="price is-from" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p></div>
@@ -442,7 +306,7 @@
       </div>
       <p class="x-inv__all"><a class="x-btn x-btn--ink" href="invitations/#collection"><span>See the invitation catalogue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       <ul class="x-rules" role="list"><li><h3>Sent as a link</h3><p>On WhatsApp, Viber, Messenger or by SMS. It opens on any phone, with no app.</p></li><li><h3>Programme, map, music and a countdown</h3><p>The map button takes each guest straight to the place.</p></li><li><h3>Guests reply with one tap</h3><p>The list fills in by itself. 20 guests or 1,000, the price is the same.</p></li></ul>
-      <div class="x-inv__cta"><a class="x-btn x-btn--ink" href="#contact" data-wa-text="Hello INVITÉ! I would like to order an invitation."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"/></svg><span>Order an invitation on WhatsApp</span></a><ul class="x-links" role="list"><li><a href="#prices-inv" data-prices-tab="inv">All prices</a></li><li><a href="invitations/">Learn more</a></li></ul></div>
+      <div class="x-inv__cta"><a class="x-btn x-btn--ink" href="#contact" data-wa-text="Hello INVITÉ! I would like to order an invitation."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"/></svg><span>Order an invitation on WhatsApp</span></a></div>
     </div>
   </section>
 
@@ -451,19 +315,17 @@
     <div class="x-wrap">
       <div class="x-prices__head">
         <h2 class="x-wx" id="prices-title">Prices</h2>
-        <p class="x-prices__lead">Fixed prices. You pay 50% to start, and the rest after you have seen the finished version on your phone.</p>
+        <p class="x-prices__lead">Fixed prices.</p>
       </div>
       <div class="x-tk">
         <div class="x-tk__top">
           <div class="x-ptabs" role="tablist" aria-label="Prices by service" hidden data-ptabs>
             <button type="button" role="tab" id="ptab-web" aria-controls="prices-web" aria-selected="true">Websites</button>
-            <button type="button" role="tab" id="ptab-seo" aria-controls="prices-seo" aria-selected="false" tabindex="-1">SEO</button>
             <button type="button" role="tab" id="ptab-cam" aria-controls="prices-cam" aria-selected="false" tabindex="-1">Campaigns</button>
             <button type="button" role="tab" id="ptab-inv" aria-controls="prices-inv" aria-selected="false" tabindex="-1">Invitations</button>
             <span class="ptabs__ink" aria-hidden="true"></span>
           </div>
-          <div class="x-ptab" id="prices-web" role="tabpanel" aria-labelledby="ptab-web" data-ptab="web"><h3 class="x-ptab__name">Websites</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">One-page</h4></div><p class="x-plan__inc">One page: about you, services, prices, photos, map, contact</p><p class="x-plan__time">7 days</p><p class="x-plan__price"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Business website</h4></div><p class="x-plan__inc">Up to 5 pages: home, services, prices, photos or projects, contact</p><p class="x-plan__time">14 days</p><p class="x-plan__price"><span class="price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">With extra features</h4></div><p class="x-plan__inc">Online booking, a catalogue, a blog, an admin panel, several languages</p><p class="x-plan__time">3–4 weeks</p><p class="x-plan__price"><span class="price is-from" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Extras</h4><dl class="x-adds"><div><dt>Extra language</dt><dd><span class="price" data-price="web.extra-language" data-amount="95">95&nbsp;₾</span></dd></div><div><dt>Care: small changes, updates and technical checks</dt><dd><span class="price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">The domain and hosting are registered in your name; we help you buy them.</p></div></div>
-          <div class="x-ptab" id="prices-seo" role="tabpanel" aria-labelledby="ptab-seo" data-ptab="seo"><h3 class="x-ptab__name">SEO</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Google Business Profile</h4></div><p class="x-plan__inc">Created or verified, every field, photos, a review link and a QR code</p><p class="x-plan__time">3 days</p><p class="x-plan__price"><span class="price" data-price="seo.profile" data-amount="155">155&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Website SEO</h4></div><p class="x-plan__inc">Keywords, titles and descriptions, schema, sitemap, Search Console</p><p class="x-plan__time">5 days</p><p class="x-plan__price"><span class="price" data-price="seo.site" data-amount="290">290&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Full package</h4></div><p class="x-plan__inc">Google Business Profile plus website SEO</p><p class="x-plan__time">7 days</p><p class="x-plan__price"><span class="price" data-price="seo.full" data-amount="390">390&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Monthly SEO</h4></div><p class="x-plan__inc">4 posts on your Google profile, replies to reviews, new photos, a monthly report</p><p class="x-plan__time">Every month</p><p class="x-plan__price"><span class="price is-month" data-price="seo.monthly" data-amount="199">199&nbsp;₾</span></p></li></ul><div class="x-tk__more x-tk__more--solo"><p class="x-tk__note">No one can honestly promise you first place on Google. We promise that Google will have complete and correct information about you. Verification by Google sometimes takes a few days; website SEO usually shows results in 3–6 months.</p></div></div>
+          <div class="x-ptab" id="prices-web" role="tabpanel" aria-labelledby="ptab-web" data-ptab="web"><h3 class="x-ptab__name">Websites</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">One-page</h4></div><p class="x-plan__inc">One page: about you, services, prices, photos, map, contact</p><p class="x-plan__time">7 days</p><p class="x-plan__price"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Business website</h4></div><p class="x-plan__inc">Up to 5 pages: home, services, prices, photos or projects, contact</p><p class="x-plan__time">14 days</p><p class="x-plan__price"><span class="price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">With extra features</h4></div><p class="x-plan__inc">Online booking, a catalogue, a blog, an admin panel, several languages</p><p class="x-plan__time">3–4 weeks</p><p class="x-plan__price"><span class="price is-from" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Extras</h4><dl class="x-adds"><div><dt>Extra language</dt><dd><span class="price" data-price="web.extra-language" data-amount="95">95&nbsp;₾</span></dd></div><div><dt>Care: small changes, updates and technical checks</dt><dd><span class="price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">The domain and hosting are included in the price of every website.</p></div></div>
           <div class="x-ptab" id="prices-cam" role="tabpanel" aria-labelledby="ptab-cam" data-ptab="cam"><h3 class="x-ptab__name">Campaigns</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Teaser</h4></div><p class="x-plan__inc">A Coming Soon page with a countdown and registration, plus 5 visuals for Instagram and Facebook (post and story)</p><p class="x-plan__time">5 days</p><p class="x-plan__price"><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Launch</h4></div><p class="x-plan__inc">Everything in Teaser, plus 3 animated visuals (reel or banner) and an invitation with registration for the opening</p><p class="x-plan__time">7–10 days</p><p class="x-plan__price"><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Full campaign</h4></div><p class="x-plan__inc">Everything in Launch, plus ad setup on Facebook and Instagram</p><p class="x-plan__time">14 days</p><p class="x-plan__price"><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Separately</h4><dl class="x-adds"><div><dt>Coming Soon page</dt><dd><span class="price" data-price="brand.page" data-amount="450">450&nbsp;₾</span></dd></div><div><dt>5 visuals</dt><dd><span class="price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</span></dd></div><div><dt>3 animated visuals</dt><dd><span class="price" data-price="brand.animated" data-amount="290">290&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">The ad budget, the amount paid to Facebook and Instagram, is not included: you pay it to them directly.</p></div></div>
           <div class="x-ptab" id="prices-inv" role="tabpanel" aria-labelledby="ptab-inv" data-ptab="inv"><h3 class="x-ptab__name">Invitations</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Simple</h4><p class="x-plan__use">Birthday, small party</p></div><p class="x-plan__inc">One page: date, time, place, map, RSVP</p><p class="x-plan__time">24 hours</p><p class="x-plan__price"><span class="price" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Ready design</h4><p class="x-plan__use">Wedding, engagement, christening, anniversary</p></div><p class="x-plan__inc">Our design with your details: programme, map, countdown, music, photos, guest list</p><p class="x-plan__time">2 days</p><p class="x-plan__price"><span class="price" data-price="events.ready" data-amount="129">129&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Custom design</h4></div><p class="x-plan__inc">Everything in the ready design, but the design, colours and fonts are made for you</p><p class="x-plan__time">5–7 days</p><p class="x-plan__price"><span class="price" data-price="events.custom" data-amount="249">249&nbsp;₾</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Corporate</h4><p class="x-plan__use">Conference, party, opening</p></div><p class="x-plan__inc">Your company’s style and logo, a registration form, the guest list in Excel, two languages</p><p class="x-plan__time">5–10 days</p><p class="x-plan__price"><span class="price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Extras</h4><dl class="x-adds"><div><dt>Extra language</dt><dd><span class="price" data-price="events.extra-language" data-amount="39">39&nbsp;₾</span></dd></div><div><dt>Custom illustration, for example of the couple or the venue</dt><dd><span class="price" data-price="events.illustration" data-amount="99">99&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">RSVP is included in every package. The number of guests does not change the price.</p></div></div>
         </div>
@@ -488,211 +350,67 @@
       <h2 class="x-wx x-faq__title" id="faq-title">Frequently asked questions</h2>
       <div class="x-faq__list" role="tablist" aria-orientation="vertical" aria-labelledby="faq-title">
         <button class="x-faq__q" type="button" role="tab" id="faq-q1" aria-controls="faq-a1" aria-selected="true">How long does it take?</button>
-        <button class="x-faq__q" type="button" role="tab" id="faq-q2" aria-controls="faq-a2" aria-selected="false" tabindex="-1">How do I pay?</button>
         <button class="x-faq__q" type="button" role="tab" id="faq-q3" aria-controls="faq-a3" aria-selected="false" tabindex="-1">How many times can I ask for changes?</button>
-        <button class="x-faq__q" type="button" role="tab" id="faq-q4" aria-controls="faq-a4" aria-selected="false" tabindex="-1">How does the invitation open?</button>
-        <button class="x-faq__q" type="button" role="tab" id="faq-q5" aria-controls="faq-a5" aria-selected="false" tabindex="-1">Are the domain and hosting included in the price?</button>
-        <button class="x-faq__q" type="button" role="tab" id="faq-q6" aria-controls="faq-a6" aria-selected="false" tabindex="-1">Will SEO put me in first place on Google?</button>
-        <button class="x-faq__q" type="button" role="tab" id="faq-q7" aria-controls="faq-a7" aria-selected="false" tabindex="-1">In which languages do you work?</button>
+        <button class="x-faq__q" type="button" role="tab" id="faq-q6" aria-controls="faq-a6" aria-selected="false" tabindex="-1">In which languages do you work?</button>
       </div>
       <div class="x-faq__box">
         <div class="x-faq__a" id="faq-a1" role="tabpanel" aria-labelledby="faq-q1"><p class="x-faq__aq" aria-hidden="true">How long does it take?</p><p>An invitation takes from 24 hours to 10 days, a website from 7 days to 4 weeks. You get the exact timeline in the offer.</p></div>
-        <div class="x-faq__a" id="faq-a2" role="tabpanel" aria-labelledby="faq-q2"><p class="x-faq__aq" aria-hidden="true">How do I pay?</p><p>By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice.</p></div>
         <div class="x-faq__a" id="faq-a3" role="tabpanel" aria-labelledby="faq-q3"><p class="x-faq__aq" aria-hidden="true">How many times can I ask for changes?</p><p>Two rounds of changes are included in every package. Any further changes are agreed in advance.</p></div>
-        <div class="x-faq__a" id="faq-a4" role="tabpanel" aria-labelledby="faq-q4"><p class="x-faq__aq" aria-hidden="true">How does the invitation open?</p><p>With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on their phone. There is no app to download.</p></div>
-        <div class="x-faq__a" id="faq-a5" role="tabpanel" aria-labelledby="faq-q5"><p class="x-faq__aq" aria-hidden="true">Are the domain and hosting included in the price?</p><p>No. They are registered in your name, and we help you buy them. A .ge domain usually costs 30–60 ₾ a year; we tell you the hosting cost in the offer, depending on the type of website.</p></div>
-        <div class="x-faq__a" id="faq-a6" role="tabpanel" aria-labelledby="faq-q6"><p class="x-faq__aq" aria-hidden="true">Will SEO put me in first place on Google?</p><p>No one can honestly promise you first place. We do everything so that Google shows your business correctly and completely. A Google Business Profile shows as soon as it is verified; website SEO usually shows results in 3–6 months.</p></div>
-        <div class="x-faq__a" id="faq-a7" role="tabpanel" aria-labelledby="faq-q7"><p class="x-faq__aq" aria-hidden="true">In which languages do you work?</p><p>We make websites, campaigns and invitations in any language: Georgian, English, Russian or any other language your guests or customers speak.</p></div>
+        <div class="x-faq__a" id="faq-a6" role="tabpanel" aria-labelledby="faq-q6"><p class="x-faq__aq" aria-hidden="true">In which languages do you work?</p><p>We make websites, campaigns and invitations in any language: Georgian, English, Russian or any other language your guests or customers speak.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section contact theme-dark" id="contact" aria-labelledby="contact-title">
-    <div class="container contact__grid">
-      <div class="contact__head">
-        <p class="label section-id"><span>Start a project</span></p>
+    <div class="x-wrap ct">
+      <div class="ct__say">
         <h2 class="display contact__title" id="contact-title">Write to us. You will get a reply within <em>24 hours</em></h2>
-        <div class="contact__lead">
-          <p class="lead">Tell us what you need, and you will get an exact price and timeline. The consultation is free.</p>
-          <div class="contact__fast">
-            <a class="wa-cta wa-cta--solid" href="#contact" data-wa-text="Hello INVITÉ! I have a project in mind and would like to talk."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
-            <a class="btn btn--line contact__form-link" href="#panel-project">Fill in the form</a>
-          </div>
-          <dl class="contact__lines">
-            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/995599298912" target="_blank" rel="noopener">+995 599 29 89 12</a></dd></div>
-            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener">@invitee.ge</a></dd></div>
-          </dl>
-        </div>
+        <p class="lead">The consultation is free.</p>
+        <a class="wa-cta wa-cta--solid" href="#contact" data-wa-text="Hello INVITÉ! I have a project in mind and would like to talk."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
       </div>
-
-      <div class="contact__main" data-contact>
+      <div class="ct__form" data-contact>
         <div class="tabs" role="tablist" aria-label="Choose how to get in touch">
           <button class="tab" type="button" role="tab" id="tab-project" aria-controls="panel-project" aria-selected="true">Start a project</button>
           <button class="tab" type="button" role="tab" id="tab-hello" aria-controls="panel-hello" aria-selected="false" tabindex="-1">Just say hello</button>
         </div>
-
         <p class="notice" data-form-setup-notice hidden><span>Online sending is not connected yet.</span></p>
 
-        <!-- Project brief: four short steps. Without the script, all four show as one form. -->
         <div id="panel-project" role="tabpanel" aria-labelledby="tab-project">
-          <form class="form form--steps" data-form="project" novalidate>
-            <div class="steps-head" data-steps-head hidden>
-              <p class="steps-head__count" aria-live="polite"><span class="label">Step <span data-step-num>1</span> of 3</span> <span class="steps-head__name" data-step-name>What you need</span></p>
-              <ol class="steps-head__bar" aria-hidden="true"><li></li><li></li><li></li></ol>
-            </div>
-
-            <fieldset class="step calc" data-step="1" data-step-name="What you need" aria-describedby="p-category-err" data-calc>
-              <legend class="step__q" tabindex="-1">What do you need? See the price as you choose.</legend>
-              <div class="calc__types">
-                <label class="calc-type"><input type="radio" name="category" value="Invitation" data-calc-type="events" required><span class="calc-type__body"><span class="calc-type__name">Invitation</span><span class="calc-type__note">Birthday, wedding, christening or a company event</span></span></label>
-                <label class="calc-type"><input type="radio" name="category" value="Campaign" data-calc-type="brand"><span class="calc-type__body"><span class="calc-type__name">Campaign</span><span class="calc-type__note">Before an opening, an event or a launch</span></span></label>
-                <label class="calc-type"><input type="radio" name="category" value="Website" data-calc-type="web"><span class="calc-type__body"><span class="calc-type__name">Website</span><span class="calc-type__note">For any business, from a salon to a developer</span></span></label>
-                <label class="calc-type"><input type="radio" name="category" value="SEO" data-calc-type="seo"><span class="calc-type__body"><span class="calc-type__name">SEO and Google</span><span class="calc-type__note">Google Business Profile and website SEO</span></span></label>
-              </div>
+          <form class="form" data-form="project" novalidate>
+            <fieldset class="chips" aria-describedby="p-category-err">
+              <legend class="field__label">What do you need?</legend>
+              <label class="chip"><input type="radio" name="category" value="Website" required><span>Website</span></label>
+              <label class="chip"><input type="radio" name="category" value="Campaign"><span>Campaign</span></label>
+              <label class="chip"><input type="radio" name="category" value="Invitation"><span>Invitation</span></label>
               <p class="field__error" id="p-category-err" aria-live="polite"></p>
-              <div class="calc__form">
-              <!-- Invitation -->
-              <div class="calc-panel" data-calc-panel="events">
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Which invitation?</legend>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type" checked><span class="calc-opt__body"><span class="calc-opt__name">Simple</span><span class="calc-opt__note">One page: date, time, place, map, RSVP</span><output class="calc-opt__price" data-price="events.simple" data-amount="75">75&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">Ready design</span><span class="calc-opt__note">Our design with your details: programme, map, countdown, music, photos, guest list</span><output class="calc-opt__price" data-price="events.ready" data-amount="129">129&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">Custom design</span><span class="calc-opt__note">Everything in the ready design, but the design, colours and fonts are made for you</span><output class="calc-opt__price" data-price="events.custom" data-amount="249">249&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-events-type"><span class="calc-opt__body"><span class="calc-opt__name">Corporate</span><span class="calc-opt__note">Your company’s style and logo, a registration form, the guest list in Excel, two languages</span><output class="calc-opt__price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</output></span></label>
-                </fieldset>
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Add to it</legend>
-                  <div class="calc-chips">
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">Custom illustration, for example of the couple or the venue</span> <output class="calc-chip__price" data-price="events.illustration" data-amount="99">99&nbsp;₾</output></span></label>
-                  </div>
-                </fieldset>
-                <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>Each extra language</span> <output class="calc-count__price" data-price="events.extra-language" data-amount="39">39&nbsp;₾</output></span>
-                  <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="One language fewer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="One language more"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
-                </div>
-              </div>
-
-              <!-- Campaign -->
-              <div class="calc-panel" data-calc-panel="brand">
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Which package?</legend>
-                  <label class="calc-opt"><input type="radio" name="calc-brand-type" checked><span class="calc-opt__body"><span class="calc-opt__name">Teaser</span><span class="calc-opt__note">A Coming Soon page with a countdown and registration, plus 5 visuals for Instagram and Facebook (post and story)</span><output class="calc-opt__price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-brand-type"><span class="calc-opt__body"><span class="calc-opt__name">Launch</span><span class="calc-opt__note">Everything in Teaser, plus 3 animated visuals (reel or banner) and an invitation with registration for the opening</span><output class="calc-opt__price" data-price="brand.launch" data-amount="990">990&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-brand-type"><span class="calc-opt__body"><span class="calc-opt__name">Full campaign</span><span class="calc-opt__note">Everything in Launch, plus ad setup on Facebook and Instagram</span><output class="calc-opt__price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-brand-type" data-calc-none><span class="calc-opt__body"><span class="calc-opt__name">Only separate parts</span><span class="calc-opt__note">Choose them below.</span></span></label>
-                </fieldset>
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Or add separately</legend>
-                  <div class="calc-chips calc-chips--wide">
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">Coming Soon page</span> <output class="calc-chip__price" data-price="brand.page" data-amount="450">450&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">5 visuals</span> <output class="calc-chip__price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</output></span></label>
-                    <label class="calc-chip"><input type="checkbox" name="calc-add"><span><span class="calc-chip__name">3 animated visuals</span> <output class="calc-chip__price" data-price="brand.animated" data-amount="290">290&nbsp;₾</output></span></label>
-                  </div>
-                </fieldset>
-              </div>
-
-              <!-- Website -->
-              <div class="calc-panel" data-calc-panel="web">
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Which website?</legend>
-                  <label class="calc-opt"><input type="radio" name="calc-web-type" checked><span class="calc-opt__body"><span class="calc-opt__name">One-page</span><span class="calc-opt__note">One page: about you, services, prices, photos, map, contact</span><output class="calc-opt__price" data-price="web.onepage" data-amount="570">570&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-web-type"><span class="calc-opt__body"><span class="calc-opt__name">Business website</span><span class="calc-opt__note">Up to 5 pages: home, services, prices, photos or projects, contact</span><output class="calc-opt__price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-web-type"><span class="calc-opt__body"><span class="calc-opt__name">With extra features</span><span class="calc-opt__note">Online booking, a catalogue, a blog, an admin panel, several languages</span><output class="calc-opt__price is-from" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</output></span></label>
-                </fieldset>
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Care after launch, monthly</legend>
-                  <div class="calc-chips">
-                    <label class="calc-chip"><input type="radio" name="calc-web-care" checked data-calc-none><span>Not needed</span></label>
-                    <label class="calc-chip"><input type="radio" name="calc-web-care" data-calc-monthly><span><span class="calc-chip__name">Care: small changes, updates and technical checks</span> <output class="calc-chip__price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</output></span></label>
-                  </div>
-                </fieldset>
-                <div class="calc-count" data-calc-count>
-                  <span class="calc-count__name"><span>Each extra language</span> <output class="calc-count__price" data-price="web.extra-language" data-amount="95">95&nbsp;₾</output></span>
-                  <span class="calc-count__ctrl"><button type="button" data-calc-dec aria-label="One language fewer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><output data-calc-n aria-live="polite">0</output><button type="button" data-calc-inc aria-label="One language more"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></span>
-                </div>
-              </div>
-
-              <!-- SEO -->
-              <div class="calc-panel" data-calc-panel="seo">
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">What do you need?</legend>
-                  <label class="calc-opt"><input type="radio" name="calc-seo-type" checked><span class="calc-opt__body"><span class="calc-opt__name">Google Business Profile</span><span class="calc-opt__note">Created or verified, every field, photos, a review link and a QR code</span><output class="calc-opt__price" data-price="seo.profile" data-amount="155">155&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-seo-type"><span class="calc-opt__body"><span class="calc-opt__name">Website SEO</span><span class="calc-opt__note">Keywords, titles and descriptions, schema, sitemap, Search Console</span><output class="calc-opt__price" data-price="seo.site" data-amount="290">290&nbsp;₾</output></span></label>
-                  <label class="calc-opt"><input type="radio" name="calc-seo-type"><span class="calc-opt__body"><span class="calc-opt__name">Full package</span><span class="calc-opt__note">Google Business Profile plus website SEO</span><output class="calc-opt__price" data-price="seo.full" data-amount="390">390&nbsp;₾</output></span></label>
-                </fieldset>
-                <fieldset class="calc-group">
-                  <legend class="label calc__q">Every month after that</legend>
-                  <div class="calc-chips">
-                    <label class="calc-chip"><input type="radio" name="calc-seo-care" checked data-calc-none><span>Not needed</span></label>
-                    <label class="calc-chip"><input type="radio" name="calc-seo-care" data-calc-monthly><span><span class="calc-chip__name">Monthly SEO</span> <output class="calc-chip__price is-month" data-price="seo.monthly" data-amount="199">199&nbsp;₾</output></span></label>
-                  </div>
-                </fieldset>
-              </div>
-              </div>
-              <input type="hidden" name="budget" data-calc-budget>
-              <a class="calc__bar" href="#calc-sum" data-calc-bar hidden><span class="calc__bar-label">Your estimate</span> <span class="calc__bar-total" data-calc-bar-total></span> <span class="calc__bar-go">View</span></a>
             </fieldset>
-
-            <fieldset class="step" data-step="2" data-step-name="Date and guests">
-              <legend class="step__q" tabindex="-1">When is it, and for how many guests? <span class="field__opt">Optional</span></legend>
-              <div class="form__row">
-                <div class="field">
-                  <label class="field__label" for="p-timeline">Date or deadline</label>
-                  <input class="input" id="p-timeline" name="timeline" type="text" autocomplete="off" placeholder="For example, 14 June, or within a month">
-                </div>
-                <div class="field">
-                  <label class="field__label" for="p-guests">Number of guests</label>
-                  <input class="input" id="p-guests" name="guests" type="text" inputmode="numeric" autocomplete="off" placeholder="For example, 120">
-                </div>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="p-name">Name</label>
+                <input class="input" id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err">
+                <p class="field__error" id="p-name-err" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label class="field__label" for="p-description">Anything else we should know?</label>
-                <textarea class="input" id="p-description" name="description" rows="3" placeholder="What it is for, the style you like, links to examples."></textarea>
+                <label class="field__label" for="p-phone">Phone or WhatsApp</label>
+                <input class="input" id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-phone-err">
+                <p class="field__error" id="p-phone-err" aria-live="polite"></p>
               </div>
-              <p class="field__hint step__note">Your estimate from step 1 travels with the brief; the final price is agreed in writing.</p>
-            </fieldset>
-
-            <fieldset class="step" data-step="3" data-step-name="Contact details">
-              <legend class="step__q" tabindex="-1">Where should we reply?</legend>
-              <div class="review" data-review hidden>
-                <p class="label">Your brief</p>
-                <dl class="review__list" data-review-list></dl>
-              </div>
-              <div class="form__row">
-                <div class="field">
-                  <label class="field__label" for="p-name">Name</label>
-                  <input class="input" id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err">
-                  <p class="field__error" id="p-name-err" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                  <label class="field__label" for="p-phone">Phone or WhatsApp</label>
-                  <input class="input" id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-phone-err">
-                  <p class="field__error" id="p-phone-err" aria-live="polite"></p>
-                </div>
-              </div>
-              <fieldset class="chips">
-                <legend class="field__label">How did you find us? <span class="field__opt">Optional</span></legend>
-                <label class="chip"><input type="radio" name="source" value="Instagram"><span>Instagram</span></label>
-                <label class="chip"><input type="radio" name="source" value="Facebook"><span>Facebook</span></label>
-                <label class="chip"><input type="radio" name="source" value="Google"><span>Google</span></label>
-                <label class="chip"><input type="radio" name="source" value="A friend"><span>A friend</span></label>
-              </fieldset>
-            </fieldset>
-
+            </div>
+            <div class="field">
+              <label class="field__label" for="p-description">Date and details, if you know them</label>
+              <textarea class="input" id="p-description" name="description" rows="2"></textarea>
+            </div>
             <div class="hp-field" aria-hidden="true"><label for="p-website">Leave this field empty</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="form__foot">
               <p class="notice notice--error" data-form-error hidden role="alert"></p>
-              <div class="form__submit steps-nav">
-                <button class="btn btn--ghost" type="button" data-step-back hidden>Back</button>
-                <button class="btn btn--primary" type="button" data-step-next hidden>Continue</button>
+              <div class="form__submit">
                 <button class="btn btn--primary btn--send" type="submit" data-submit><span data-submit-label>Send</span></button>
               </div>
-              <p class="form__privacy">Required: what you need, your name and a phone number. We use your details only to reply to this enquiry. <a href="privacy/">Privacy notice</a>.</p>
+              <p class="form__privacy">We use your details only to reply to you. <a href="privacy/">Privacy notice</a>.</p>
             </div>
           </form>
         </div>
 
-        <!-- Just say hello -->
         <div id="panel-hello" role="tabpanel" aria-labelledby="tab-hello" hidden>
           <form class="form" data-form="hello" novalidate>
             <div class="form__row">
@@ -709,7 +427,7 @@
             </div>
             <div class="field">
               <label class="field__label" for="h-message">Message</label>
-              <textarea class="input" id="h-message" name="message" rows="5" required aria-describedby="h-message-err" placeholder="An early idea, a question, a hello."></textarea>
+              <textarea class="input" id="h-message" name="message" rows="2" required aria-describedby="h-message-err" placeholder="An early idea, a question, a hello."></textarea>
               <p class="field__error" id="h-message-err" aria-live="polite"></p>
             </div>
             <div class="hp-field" aria-hidden="true"><label for="h-website">Leave this field empty</label><input id="h-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -718,38 +436,9 @@
               <div class="form__submit">
                 <button class="btn btn--primary btn--send" type="submit" data-submit><span data-submit-label>Send message</span></button>
               </div>
-              <p class="form__privacy">All fields are required. We use your details only to reply to you. <a href="privacy/">Privacy notice</a>.</p>
+              <p class="form__privacy">We use your details only to reply to you. <a href="privacy/">Privacy notice</a>.</p>
             </div>
           </form>
-        </div>
-      </div>
-
-      <aside class="contact__aside" aria-label="Your estimate">
-        <div class="calc__sum" id="calc-sum" data-calc-sum aria-labelledby="calc-sum-title">
-          <p class="label" id="calc-sum-title">Your estimate</p>
-          <p class="calc__total" data-calc-total aria-live="polite">Choose what you need to see an estimate.</p>
-          <p class="calc__monthly" data-calc-monthly-line hidden></p>
-          <ul class="calc__lines" data-calc-lines role="list"></ul>
-          <p class="calc__note">An estimate, not an offer. Send it with your brief below, or straight to WhatsApp. The final price is agreed in writing before work begins.</p>
-          <div class="calc__actions">
-            <a class="wa-cta wa-cta--solid" href="#contact" data-calc-wa data-wa-text="Hello INVITÉ! I used the price calculator on your website and would like to talk."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Send this estimate on WhatsApp</span></a>
-          </div>
-          <!-- Words the script puts around the numbers; translated with the rest of the page -->
-          <span hidden data-calc-word="from">from {n}</span>
-          <span hidden data-calc-word="range">{a} to {b}</span>
-          <span hidden data-calc-word="month">+{n} a month</span>
-          <span hidden data-calc-word="intro">Hello INVITÉ! I used the price calculator on your website.</span>
-          <span hidden data-calc-word="estimate">Estimate: {n}.</span>
-          <span hidden data-calc-word="outro">Can we talk about it?</span>
-          <span hidden data-calc-word="empty">Choose what you need to see an estimate.</span>
-          <span hidden data-calc-word="other">We will price it after a short call.</span>
-        </div>
-      </aside>
-      <div class="contact__more">
-        <div class="contact__direct" data-direct hidden>
-          <p class="label">Prefer to write directly?</p>
-          <a class="link" data-email-link href="#" hidden></a>
-          <a class="contact__wa" data-whatsapp-link href="#" target="_blank" rel="noopener" hidden><span class="contact__wa-app">WhatsApp</span> <span class="link nowrap" data-whatsapp-number></span></a>
         </div>
       </div>
     </div>
@@ -757,24 +446,15 @@
 </main>
 
 <!-- ═══ Footer ═══ -->
-<footer class="site-footer theme-dark" aria-labelledby="footer-title">
-  <div class="container">
-    <h2 class="sr-only" id="footer-title">INVITÉ Studio</h2>
-    <div class="footer__cols">
-      <div class="footer__col"><p class="label">Studio</p><p>Working worldwide.</p></div>
-      <div class="footer__col"><p class="label">Work</p><a href="work/casa-gelso/">Casa Gelso</a><a href="work/jetour/">Jetour</a><a href="work/nexora/">NEXORA</a><a href="work/savane/">SAVANE</a></div>
-      <div class="footer__col" data-footer-contact><p class="label">Contact</p><a href="#contact" data-start-project>Start a project</a></div>
-      <div class="footer__col"><p class="label">Legal</p><a href="privacy/">Privacy notice</a><a href="legal/">Legal notice</a></div>
-    </div>
-    <div class="footer__end">
-      <span class="signal-line" aria-hidden="true" data-footer-line></span>
-      <div class="footer__meta label"><span>© 2026 INVITÉ Studio</span><span>End of transmission</span></div>
-      <div class="footer__tools">
-        <a href="ka/" hreflang="ka" lang="ka" data-lang-switch>ქართული</a>
-        <button type="button" data-replay-intro>Replay intro</button>
-        <a href="#top">Back to top</a>
-      </div>
-    </div>
+<footer class="foot" aria-label="INVITÉ Studio">
+  <div class="foot__in">
+    <p>© 2026 INVITÉ Studio</p>
+    <ul class="foot__links" role="list">
+      <li><a href="https://wa.me/995599298912" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 7.4c.5-.5 1-.3 1.2.2l.7 1.5c.1.3 0 .6-.2.9l-.6.7c.7 1.5 1.9 2.7 3.5 3.4l.8-.7c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.7.2 1.1-.7 1-1.8 1.4-3 1-2.9-.9-5.2-3.2-5.9-6-.2-1.1.2-2.1 1-2.8z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></li>
+      <li><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
+      <li><a href="mailto:digitalinvite8@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.2 6.5 8.8 7 8.8-7"/></svg><span>digitalinvite8@gmail.com</span></a></li>
+    </ul>
+    <div class="foot__small"><a href="privacy/">Privacy notice</a><a href="legal/">Legal notice</a></div>
   </div>
 </footer>
 

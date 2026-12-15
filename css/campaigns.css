@@ -242,7 +242,6 @@ html[lang] body.cam-page .site-footer.theme-dark { --bg: #000; --fg-subtle: #F6E
 html[lang="ka"] body.cam-page .site-footer :is(.label, .label span, .footer__tools a, .footer__tools button) { word-spacing: normal !important; }   /* FiraGO here, not the mono face */
 
 /* no ring after the mouse on this page */
-body.cam-page .seal { display: none; }
 
 /* ── motion: every movement tells a part of the story ──
    The lamp is switched on when the page opens, the drawings are painted in, the film lights up frame by frame and its

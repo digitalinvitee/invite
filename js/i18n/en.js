@@ -6,7 +6,6 @@ export default {
   sound: { on: 'Sound on', off: 'Sound off' },
 
   film: { play: 'Play film', pause: 'Pause film' },
-  cursor: { case: 'View case study', live: 'Open site', see: 'See the work', caseShort: 'View', liveShort: 'Open site' },
   method: { stages: 'The four stages' },
   catalog: { statusAll: 'Showing all {count} projects', statusSome: 'Showing {shown} of {count} projects: {group}' },
 
@@ -41,7 +40,7 @@ export default {
     email: 'Please add your email so we can reply.',
     phone: 'Please add a phone or WhatsApp number so we can reply.',
     emailFormat: 'This email looks incomplete. Check for a missing @ or domain.',
-    category: 'Choose what you need: an invitation, a campaign, a website or SEO.',
+    category: 'Choose what you need: an invitation, a campaign or a website.',
     description: 'Tell us a little more. A few sentences are enough.',
     message: 'Please write a short message.',
     tooFast: 'That was very fast. Please wait a moment and send again.',

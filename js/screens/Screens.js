@@ -9,7 +9,7 @@
    Prices    one panel per service, chosen with tabs.
    With less motion asked for, nothing plays by itself: states change only on scroll or on a choice. */
 
-import { motion } from '../core/motion.js?v=2612151138';
+import { motion } from '../core/motion.js?v=2612152123';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -174,7 +174,6 @@ function details(scene, n) {
     list.classList.toggle('is-shown', on);
     if (on) countUp($('[data-count-to]', list));
   });
-  if (scene.classList.contains('scene--seo') && n === 0) typeIn(scene);
 }
 
 function countUp(el) {

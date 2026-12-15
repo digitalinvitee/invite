@@ -84,23 +84,6 @@
 /* ── Sheets: the price list and the process come forward and settle flat (--sheet: 1 far, 0 flat) ── */
 .m-ready :is(.pricing, .process):not(.is-flat) { clip-path: inset(0 calc(var(--sheet, 0) * 3%) 0 calc(var(--sheet, 0) * 3%) round calc(var(--sheet, 0) * 46px) calc(var(--sheet, 0) * 46px) 0 0); }
 
-/* ── The seal cursor ──────────────────────────────────────────────────── */
-.seal { position: fixed; left: 0; top: 0; z-index: 95; width: 88px; height: 88px; margin: -44px 0 0 -44px; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
-.seal.is-on { opacity: 1; }
-.seal.is-hidden { opacity: 0; }
-.seal__disc { grid-area: 1 / 1; width: 100%; height: 100%; border-radius: 50%; background: var(--signal); scale: .11; transition: scale .55s var(--ease-out), background-color .3s ease, box-shadow .3s ease; }
-.seal.is-link .seal__disc { scale: .44; background: transparent; box-shadow: inset 0 0 0 3px var(--signal); }
-.seal.is-down .seal__disc { scale: .08; }
-.seal.is-link.is-down .seal__disc { scale: .34; }
-.seal.is-tag .seal__disc { scale: 1; background: var(--porcelain); box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(26, 23, 20, .08); }
-.seal__label { grid-area: 1 / 1; max-width: 76px; text-align: center; font-size: 12px; font-weight: 500; line-height: 1.15; letter-spacing: -.005em; color: var(--ink); opacity: 0; scale: .5; transition: opacity .25s ease, scale .5s var(--ease-out); }
-.seal.is-tag .seal__label { opacity: 1; scale: 1; }
-/* over orange the seal turns ink */
-.seal.is-alt .seal__disc { background: var(--ink); }
-.seal.is-alt.is-link .seal__disc { background: transparent; box-shadow: inset 0 0 0 3px var(--ink); }
-.seal.is-alt.is-tag .seal__disc { background: var(--porcelain); }
-[data-cursor] { cursor: pointer; }
-@media not ((hover: hover) and (pointer: fine)) { .seal { display: none; } }
 .m-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ── The path at the top of a service page: its links underline from the left ── */
@@ -124,7 +107,7 @@
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  .seal, .flap { display: none; }
+  .flap { display: none; }
   .t-w, .m-row { clip-path: none !important; }
   .t-i, .t-c { transform: none !important; opacity: 1 !important; }
   .m-row { translate: none !important; }

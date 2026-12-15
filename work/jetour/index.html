@@ -55,13 +55,14 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/fonts.css?v=2612151138">
-<link rel="stylesheet" href="../../css/tokens.css?v=2612151138">
-<link rel="stylesheet" href="../../css/base.css?v=2612151138">
-<link rel="stylesheet" href="../../css/components.css?v=2612151138">
-<link rel="stylesheet" href="../../css/case.css?v=2612151138">
-<link rel="stylesheet" href="../../css/studio.css?v=2612151138">
-<link rel="stylesheet" href="../../css/motion.css?v=2612151138">
+<link rel="stylesheet" href="../../css/fonts.css?v=2612152123">
+<link rel="stylesheet" href="../../css/tokens.css?v=2612152123">
+<link rel="stylesheet" href="../../css/base.css?v=2612152123">
+<link rel="stylesheet" href="../../css/components.css?v=2612152123">
+<link rel="stylesheet" href="../../css/case.css?v=2612152123">
+<link rel="stylesheet" href="../../css/studio.css?v=2612152123">
+<link rel="stylesheet" href="../../css/motion.css?v=2612152123">
+<link rel="stylesheet" href="../../css/footer.css?v=2612152123">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -91,7 +92,7 @@
   ]
 }
 </script>
-<script type="module" src="../../js/main.js?v=2612151138"></script>
+<script type="module" src="../../js/main.js?v=2612152123"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -110,7 +111,6 @@
     <nav class="primary-nav" aria-label="Primary">
       <ul>
         <li><a href="../../websites/">Websites</a></li>
-        <li><a href="../../seo/">SEO</a></li>
         <li><a href="../../campaigns/">Campaigns</a></li>
         <li><a href="../../invitations/">Invitations</a></li>
         <li><a href="../../#prices">Prices</a></li>
@@ -133,7 +133,6 @@
   <nav class="menu__nav" aria-label="Menu">
     <ol>
       <li><a href="../../websites/" data-menu-link>Websites</a></li>
-      <li><a href="../../seo/" data-menu-link>SEO</a></li>
       <li><a href="../../campaigns/" data-menu-link>Campaigns</a></li>
       <li><a href="../../invitations/" data-menu-link>Invitations</a></li>
       <li><a href="../../#prices" data-menu-link>Prices</a></li>
@@ -144,7 +143,6 @@
     <a class="btn btn--primary" href="../../#contact" data-menu-link>Let’s talk</a>
     <div class="menu__row">
       <a href="../nexora/" data-menu-link>Next case: NEXORA</a>
-      <a href="../../?intro=full">Replay intro</a>
       <a href="../../ka/work/jetour/" hreflang="ka" lang="ka" data-lang-switch>ქართული</a>
     </div>
   </div>
@@ -458,24 +456,15 @@
 </main>
 
 <!-- ═══ Footer (shared markup: keep in sync with index.html) ═══ -->
-<footer class="site-footer theme-dark" aria-labelledby="footer-title">
-  <div class="container">
-    <h2 class="sr-only" id="footer-title">INVITÉ Studio</h2>
-    <div class="footer__cols">
-      <div class="footer__col"><p class="label">Studio</p><p>Working worldwide.</p></div>
-      <div class="footer__col"><p class="label">Work</p><a href="../casa-gelso/">Casa Gelso</a><a href="../jetour/" aria-current="page">Jetour</a><a href="../nexora/">NEXORA</a><a href="../savane/">SAVANE</a></div>
-      <div class="footer__col" data-footer-contact><p class="label">Contact</p><a href="../../#contact">Start a project</a></div>
-      <div class="footer__col"><p class="label">Legal</p><a href="../../privacy/">Privacy notice</a><a href="../../legal/">Legal notice</a></div>
-    </div>
-    <div class="footer__end">
-      <span class="signal-line" aria-hidden="true" data-footer-line></span>
-      <div class="footer__meta label"><span>© 2026 INVITÉ Studio</span><span>End of transmission</span></div>
-      <div class="footer__tools">
-        <a href="../../ka/work/jetour/" hreflang="ka" lang="ka" data-lang-switch>ქართული</a>
-        <a href="../../?intro=full">Replay intro</a>
-        <a href="#top">Back to top</a>
-      </div>
-    </div>
+<footer class="foot" aria-label="INVITÉ Studio">
+  <div class="foot__in">
+    <p>© 2026 INVITÉ Studio</p>
+    <ul class="foot__links" role="list">
+      <li><a href="https://wa.me/995599298912" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 7.4c.5-.5 1-.3 1.2.2l.7 1.5c.1.3 0 .6-.2.9l-.6.7c.7 1.5 1.9 2.7 3.5 3.4l.8-.7c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.7.2 1.1-.7 1-1.8 1.4-3 1-2.9-.9-5.2-3.2-5.9-6-.2-1.1.2-2.1 1-2.8z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></li>
+      <li><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
+      <li><a href="mailto:digitalinvite8@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.2 6.5 8.8 7 8.8-7"/></svg><span>digitalinvite8@gmail.com</span></a></li>
+    </ul>
+    <div class="foot__small"><a href="../../privacy/">Privacy notice</a><a href="../../legal/">Legal notice</a></div>
   </div>
 </footer>
 </body>
