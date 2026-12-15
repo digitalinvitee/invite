@@ -20,8 +20,8 @@
    as its accessible name.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612151009';
-import { t } from '../i18n/index.js?v=2612151009';
+import { motion } from '../core/motion.js?v=2612151012';
+import { t } from '../i18n/index.js?v=2612151012';
 
 const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
@@ -497,7 +497,7 @@ function cursor() {
     const field = !!link && link.matches('input, select, textarea');
     seal.classList.toggle('is-tag', !!tag);
     seal.classList.toggle('is-link', !!link && !field);
-    seal.classList.toggle('is-hidden', field);
+    seal.classList.toggle('is-hidden', field || !!(at && at.closest('.ev')));   // no ring around the wax seals
     seal.classList.toggle('is-alt', !!(at && at.closest('.scene--inv, .site-footer, .marq, .show__stage')));
     if (tag) label.textContent = t(`cursor.${tag.dataset.cursor}Short`) || t(`cursor.${tag.dataset.cursor}`) || '';
   };

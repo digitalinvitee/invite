@@ -3009,7 +3009,7 @@ function cursor() {
     const field = !!link && link.matches('input, select, textarea');
     seal.classList.toggle('is-tag', !!tag);
     seal.classList.toggle('is-link', !!link && !field);
-    seal.classList.toggle('is-hidden', field);
+    seal.classList.toggle('is-hidden', field || !!(at && at.closest('.ev')));   // no ring around the wax seals
     seal.classList.toggle('is-alt', !!(at && at.closest('.scene--inv, .site-footer, .marq, .show__stage')));
     if (tag) label.textContent = t(`cursor.${tag.dataset.cursor}Short`) || t(`cursor.${tag.dataset.cursor}`) || '';
   };
