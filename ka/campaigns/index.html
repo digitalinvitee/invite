@@ -55,18 +55,19 @@
 <link rel="preload" href="../../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/noto-sans-georgian-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../../assets/fonts/noto-serif-georgian-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../css/fonts.css?v=2612152206">
-<link rel="stylesheet" href="../../css/tokens.css?v=2612152206">
-<link rel="stylesheet" href="../../css/base.css?v=2612152206">
-<link rel="stylesheet" href="../../css/components.css?v=2612152206">
-<link rel="stylesheet" href="../../css/sections.css?v=2612152206">
-<link rel="stylesheet" href="../../css/screens.css?v=2612152206">
-<link rel="stylesheet" href="../../css/luxe.css?v=2612152206">
-<link rel="stylesheet" href="../../css/studio.css?v=2612152206">
-<link rel="stylesheet" href="../../css/motion.css?v=2612152206">
-<link rel="stylesheet" href="../../css/campaigns.css?v=2612152206">
-<link rel="stylesheet" href="../../css/footer.css?v=2612152206">
-<link rel="stylesheet" href="../../css/georgian.css?v=2612152206">
+<link rel="stylesheet" href="../../css/fonts.css?v=2612152239">
+<link rel="stylesheet" href="../../css/tokens.css?v=2612152239">
+<link rel="stylesheet" href="../../css/base.css?v=2612152239">
+<link rel="stylesheet" href="../../css/components.css?v=2612152239">
+<link rel="stylesheet" href="../../css/sections.css?v=2612152239">
+<link rel="stylesheet" href="../../css/screens.css?v=2612152239">
+<link rel="stylesheet" href="../../css/luxe.css?v=2612152239">
+<link rel="stylesheet" href="../../css/studio.css?v=2612152239">
+<link rel="stylesheet" href="../../css/motion.css?v=2612152239">
+<link rel="stylesheet" href="../../css/campaigns.css?v=2612152239">
+<link rel="stylesheet" href="../../css/campaign-page.css?v=2612152239">
+<link rel="stylesheet" href="../../css/footer.css?v=2612152239">
+<link rel="stylesheet" href="../../css/georgian.css?v=2612152239">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -113,14 +114,6 @@
     },
     {
       "@type": "Question",
-      "name": "რეკლამის ბიუჯეტი ფასში შედის?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "არა. Facebook-სა და Instagram-ზე რეკლამის თანხას პირდაპირ იხდით. ჩვენ ვამზადებთ რეკლამას და ვაყენებთ."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "ცვლილება რამდენჯერ შეიძლება?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -158,7 +151,7 @@
   ]
 }
 </script>
-<script type="module" src="../../js/main.js?v=2612152206"></script>
+<script type="module" src="../../js/main.js?v=2612152239"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -227,79 +220,62 @@
         </div>
       </div>
       <div class="cp-wait">
-        <p class="cp-wait__day" data-wait-day aria-hidden="true">გახსნამდე 21 დღე</p>
-        <p class="cp-wait__say" data-wait-say aria-live="polite">ჩანს მხოლოდ შუქი. სახელი ჯერ არავინ იცის.</p>
-        <input class="cp-wait__range" type="range" min="0" max="21" value="0" step="1" aria-label="გახსნამდე დარჩენილი დღეები" data-wait-range>
+        <p class="cp-wait__day" data-wait-day aria-hidden="true">გახსნამდე 9 დღე</p>
+        <p class="cp-wait__say" data-wait-say aria-live="polite">ჩანს დეტალი. ხალხი კითხულობს, რა არის.</p>
+        <input class="cp-wait__range" type="range" min="0" max="21" value="12" step="1" aria-label="გახსნამდე დარჩენილი დღეები" data-wait-range>
         <p class="cp-wait__hint">გადაწიეთ გახსნის დღისკენ</p>
       </div>
     </div>
   </section>
 
-  <section class="cp-sec cp-what" id="how" aria-labelledby="how-title">
+  <section class="cp-sec ca-how" id="how" aria-labelledby="how-title">
     <div class="cp-wrap">
       <div class="cp-head">
         <h2 class="cp-h2" id="how-title">კამპანია მხოლოდ ლამაზი ვიზუალი არ არის</h2>
         <p class="cp-lead">ეს თქვენი ბიზნესის დამატებითი მარკეტინგული არხია. ხალხი პროდუქტს ეცნობა, თარიღს იმახსოვრებს და კონტაქტს გიტოვებთ მანამდე, სანამ გაყიდვა დაიწყება.</p>
       </div>
-      <div class="cp-parts" data-parts>
-        <ol class="cp-parts__list" role="list">
-          <li class="cp-part is-on"><button type="button" aria-pressed="true" data-part="0"><span class="cp-part__t">Coming Soon გვერდი</span><span class="cp-part__p">თარიღი და უკუთვლა ერთ ბმულზე. ვისაც აინტერესებს, რეგისტრირდება, და გახსნის დღეს იცით, ვის დაუკავშირდეთ.</span></button><img class="cp-part__img" src="../../assets/img/work/casa-gelso/casa-shot-comingsoon-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-          <li class="cp-part"><button type="button" aria-pressed="false" data-part="1"><span class="cp-part__t">ვიზუალები Instagram-ისა და Facebook-ისთვის</span><span class="cp-part__p">პოსტები, სთორები და ანიმაციური ვიზუალები ერთ სტილში. ხალხი გცნობთ მანამდე, სანამ პროდუქტს ნახავს.</span></button><img class="cp-part__img" src="../../assets/img/work/casa-gelso/casa-shot-teaser-heart-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-          <li class="cp-part"><button type="button" aria-pressed="false" data-part="2"><span class="cp-part__t">მოსაწვევი რეგისტრაციით</span><span class="cp-part__p">სტუმარი ტელეფონიდან გიდასტურებთ და გახსნამდე უკვე იცით, რამდენი ადამიანი მოდის.</span></button><img class="cp-part__img" src="../../assets/img/work/casa-gelso/casa-shot-invitation-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-          <li class="cp-part"><button type="button" aria-pressed="false" data-part="3"><span class="cp-part__t">კითხვა მომავალ მომხმარებელს</span><span class="cp-part__p">რეგისტრაციისას სტუმარი გეუბნებათ, რა აინტერესებს. პასუხები თქვენს ცხრილში გროვდება და შეკვეთების დაგეგმვაში გეხმარებათ.</span></button><img class="cp-part__img" src="../../assets/img/work/casa-gelso/casa-shot-rsvp-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-        </ol>
-        <div class="cp-parts__view" aria-hidden="true">
-          <img class="is-on" src="../../assets/img/work/casa-gelso/casa-shot-comingsoon-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-          <img src="../../assets/img/work/casa-gelso/casa-shot-teaser-heart-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-          <img src="../../assets/img/work/casa-gelso/casa-shot-invitation-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-          <img src="../../assets/img/work/casa-gelso/casa-shot-rsvp-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cp-sec cp-casa" id="casa-gelso" aria-labelledby="casa-title">
-    <div class="cp-wrap">
-      <div class="cp-head">
-        <h2 class="cp-h2 cp-case" id="casa-title"><span>Casa Gelso</span> ინტერესი კარის გაღებამდე</h2>
-        <p class="cp-lead">ლუქს ბრენდების სახლი თბილისში 2026 წლის 12 სექტემბერს გაიხსნა. მანამდე კამპანიას ხალხი უნდა დაეინტერესებინა, სახლი გაეცნო და სტუმრები მოეწვია.</p>
-      </div>
-    </div>
-    <div class="cp-strip" role="group" aria-label="კამპანიის ილუსტრაციები" tabindex="0">
-      <img src="../../assets/img/work/casa-gelso/casa-frame-3-900.webp" loading="lazy" decoding="async" alt="ილუსტრაცია: ქალი გრძელ შავ კაბაში">
-      <img src="../../assets/img/work/casa-gelso/casa-frame-2-900.webp" loading="lazy" decoding="async" alt="ილუსტრაცია: ხელი, რომელსაც წითელი, გულის ფორმის ჩანთა უჭირავს">
-      <img src="../../assets/img/work/casa-gelso/casa-frame-5-900.webp" loading="lazy" decoding="async" alt="ილუსტრაცია: ქალი წითელ კოსტიუმში მიკროფონთან">
-      <img src="../../assets/img/work/casa-gelso/casa-frame-1-900.webp" loading="lazy" decoding="async" alt="ილუსტრაცია: ფეხი მაღალქუსლიან სანდალში">
-      <img src="../../assets/img/work/casa-gelso/casa-frame-4-900.webp" loading="lazy" decoding="async" alt="ილუსტრაცია: ქალი შავ-ოქროსფერ კაბაში">
-    </div>
-    <div class="cp-wrap">
-      <p class="cp-strip__note">ეს ვიზუალები ჩვენ შევქმენით. გამოიყენეს ეკრანზეც და ბეჭდვაშიც.</p>
-      <ol class="cp-acts3" role="list">
-        <li><h3>ჯერ ინტერესი</h3><p>დახატული თიზერი, რომელშიც მაღაზია არ ჩანს: „Something is coming“ და ერთი თარიღი, 12.09.</p></li>
-        <li><h3>მერე გაცნობა</h3><p>რომელი ბრენდები მოდის თბილისში, რას ნიშნავს „ხელმისაწვდომი ლუქსი“ და რატომ ღირს მისვლა.</p></li>
-        <li><h3>ბოლოს მოსაწვევი</h3><p>ქართულად, ინგლისურად და იტალიურად. სტუმარი დასწრებას ადასტურებს და ერთ კითხვას პასუხობს.</p></li>
-      </ol>
-      <div class="cp-ask" data-brands>
-        <div class="cp-ask__q">
-          <h3 class="cp-h3">„თქვენი სამი რჩეული მოდის სახლი?“</h3>
-          <p>ეს კითხვა მოსაწვევში იყო. უპასუხეთ თქვენც და ნახეთ, რას ხედავს მფლობელი.</p>
-          <div class="cp-ask__b">
-            <button lang="en" type="button" aria-pressed="false">Ferragamo</button>
-            <button lang="en" type="button" aria-pressed="false">Moschino</button>
-            <button lang="en" type="button" aria-pressed="false">Tom Ford</button>
-            <button lang="en" type="button" aria-pressed="false">Bottega Veneta</button>
+      <ol class="ca-parts" role="list" data-parts>
+        <li class="ca-part is-on">
+          <button type="button" aria-pressed="true"><span class="ca-part__t">Coming Soon გვერდი</span><span class="ca-part__p"><span>თარიღი და უკუთვლა ერთ ბმულზე. ვისაც აინტერესებს, რეგისტრირდება, და გახსნის დღეს იცით, ვის დაუკავშირდეთ.</span></span></button>
+          <div class="ca-pane"><img src="../../assets/img/work/casa-gelso/casa-shot-comingsoon-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso-ს თიზერი: თარიღი 12.09 და წარწერა Coming soon" data-teaser></div>
+        </li>
+        <li class="ca-part">
+          <button type="button" aria-pressed="false"><span class="ca-part__t">ვიზუალები Instagram-⁠ისა და Facebook-⁠ისთვის</span><span class="ca-part__p"><span>პოსტები, სთორები და ანიმაციური ვიზუალები ერთ სტილში. ხალხი გცნობთ მანამდე, სანამ პროდუქტს ნახავს.</span></span></button>
+          <div class="ca-pane ca-trio"><img src="../../assets/img/work/casa-gelso/casa-photo-2-1280.webp" loading="lazy" decoding="async" alt="კამპანიის ვიზუალი: გულის ფორმის წითელი ჩანთა ხელში"><img src="../../assets/img/work/casa-gelso/casa-reveal-sketch-1122.webp" loading="lazy" decoding="async" alt="ილუსტრაცია: ქალი წითელ კოსტიუმში, ზურგიდან"><img src="../../assets/img/work/casa-gelso/casa-photo-1-1280.webp" loading="lazy" decoding="async" alt="კამპანიის ვიზუალი: შავი ფეხსაცმელი ოქროსფერი ქუსლით"></div>
+        </li>
+        <li class="ca-part">
+          <button type="button" aria-pressed="false"><span class="ca-part__t">მოსაწვევი რეგისტრაციით</span><span class="ca-part__p"><span>სტუმარი ტელეფონიდან გიდასტურებთ და გახსნამდე უკვე იცით, რამდენი ადამიანი მოდის.</span></span></button>
+          <div class="ca-pane"><img class="ca-page" src="../../assets/img/work/casa-gelso/casa-shot-invitation-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso-ს მოსაწვევი"></div>
+        </li>
+        <li class="ca-part">
+          <button type="button" aria-pressed="false"><span class="ca-part__t">კითხვა მომავალ მომხმარებელს</span><span class="ca-part__p"><span>რეგისტრაციისას სტუმარი გეუბნებათ, რა აინტერესებს. პასუხები თქვენს ცხრილში გროვდება და შეკვეთების დაგეგმვაში გეხმარებათ.</span></span></button>
+          <div class="ca-pane ca-ask" data-brands>
+            <div class="ca-ask__q">
+              <h3>„თქვენი სამი რჩეული მოდის სახლი?“</h3>
+              <p>უპასუხეთ თქვენც და ნახეთ, რას ხედავს მფლობელი.</p>
+              <div class="ca-ask__b">
+                <button lang="en" type="button" aria-pressed="false">Ferragamo</button>
+                <button lang="en" type="button" aria-pressed="false">Moschino</button>
+                <button lang="en" type="button" aria-pressed="false">Tom Ford</button>
+                <button lang="en" type="button" aria-pressed="false">Bottega Veneta</button>
+              </div>
+            </div>
+            <div class="ca-ask__o">
+              <h3>მფლობელის ცხრილი</h3>
+              <dl>
+                <div><dt>სტუმარი</dt><dd>თქვენ</dd></div>
+                <div><dt>აინტერესებს</dt><dd data-brands-out aria-live="polite"></dd></div>
+              </dl>
+              <p>Casa Gelso-მ ეს გახსნამდე გაიგო.</p>
+            </div>
           </div>
-        </div>
-        <div class="cp-sheet">
-          <table>
-            <caption>მფლობელის ცხრილი</caption>
-            <thead><tr><th scope="col">სტუმარი</th><th scope="col">აინტერესებს</th></tr></thead>
-            <tbody><tr><td>თქვენ</td><td data-brands-out aria-live="polite"></td></tr><tr aria-hidden="true"><td></td><td></td></tr><tr aria-hidden="true"><td></td><td></td></tr></tbody>
-          </table>
-          <p>ასე გაიგო Casa Gelso-მ, რომელი ბრენდები აინტერესებდათ რეალურად მომავალ მომხმარებლებს, თანაც გახსნამდე.</p>
-        </div>
+        </li>
+      </ol>
+      <div class="ca-by" id="casa-gelso">
+        <p lang="en" class="ca-by__n">Casa Gelso</p>
+        <p class="ca-by__p">ლუქს ბრენდების სახლი თბილისში 2026 წლის 12 სექტემბერს გაიხსნა. მანამდე კამპანიას ხალხი უნდა დაეინტერესებინა, სახლი გაეცნო და სტუმრები მოეწვია.</p>
+        <a class="ca-more" href="../work/casa-gelso/">ნახეთ კამპანია სრულად</a>
       </div>
-      <p class="cp-more"><a href="../work/casa-gelso/">ნახეთ Casa Gelso-ს კამპანია სრულად</a></p>
     </div>
   </section>
 
@@ -310,16 +286,12 @@
         <p class="cp-lead">JETOUR Georgia-მ ახალი მოდელი 2026 წლის 28 ივნისს, ორბეთში წარადგინა. მოსაწვევი ფილმით იხსნებოდა: ჯერ შუქი, მერე ციფრები და მანქანა მთლიანად მხოლოდ ბოლოს.</p>
       </div>
       <ol class="cp-film" role="list">
-        <li><img src="../../assets/img/work/jetour/jetour-film-1-720.webp" loading="lazy" decoding="async" alt="ფილმის კადრი: ფარი სიბნელეში"><p><b>904 <i>ცხ.ძ.</i></b></p></li>
-        <li><img src="../../assets/img/work/jetour/jetour-film-2-720.webp" loading="lazy" decoding="async" alt="ფილმის კადრი: ასოები მანქანის წინა მხარეს"><p><b>4,6 <i>წმ</i></b> 0–100 კმ/სთ</p></li>
-        <li><img src="../../assets/img/work/jetour/jetour-film-5-720.webp" loading="lazy" decoding="async" alt="ფილმის კადრი: უკანა ფარი"><p><b>1400 <i>კმ</i></b> ერთი დატენვით</p></li>
-        <li><img src="../../assets/img/work/jetour/jetour-film-6-720.webp" loading="lazy" decoding="async" alt="ფილმის კადრი: მანქანა მთლიანად, გვერდიდან"><p><b>28.06</b> ორბეთი</p></li>
+        <li><img src="../../assets/img/work/jetour/jetour-film-1-720.webp" style="--y:88%" loading="lazy" decoding="async" alt="ფილმის კადრი: ფარი სიბნელეში"><p><b>904 <i>ცხ.ძ.</i></b></p></li>
+        <li><img src="../../assets/img/work/jetour/jetour-film-2-720.webp" style="--y:24%" loading="lazy" decoding="async" alt="ფილმის კადრი: ასოები მანქანის წინა მხარეს"><p><b>4,6 <i>წმ</i></b> 0–100 კმ/სთ</p></li>
+        <li><img src="../../assets/img/work/jetour/jetour-film-5-720.webp" style="--y:52%" loading="lazy" decoding="async" alt="ფილმის კადრი: უკანა ფარი"><p><b>1400 <i>კმ</i></b> ერთი დატენვით</p></li>
+        <li><img src="../../assets/img/work/jetour/jetour-film-6-720.webp" style="--y:72%" loading="lazy" decoding="async" alt="ფილმის კადრი: მანქანა მთლიანად, გვერდიდან"><p><b>28.06</b> ორბეთი</p></li>
       </ol>
-      <dl class="cp-got">
-        <div><dt>სტუმრისთვის</dt><dd>უკუთვლა, პროგრამა, გზა და დრესკოდი, ყველაფერი ერთ ბმულზე.</dd></div>
-        <div><dt>ორგანიზატორისთვის</dt><dd>პასუხში ეწერა, რამდენი მოზრდილი და ბავშვი მოდიოდა, ამიტომ სტუმრების რაოდენობა წინასწარ იყო ცნობილი.</dd></div>
-      </dl>
-      <p class="cp-more"><a href="../work/jetour/">ნახეთ Jetour-ის მოსაწვევი სრულად</a></p>
+      <p class="ca-jet__more"><a class="ca-more" href="../work/jetour/">ნახეთ Jetour-ის მოსაწვევი სრულად</a></p>
     </div>
   </section>
 
@@ -329,46 +301,35 @@
         <h2 class="cp-h2" id="prices-title">ფასები</h2>
         <p class="cp-lead">ფიქსირებული ფასები. 50%-ს იხდით დაწყებისას, დანარჩენს მას შემდეგ, რაც მზა ვერსიას ტელეფონზე ნახავთ.</p>
       </div>
-      <div class="cp-tar" data-plans data-on="2">
-        <div class="cp-tar__cols" role="group" aria-label="აირჩიეთ კამპანია">
-          <div class="cp-tar__c" data-col="1">
-            <h3 class="cp-tar__t"><button type="button" aria-pressed="false" data-plan="1">თიზერი</button></h3>
-            <p class="cp-tar__n"><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p>
-            <p class="cp-tar__d">5 დღე</p>
-          </div>
-          <div class="cp-tar__c" data-col="2">
-            <h3 class="cp-tar__t"><button type="button" aria-pressed="true" data-plan="2">გაშვება</button></h3>
-            <p class="cp-tar__n"><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p>
-            <p class="cp-tar__d">7–10 დღე</p>
-          </div>
-          <div class="cp-tar__c" data-col="3">
-            <h3 class="cp-tar__t"><button type="button" aria-pressed="false" data-plan="3">სრული კამპანია</button></h3>
-            <p class="cp-tar__n"><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p>
-            <p class="cp-tar__d">14 დღე</p>
-          </div>
+      <div class="ca-plans">
+        <div class="ca-plan">
+          <h3>თიზერი</h3>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p><p>5 დღე</p></div>
+          <ul role="list"><li>Coming Soon გვერდი უკუთვლითა და რეგისტრაციით</li><li>5 ვიზუალი Instagram-⁠ისა და Facebook-⁠ისთვის (პოსტი და სთორი)</li></ul>
+          <p class="ca-plan__go"><a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მაინტერესებს კამპანია „თიზერი“."><span>მინდა თიზერი</span></a></p>
         </div>
-        <ol class="cp-tar__rows" role="list">
-          <li data-from="1">Coming Soon გვერდი უკუთვლითა და რეგისტრაციით</li>
-          <li data-from="1">5 ვიზუალი Instagram-ისა და Facebook-ისთვის (პოსტი და სთორი)</li>
-          <li data-from="2">3 ანიმაციური ვიზუალი (რილსი ან ბანერი)</li>
-          <li data-from="2">მოსაწვევი რეგისტრაციით გახსნაზე</li>
-          <li data-from="3">რეკლამის დაყენება Facebook-სა და Instagram-ზე</li>
-        </ol>
-        <div class="cp-tar__go">
-          <div class="cp-tar__a" data-go="1"><a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მაინტერესებს კამპანია „თიზერი“."><span>მინდა თიზერი</span></a></div>
-          <div class="cp-tar__a" data-go="2"><a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მაინტერესებს კამპანია „გაშვება“."><span>მინდა გაშვება</span></a></div>
-          <div class="cp-tar__a" data-go="3"><a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მაინტერესებს „სრული კამპანია“."><span>მინდა სრული კამპანია</span></a></div>
+        <div class="ca-plan">
+          <h3>გაშვება</h3>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p><p>7–10 დღე</p></div>
+          <ul role="list"><li class="is-base">ყველაფერი, რაც თიზერშია</li><li>3 ანიმაციური ვიზუალი (რილსი ან ბანერი)</li><li>მოსაწვევი რეგისტრაციით გახსნაზე</li></ul>
+          <p class="ca-plan__go"><a class="cp-btn is-main" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მაინტერესებს კამპანია „გაშვება“."><span>მინდა გაშვება</span></a></p>
+        </div>
+        <div class="ca-plan">
+          <h3>სრული კამპანია</h3>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p><p>14 დღე</p></div>
+          <ul role="list"><li class="is-base">ყველაფერი, რაც გაშვებაშია</li><li>რეკლამის დაყენება Facebook-⁠სა და Instagram-⁠ზე</li></ul>
+          <p class="ca-plan__go"><a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მაინტერესებს „სრული კამპანია“."><span>მინდა სრული კამპანია</span></a></p>
         </div>
       </div>
-      <div class="cp-sep">
-        <h3 class="cp-h3">ცალკე შეკვეთა</h3>
+      <div class="ca-sep">
+        <h3>ცალკე შეკვეთა</h3>
         <dl>
           <div><dt>Coming Soon გვერდი</dt><dd><span class="price" data-price="brand.page" data-amount="450">450&nbsp;₾</span></dd></div>
           <div><dt>5 ვიზუალი</dt><dd><span class="price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</span></dd></div>
           <div><dt>3 ანიმაციური ვიზუალი</dt><dd><span class="price" data-price="brand.animated" data-amount="290">290&nbsp;₾</span></dd></div>
         </dl>
       </div>
-      <p class="cp-note">რეკლამის ბიუჯეტი, ანუ Facebook-სა და Instagram-ზე გადასახდელი თანხა, ფასში არ შედის: მას პირდაპირ იხდით.</p>
+      <p class="ca-note">რეკლამის ბიუჯეტი, ანუ Facebook-სა და Instagram-ზე გადასახდელი თანხა, ფასში არ შედის: მას პირდაპირ იხდით.</p>
     </div>
   </section>
 
@@ -378,25 +339,16 @@
       <div>
         <details><summary>როდის სჭირდება ბიზნესს კამპანია?</summary><p>როცა ხსნით მაღაზიას, რესტორანს ან სასტუმროს, წარადგენთ ახალ პროდუქტს ან კოლექციას, ან მართავთ კორპორატიულ ღონისძიებას.</p></details>
         <details><summary>რამდენი ხნით ადრე უნდა დავიწყოთ?</summary><p>სრულ კამპანიას 14 დღე სჭირდება. მოგვწერეთ გახსნამდე ერთი თვით ადრე მაინც, რომ ხალხს მოლოდინისთვის დრო დარჩეს.</p></details>
-        <details><summary>რეკლამის ბიუჯეტი ფასში შედის?</summary><p>არა. Facebook-სა და Instagram-ზე რეკლამის თანხას პირდაპირ იხდით. ჩვენ ვამზადებთ რეკლამას და ვაყენებთ.</p></details>
         <details><summary>ცვლილება რამდენჯერ შეიძლება?</summary><p>ორი რაუნდი ცვლილება ყველა პაკეტში შედის. დამატებით ცვლილებას წინასწარ შევათანხმებთ.</p></details>
         <details><summary>როგორ ვიხდი?</summary><p>საბანკო გადარიცხვით: 50% დაწყებისას, 50% ჩაბარებისას. იურიდიულ პირებს ვუგზავნით ინვოისს.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="cp-sec cp-end theme-dark" aria-labelledby="ask-title">
-    <picture class="cp-end__pic" aria-hidden="true"><source media="(max-width: 48em)" srcset="../../assets/img/work/jetour/jetour-club-mobile-941.webp"><img src="../../assets/img/work/jetour/jetour-club-1582.webp" srcset="../../assets/img/work/jetour/jetour-club-1000.webp 1000w, ../../assets/img/work/jetour/jetour-club-1582.webp 1582w" sizes="100vw" width="1582" height="994" loading="lazy" decoding="async" alt=""></picture>
+  <section class="ca-end theme-dark" aria-labelledby="ask-title">
     <div class="cp-wrap">
-      <h2 class="cp-h2" id="ask-title">მოგვწერეთ, როდის ხსნით</h2>
-      <p class="cp-lead">24 საათში გიპასუხებთ და გეტყვით, რომელი კამპანია შეესაბამება თქვენს თარიღსა და ბიუჯეტს.</p>
-      <div class="cp-acts">
-        <div><a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მინდა კამპანიის დაგეგმვა."><span>მოგვწერეთ WhatsApp-ზე</span></a></div>
-        <div><a class="cp-link" href="../#contact">შეავსეთ ფორმა</a></div>
-      </div>
-      <nav class="cp-others" aria-label="სხვა სერვისები">
-        <ul role="list"><li><a href="../websites/">ვებსაიტები</a></li><li><a href="../invitations/">მოსაწვევები</a></li></ul>
-      </nav>
+      <h2 id="ask-title">მოგვწერეთ, როდის ხსნით</h2>
+      <a class="cp-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მინდა კამპანიის დაგეგმვა."><span>მოგვწერეთ WhatsApp-ზე</span></a>
     </div>
   </section>
 

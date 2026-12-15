@@ -1606,18 +1606,20 @@ function theWait() {
   });
   draw();
 
-  /* once, after the lamp has come on: the light goes a little way towards the opening day and back, to show it can be moved */
+  /* once, after the lamp has come on, the light moves from the first day to where the markup left it: it is seen that it can be dragged */
   if (calm) return;
+  const rest = Number(range.value);
   let mine = true;
   const stop = () => { mine = false; say.setAttribute('aria-live', 'polite'); };
   ['pointerdown', 'keydown', 'focus'].forEach((e) => range.addEventListener(e, stop, { once: true }));
   say.setAttribute('aria-live', 'off');
-  setTimeout(() => run(4600, (k) => {
+  range.value = '0'; draw();
+  setTimeout(() => run(2600, (k) => {
     if (!mine) return false;
-    range.value = String(12.5 * Math.sin(Math.PI * k) ** 1.5); draw();
+    range.value = String(rest * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); draw();
     if (k === 1) stop();
     return true;
-  }), 2300);
+  }), 1500);
 }
 
 /* the teaser of Casa Gelso in place of its last, still picture: it starts whenever it comes into view, ends on the date, and a tap starts it again */
@@ -1648,33 +1650,27 @@ function teaser(still) {
   box.replay = play;
 }
 
+/* what a campaign is made of: the chosen part opens, its picture comes over the last one */
 function parts() {
   const box = $('[data-parts]'); if (!box) return;
-  if (!calm) [$('.cp-part__img', box), $('.cp-parts__view img', box)].forEach((img) => { if (img && img.src.includes('/casa-gelso/')) teaser(img); });
-  const items = $$('.cp-part', box), shots = Array.from($('.cp-parts__view', box).children);
+  const still = $('[data-teaser]', box); if (still && !calm) teaser(still);
+  const items = Array.from(box.children), film = $('.cp-tz', box);
   let at = 0;
   const show = (n) => {
     if (n === at) return;
-    items.forEach((li, i) => li.classList.toggle('is-new', i === n));
-    shots.forEach((img, i) => { img.classList.toggle('is-new', i === n); img.classList.toggle('is-was', i === at); });      // the last picture stays underneath while the new one is drawn across it
+    items.forEach((li, i) => {
+      li.classList.toggle('is-was', i === at); li.classList.toggle('is-new', i === n); li.classList.toggle('is-on', i === n);
+      li.firstElementChild.setAttribute('aria-pressed', String(i === n));
+    });
     at = n;
-    items.forEach((li, i) => { li.classList.toggle('is-on', i === n); $('button', li).setAttribute('aria-pressed', String(i === n)); });
-    shots.forEach((img, i) => img.classList.toggle('is-on', i === n));
-    if (shots[n].replay) shots[n].replay();
+    if (n === 0 && film) film.replay();
   };
-  items.forEach((li, i) => $('button', li).addEventListener('click', () => show(i)));
-}
-
-/* prices: the chosen campaign lights the bars it includes */
-function plans() {
-  const box = $('[data-plans]'); if (!box) return;
-  const all = $$('[data-plan]', box);
-  all.forEach((b) => b.addEventListener('click', () => { box.dataset.on = b.dataset.plan; all.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
+  items.forEach((li, i) => li.firstElementChild.addEventListener('click', () => show(i)));
 }
 
 function brands() {
   const box = $('[data-brands]'); if (!box) return;
-  const out = $('[data-brands-out]', box), all = $$('.cp-ask__b button', box); let picked = [];
+  const out = $('[data-brands-out]', box), all = $$('.ca-ask__b button', box); let picked = [];
   all.forEach((b) => b.addEventListener('click', () => {
     picked = picked.includes(b) ? picked.filter((x) => x !== b) : [...picked, b].slice(-3);      // three at most: the oldest gives way
     all.forEach((x) => x.setAttribute('aria-pressed', String(picked.includes(x))));
@@ -1690,21 +1686,6 @@ function brands() {
     while (now !== text) { now = text.slice(0, now.length + 1); pen.textContent = now; await wait(38); if (me !== turn) return; }
     out.textContent = text;
   }
-}
-
-/* Casa Gelso: each drawing is painted in as it comes into view, and the row moves along with the page until a hand takes it */
-function strip() {
-  const row = $('.cp-strip'); if (!row) return;
-  $$('img', row).forEach((img) => seen(img, async () => { try { await img.decode(); } catch { /* shown anyway */ } img.classList.add('is-in'); }, .15));
-  let free = true, queued = false;
-  ['pointerdown', 'touchstart', 'keydown'].forEach((e) => row.addEventListener(e, () => { free = false; }, { passive: true }));
-  row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) free = false; }, { passive: true });
-  const move = () => {
-    queued = false; if (!free) return;
-    const r = row.getBoundingClientRect(), from = Math.max(60, innerHeight - r.height), k = (from - r.top) / (from + r.height * .6);      // still until the whole row is on the screen
-    if (r.bottom > 0 && r.top < innerHeight) row.scrollLeft = Math.min(1, Math.max(0, k)) * (row.scrollWidth - row.clientWidth);
-  };
-  addEventListener('scroll', () => { if (free && !queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
 }
 
 /* Jetour: the film lights up frame by frame, and the figures run up to their value */
@@ -1731,11 +1712,11 @@ function film() {
 }
 
 function initCampaignPage() {
-  theWait(); parts(); brands(); plans();
+  theWait(); parts(); brands();
   if (calm) return;
   document.body.classList.add('cp-anim');
-  strip(); film();
-  ['.cp-tar', '.cp-end'].forEach((s) => { const el = $(s); if (el) seen(el, () => el.classList.add('is-in'), s === '.cp-end' ? .45 : .2); });
+  film();
+  ['.cp-end'].forEach((s) => { const el = $(s); if (el) seen(el, () => el.classList.add('is-in'), .45); });
 }
 
 __exports.initCampaignPage = initCampaignPage;
@@ -1779,9 +1760,15 @@ function film(gsap) {
   const place = (wide) => {
     const vw = pin.clientWidth, vh = pin.clientHeight;
     let w, h, x, y;
-    if (wide) { w = Math.min(vw * .6, (vh - 170) * 1.6); h = w / 1.6; x = vw - w - Math.max(0, (vw - 1440) / 2) - Math.min(72, vw * .05); y = (vh - h) / 2 + 26; }
+    let tw = 0;
+    if (wide) {      // the text has its own column, and the picture never reaches into it
+      const edge = Math.max(0, (vw - 1440) / 2), pad = Math.min(72, Math.max(20, vw * .05)), gap = Math.max(48, vw * .04);
+      tw = Math.min(390, (Math.min(vw, 1440) - 2 * pad) * .3);
+      const right = Math.min(vw - pad, vw - edge - pad + edge * .5);
+      w = Math.min(right - (edge + pad + tw + gap), (vh - 170) * 1.6); h = w / 1.6; x = right - w; y = (vh - h) / 2 + 26;
+    }
     else { h = vh - Math.max(286, vh * .36); w = h * 390 / 844; if (w > vw * .74) { w = vw * .74; h = w * 844 / 390; } x = (vw - w) / 2; y = vh - h - 24; }
-    const put = { '--sw': w, '--sh': h, '--sx': x, '--sy': y };
+    const put = { '--sw': w, '--sh': h, '--sx': x, '--sy': y, ...(wide && { '--tw': tw, '--pr': vw - x - w + 22 }) };
     for (const k in put) box.style.setProperty(k, `${put[k].toFixed(1)}px`);
     return { x: vw / 2 - (x + w / 2), y: vh / 2 - (y + h / 2), scale: Math.max(vw / w, vh / h) * 1.002 };
   };
@@ -1791,8 +1778,8 @@ function film(gsap) {
     const wide = ctx.conditions.wide; let from = place(wide);
     const play = stretch(wide ? $('video', phone) : inside);
     const say = (tl, li, at, out) => {
-      tl.fromTo(li, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, at);
-      if (out) tl.to(li, { autoAlpha: 0, y: -46, duration: .4, ease: 'power2.in' }, out);
+      tl.fromTo(li, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out' }, at);
+      if (out) tl.to(li, { autoAlpha: 0, y: -18, duration: .3, ease: 'power2.in' }, out);
     };
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -1806,11 +1793,11 @@ function film(gsap) {
         },
       },
     });
-    tl.to(first, { y: -90, autoAlpha: 0, duration: .9, stagger: .08, ease: 'power1.in' }, .05)
-      .to(veil, { autoAlpha: 0, duration: 1.4 }, .3)
-      .fromTo(stage, { x: () => from.x, y: () => from.y, scale: () => from.scale, borderRadius: 0 }, { x: 0, y: 0, scale: 1, borderRadius: wide ? 12 : 30, duration: 2.5, ease: 'power2.inOut' }, .25)
+    tl.to(first, { y: -24, autoAlpha: 0, duration: .45, ease: 'power1.in' }, .05)
+      .to(veil, { autoAlpha: 0, duration: 1 }, .45)
+      .fromTo(stage, { x: () => from.x, y: () => from.y, scale: () => from.scale, borderRadius: 0 }, { x: 0, y: 0, scale: 1, borderRadius: wide ? 12 : 30, duration: 2.2, ease: 'power2.inOut' }, .45)
       .to(wide ? page : inside, { opacity: 1, duration: .6 }, 2.2);
-    say(tl, steps[0], 2.6, 4.1);
+    say(tl, steps[0], 2.6, 4.15);
     if (wide) tl.to(page, { yPercent: -72.9, duration: 2, ease: 'power1.inOut' }, 4.2);
     say(tl, steps[1], 4.5, 6.3);
     if (wide) {
@@ -1843,8 +1830,7 @@ function videos(still) {
 
 function rest(gsap) {
   $$('.wx-case').forEach((c) => {
-    gsap.from($('.wx-name .wx-lit', c), { xPercent: -7, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'top top', scrub: .6 } });
-    gsap.fromTo($('.wx-screen', c), { scale: .82, borderRadius: 30 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
+    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 16 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
   });
   $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: h, start: 'top 84%' } }));
 

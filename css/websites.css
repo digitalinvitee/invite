@@ -8,12 +8,12 @@ body.web-page { --wx-night: #0F0A07; --wx-cream: #FBF1E4; --wx-lamp: linear-grad
 .web-page main, .cam-page.web-page main { background: var(--wx-night); color: var(--wx-cream); }
 /* letters lit by the lamp: every line carries its own light, so a line can move without losing it */
 .wx-lit { display: block; width: fit-content; max-width: 100%; margin: -.12em 0; padding: .12em .04em .16em 0; background: var(--wx-lamp); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-html[lang] body.web-page :is(.wx-h1, .wx-h2, .wx-say) { font-family: var(--cp-serif); font-weight: 400; letter-spacing: -.03em; color: inherit; }
-html[lang] body.web-page .wx-h1 { font-size: clamp(34px, 6.3vw, 108px); line-height: 1.1; }
-html[lang] body.web-page .wx-h1 .wx-h1__what { display: block; margin-bottom: 14px; font: 500 clamp(17px, 1.5vw, 23px)/1.4 "FiraGO", system-ui, sans-serif; letter-spacing: 0; }
-html[lang] body.web-page .wx-h2 { font-size: clamp(34px, 5.4vw, 92px); line-height: 1.12; }
-.cam-page .wx-lead { max-width: 31em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.6; text-wrap: pretty; }
-.cam-page .wx-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 60px; padding: 0 34px; background: linear-gradient(98deg, #FFE7C6, #F3AC66 70%, #E88E48); background-size: 160% 100%; color: #1A0F07; font-weight: 600; font-size: 17px; text-decoration: none; transition: background-position .5s; }
+html[lang] body.web-page :is(.wx-h1, .wx-h2, .wx-say) { font-family: var(--cp-serif); font-weight: 400; letter-spacing: -.018em; color: inherit; }
+html[lang] body.web-page .wx-h1 { font-size: clamp(32px, 4.2vw, 64px); line-height: 1.16; }
+html[lang] body.web-page .wx-h1 .wx-h1__what { display: block; margin-bottom: 12px; font: 500 clamp(16px, 1.2vw, 18px)/1.4 "FiraGO", system-ui, sans-serif; letter-spacing: 0; }
+html[lang] body.web-page .wx-h2 { font-size: clamp(30px, 3.3vw, 54px); line-height: 1.17; }
+.cam-page .wx-lead { max-width: 33em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; text-wrap: pretty; }
+.cam-page .wx-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 56px; padding: 0 30px; background: linear-gradient(98deg, #FFE7C6, #F3AC66 70%, #E88E48); background-size: 160% 100%; color: #1A0F07; font-weight: 600; font-size: 16px; text-decoration: none; transition: background-position .5s; }
 .cam-page .wx-btn:hover { background-position: 100% 0; }
 .cam-page .wx-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
 .cam-page .wx-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
@@ -28,14 +28,14 @@ html[lang] body.web-page .wx-h2 { font-size: clamp(34px, 5.4vw, 92px); line-heig
 .wx-stage :is(.wx-stage__page, .wx-stage__vid) { display: none; }
 .wx-first { position: relative; z-index: 2; display: grid; align-content: end; min-height: 100svh; box-sizing: border-box; padding: 120px 0 clamp(36px, 5vh, 64px); }
 .wx-veil { position: absolute; inset: 0 0 auto; height: 100svh; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(15, 10, 7, .96) 4%, rgba(15, 10, 7, .7) 34%, transparent 66%), linear-gradient(180deg, rgba(15, 10, 7, .6), transparent 18%); }
-.wx-first__row { display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; margin-top: 26px; }
+.wx-first__row { display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; margin-top: 20px; }
 .cam-page .wx-first .wx-acts { flex-wrap: nowrap; }
-.cam-page .wx-first .price { font: 400 clamp(28px, 2.6vw, 40px)/1 var(--cp-serif); letter-spacing: -.02em; color: inherit; white-space: nowrap; }
+.cam-page .wx-first .price { font: 400 clamp(26px, 2.2vw, 34px)/1 var(--cp-serif); letter-spacing: -.02em; color: inherit; white-space: nowrap; }
 html[lang="ka"] .cam-page .wx-first .is-from::after { color: inherit; }
 .wx-phone { display: none; }
 .cam-page .wx-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding-top: 96px; padding-bottom: 96px; }
-html[lang] body.web-page .wx-say { font-size: clamp(40px, 5.2vw, 88px); line-height: 1.1; }
-.cam-page .wx-steps p { margin-top: 18px; max-width: 21em; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.6; text-wrap: pretty; }
+html[lang] body.web-page .wx-say { font-size: clamp(32px, 3.3vw, 50px); line-height: 1.16; }
+.cam-page .wx-steps p { margin-top: 14px; max-width: 22em; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.6; text-wrap: pretty; }
 
 /* with the script: one screen that stays while the page scrolls */
 .is-film.wx-film { height: 520vh; }
@@ -45,34 +45,34 @@ html[lang] body.web-page .wx-say { font-size: clamp(40px, 5.2vw, 88px); line-hei
 .is-film .wx-stage__page { position: absolute; inset: 0 auto auto 0; display: block; height: auto; opacity: 0; }
 .cam-page .wx-steps { position: relative; z-index: 2; }
 .cam-page .is-film .wx-steps { position: absolute; inset: 0; display: block; padding-top: 0; padding-bottom: 0; pointer-events: none; }
-.is-film .wx-steps li { position: absolute; left: var(--cp-pad); top: 50%; width: min(27vw, 400px); translate: 0 -50%; opacity: 0; visibility: hidden; }
+.is-film .wx-steps li { position: absolute; left: var(--cp-pad); top: calc(50% + 26px); width: var(--tw, 27vw); translate: 0 -50%; opacity: 0; visibility: hidden; }
 @media (min-width: 90em) { .is-film .wx-steps li { left: calc(50vw - 720px + var(--cp-pad)); } }
-.is-film .wx-phone { position: absolute; z-index: 3; display: block; right: clamp(40px, 9vw, 150px); bottom: 5vh; height: min(74vh, 700px); aspect-ratio: 390 / 844; box-sizing: content-box; overflow: hidden; border: 9px solid #080504; border-radius: 46px; outline: 1px solid rgba(255, 226, 190, .3); background: #17100B; box-shadow: 0 40px 100px rgba(0, 0, 0, .7); opacity: 0; visibility: hidden; }
+.is-film .wx-phone { position: absolute; z-index: 3; display: block; right: var(--pr, 9vw); bottom: 5vh; height: min(74vh, 700px); aspect-ratio: 390 / 844; box-sizing: content-box; overflow: hidden; border: 9px solid #080504; border-radius: 46px; outline: 1px solid rgba(255, 226, 190, .3); background: #17100B; box-shadow: 0 40px 100px rgba(0, 0, 0, .7); opacity: 0; visibility: hidden; }
 .cam-page .wx-phone video, .cam-page .wx-stage__vid { width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .wx-phone video { display: block; }
 
 /* ── 2. the work, filmed ── */
-.wx-case { position: relative; padding: clamp(88px, 10vw, 160px) 0; overflow: clip; }
+.wx-case { position: relative; padding: clamp(76px, 8.4vw, 128px) 0; overflow: clip; }
 .wx-case__head { display: grid; grid-template-columns: 7fr 5fr; gap: 28px 64px; align-items: end; }
 html[lang] body.web-page .wx-name { font-weight: 400; line-height: .95; color: inherit; }
-.wx-name small { display: block; margin-top: .9em; font: 500 clamp(20px, 2vw, 31px)/1.35 "FiraGO", system-ui, sans-serif; letter-spacing: 0; text-wrap: balance; }
-.wx-screen { position: relative; margin: clamp(40px, 5vw, 76px) auto 0; width: min(100% - 2 * var(--cp-pad), 1440px); overflow: hidden; background: #0c0c0c; box-shadow: 0 50px 140px rgba(0, 0, 0, .38); }
+.wx-name small { display: block; margin-top: .8em; font: 500 clamp(19px, 1.7vw, 26px)/1.4 "FiraGO", system-ui, sans-serif; letter-spacing: 0; text-wrap: balance; }
+.wx-screen { position: relative; margin: clamp(36px, 4vw, 60px) auto 0; width: min(100% - 2 * var(--cp-pad), 1440px); overflow: hidden; background: #0c0c0c; box-shadow: 0 50px 140px rgba(0, 0, 0, .38); }
 .cam-page .wx-screen video { display: block; width: 100%; max-width: none; height: auto; cursor: pointer; }
 .cam-page .wx-case .wx-acts { margin-top: 40px; }
 .wx-savane { background: radial-gradient(70vw 60vh at 82% 0, #4E6A57, transparent 72%), linear-gradient(180deg, #1B2922, #26372F 40%, #16211B); color: #F3EFE6; }
-html[lang] body.web-page .wx-savane .wx-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(70px, 15.6vw, 250px); letter-spacing: -.01em; }
+html[lang] body.web-page .wx-savane .wx-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(60px, 8.4vw, 132px); letter-spacing: -.01em; }
 .wx-savane .wx-lit { background-image: linear-gradient(98deg, #F8F3E6 20%, #D9C39B 70%, #A98C5C); }
 .cam-page .wx-savane .wx-screen video { margin-top: -5%; }
 html[lang="ka"] .cam-page .wx-savane .wx-screen video { margin-top: -2.5%; }
 .wx-solea { background: linear-gradient(168deg, #F7EEDF 8%, #EAD2AB 58%, #C9A377 100%); color: #2B1A10; }
-html[lang] body.web-page .wx-solea .wx-name { font-family: "Marcellus", Georgia, serif; font-size: clamp(42px, 10.2vw, 164px); letter-spacing: -.02em; white-space: nowrap; }
+html[lang] body.web-page .wx-solea .wx-name { font-family: "Marcellus", Georgia, serif; font-size: clamp(38px, 6.2vw, 98px); letter-spacing: -.015em; white-space: nowrap; }
 .wx-solea .wx-lit { background-image: linear-gradient(98deg, #2B1A10 10%, #8A3F1C 70%, #C4642E); }
 .cam-page .wx-solea .wx-btn { background: #2B1A10; color: #FBF1E4; }
 .cam-page .wx-solea .wx-screen video { width: 101.4%; }
 .wx-solea .wx-screen { box-shadow: 0 50px 120px rgba(94, 42, 14, .34); }
 
 /* ── 3. prices: three plans side by side, the same things in the same order ── */
-.wx-prices { padding: clamp(88px, 10vw, 160px) 0; background: radial-gradient(70vw 70vh at 50% 18%, rgba(190, 96, 34, .3), transparent 72%), var(--wx-night); }
+.wx-prices { padding: clamp(76px, 8.4vw, 128px) 0; background: radial-gradient(70vw 70vh at 50% 18%, rgba(190, 96, 34, .3), transparent 72%), var(--wx-night); }
 .cam-page .wx-prices__lead { margin-top: 24px; }
 .cam-page .wx-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: clamp(44px, 5vw, 76px); }
 .wx-plan { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 0; background: linear-gradient(180deg, #2A1B11, #1A110B); }
@@ -87,7 +87,7 @@ html[lang] body.web-page .wx-solea .wx-name { font-family: "Marcellus", Georgia,
 html[lang] body.web-page .wx-plan h3 { font: 500 clamp(21px, 1.75vw, 27px)/1.3 "FiraGO", system-ui, sans-serif; color: inherit; }
 .cam-page .wx-plan__for { margin-top: 8px; font-size: 16px; line-height: 1.5; color: #E5D2BC; text-wrap: balance; }
 .cam-page .wx-plan__sum { padding-top: 24px; }
-.cam-page .wx-plan__sum .price { display: inline-block; padding-bottom: .1em; font: 400 clamp(46px, 5vw, 78px)/1.1 var(--cp-serif); letter-spacing: -.04em; white-space: nowrap; background: var(--wx-lamp); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cam-page .wx-plan__sum .price { display: inline-block; padding-bottom: .1em; font: 400 clamp(42px, 4vw, 62px)/1.1 var(--cp-serif); letter-spacing: -.035em; white-space: nowrap; background: var(--wx-lamp); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html[lang="ka"] .cam-page .wx-plan__sum .is-from::after { font-size: .36em; letter-spacing: 0; color: #F9CF98; }
 .cam-page .wx-plan__sum p { margin-top: 4px; font-size: var(--cp-text); }
 .cam-page .wx-plan__list { padding: 28px 0; }
@@ -106,15 +106,15 @@ html[lang="ka"] .cam-page .wx-every .is-month::after { color: inherit; }
 .cam-page .wx-every--adds .wx-note { margin-top: 16px; font-size: 16px; line-height: 1.6; color: #E5D2BC; }
 
 /* ── 4. how it starts ── */
-.wx-start { padding: clamp(88px, 10vw, 152px) 0; background: radial-gradient(80vw 80vh at 18% 62%, rgba(214, 116, 48, .5), transparent 70%), linear-gradient(180deg, var(--wx-night), #43200F 48%, var(--wx-night)); color: var(--wx-cream); }
+.wx-start { padding: clamp(76px, 8.4vw, 128px) 0; background: radial-gradient(80vw 80vh at 18% 62%, rgba(214, 116, 48, .5), transparent 70%), linear-gradient(180deg, var(--wx-night), #43200F 48%, var(--wx-night)); color: var(--wx-cream); }
 .cam-page .wx-start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); }
-.wx-start b { display: block; font: 400 clamp(72px, 9vw, 148px)/.9 "Fraunces", Georgia, serif; letter-spacing: -.05em; width: fit-content; padding-right: .06em; background: var(--wx-lamp); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wx-start b { display: block; font: 400 clamp(56px, 5vw, 78px)/.95 "Fraunces", Georgia, serif; letter-spacing: -.05em; width: fit-content; padding-right: .06em; background: var(--wx-lamp); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cam-page .wx-start h3 { margin-top: 22px; }
 .cam-page .wx-start p { margin-top: 10px; font-size: var(--cp-text); line-height: 1.6; text-wrap: pretty; }
 .cam-page .wx-start .wx-btn { margin-top: 56px; }
 
 /* ── questions and the ending, in the same light ── */
-.cam-page.web-page .cp-faq { padding: clamp(88px, 10vw, 152px) 0; background: var(--wx-night); }
+.cam-page.web-page .cp-faq { padding: clamp(76px, 8.4vw, 128px) 0; background: var(--wx-night); }
 .web-page .cp-faq details { border-color: rgba(251, 241, 228, .26); }
 .web-page .cp-end { background: #000; }
 .web-page .cp-end__pic::after { background: linear-gradient(0deg, #000, rgba(0, 0, 0, .1) 46%), linear-gradient(90deg, rgba(8, 4, 8, .92) 8%, rgba(8, 4, 8, .62) 40%, transparent 74%); }
@@ -122,6 +122,8 @@ html[lang="ka"] .cam-page .wx-every .is-month::after { color: inherit; }
 
 /* ── tablet ── */
 @media (max-width: 64em) {
+  html[lang] body.web-page .wx-h1 { font-size: clamp(32px, 5.4vw, 52px); }
+  .is-film .wx-steps li { translate: none; }
   .wx-case__head, .wx-first__row { grid-template-columns: 1fr; }
   .cam-page .wx-plans { grid-template-columns: 1fr; gap: 28px; }
   .wx-plan { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; grid-row: auto; }

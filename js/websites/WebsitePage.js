@@ -5,7 +5,7 @@
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
-import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612152206';
+import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612152239';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -33,9 +33,15 @@ function film(gsap) {
   const place = (wide) => {
     const vw = pin.clientWidth, vh = pin.clientHeight;
     let w, h, x, y;
-    if (wide) { w = Math.min(vw * .6, (vh - 170) * 1.6); h = w / 1.6; x = vw - w - Math.max(0, (vw - 1440) / 2) - Math.min(72, vw * .05); y = (vh - h) / 2 + 26; }
+    let tw = 0;
+    if (wide) {      // the text has its own column, and the picture never reaches into it
+      const edge = Math.max(0, (vw - 1440) / 2), pad = Math.min(72, Math.max(20, vw * .05)), gap = Math.max(48, vw * .04);
+      tw = Math.min(390, (Math.min(vw, 1440) - 2 * pad) * .3);
+      const right = Math.min(vw - pad, vw - edge - pad + edge * .5);
+      w = Math.min(right - (edge + pad + tw + gap), (vh - 170) * 1.6); h = w / 1.6; x = right - w; y = (vh - h) / 2 + 26;
+    }
     else { h = vh - Math.max(286, vh * .36); w = h * 390 / 844; if (w > vw * .74) { w = vw * .74; h = w * 844 / 390; } x = (vw - w) / 2; y = vh - h - 24; }
-    const put = { '--sw': w, '--sh': h, '--sx': x, '--sy': y };
+    const put = { '--sw': w, '--sh': h, '--sx': x, '--sy': y, ...(wide && { '--tw': tw, '--pr': vw - x - w + 22 }) };
     for (const k in put) box.style.setProperty(k, `${put[k].toFixed(1)}px`);
     return { x: vw / 2 - (x + w / 2), y: vh / 2 - (y + h / 2), scale: Math.max(vw / w, vh / h) * 1.002 };
   };
@@ -45,8 +51,8 @@ function film(gsap) {
     const wide = ctx.conditions.wide; let from = place(wide);
     const play = stretch(wide ? $('video', phone) : inside);
     const say = (tl, li, at, out) => {
-      tl.fromTo(li, { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power2.out' }, at);
-      if (out) tl.to(li, { autoAlpha: 0, y: -46, duration: .4, ease: 'power2.in' }, out);
+      tl.fromTo(li, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out' }, at);
+      if (out) tl.to(li, { autoAlpha: 0, y: -18, duration: .3, ease: 'power2.in' }, out);
     };
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -60,11 +66,11 @@ function film(gsap) {
         },
       },
     });
-    tl.to(first, { y: -90, autoAlpha: 0, duration: .9, stagger: .08, ease: 'power1.in' }, .05)
-      .to(veil, { autoAlpha: 0, duration: 1.4 }, .3)
-      .fromTo(stage, { x: () => from.x, y: () => from.y, scale: () => from.scale, borderRadius: 0 }, { x: 0, y: 0, scale: 1, borderRadius: wide ? 12 : 30, duration: 2.5, ease: 'power2.inOut' }, .25)
+    tl.to(first, { y: -24, autoAlpha: 0, duration: .45, ease: 'power1.in' }, .05)
+      .to(veil, { autoAlpha: 0, duration: 1 }, .45)
+      .fromTo(stage, { x: () => from.x, y: () => from.y, scale: () => from.scale, borderRadius: 0 }, { x: 0, y: 0, scale: 1, borderRadius: wide ? 12 : 30, duration: 2.2, ease: 'power2.inOut' }, .45)
       .to(wide ? page : inside, { opacity: 1, duration: .6 }, 2.2);
-    say(tl, steps[0], 2.6, 4.1);
+    say(tl, steps[0], 2.6, 4.15);
     if (wide) tl.to(page, { yPercent: -72.9, duration: 2, ease: 'power1.inOut' }, 4.2);
     say(tl, steps[1], 4.5, 6.3);
     if (wide) {
@@ -97,8 +103,7 @@ function videos(still) {
 
 function rest(gsap) {
   $$('.wx-case').forEach((c) => {
-    gsap.from($('.wx-name .wx-lit', c), { xPercent: -7, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'top top', scrub: .6 } });
-    gsap.fromTo($('.wx-screen', c), { scale: .82, borderRadius: 30 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
+    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 16 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
   });
   $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: h, start: 'top 84%' } }));
 

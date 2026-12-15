@@ -52,18 +52,20 @@ function theWait() {
   });
   draw();
 
-  /* once, after the lamp has come on: the light goes a little way towards the opening day and back, to show it can be moved */
+  /* once, after the lamp has come on, the light moves from the first day to where the markup left it: it is seen that it can be dragged */
   if (calm) return;
+  const rest = Number(range.value);
   let mine = true;
   const stop = () => { mine = false; say.setAttribute('aria-live', 'polite'); };
   ['pointerdown', 'keydown', 'focus'].forEach((e) => range.addEventListener(e, stop, { once: true }));
   say.setAttribute('aria-live', 'off');
-  setTimeout(() => run(4600, (k) => {
+  range.value = '0'; draw();
+  setTimeout(() => run(2600, (k) => {
     if (!mine) return false;
-    range.value = String(12.5 * Math.sin(Math.PI * k) ** 1.5); draw();
+    range.value = String(rest * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); draw();
     if (k === 1) stop();
     return true;
-  }), 2300);
+  }), 1500);
 }
 
 /* the teaser of Casa Gelso in place of its last, still picture: it starts whenever it comes into view, ends on the date, and a tap starts it again */
@@ -94,33 +96,27 @@ function teaser(still) {
   box.replay = play;
 }
 
+/* what a campaign is made of: the chosen part opens, its picture comes over the last one */
 function parts() {
   const box = $('[data-parts]'); if (!box) return;
-  if (!calm) [$('.cp-part__img', box), $('.cp-parts__view img', box)].forEach((img) => { if (img && img.src.includes('/casa-gelso/')) teaser(img); });
-  const items = $$('.cp-part', box), shots = Array.from($('.cp-parts__view', box).children);
+  const still = $('[data-teaser]', box); if (still && !calm) teaser(still);
+  const items = Array.from(box.children), film = $('.cp-tz', box);
   let at = 0;
   const show = (n) => {
     if (n === at) return;
-    items.forEach((li, i) => li.classList.toggle('is-new', i === n));
-    shots.forEach((img, i) => { img.classList.toggle('is-new', i === n); img.classList.toggle('is-was', i === at); });      // the last picture stays underneath while the new one is drawn across it
+    items.forEach((li, i) => {
+      li.classList.toggle('is-was', i === at); li.classList.toggle('is-new', i === n); li.classList.toggle('is-on', i === n);
+      li.firstElementChild.setAttribute('aria-pressed', String(i === n));
+    });
     at = n;
-    items.forEach((li, i) => { li.classList.toggle('is-on', i === n); $('button', li).setAttribute('aria-pressed', String(i === n)); });
-    shots.forEach((img, i) => img.classList.toggle('is-on', i === n));
-    if (shots[n].replay) shots[n].replay();
+    if (n === 0 && film) film.replay();
   };
-  items.forEach((li, i) => $('button', li).addEventListener('click', () => show(i)));
-}
-
-/* prices: the chosen campaign lights the bars it includes */
-function plans() {
-  const box = $('[data-plans]'); if (!box) return;
-  const all = $$('[data-plan]', box);
-  all.forEach((b) => b.addEventListener('click', () => { box.dataset.on = b.dataset.plan; all.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
+  items.forEach((li, i) => li.firstElementChild.addEventListener('click', () => show(i)));
 }
 
 function brands() {
   const box = $('[data-brands]'); if (!box) return;
-  const out = $('[data-brands-out]', box), all = $$('.cp-ask__b button', box); let picked = [];
+  const out = $('[data-brands-out]', box), all = $$('.ca-ask__b button', box); let picked = [];
   all.forEach((b) => b.addEventListener('click', () => {
     picked = picked.includes(b) ? picked.filter((x) => x !== b) : [...picked, b].slice(-3);      // three at most: the oldest gives way
     all.forEach((x) => x.setAttribute('aria-pressed', String(picked.includes(x))));
@@ -136,21 +132,6 @@ function brands() {
     while (now !== text) { now = text.slice(0, now.length + 1); pen.textContent = now; await wait(38); if (me !== turn) return; }
     out.textContent = text;
   }
-}
-
-/* Casa Gelso: each drawing is painted in as it comes into view, and the row moves along with the page until a hand takes it */
-function strip() {
-  const row = $('.cp-strip'); if (!row) return;
-  $$('img', row).forEach((img) => seen(img, async () => { try { await img.decode(); } catch { /* shown anyway */ } img.classList.add('is-in'); }, .15));
-  let free = true, queued = false;
-  ['pointerdown', 'touchstart', 'keydown'].forEach((e) => row.addEventListener(e, () => { free = false; }, { passive: true }));
-  row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) free = false; }, { passive: true });
-  const move = () => {
-    queued = false; if (!free) return;
-    const r = row.getBoundingClientRect(), from = Math.max(60, innerHeight - r.height), k = (from - r.top) / (from + r.height * .6);      // still until the whole row is on the screen
-    if (r.bottom > 0 && r.top < innerHeight) row.scrollLeft = Math.min(1, Math.max(0, k)) * (row.scrollWidth - row.clientWidth);
-  };
-  addEventListener('scroll', () => { if (free && !queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
 }
 
 /* Jetour: the film lights up frame by frame, and the figures run up to their value */
@@ -177,9 +158,9 @@ function film() {
 }
 
 export function initCampaignPage() {
-  theWait(); parts(); brands(); plans();
+  theWait(); parts(); brands();
   if (calm) return;
   document.body.classList.add('cp-anim');
-  strip(); film();
-  ['.cp-tar', '.cp-end'].forEach((s) => { const el = $(s); if (el) seen(el, () => el.classList.add('is-in'), s === '.cp-end' ? .45 : .2); });
+  film();
+  ['.cp-end'].forEach((s) => { const el = $(s); if (el) seen(el, () => el.classList.add('is-in'), .45); });
 }

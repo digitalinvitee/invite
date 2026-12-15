@@ -52,17 +52,18 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612152206">
-<link rel="stylesheet" href="../css/tokens.css?v=2612152206">
-<link rel="stylesheet" href="../css/base.css?v=2612152206">
-<link rel="stylesheet" href="../css/components.css?v=2612152206">
-<link rel="stylesheet" href="../css/sections.css?v=2612152206">
-<link rel="stylesheet" href="../css/screens.css?v=2612152206">
-<link rel="stylesheet" href="../css/luxe.css?v=2612152206">
-<link rel="stylesheet" href="../css/studio.css?v=2612152206">
-<link rel="stylesheet" href="../css/motion.css?v=2612152206">
-<link rel="stylesheet" href="../css/campaigns.css?v=2612152206">
-<link rel="stylesheet" href="../css/footer.css?v=2612152206">
+<link rel="stylesheet" href="../css/fonts.css?v=2612152239">
+<link rel="stylesheet" href="../css/tokens.css?v=2612152239">
+<link rel="stylesheet" href="../css/base.css?v=2612152239">
+<link rel="stylesheet" href="../css/components.css?v=2612152239">
+<link rel="stylesheet" href="../css/sections.css?v=2612152239">
+<link rel="stylesheet" href="../css/screens.css?v=2612152239">
+<link rel="stylesheet" href="../css/luxe.css?v=2612152239">
+<link rel="stylesheet" href="../css/studio.css?v=2612152239">
+<link rel="stylesheet" href="../css/motion.css?v=2612152239">
+<link rel="stylesheet" href="../css/campaigns.css?v=2612152239">
+<link rel="stylesheet" href="../css/campaign-page.css?v=2612152239">
+<link rel="stylesheet" href="../css/footer.css?v=2612152239">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -109,14 +110,6 @@
     },
     {
       "@type": "Question",
-      "name": "Is the ad budget included in the price?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. You pay for Facebook and Instagram ads directly. We make the ads and set them up."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "How many times can I ask for changes?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -154,7 +147,7 @@
   ]
 }
 </script>
-<script type="module" src="../js/main.js?v=2612152206"></script>
+<script type="module" src="../js/main.js?v=2612152239"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -225,81 +218,63 @@
         </div>
       </div>
       <div class="cp-wait">
-        <p class="cp-wait__day" data-wait-day aria-hidden="true">21 days to the opening</p>
-        <p class="cp-wait__say" data-wait-say aria-live="polite">Only a light can be seen. Nobody has said the name yet.</p>
-        <input class="cp-wait__range" type="range" min="0" max="21" value="0" step="1" aria-label="Days left to the opening" data-wait-range>
+        <p class="cp-wait__day" data-wait-day aria-hidden="true">9 days to the opening</p>
+        <p class="cp-wait__say" data-wait-say aria-live="polite">A detail appears. People ask what it is.</p>
+        <input class="cp-wait__range" type="range" min="0" max="21" value="12" step="1" aria-label="Days left to the opening" data-wait-range>
         <p class="cp-wait__hint">Drag towards the opening day</p>
       </div>
     </div>
   </section>
 
-  <!-- ═══ What a campaign is, in business terms ═══ -->
-  <section class="cp-sec cp-what" id="how" aria-labelledby="how-title">
+  <!-- ═══ What a campaign is made of, shown with the Casa Gelso campaign ═══ -->
+  <section class="cp-sec ca-how" id="how" aria-labelledby="how-title">
     <div class="cp-wrap">
       <div class="cp-head">
         <h2 class="cp-h2" id="how-title">A campaign is more than beautiful visuals</h2>
         <p class="cp-lead">It is one more marketing channel for your business. People get to know the product, remember the date and leave you their contact while the product is not on sale yet.</p>
       </div>
-      <div class="cp-parts" data-parts>
-        <ol class="cp-parts__list" role="list">
-          <li class="cp-part is-on"><button type="button" aria-pressed="true" data-part="0"><span class="cp-part__t">Coming Soon page</span><span class="cp-part__p">The date and a countdown on one link. Those who are interested register, and you know who to call on the opening day.</span></button><img class="cp-part__img" src="../assets/img/work/casa-gelso/casa-shot-comingsoon-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-          <li class="cp-part"><button type="button" aria-pressed="false" data-part="1"><span class="cp-part__t">Visuals for Instagram and Facebook</span><span class="cp-part__p">Posts, stories and animated visuals in one style. People recognise you before they have seen the product.</span></button><img class="cp-part__img" src="../assets/img/work/casa-gelso/casa-shot-teaser-heart-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-          <li class="cp-part"><button type="button" aria-pressed="false" data-part="2"><span class="cp-part__t">An invitation with registration</span><span class="cp-part__p">A guest confirms from the phone, and before the opening you already know how many people are coming.</span></button><img class="cp-part__img" src="../assets/img/work/casa-gelso/casa-shot-invitation-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-          <li class="cp-part"><button type="button" aria-pressed="false" data-part="3"><span class="cp-part__t">A question for your future customer</span><span class="cp-part__p">While registering, the guest tells you what they want to see. The answers collect in your table, and you can plan your stock with them.</span></button><img class="cp-part__img" src="../assets/img/work/casa-gelso/casa-shot-rsvp-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></li>
-        </ol>
-        <div class="cp-parts__view" aria-hidden="true">
-          <img class="is-on" src="../assets/img/work/casa-gelso/casa-shot-comingsoon-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-          <img src="../assets/img/work/casa-gelso/casa-shot-teaser-heart-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-          <img src="../assets/img/work/casa-gelso/casa-shot-invitation-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-          <img src="../assets/img/work/casa-gelso/casa-shot-rsvp-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Casa Gelso ═══ -->
-  <section class="cp-sec cp-casa" id="casa-gelso" aria-labelledby="casa-title">
-    <div class="cp-wrap">
-      <div class="cp-head">
-        <h2 class="cp-h2 cp-case" id="casa-title"><span>Casa Gelso</span> The city was curious before the doors opened</h2>
-        <p class="cp-lead">A house of luxury brands opened in Tbilisi on 12 September 2026. Before that day the campaign had to make people curious, introduce the house and invite the guests.</p>
-      </div>
-    </div>
-    <div class="cp-strip" role="group" aria-label="Campaign illustrations" tabindex="0">
-      <img src="../assets/img/work/casa-gelso/casa-frame-3-900.webp" loading="lazy" decoding="async" alt="Illustration: a woman in a long black dress">
-      <img src="../assets/img/work/casa-gelso/casa-frame-2-900.webp" loading="lazy" decoding="async" alt="Illustration: a hand holding a red heart-shaped bag">
-      <img src="../assets/img/work/casa-gelso/casa-frame-5-900.webp" loading="lazy" decoding="async" alt="Illustration: a woman in a red suit beside a microphone">
-      <img src="../assets/img/work/casa-gelso/casa-frame-1-900.webp" loading="lazy" decoding="async" alt="Illustration: a leg in a high-heeled sandal">
-      <img src="../assets/img/work/casa-gelso/casa-frame-4-900.webp" loading="lazy" decoding="async" alt="Illustration: a woman in a black and gold dress">
-    </div>
-    <div class="cp-wrap">
-      <p class="cp-strip__note">We made these visuals. Casa Gelso used them on the screen and in print too.</p>
-      <ol class="cp-acts3" role="list">
-        <li><h3>First, curiosity</h3><p>An illustrated teaser with no shop in it: “Something is coming”, and one date, 12.09.</p></li>
-        <li><h3>Then, the house</h3><p>Which brands are coming to Tbilisi, what “accessible luxury” means and why it is worth a visit.</p></li>
-        <li><h3>Finally, the invitation</h3><p>In Georgian, English and Italian. The guest confirms and answers one question.</p></li>
-      </ol>
-      <div class="cp-ask" data-brands>
-        <div class="cp-ask__q">
-          <h3 class="cp-h3">“Your top three fashion houses?”</h3>
-          <p>This question was inside the invitation. Answer it yourself and see what the owner sees.</p>
-          <div class="cp-ask__b">
-            <button type="button" aria-pressed="false">Ferragamo</button>
-            <button type="button" aria-pressed="false">Moschino</button>
-            <button type="button" aria-pressed="false">Tom Ford</button>
-            <button type="button" aria-pressed="false">Bottega Veneta</button>
+      <ol class="ca-parts" role="list" data-parts>
+        <li class="ca-part is-on">
+          <button type="button" aria-pressed="true"><span class="ca-part__t">Coming Soon page</span><span class="ca-part__p"><span>The date and a countdown on one link. Those who are interested register, and you know who to call on the opening day.</span></span></button>
+          <div class="ca-pane"><img src="../assets/img/work/casa-gelso/casa-shot-comingsoon-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Casa Gelso teaser: the date 12.09 and the words Coming soon" data-teaser></div>
+        </li>
+        <li class="ca-part">
+          <button type="button" aria-pressed="false"><span class="ca-part__t">Visuals for Instagram and Facebook</span><span class="ca-part__p"><span>Posts, stories and animated visuals in one style. People recognise you before they have seen the product.</span></span></button>
+          <div class="ca-pane ca-trio"><img src="../assets/img/work/casa-gelso/casa-photo-2-1280.webp" loading="lazy" decoding="async" alt="Campaign visual: a red heart-shaped bag in two hands"><img src="../assets/img/work/casa-gelso/casa-reveal-sketch-1122.webp" loading="lazy" decoding="async" alt="Illustration: a woman in a red suit, seen from behind"><img src="../assets/img/work/casa-gelso/casa-photo-1-1280.webp" loading="lazy" decoding="async" alt="Campaign visual: black shoes with a golden chain heel"></div>
+        </li>
+        <li class="ca-part">
+          <button type="button" aria-pressed="false"><span class="ca-part__t">An invitation with registration</span><span class="ca-part__p"><span>A guest confirms from the phone, and before the opening you already know how many people are coming.</span></span></button>
+          <div class="ca-pane"><img class="ca-page" src="../assets/img/work/casa-gelso/casa-shot-invitation-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Casa Gelso invitation"></div>
+        </li>
+        <li class="ca-part">
+          <button type="button" aria-pressed="false"><span class="ca-part__t">A question for your future customer</span><span class="ca-part__p"><span>While registering, the guest tells you what they want to see. The answers collect in your table, and you can plan your stock with them.</span></span></button>
+          <div class="ca-pane ca-ask" data-brands>
+            <div class="ca-ask__q">
+              <h3>“Your top three fashion houses?”</h3>
+              <p>Answer it yourself and see what the owner sees.</p>
+              <div class="ca-ask__b">
+                <button type="button" aria-pressed="false">Ferragamo</button>
+                <button type="button" aria-pressed="false">Moschino</button>
+                <button type="button" aria-pressed="false">Tom Ford</button>
+                <button type="button" aria-pressed="false">Bottega Veneta</button>
+              </div>
+            </div>
+            <div class="ca-ask__o">
+              <h3>The owner’s table</h3>
+              <dl>
+                <div><dt>Guest</dt><dd>You</dd></div>
+                <div><dt>Is interested in</dt><dd data-brands-out aria-live="polite"></dd></div>
+              </dl>
+              <p>Casa Gelso learned this before the opening.</p>
+            </div>
           </div>
-        </div>
-        <div class="cp-sheet">
-          <table>
-            <caption>The owner’s table</caption>
-            <thead><tr><th scope="col">Guest</th><th scope="col">Is interested in</th></tr></thead>
-            <tbody><tr><td>You</td><td data-brands-out aria-live="polite"></td></tr><tr aria-hidden="true"><td></td><td></td></tr><tr aria-hidden="true"><td></td><td></td></tr></tbody>
-          </table>
-          <p>This is how Casa Gelso learned which brands its future customers were really interested in, and learned it before the opening.</p>
-        </div>
+        </li>
+      </ol>
+      <div class="ca-by" id="casa-gelso">
+        <p class="ca-by__n">Casa Gelso</p>
+        <p class="ca-by__p">A house of luxury brands opened in Tbilisi on 12 September 2026. Before that day the campaign had to make people curious, introduce the house and invite the guests.</p>
+        <a class="ca-more" href="../work/casa-gelso/">See the campaign in full</a>
       </div>
-      <p class="cp-more"><a href="../work/casa-gelso/">See the Casa Gelso campaign in full</a></p>
     </div>
   </section>
 
@@ -311,16 +286,12 @@
         <p class="cp-lead">JETOUR Georgia presented a new model in Orbeti on 28 June 2026. The invitation opened with a film: first a light, then the numbers, and the whole car only at the end.</p>
       </div>
       <ol class="cp-film" role="list">
-        <li><img src="../assets/img/work/jetour/jetour-film-1-720.webp" loading="lazy" decoding="async" alt="Film frame: a headlight in the dark"><p><b>904 <i>hp</i></b></p></li>
-        <li><img src="../assets/img/work/jetour/jetour-film-2-720.webp" loading="lazy" decoding="async" alt="Film frame: the letters on the front of the car"><p><b>4.6 <i>s</i></b> 0–100 km/h</p></li>
-        <li><img src="../assets/img/work/jetour/jetour-film-5-720.webp" loading="lazy" decoding="async" alt="Film frame: the rear light"><p><b>1,400 <i>km</i></b> on one charge</p></li>
-        <li><img src="../assets/img/work/jetour/jetour-film-6-720.webp" loading="lazy" decoding="async" alt="Film frame: the whole car from the side"><p><b>28.06</b> Orbeti</p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-1-720.webp" style="--y:88%" loading="lazy" decoding="async" alt="Film frame: a headlight in the dark"><p><b>904 <i>hp</i></b></p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-2-720.webp" style="--y:24%" loading="lazy" decoding="async" alt="Film frame: the letters on the front of the car"><p><b>4.6 <i>s</i></b> 0–100 km/h</p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-5-720.webp" style="--y:52%" loading="lazy" decoding="async" alt="Film frame: the rear light"><p><b>1,400 <i>km</i></b> on one charge</p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-6-720.webp" style="--y:72%" loading="lazy" decoding="async" alt="Film frame: the whole car from the side"><p><b>28.06</b> Orbeti</p></li>
       </ol>
-      <dl class="cp-got">
-        <div><dt>For the guest</dt><dd>A countdown, the programme, the way there and the dress code, all on one link.</dd></div>
-        <div><dt>For the organiser</dt><dd>Every answer said how many adults and children were coming, so the number of guests was known in advance.</dd></div>
-      </dl>
-      <p class="cp-more"><a href="../work/jetour/">See the Jetour invitation in full</a></p>
+      <p class="ca-jet__more"><a class="ca-more" href="../work/jetour/">See the Jetour invitation in full</a></p>
     </div>
   </section>
 
@@ -331,46 +302,35 @@
         <h2 class="cp-h2" id="prices-title">Prices</h2>
         <p class="cp-lead">Fixed prices. You pay 50% to start, and the rest after you have seen the finished version on your phone.</p>
       </div>
-      <div class="cp-tar" data-plans data-on="2">
-        <div class="cp-tar__cols" role="group" aria-label="Choose a campaign">
-          <div class="cp-tar__c" data-col="1">
-            <h3 class="cp-tar__t"><button type="button" aria-pressed="false" data-plan="1">Teaser</button></h3>
-            <p class="cp-tar__n"><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p>
-            <p class="cp-tar__d">5 days</p>
-          </div>
-          <div class="cp-tar__c" data-col="2">
-            <h3 class="cp-tar__t"><button type="button" aria-pressed="true" data-plan="2">Launch</button></h3>
-            <p class="cp-tar__n"><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p>
-            <p class="cp-tar__d">7–10 days</p>
-          </div>
-          <div class="cp-tar__c" data-col="3">
-            <h3 class="cp-tar__t"><button type="button" aria-pressed="false" data-plan="3">Full campaign</button></h3>
-            <p class="cp-tar__n"><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p>
-            <p class="cp-tar__d">14 days</p>
-          </div>
+      <div class="ca-plans">
+        <div class="ca-plan">
+          <h3>Teaser</h3>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p><p>5 days</p></div>
+          <ul role="list"><li>Coming Soon page with a countdown and registration</li><li>5 visuals for Instagram and Facebook (post and story)</li></ul>
+          <p class="ca-plan__go"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Teaser campaign."><span>I want the Teaser</span></a></p>
         </div>
-        <ol class="cp-tar__rows" role="list">
-          <li data-from="1">Coming Soon page with a countdown and registration</li>
-          <li data-from="1">5 visuals for Instagram and Facebook (post and story)</li>
-          <li data-from="2">3 animated visuals (reel or banner)</li>
-          <li data-from="2">Invitation with registration for the opening</li>
-          <li data-from="3">Ad setup on Facebook and Instagram</li>
-        </ol>
-        <div class="cp-tar__go">
-          <div class="cp-tar__a" data-go="1"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Teaser campaign."><span>I want the Teaser</span></a></div>
-          <div class="cp-tar__a" data-go="2"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Launch campaign."><span>I want the Launch</span></a></div>
-          <div class="cp-tar__a" data-go="3"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Full campaign."><span>I want the Full campaign</span></a></div>
+        <div class="ca-plan">
+          <h3>Launch</h3>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p><p>7–10 days</p></div>
+          <ul role="list"><li class="is-base">Everything in the Teaser</li><li>3 animated visuals (reel or banner)</li><li>Invitation with registration for the opening</li></ul>
+          <p class="ca-plan__go"><a class="cp-btn is-main" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Launch campaign."><span>I want the Launch</span></a></p>
+        </div>
+        <div class="ca-plan">
+          <h3>Full campaign</h3>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p><p>14 days</p></div>
+          <ul role="list"><li class="is-base">Everything in the Launch</li><li>Ad setup on Facebook and Instagram</li></ul>
+          <p class="ca-plan__go"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Full campaign."><span>I want the Full campaign</span></a></p>
         </div>
       </div>
-      <div class="cp-sep">
-        <h3 class="cp-h3">Order separately</h3>
+      <div class="ca-sep">
+        <h3>Order separately</h3>
         <dl>
           <div><dt>Coming Soon page</dt><dd><span class="price" data-price="brand.page" data-amount="450">450&nbsp;₾</span></dd></div>
           <div><dt>5 visuals</dt><dd><span class="price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</span></dd></div>
           <div><dt>3 animated visuals</dt><dd><span class="price" data-price="brand.animated" data-amount="290">290&nbsp;₾</span></dd></div>
         </dl>
       </div>
-      <p class="cp-note">The ad budget, the amount paid to Facebook and Instagram, is not included: you pay it to them directly.</p>
+      <p class="ca-note">The ad budget, the amount paid to Facebook and Instagram, is not included: you pay it to them directly.</p>
     </div>
   </section>
 
@@ -380,25 +340,16 @@
       <div>
         <details><summary>When does a business need a campaign?</summary><p>When you are opening a shop, restaurant or hotel, launching a new product or collection, or holding a company event.</p></details>
         <details><summary>How early should we start?</summary><p>A full campaign takes 14 days to make. Write to us at least a month before the opening, so that people have time to wait for it.</p></details>
-        <details><summary>Is the ad budget included in the price?</summary><p>No. You pay for Facebook and Instagram ads directly. We make the ads and set them up.</p></details>
         <details><summary>How many times can I ask for changes?</summary><p>Two rounds of changes are included in every package. Any further changes are agreed in advance.</p></details>
         <details><summary>How do I pay?</summary><p>By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="cp-sec cp-end theme-dark" aria-labelledby="ask-title">
-    <picture class="cp-end__pic" aria-hidden="true"><source media="(max-width: 48em)" srcset="../assets/img/work/jetour/jetour-club-mobile-941.webp"><img src="../assets/img/work/jetour/jetour-club-1582.webp" srcset="../assets/img/work/jetour/jetour-club-1000.webp 1000w, ../assets/img/work/jetour/jetour-club-1582.webp 1582w" sizes="100vw" width="1582" height="994" loading="lazy" decoding="async" alt=""></picture>
+  <section class="ca-end theme-dark" aria-labelledby="ask-title">
     <div class="cp-wrap">
-      <h2 class="cp-h2" id="ask-title">Tell us when you are opening</h2>
-      <p class="cp-lead">We will write back within 24 hours and tell you which campaign fits your date and budget.</p>
-      <div class="cp-acts">
-        <div><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like to plan a campaign."><span>Message us on WhatsApp</span></a></div>
-        <div><a class="cp-link" href="../#contact">Fill in the form</a></div>
-      </div>
-      <nav class="cp-others" aria-label="Other services">
-        <ul role="list"><li><a href="../websites/">Websites</a></li><li><a href="../invitations/">Invitations</a></li></ul>
-      </nav>
+      <h2 id="ask-title">Tell us when you are opening</h2>
+      <a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like to plan a campaign."><span>Message us on WhatsApp</span></a>
     </div>
   </section>
 
