@@ -3,8 +3,8 @@
    Each module starts independently: if one fails, the rest of the page still works.
    ========================================================================== */
 
-import { initNavigation } from './nav/Navigation.js?v=2612152140';
-import { initSignalReveal } from './core/reveal.js?v=2612152140';
+import { initNavigation } from './nav/Navigation.js?v=2612152206';
+import { initSignalReveal } from './core/reveal.js?v=2612152206';
 
 const page = document.body.dataset.page;
 
@@ -17,32 +17,32 @@ function start() {
   safe('navigation', () => initNavigation());
 
   if (page === 'home') {
-    safe('home-motion', () => import('./home/HomeMotion.js?v=2612152140').then((m) => m.initHomeMotion()));
-    safe('contact', () => import('./contact/ContactForm.js?v=2612152140').then((m) => m.initContactForm()));
-    safe('screens', () => import('./screens/Screens.js?v=2612152140').then((m) => m.initScreens()));
-    safe('front', () => import('./home/Front.js?v=2612152140').then((m) => m.initFront()));
+    safe('home-motion', () => import('./home/HomeMotion.js?v=2612152206').then((m) => m.initHomeMotion()));
+    safe('contact', () => import('./contact/ContactForm.js?v=2612152206').then((m) => m.initContactForm()));
+    safe('screens', () => import('./screens/Screens.js?v=2612152206').then((m) => m.initScreens()));
+    safe('front', () => import('./home/Front.js?v=2612152206').then((m) => m.initFront()));
   }
 
   if (page === 'gallery') {
-    safe('gallery', () => import('./work/Gallery.js?v=2612152140').then((m) => m.initGallery()));
+    safe('gallery', () => import('./work/Gallery.js?v=2612152206').then((m) => m.initGallery()));
   }
 
   if (page === 'service') {
-    safe('screens', () => import('./screens/Screens.js?v=2612152140').then((m) => m.initScreens()));
-    if (document.querySelector('.inv-play')) safe('envelopes', () => import('./play/EnvelopeGame.js?v=2612152140').then((m) => m.initEnvelopeGame()));
-    if (document.querySelector('.inv-page')) safe('invite-page', () => import('./play/InvitePage.js?v=2612152140').then((m) => m.initInvitePage()));
-    if (document.querySelector('.cam-page')) safe('campaign-page', () => import('./campaigns/CampaignPage.js?v=2612152140').then((m) => m.initCampaignPage()));
-    if (document.querySelector('.web-page')) safe('website-page', () => import('./websites/WebsitePage.js?v=2612152140').then((m) => m.initWebsitePage()));
+    safe('screens', () => import('./screens/Screens.js?v=2612152206').then((m) => m.initScreens()));
+    if (document.querySelector('.inv-play')) safe('envelopes', () => import('./play/EnvelopeGame.js?v=2612152206').then((m) => m.initEnvelopeGame()));
+    if (document.querySelector('.inv-page')) safe('invite-page', () => import('./play/InvitePage.js?v=2612152206').then((m) => m.initInvitePage()));
+    if (document.querySelector('.cam-page')) safe('campaign-page', () => import('./campaigns/CampaignPage.js?v=2612152206').then((m) => m.initCampaignPage()));
+    if (document.querySelector('.web-page')) safe('website-page', () => import('./websites/WebsitePage.js?v=2612152206').then((m) => m.initWebsitePage()));
   }
 
   if (page === 'case') {
-    safe('case', () => import('./work/CaseStudy.js?v=2612152140').then((m) => m.initCaseStudy()));
+    safe('case', () => import('./work/CaseStudy.js?v=2612152206').then((m) => m.initCaseStudy()));
   }
 
-  safe('whatsapp', () => import('./contact/WhatsAppLinks.js?v=2612152140').then((m) => { m.initWhatsAppLinks(); m.initWhatsAppFloat(); }));
-  safe('analytics', () => import('./analytics/Analytics.js?v=2612152140').then((m) => m.initAnalytics()));
+  safe('whatsapp', () => import('./contact/WhatsAppLinks.js?v=2612152206').then((m) => { m.initWhatsAppLinks(); m.initWhatsAppFloat(); }));
+  safe('analytics', () => import('./analytics/Analytics.js?v=2612152206').then((m) => m.initAnalytics()));
   safe('reveal', () => initSignalReveal());
-  safe('motion', () => import('./motion/Motion.js?v=2612152140').then((m) => m.initMotion()));
+  safe('motion', () => import('./motion/Motion.js?v=2612152206').then((m) => m.initMotion()));
 }
 
 // The site can start from these modules or, for pages opened straight from a folder, from the

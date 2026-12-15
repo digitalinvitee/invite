@@ -6,7 +6,7 @@
             on request, at reduced resolution.
    Override for testing with ?quality=low|medium|high */
 
-import { motion } from './motion.js?v=2612152140';
+import { motion } from './motion.js?v=2612152206';
 
 function probe(strict) {
   try {

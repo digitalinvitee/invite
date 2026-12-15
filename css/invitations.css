@@ -26,7 +26,7 @@ html[lang] body.inv-page .pg-h2 em { font: inherit; letter-spacing: inherit; col
 .front.inv-page .gs-floor { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: .9fr .9fr 1.15fr 1.1fr .95fr; gap: 0 12px; align-items: end; }
 .gs-phone { justify-self: center; width: min(100%, 212px); margin-bottom: 46px; }
 .front .gs-phone .x-fon { padding: 7px; border-radius: 32px; background: #141010; }
-.front.inv-page .gs-phone .x-fon img { display: block; width: 100%; height: auto; border-radius: 25px; }
+.front.inv-page .gs-phone .x-fon img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 25px; }
 .gs-guest button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .front.inv-page .gs-guest img { display: block; width: auto; max-width: 100%; height: 372px; margin: 0 auto; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 96%; filter: drop-shadow(0 16px 10px rgba(59, 28, 20, .2)); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 .gs-guest button:hover img { transform: translateY(-8px) rotate(-1.5deg); }
@@ -46,7 +46,7 @@ html[lang] body.inv-page .pg-h2 em { font: inherit; letter-spacing: inherit; col
 .gs-list li.is-in i::before { content: "✓"; } .gs-list li.is-maybe i::before { content: "?"; }
 .gs-list li.is-maybe i { background: #9A5F1C; }
 .front.inv-page .gs-waiter { position: absolute; z-index: 4; left: 0; bottom: 34px; height: 356px; width: auto; visibility: hidden; pointer-events: none; }
-.front.inv-page .gs-card { position: absolute; z-index: 5; left: 0; top: 0; width: 84px; height: auto; pointer-events: none; }
+.front.inv-page .gs-card { position: absolute; z-index: 5; left: 0; top: 0; width: 64px; height: auto; pointer-events: none; }
 .front.inv-page .gs-acts { margin: 40px 0 0; text-align: center; }
 .front.inv-page .pg-notes { list-style: none; margin: 96px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; }
 .inv-page .pg-notes h3 { margin: 0; font: 700 22px/1.25 var(--x-body); letter-spacing: -.01em; text-wrap: balance; }
@@ -108,6 +108,12 @@ html[lang="en"] .pr-price .is-from::before { margin-right: 6px; }
 .cl-phone > div { height: 100%; overflow: hidden; border-radius: 26px; background: #fff; }
 .front.inv-page .cl-phone img { display: block; width: 100%; height: auto; transform: translateY(calc(var(--a, 30) * -1%)); transition: transform 1.2s cubic-bezier(.3, 0, .2, 1); }
 .cl-tile:is(:hover, .is-near) .cl-phone { translate: 0 -8px; }
+/* four of them show their envelope instead of the phone: it stands in the middle of the space under the name */
+.cl-tile a:has(.cl-env) { display: flex; flex-direction: column; }
+.cl-env { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; margin: 0 -8px 12px; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.front.inv-page .cl-env img { grid-area: 1 / 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(16, 8, 8, .2)) drop-shadow(0 18px 18px rgba(16, 8, 8, .26)); }
+.front.inv-page .cl-tile--keti .cl-env img { width: 124%; max-width: none; }
+.cl-tile a:hover .cl-env { transform: translateY(-6px) rotate(-2deg); }
 .cl-tile--oto { --tb: #DDE4C4; --ti: #232B14; --a: 40; --z: 52; } .cl-tile--keti { --tb: #7A1428; --ti: #FCEBDD; --a: 33; --z: 57; }
 .cl-tile--nexora { --tb: #14203A; --ti: #F4EDDD; --a: 56; --z: 72; --tf: "BPG Nino Mtavruli"; } .cl-tile--sesili { --tb: #D5E1EE; --ti: #14284C; --a: 41; --z: 64; }
 .cl-tile--niko { --tb: #F4E1AE; --ti: #4A2C22; --a: 42.5; --z: 66; --tf: "Geoperf"; } .cl-tile--davit { --tb: #F2CFD1; --ti: #5E0714; --a: 55; --z: 66; --tf: "GL Erekles Stamba"; }
@@ -129,20 +135,11 @@ html[lang="en"] .pr-price .is-from::before { margin-right: 6px; }
 .inv-page .fq-card p { margin: 0; padding: 0 64px 28px 4px; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
 
 /* ── the end: one wine-red room, the footer included ── */
-.front.inv-page .pg--ask { padding-bottom: 88px; text-align: center; }
-.as-env { display: block; width: min(520px, 100%); margin: -8px auto 20px; transition: transform .6s ease; }
-.as-env:hover { transform: translateY(-6px); }
-.front.inv-page .as-env img { display: block; width: 100%; height: auto; }
-.as-acts { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.front.inv-page .pg--ask { padding: 44px 0; }
+.as-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+html[lang] body.inv-page .pg--ask .pg-h2 { margin: 0; max-width: none; text-align: left; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
 .front.inv-page .as-wa { background: var(--pi); border-color: var(--pi); color: var(--pb); }
 .front.inv-page .as-wa:hover { background: #fff; border-color: #fff; }
-.front.inv-page .as-form { background: transparent; border-color: rgba(252, 235, 221, .5); color: var(--pi); }
-.front.inv-page .as-form:hover { background: var(--pi); color: var(--pb); }
-.as-more { margin-top: 104px; }
-.inv-page .as-more h3 { margin: 0; font: 400 16px/1.3 var(--x-body); color: inherit; }
-.front.inv-page .as-more ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 44px; }
-.as-more a { display: flex; align-items: baseline; gap: 10px; min-height: 48px; box-sizing: border-box; padding: 12px 0; color: var(--pi); font-size: 18px; line-height: 1.3; text-decoration: none; }
-.as-more b { font-weight: 500; } .as-more a:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 html[lang] body.front.inv-page .site-footer.theme-dark { --bg: #5E0B1B; --fg-subtle: #FCEBDD; --rule-strong: rgba(252, 235, 221, .42); --focus: #FCEBDD; --accent: #FCEBDD; --porcelain: #5E0B1B; --ink: #FCEBDD; --fg: #FCEBDD; --fg-muted: #FCEBDD; --rule: rgba(252, 235, 221, .28); --signal: #FCEBDD; --x-ink: #FCEBDD; --x-text: #FCEBDD; --x-mid: #FCEBDD; background: #5E0B1B; color: #FCEBDD; }
 .inv-page .site-footer .container { border-top: 1px solid rgba(252, 235, 221, .28); padding-top: 56px; }
 html[lang] body.front.inv-page .site-footer { padding-top: 0; }
@@ -170,6 +167,7 @@ html[lang="ka"] body.inv-page .site-footer :is(.label, .label span, .footer__too
 @media (max-width: 40em) {
   .inv-page .inv-hero__price { margin-top: 24px; font-size: 26px; }
   .front.inv-page .pg { padding: 84px 0 96px; }
+  .front.inv-page .pg--ask { padding: 36px 0; }
   .inv-page .pg-lead { margin-top: 16px; font-size: 17px; }
   .front.inv-page .gs { margin-top: 64px; }
   .front.inv-page .gs-floor { grid-template-columns: 1fr 1fr; gap: 56px 8px; }
@@ -198,16 +196,13 @@ html[lang="ka"] body.inv-page .site-footer :is(.label, .label span, .footer__too
   .inv-page .cl-kind { font-size: 13px; min-height: 2.6em; }
   .cl-phone { width: 136px; height: 290px; margin-top: 12px; padding: 4px; border-radius: 22px; }
   .cl-phone > div { border-radius: 18px; }
+  .cl-env { margin: 0 -4px 8px; }
   .cl-tile--yours a { padding-top: 48px; border-width: 2px; }
   .front.inv-page .cl-bow { width: 92px; margin-top: 28px; }
   .front.inv-page .pg--faq { padding-top: 0; }
   .front.inv-page .fq { margin-top: 32px; }
   .inv-page .fq-card summary { min-height: 64px; padding: 14px 2px; font-size: 18px; }
   .inv-page .fq-card p { padding: 0 32px 24px 2px; }
-  .as-env { margin: 8px auto 20px; }
-  .front.inv-page .as-acts .x-btn { width: 100%; }
-  .as-more { margin-top: 72px; }
-  .front.inv-page .as-more ul { flex-direction: column; align-items: center; }
 }
 
 /* ── movement ── */

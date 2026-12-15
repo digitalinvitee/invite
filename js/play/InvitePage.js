@@ -1,7 +1,7 @@
 /* Invitations page below the first screen: the guests who dance, the price cards and the collection that sorts itself.
    Words the page itself does not carry are here in both languages; the rest is in invitations/index.html. */
 
-import { whatsappUrl } from '../core/whatsapp.js?v=2612152140';
+import { whatsappUrl } from '../core/whatsapp.js?v=2612152206';
 
 const WORDS = {
   ka: {
@@ -46,10 +46,10 @@ function guests() {
     const to = li.querySelector('img').getBoundingClientRect(), base = box.getBoundingClientRect();
     const src = phone.offsetWidth ? phone.getBoundingClientRect() : { left: base.left + base.width / 2, top: base.top + base.height / 2, width: 0, height: 0 };
     const card = document.createElement('img');
-    card.className = 'gs-card'; card.alt = ''; card.src = new URL('../../assets/img/play/oto.webp', import.meta.url).href;
+    card.className = 'gs-card'; card.alt = ''; card.src = new URL('../../assets/img/play/sesili.webp', import.meta.url).href;
     box.append(card);
-    const x0 = src.left - base.left + src.width / 2 - 42, y0 = src.top - base.top + src.height * .35;
-    const x1 = to.left - base.left + to.width / 2 - 42, y1 = to.top - base.top + to.height * .3;
+    const x0 = src.left - base.left + src.width / 2 - 32, y0 = src.top - base.top + src.height * .35;
+    const x1 = to.left - base.left + to.width / 2 - 32, y1 = to.top - base.top + to.height * .3;
     const move = card.animate([
       { transform: `translate(${x0}px, ${y0}px) scale(.3)` },
       { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 90}px) rotate(${x1 > x0 ? 14 : -14}deg) scale(1.15)`, offset: .5 },
