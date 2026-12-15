@@ -188,6 +188,9 @@ body.front {
 .front .x-trio > a:nth-child(2) .x-fon img { border-radius: 32px; }
 .front .x-trio .x-mi__c { margin-top: 24px; }
 .front .x-trio > a:hover .x-mi__c b { color: var(--x-or); }
+.front .x-inv .x-inv__all { margin-top: 72px; text-align: center; }
+.front .x-inv__all svg { transition: transform .25s; }
+.front .x-inv__all a:hover svg { transform: translateX(4px); }
 .front .x-inv .x-rules { margin-top: 112px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .front .x-inv__cta { margin-top: 72px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; }
 
@@ -325,6 +328,8 @@ html[lang="ka"] .front .x-run .is-from::after { font-size: 1em; color: inherit; 
   .front .x-trio { justify-content: flex-start; gap: 16px; margin: 32px calc(var(--x-pad) * -1) 0; padding: 0 var(--x-pad); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .front .x-trio > a, .front .x-trio > a:nth-child(2) { flex: none; width: 200px; margin-top: 0; scroll-snap-align: start; }
   .front .x-inv .x-h2 { text-align: left; margin-left: 0; }
+  .front .x-inv .x-inv__all { margin-top: 36px; }
+  .front .x-inv__all .x-btn { width: 100%; }
   .front .x-inv .x-rules { margin-top: 48px; grid-template-columns: 1fr; }
   .front .x-inv__cta { margin-top: 40px; justify-content: flex-start; }
   .front .x-inv { padding-bottom: 72px; }

@@ -55,18 +55,19 @@
 <link rel="preload" href="../../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/noto-sans-georgian-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../../assets/fonts/noto-serif-georgian-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../css/fonts.css?v=2612141751">
-<link rel="stylesheet" href="../../css/tokens.css?v=2612141751">
-<link rel="stylesheet" href="../../css/base.css?v=2612141751">
-<link rel="stylesheet" href="../../css/components.css?v=2612141751">
-<link rel="stylesheet" href="../../css/sections.css?v=2612141751">
-<link rel="stylesheet" href="../../css/screens.css?v=2612141751">
-<link rel="stylesheet" href="../../css/luxe.css?v=2612141751">
-<link rel="stylesheet" href="../../css/studio.css?v=2612141751">
-<link rel="stylesheet" href="../../css/motion.css?v=2612141751">
-<link rel="stylesheet" href="../../css/front.css?v=2612141751">
-<link rel="stylesheet" href="../../css/invitations.css?v=2612141751">
-<link rel="stylesheet" href="../../css/georgian.css?v=2612141751">
+<link rel="stylesheet" href="../../css/fonts.css?v=2612151009">
+<link rel="stylesheet" href="../../css/tokens.css?v=2612151009">
+<link rel="stylesheet" href="../../css/base.css?v=2612151009">
+<link rel="stylesheet" href="../../css/components.css?v=2612151009">
+<link rel="stylesheet" href="../../css/sections.css?v=2612151009">
+<link rel="stylesheet" href="../../css/screens.css?v=2612151009">
+<link rel="stylesheet" href="../../css/luxe.css?v=2612151009">
+<link rel="stylesheet" href="../../css/studio.css?v=2612151009">
+<link rel="stylesheet" href="../../css/motion.css?v=2612151009">
+<link rel="stylesheet" href="../../css/front.css?v=2612151009">
+<link rel="stylesheet" href="../../css/invitations.css?v=2612151009">
+<link rel="stylesheet" href="../../css/play.css?v=2612151009">
+<link rel="stylesheet" href="../../css/georgian.css?v=2612151009">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -166,7 +167,7 @@
   ]
 }
 </script>
-<script type="module" src="../../js/main.js?v=2612141751"></script>
+<script type="module" src="../../js/main.js?v=2612151009"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -225,24 +226,27 @@
 
 <main id="main" tabindex="-1">
 
-  <section class="x-hero inv-hero" aria-labelledby="svc-title">
-    <div class="x-wrap x-g x-hero__grid">
-      <div class="x-hero__copy">
-        <nav class="crumbs inv-crumbs" aria-label="ნავიგაციის ბილიკი"><ol role="list"><li><a lang="en" href="../">INVITÉ</a></li><li><a href="./" aria-current="page">მოსაწვევები</a></li></ol></nav>
-        <h1 class="x-hero__title" id="svc-title">ციფრული მოსაწვევები</h1>
+  <section class="x-hero inv-hero inv-play" aria-labelledby="svc-title">
+    <div class="pl__worlds" aria-hidden="true"></div>
+    <div class="x-wrap pl">
+      <h1 class="x-hero__title pl__title" id="svc-title">ციფრული მოსაწვევები</h1>
+
+      <div class="pl__stage"><img class="pl__still" src="../../assets/img/play/oto.webp" width="839" height="574" alt="" fetchpriority="high"></div>
+      <div class="pl__foot">
+        <p class="pl__name"></p>
+        <p class="pl__hint" aria-live="polite"></p>
+        <div class="pl__acts"><a class="x-btn x-btn--ink pl__want" href="../#contact" target="_blank" rel="noopener">ასეთი მინდა</a><a class="pl__live" href="#collection" target="_blank" rel="noopener">სრულად ნახვა</a></div>
+      </div>
+      <div class="pl__index" role="group" aria-label="აირჩიეთ მოსაწვევი"></div>
+      <div class="pl__info">
         <p class="x-hero__lead">ონლაინ მოსაწვევები ქორწილისთვის, დაბადების დღისა და კორპორატიული ღონისძიებისთვის: ერთი ბმული რუკით, პროგრამით და RSVP-ით. 20 სტუმარი თუ 1000, ფასი იგივეა.</p>
-        <p class="inv-hero__price"><span class="price is-from" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p>
-        <div class="x-hero__actions">
+        <div class="pl__buy">
           <a class="x-btn x-btn--ink" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მინდა მოსაწვევის შეკვეთა."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>მოგვწერეთ WhatsApp-ზე</span></a>
-          <a class="x-btn x-btn--line" href="../#contact">შეავსეთ ფორმა</a>
+          <p class="inv-hero__price"><span class="price is-from" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p>
         </div>
       </div>
-      <div class="inv-stack" aria-hidden="true">
-        <div class="x-fon inv-stack__l"><img src="../../assets/img/work/oto-da-tako/oto-m-opening-390.webp" srcset="../../assets/img/work/oto-da-tako/oto-m-opening-390.webp 390w, ../../assets/img/work/oto-da-tako/oto-m-opening-780.webp 780w" sizes="(min-width: 64em) 230px, 34vw" width="390" height="844" alt="" fetchpriority="high"></div>
-        <div class="x-fon inv-stack__r"><img src="../../assets/img/work/keti-birthday/keti-m-centred-390.webp" srcset="../../assets/img/work/keti-birthday/keti-m-centred-390.webp 390w, ../../assets/img/work/keti-birthday/keti-m-centred-780.webp 780w" sizes="(min-width: 64em) 230px, 34vw" width="390" height="844" alt="" fetchpriority="high"></div>
-        <div class="x-fon inv-stack__c"><img src="../../assets/img/work/sesili-da-eduardi/se-m-phone-390.webp" srcset="../../assets/img/work/sesili-da-eduardi/se-m-phone-390.webp 390w, ../../assets/img/work/sesili-da-eduardi/se-m-phone-780.webp 780w" sizes="(min-width: 64em) 290px, 44vw" width="390" height="844" alt="" fetchpriority="high"></div>
-      </div>
     </div>
+    <canvas class="pl__confetti" aria-hidden="true"></canvas>
   </section>
 
   <section class="x-sec inv-how" id="how" aria-labelledby="how-title">

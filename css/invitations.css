@@ -5,20 +5,8 @@
 
 /* ── first screen ── */
 .inv-page .inv-hero { padding: 40px 0 120px; }
-.inv-page .inv-crumbs { margin-bottom: 40px; }
-.inv-page .inv-crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; font: 12px/1.45 var(--x-mono); color: var(--x-mid); }
-.inv-page .inv-crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--x-rule); }
-.inv-page .inv-crumbs a { color: inherit; text-decoration: none; }
-.inv-page .inv-crumbs a[aria-current] { color: var(--x-ink); }
 .inv-page .inv-hero__price { margin-top: 32px; font: 600 32px/1 var(--x-disp); letter-spacing: -.03em; }
 
-.inv-page .inv-stack { grid-column: 7 / 13; position: relative; height: 640px; }
-.inv-page .inv-stack .x-fon { position: absolute; top: 50%; left: 50%; }
-.inv-page .inv-stack .x-fon { padding: 7px; border-radius: 34px; }
-.inv-page .inv-stack .x-fon img { border-radius: 27px; }
-.inv-page .inv-stack__c { width: 280px; z-index: 3; translate: -50% -50%; }
-.inv-page .inv-stack__l { width: 224px; z-index: 1; translate: calc(-50% - 190px) calc(-50% + 30px); rotate: -7deg; }
-.inv-page .inv-stack__r { width: 224px; z-index: 2; translate: calc(-50% + 190px) calc(-50% + 30px); rotate: 7deg; }
 
 /* ── how it works: three screens ── */
 .inv-page .inv-how { padding: 144px 0 160px; border-top: 1px solid var(--x-rule); }
@@ -83,8 +71,6 @@ html[lang="ka"] body.inv-page .inv-how__item h3 { font-size: 23px; line-height: 
 
 /* ── laptop and smaller ── */
 @media (max-width: 64em) {
-  .inv-page .x-hero__copy, .inv-page .inv-stack { grid-column: 1 / -1; }
-  .inv-page .inv-stack { height: 560px; margin-top: 56px; }
   .inv-page .inv-how__list { column-gap: 24px; }
   .inv-page .inv-gl { right: -8px; width: 160px; }
 }
@@ -92,16 +78,8 @@ html[lang="ka"] body.inv-page .inv-how__item h3 { font-size: 23px; line-height: 
 /* ── phone ── */
 @media (max-width: 40em) {
   .inv-page .inv-hero { padding: 96px 0 64px; }
-  .inv-page .inv-crumbs { margin-bottom: 24px; }
   .inv-page .inv-hero__price { margin-top: 24px; font-size: 26px; }
   .inv-page .x-hero__actions .x-btn { width: 100%; }
-  .inv-page .inv-stack { height: 118vw; margin-top: 40px; }
-  .inv-page .inv-stack__c { width: 48vw; }
-  .inv-page .inv-stack__l, .inv-page .inv-stack__r { width: 36vw; }
-  .inv-page .inv-stack__l { translate: calc(-50% - 27vw) calc(-50% + 5vw); }
-  .inv-page .inv-stack__r { translate: calc(-50% + 27vw) calc(-50% + 5vw); }
-  .inv-page .inv-stack .x-fon { padding: 5px; border-radius: 26px; }
-  .inv-page .inv-stack .x-fon img { border-radius: 21px; }
 
   .inv-page .inv-how { padding: 64px 0 72px; }
   .inv-page .inv-how .x-h2 { text-align: left; margin: 0; }
@@ -118,7 +96,4 @@ html[lang="ka"] body.inv-page .inv-how__item h3 { font-size: 23px; line-height: 
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .inv-page .inv-stack .x-fon { transition: translate .6s cubic-bezier(.2, .8, .2, 1), rotate .6s cubic-bezier(.2, .8, .2, 1); }
-  .inv-page .inv-stack:hover .inv-stack__l { translate: calc(-50% - 215px) calc(-50% + 30px); rotate: -9deg; }
-  .inv-page .inv-stack:hover .inv-stack__r { translate: calc(-50% + 215px) calc(-50% + 30px); rotate: 9deg; }
 }
