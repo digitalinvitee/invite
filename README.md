@@ -1,6 +1,6 @@
 # INVITÉ Studio website
 
-The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; a work gallery, four case studies (Casa Gelso, Jetour, NEXORA, SAVANE), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
+The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; four case studies (Casa Gelso, Jetour, NEXORA, SAVANE), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
 
 The homepage sections added in the November 2026 refresh are styled in `css/sections.css` and moved by `js/home/HomeMotion.js`; `docs/REFRESH.md` explains the decisions.
 
@@ -37,6 +37,7 @@ The intro never plays on a link to a section (`/#contact`), on the way back from
 ```
 index.html              homepage
 CNAME                   the custom domain for GitHub Pages (invitee.ge): keep it in the root of the published branch
+work/index.html         only sends old links to the homepage (the gallery was removed in December 2026); same in ka/work/
 work/casa-gelso/        case study
 work/jetour/            case study
 work/nexora/            case study (studio concept: corporate event invitation, 003)

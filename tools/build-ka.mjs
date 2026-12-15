@@ -15,7 +15,7 @@
      node tools/build-ka.mjs --report    counts per page, unused entries (--unused lists them, --prune deletes them)
 
    Dictionary files: i18n/ka/common.json (texts used on more than one page) and one file per page
-   (home, privacy, legal, work, casa-gelso, jetour, nexora, savane). Each is { "English text": "Georgian text" }.
+   (home, privacy, legal, casa-gelso, jetour, nexora, savane). Each is { "English text": "Georgian text" }.
    - Inline tags are written without attributes: "Where ideas become <em>experiences</em>" →
      "სადაც იდეები <em>გამოცდილებად</em> იქცევა". The tags must match the English text one to one
      (same tags, same order); the tool puts the original attributes back.
@@ -37,7 +37,6 @@ const PAGES = [
   { src: 'index.html', dict: 'home' },
   { src: 'privacy/index.html', dict: 'privacy' },
   { src: 'legal/index.html', dict: 'legal' },
-  { src: 'work/index.html', dict: 'work' },
   { src: 'work/casa-gelso/index.html', dict: 'casa-gelso' },
   { src: 'work/jetour/index.html', dict: 'jetour' },
   { src: 'work/nexora/index.html', dict: 'nexora' },

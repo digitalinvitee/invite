@@ -74,12 +74,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/savane/"/>
     <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/savane/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/savane/"/></url>
-  <url><loc>https://invitee.ge/work/</loc><lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/"/></url>
-  <url><loc>https://invitee.ge/ka/work/</loc><lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/"/></url>
 </urlset>

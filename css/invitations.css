@@ -117,7 +117,6 @@ html[lang="en"] .pr-price .is-from::before { margin-right: 6px; }
 .cl-tile--yours a { border: 3px dashed var(--pi); padding-top: 92px; }
 .front.inv-page .cl-bow { display: block; width: 132px; height: auto; margin: 44px auto 0; transition: transform .5s cubic-bezier(.3, 1.7, .5, 1); }
 .cl-tile--yours a:hover .cl-bow { transform: scale(1.12) rotate(-12deg); }
-.front.inv-page .cl-all { margin: 56px 0 0; text-align: center; }
 
 /* ── questions: a quiet list on the same paper as the collection ── */
 .front.inv-page .pg--faq { padding-top: 0; }

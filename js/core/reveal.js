@@ -2,7 +2,7 @@
    first time they enter the viewport. Content is never hidden unless this module runs,
    and reduced-motion visitors simply see it. */
 
-import { motion } from './motion.js?v=2612151052';
+import { motion } from './motion.js?v=2612151057';
 
 export function initSignalReveal(root = document) {
   const items = Array.from(root.querySelectorAll('.sr'));
