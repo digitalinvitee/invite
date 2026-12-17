@@ -12,9 +12,9 @@
      project_open     a project card or link               { project }
    No names, phone numbers or message text are ever sent. */
 
-import { config } from '../config.js?v=2612152239';
-import { store } from '../core/store.js?v=2612152239';
-import { t } from '../i18n/index.js?v=2612152239';
+import { config } from '../config.js?v=2612162254';
+import { store } from '../core/store.js?v=2612162254';
+import { t } from '../i18n/index.js?v=2612162254';
 
 const KEY = 'analytics';
 let id = '';
@@ -85,7 +85,18 @@ function ask() {
   /* the WhatsApp button moves up by the bar's real height (it changes with the language and the screen) */
   const fit = () => { if (bar.isConnected) root.style.setProperty('--consent-h', `${bar.offsetHeight + 12}px`); };
   window.addEventListener('resize', fit, { passive: true });
-  requestAnimationFrame(() => { fit(); bar.classList.add('is-shown'); root.classList.add('has-consent'); });
+  /* On a small screen the bar would lie over the first screen's buttons: it then waits until they have been scrolled past. */
+  const inTheWay = () => {
+    const top = innerHeight - bar.offsetHeight - 20, left = bar.offsetLeft;
+    return Array.from(document.querySelectorAll('.x-hero__actions a, .btn--wa, .cp-hero a, .wx-hero a')).some((a) => { const r = a.getBoundingClientRect(); return r.width && r.bottom > top && r.top < innerHeight && r.right > left; });
+  };
+  const show = () => {
+    if (!bar.isConnected || inTheWay()) return;
+    window.removeEventListener('scroll', show);
+    fit(); bar.classList.add('is-shown'); root.classList.add('has-consent');
+  };
+  window.addEventListener('scroll', show, { passive: true });
+  requestAnimationFrame(show);
 }
 
 /* "Analytics settings" in the footer, next to the privacy notice */

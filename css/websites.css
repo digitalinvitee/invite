@@ -164,3 +164,10 @@ html[lang="ka"] .cam-page .wx-every .is-month::after { color: inherit; }
   .cam-page .wx-start h3 { margin-top: 6px; }
   .cam-page .wx-start .wx-btn { width: 100%; }
 }
+
+/* the package most people choose */
+.cam-page .wx-plan .wx-most { display: inline-block; margin: 10px 0 0; padding: 4px 11px; border-radius: 999px; background: #F9CF98; color: #1B120B; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.cam-page .wx-plan__sum .eur { margin-bottom: 8px; }
+
+/* a link inside a sentence */
+.cam-page .wx-in { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }

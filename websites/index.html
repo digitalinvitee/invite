@@ -3,24 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Website development for business in Georgia from 570 ₾ | INVITÉ</title>
-<meta name="description" content="Website development for any business, from a salon to a construction company: a fast website that works on every phone. 1 year of domain and hosting is included in the price.">
+<title>Website design in Tbilisi, Georgia from 570 ₾ | INVITÉ</title>
+<meta name="description" content="Business website design in Tbilisi, from a salon to a construction company. Ready in 7 days to 4 weeks, domain and hosting for 1 year included.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="INVITÉ Studio">
+<meta property="og:site_name" content="INVITÉ">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ka_GE">
-<meta property="og:title" content="Website development for business in Georgia from 570 ₾ | INVITÉ">
-<meta property="og:description" content="Website development for any business, from a salon to a construction company: a fast website that works on every phone. 1 year of domain and hosting is included in the price.">
+<meta property="og:title" content="Website design in Tbilisi, Georgia from 570 ₾ | INVITÉ">
+<meta property="og:description" content="Business website design in Tbilisi, from a salon to a construction company. Ready in 7 days to 4 weeks, domain and hosting for 1 year included.">
 <meta property="og:url" content="https://invitee.ge/websites/">
-<meta property="og:image" content="https://invitee.ge/assets/img/og/og-home.jpg">
+<meta property="og:image" content="https://invitee.ge/assets/img/og/og-websites.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chef at the counter of a restaurant, on the website page of INVITÉ">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website design in Tbilisi, Georgia from 570 ₾ | INVITÉ">
+<meta name="twitter:description" content="Business website design in Tbilisi, from a salon to a construction company. Ready in 7 days to 4 weeks, domain and hosting for 1 year included.">
+<meta name="twitter:image" content="https://invitee.ge/assets/img/og/og-websites.jpg">
+<meta name="twitter:image:alt" content="A chef at the counter of a restaurant, on the website page of INVITÉ">
 <link rel="canonical" href="https://invitee.ge/websites/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/websites/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/websites/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/websites/">
 <script>
-  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
-     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) to an English address opens the Georgian
+     page. An address under /ka/ is never left: whoever opened it asked for Georgian. Once the visitor picks a language with the switch (saved as invite.lang by
      js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
      another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
      ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
@@ -33,6 +40,7 @@
       var test = new URLSearchParams(location.search).get('lang');
       var want = test === 'ka' || test === 'en' ? test : null;
       if (!want) {
+        if (here === 'ka') return;
         var r = document.referrer && new URL(document.referrer);
         if (r && r.origin === location.origin) return;
         var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
@@ -51,40 +59,71 @@
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612152239">
-<link rel="stylesheet" href="../css/tokens.css?v=2612152239">
-<link rel="stylesheet" href="../css/base.css?v=2612152239">
-<link rel="stylesheet" href="../css/components.css?v=2612152239">
-<link rel="stylesheet" href="../css/sections.css?v=2612152239">
-<link rel="stylesheet" href="../css/screens.css?v=2612152239">
-<link rel="stylesheet" href="../css/luxe.css?v=2612152239">
-<link rel="stylesheet" href="../css/studio.css?v=2612152239">
-<link rel="stylesheet" href="../css/motion.css?v=2612152239">
-<link rel="stylesheet" href="../css/campaigns.css?v=2612152239">
-<link rel="stylesheet" href="../css/websites.css?v=2612152239">
-<link rel="stylesheet" href="../css/footer.css?v=2612152239">
+<link rel="preload" href="../assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin data-ka="noto-serif-georgian-var.woff firago-500.woff2 firago-400.woff2">
+<link rel="preload" href="../assets/fonts/firago-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=2612162254">
+<link rel="stylesheet" href="../css/tokens.css?v=2612162254">
+<link rel="stylesheet" href="../css/base.css?v=2612162254">
+<link rel="stylesheet" href="../css/components.css?v=2612162254">
+<link rel="stylesheet" href="../css/sections.css?v=2612162254">
+<link rel="stylesheet" href="../css/screens.css?v=2612162254">
+<link rel="stylesheet" href="../css/luxe.css?v=2612162254">
+<link rel="stylesheet" href="../css/studio.css?v=2612162254">
+<link rel="stylesheet" href="../css/motion.css?v=2612162254">
+<link rel="stylesheet" href="../css/campaigns.css?v=2612162254">
+<link rel="stylesheet" href="../css/websites.css?v=2612162254">
+<link rel="stylesheet" href="../css/footer.css?v=2612162254">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Website development for any business",
-  "description": "Website development for any business, from a salon to a construction company: a fast website that works on every phone. 1 year of domain and hosting is included in the price.",
-  "serviceType": "Websites",
-  "areaServed": {
-    "@type": "Country",
-    "name": "Georgia"
-  },
-  "provider": {
-    "@id": "https://invitee.ge/#studio"
-  },
+  "@id": "https://invitee.ge/websites/#service",
+  "name": "Website design for any business",
+  "description": "Business website design in Tbilisi, from a salon to a construction company. Ready in 7 days to 4 weeks, domain and hosting for 1 year included.",
+  "serviceType": "Website design",
   "url": "https://invitee.ge/websites/",
-  "offers": {
-    "@type": "Offer",
-    "price": "570",
-    "priceCurrency": "GEL"
-  }
+  "image": "https://invitee.ge/assets/img/og/og-websites.jpg",
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Georgia"
+    },
+    "Worldwide"
+  ],
+  "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://invitee.ge/#studio",
+    "name": "INVITÉ",
+    "url": "https://invitee.ge/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "One-page",
+      "url": "https://invitee.ge/websites/#prices",
+      "price": "570",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "Business website",
+      "url": "https://invitee.ge/websites/#prices",
+      "price": "1160",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "With extra features",
+      "url": "https://invitee.ge/websites/#prices",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 1875,
+        "priceCurrency": "GEL"
+      }
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -102,7 +141,7 @@
     },
     {
       "@type": "Question",
-      "name": "Are the domain and hosting included in the price?",
+      "name": "Do I own the domain, and is it included in the price?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. The price of every website includes the domain and the hosting for 1 year. The domain is registered in your name. From the second year, renewal is paid separately."
@@ -126,10 +165,18 @@
     },
     {
       "@type": "Question",
-      "name": "How do I pay?",
+      "name": "How much does a website cost in Georgia?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice."
+        "text": "A one-page website is 570 ₾, a business website is 1160 ₾ and a website with extra features starts at 1875 ₾. You pay by bank transfer: 50% when we start, 50% on delivery. Companies get an invoice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with clients outside Georgia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We work remotely and in English, from the first message to the launch. Tell us your country and we will send the price in euro."
       }
     }
   ]
@@ -143,7 +190,7 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "INVITÉ Studio",
+      "name": "INVITÉ",
       "item": "https://invitee.ge/"
     },
     {
@@ -157,7 +204,7 @@
 </script>
 <script src="../vendor/gsap.min.js" defer></script>
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="../js/main.js?v=2612152239"></script>
+<script type="module" src="../js/main.js?v=2612162254"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -220,13 +267,13 @@
     <div class="wx-pin">
       <div class="wx-stage">
         <picture class="wx-stage__photo"><source media="(max-width: 64em)" srcset="../assets/img/work/kai/kai-room-m-900.webp"><img src="../assets/img/work/kai/kai-room-2000.webp" srcset="../assets/img/work/kai/kai-room-1200.webp 1200w, ../assets/img/work/kai/kai-room-2000.webp 2000w" sizes="100vw" width="2000" height="1250" fetchpriority="high" alt="A chef at the counter of the KAI restaurant in the evening"></picture>
-        <img class="wx-stage__page" src="../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt="">
+        <img class="wx-stage__page" src="../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt="The whole KAI restaurant website on one page">
         <video class="wx-stage__vid" muted playsinline preload="none" poster="../assets/img/work/kai/kai-m-hero-780.webp" data-src="../assets/video/kai-phone.mp4" aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="wx-veil"></div>
       <div class="wx-first">
         <div class="cp-wrap">
-          <h1 class="wx-h1 wx-move" id="svc-title"><span class="wx-h1__what wx-rise">Website development</span> <span class="wx-lit wx-rise">A website that sells</span> <span class="wx-lit wx-rise">while you work</span></h1>
+          <h1 class="wx-h1 wx-move" id="svc-title"><span class="wx-h1__what wx-rise">Website design in Tbilisi</span> <span class="wx-lit wx-rise">A website that sells</span> <span class="wx-lit wx-rise">while you work</span></h1>
           <div class="wx-first__row">
             <p class="wx-lead wx-move">Customers see what you do, what it costs and how to order, at any hour. We build it for any business, from a salon to a construction company.</p>
             <div class="wx-acts wx-move">
@@ -237,7 +284,7 @@
         </div>
       </div>
       <ol class="wx-steps cp-wrap" role="list">
-        <li><h2 class="wx-say"><span class="wx-lit wx-rise">They see you</span></h2><p>This is the same room, now as a website. The first screen shows at once what kind of place it is.</p></li>
+        <li><h2 class="wx-say"><span class="wx-lit wx-rise">They see you</span></h2><p>This is the same room, now as a website: <a class="wx-in" href="../work/kai/">KAI</a>, our restaurant concept. The first screen shows at once what kind of place it is.</p></li>
         <li><h2 class="wx-say"><span class="wx-lit wx-rise">They choose</span></h2><p>The menu, services and prices are right there. Nobody has to call to ask what it costs.</p></li>
         <li><h2 class="wx-say"><span class="wx-lit wx-rise">They book</span></h2><p>A booking, an order or a message straight from the phone, also at three in the morning.</p></li>
       </ol>
@@ -254,7 +301,7 @@
     <div class="wx-screen"><video data-play muted loop playsinline preload="none" width="1440" height="900" poster="../assets/video/savane-en.webp" data-src="../assets/video/savane-en.mp4" data-src-ka="../assets/video/savane-ka.mp4" data-poster-ka="../assets/video/savane-ka.webp" aria-label="Film of the SAVANE website: the building turns and a flat is chosen"></video></div>
     <div class="cp-wrap"><div class="wx-acts">
       <div><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I saw SAVANE Residences (real estate website) on your website and I would like a similar website."><span>I want a similar website</span></a></div>
-      <div><a class="wx-link" href="https://digitalinvitee.github.io/savane/" target="_blank" rel="noopener">Open the website</a></div>
+      <div><a class="wx-link" href="../work/savane/">See the project</a></div>
     </div></div>
   </section>
 
@@ -267,7 +314,7 @@
     <div class="wx-screen"><video data-play muted loop playsinline preload="none" width="1440" height="810" poster="../assets/video/solea.webp" data-src="../assets/video/solea.mp4" aria-label="Film of the SOLÉA HOUSE website: from the first screen to the rooms and the gallery"></video></div>
     <div class="cp-wrap"><div class="wx-acts">
       <div><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I saw SOLÉA HOUSE (boutique hotel website) on your website and I would like a similar website."><span>I want a similar website</span></a></div>
-      <div><a class="wx-link" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener">Open the website</a></div>
+      <div><a class="wx-link" href="../work/solea-house/">See the project</a></div>
     </div></div>
   </section>
 
@@ -278,23 +325,23 @@
       <p class="wx-lead wx-prices__lead">Fixed prices. You pay 50% to start, and the rest after you have seen the finished version on your phone.</p>
       <ol class="wx-plans" role="list">
         <li class="wx-plan">
-          <div class="wx-plan__pic wx-plan__pic--one" aria-hidden="true"><img src="../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt=""></div>
+          <div class="wx-plan__pic wx-plan__pic--one" aria-hidden="true"><img src="../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt="The whole KAI restaurant website on one page"></div>
           <div class="wx-plan__top"><h3>One-page</h3><p class="wx-plan__for">For a salon, a café or a specialist</p></div>
-          <div class="wx-plan__sum"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span><p>ready in 7 days, 1 year of domain and hosting included</p></div>
+          <div class="wx-plan__sum"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span><span class="eur" data-en-only data-eur="web.onepage">≈&nbsp;€205</span><p>ready in 7 days, 1 year of domain and hosting included</p></div>
           <ul class="wx-plan__list" role="list"><li>Everything on one page</li><li>About you and your services</li><li>Prices and photos</li><li>Map and contact</li></ul>
           <div class="wx-plan__go"><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like a one-page website."><span>I want one page</span></a></div>
         </li>
         <li class="wx-plan">
-          <div class="wx-plan__pic wx-plan__pic--five" aria-hidden="true"><img src="../assets/img/work/savane/savane-shot-hero-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><img src="../assets/img/work/savane/savane-shot-architecture-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><img src="../assets/img/work/savane/savane-shot-residences-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><img src="../assets/img/work/savane/savane-shot-amenities-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""><img src="../assets/img/work/savane/savane-shot-location-960.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></div>
-          <div class="wx-plan__top"><h3>Business website</h3><p class="wx-plan__for">For a company, a clinic or a developer</p></div>
-          <div class="wx-plan__sum"><span class="price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</span><p>ready in 14 days, 1 year of domain and hosting included</p></div>
+          <div class="wx-plan__pic wx-plan__pic--five" aria-hidden="true"><img src="../assets/img/work/savane/savane-shot-hero-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: first screen"><img src="../assets/img/work/savane/savane-shot-architecture-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: architecture page"><img src="../assets/img/work/savane/savane-shot-residences-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: apartments page"><img src="../assets/img/work/savane/savane-shot-amenities-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: shared spaces page"><img src="../assets/img/work/savane/savane-shot-location-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: location page"></div>
+          <div class="wx-plan__top"><h3>Business website</h3><p class="wx-most">Most chosen</p><p class="wx-plan__for">For a company, a clinic or a developer</p></div>
+          <div class="wx-plan__sum"><span class="price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</span><span class="eur" data-en-only data-eur="web.business">≈&nbsp;€420</span><p>ready in 14 days, 1 year of domain and hosting included</p></div>
           <ul class="wx-plan__list" role="list"><li>Up to 5 separate pages</li><li>Home, services and prices</li><li>Photos or projects</li><li>Contact page</li></ul>
           <div class="wx-plan__go"><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like a business website."><span>I want a business website</span></a></div>
         </li>
         <li class="wx-plan">
-          <div class="wx-plan__pic wx-plan__pic--more" aria-hidden="true"><img src="../assets/img/work/kai/kai-shot-booking-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+          <div class="wx-plan__pic wx-plan__pic--more" aria-hidden="true"><img src="../assets/img/work/kai/kai-shot-booking-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Choosing a table, a date and a time on the KAI website"></div>
           <div class="wx-plan__top"><h3>With extra features</h3><p class="wx-plan__for">For a hotel, a restaurant or a shop</p></div>
-          <div class="wx-plan__sum"><span class="price is-from" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</span><p>ready in 3–4 weeks, 1 year of domain and hosting included</p></div>
+          <div class="wx-plan__sum"><span class="price is-from" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</span><span class="eur" data-en-only data-eur="web.features">≈&nbsp;€675</span><p>ready in 3–4 weeks, 1 year of domain and hosting included</p></div>
           <ul class="wx-plan__list" role="list"><li>Online booking</li><li>Catalogue</li><li>Blog and admin panel</li><li>Several languages</li></ul>
           <div class="wx-plan__go"><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like a website with extra features."><span>I want extra features</span></a></div>
         </li>
@@ -333,16 +380,17 @@
       <h2 class="cp-h2" id="faq-title">Frequently asked questions</h2>
       <div>
         <details><summary>How long does it take?</summary><p>A website takes from 7 days to 4 weeks. You get the exact timeline in the offer.</p></details>
-        <details><summary>Are the domain and hosting included in the price?</summary><p>Yes. The price of every website includes the domain and the hosting for 1 year. The domain is registered in your name. From the second year, renewal is paid separately.</p></details>
+        <details><summary>Do I own the domain, and is it included in the price?</summary><p>Yes. The price of every website includes the domain and the hosting for 1 year. The domain is registered in your name. From the second year, renewal is paid separately.</p></details>
         <details><summary>Who changes the website later?</summary><p>We do: with the care plan (99 ₾ a month) or as a separate order. If your website has an admin panel, you can change texts and photos yourself.</p></details>
         <details><summary>How many times can I ask for changes?</summary><p>Two rounds of changes are included in every package. Any further changes are agreed in advance.</p></details>
-        <details><summary>How do I pay?</summary><p>By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice.</p></details>
+        <details><summary>How much does a website cost in Georgia?</summary><p>A one-page website is 570 ₾, a business website is 1160 ₾ and a website with extra features starts at 1875 ₾. You pay by bank transfer: 50% when we start, 50% on delivery. Companies get an invoice.</p></details>
+        <details><summary>Do you work with clients outside Georgia?</summary><p>Yes. We work remotely and in English, from the first message to the launch. Tell us your country and we will send the price in euro.</p></details>
       </div>
     </div>
   </section>
 
   <section class="cp-sec cp-end theme-dark" aria-labelledby="ask-title">
-    <picture class="cp-end__pic" aria-hidden="true"><img src="../assets/img/work/savane/savane-evening-1670.webp" srcset="../assets/img/work/savane/savane-evening-1000.webp 1000w, ../assets/img/work/savane/savane-evening-1670.webp 1670w" sizes="100vw" width="1670" height="942" loading="lazy" decoding="async" alt=""></picture>
+    <picture class="cp-end__pic" aria-hidden="true"><img src="../assets/img/work/savane/savane-evening-1670.webp" srcset="../assets/img/work/savane/savane-evening-1000.webp 1000w, ../assets/img/work/savane/savane-evening-1670.webp 1670w" sizes="100vw" width="1670" height="942" loading="lazy" decoding="async" alt="The SAVANE building in the evening, with lit windows"></picture>
     <div class="cp-wrap">
       <h2 class="wx-h2" id="ask-title"><span class="wx-lit wx-rise">Let us start</span> <span class="wx-lit wx-rise">your website</span></h2>
       <p class="cp-lead">Tell us what you do. Within 24 hours we will say which website fits your business and budget.</p>

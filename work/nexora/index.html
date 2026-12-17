@@ -3,15 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NEXORA: Corporate event invitation case study | INVITÉ Studio</title>
-<meta name="description" content="How INVITÉ turned a corporate partner summit invitation into a bilingual event website: venue and programme, a countdown, a four-step RSVP and a guest pass. A studio concept.">
+<title>NEXORA: Corporate event invitation concept | INVITÉ</title>
+<meta name="description" content="A corporate partner summit invitation as a bilingual event website: programme, countdown, a four-step RSVP and a guest pass. A studio concept by INVITÉ.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="INVITÉ">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ka_GE">
+<meta property="og:title" content="NEXORA: Corporate event invitation concept | INVITÉ">
+<meta property="og:description" content="A corporate partner summit invitation as a bilingual event website: programme, countdown, a four-step RSVP and a guest pass. A studio concept by INVITÉ.">
+<meta property="og:url" content="https://invitee.ge/work/nexora/">
+<meta property="og:image" content="https://invitee.ge/assets/img/og/og-nexora.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word NEXORA beside the invitation's first screen, Annual Partner Summit 2026, case study.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEXORA: Corporate event invitation concept | INVITÉ">
+<meta name="twitter:description" content="A corporate partner summit invitation as a bilingual event website: programme, countdown, a four-step RSVP and a guest pass. A studio concept by INVITÉ.">
+<meta name="twitter:image" content="https://invitee.ge/assets/img/og/og-nexora.jpg">
+<meta name="twitter:image:alt" content="The word NEXORA beside the invitation's first screen, Annual Partner Summit 2026, case study.">
 <link rel="canonical" href="https://invitee.ge/work/nexora/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/work/nexora/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/nexora/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/nexora/">
 <script>
-  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
-     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) to an English address opens the Georgian
+     page. An address under /ka/ is never left: whoever opened it asked for Georgian. Once the visitor picks a language with the switch (saved as invite.lang by
      js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
      another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
      ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
@@ -24,6 +40,7 @@
       var test = new URLSearchParams(location.search).get('lang');
       var want = test === 'ka' || test === 'en' ? test : null;
       if (!want) {
+        if (here === 'ka') return;
         var r = document.referrer && new URL(document.referrer);
         if (r && r.origin === location.origin) return;
         var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
@@ -38,31 +55,20 @@
   })();
 </script>
 <meta name="theme-color" content="#0B0B0B">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="INVITÉ Studio">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ka_GE">
-<meta property="og:title" content="NEXORA: a corporate invitation that works like an event website">
-<meta property="og:description" content="Venue, programme, countdown, a four-step RSVP and a guest pass, in Georgian and English. A studio concept by INVITÉ Studio.">
-<meta property="og:url" content="https://invitee.ge/work/nexora/">
-<meta property="og:image" content="https://invitee.ge/assets/img/og/og-nexora.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The word NEXORA beside the invitation's first screen, Annual Partner Summit 2026, case study.">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="preload" href="../../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/fonts.css?v=2612152239">
-<link rel="stylesheet" href="../../css/tokens.css?v=2612152239">
-<link rel="stylesheet" href="../../css/base.css?v=2612152239">
-<link rel="stylesheet" href="../../css/components.css?v=2612152239">
-<link rel="stylesheet" href="../../css/case.css?v=2612152239">
-<link rel="stylesheet" href="../../css/studio.css?v=2612152239">
-<link rel="stylesheet" href="../../css/motion.css?v=2612152239">
-<link rel="stylesheet" href="../../css/footer.css?v=2612152239">
+<link rel="preload" href="../../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=2612162254">
+<link rel="stylesheet" href="../../css/tokens.css?v=2612162254">
+<link rel="stylesheet" href="../../css/base.css?v=2612162254">
+<link rel="stylesheet" href="../../css/components.css?v=2612162254">
+<link rel="stylesheet" href="../../css/case.css?v=2612162254">
+<link rel="stylesheet" href="../../css/studio.css?v=2612162254">
+<link rel="stylesheet" href="../../css/motion.css?v=2612162254">
+<link rel="stylesheet" href="../../css/footer.css?v=2612162254">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -79,13 +85,13 @@
       "inLanguage": "en",
       "genre": "Corporate event invitation website (studio concept)",
       "dateCreated": "2026",
-      "creator": { "@type": "Organization", "@id": "https://invitee.ge/#studio", "name": "INVITÉ Studio", "url": "https://invitee.ge/" },
+      "creator": { "@type": "Organization", "@id": "https://invitee.ge/#studio", "name": "INVITÉ", "url": "https://invitee.ge/" },
       "sameAs": "https://digitalinvitee.github.io/nexora/"
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "INVITÉ Studio", "item": "https://invitee.ge/" },
+        { "@type": "ListItem", "position": 1, "name": "INVITÉ", "item": "https://invitee.ge/" },
         { "@type": "ListItem", "position": 2, "name": "Invitations", "item": "https://invitee.ge/invitations/" },
         { "@type": "ListItem", "position": 3, "name": "NEXORA", "item": "https://invitee.ge/work/nexora/" }
       ]
@@ -93,7 +99,7 @@
   ]
 }
 </script>
-<script type="module" src="../../js/main.js?v=2612152239"></script>
+<script type="module" src="../../js/main.js?v=2612162254"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -161,11 +167,11 @@
         <p class="label">Studio concept, Corporate event experience, 2026</p>
         <h1 class="case-title--nexora">Nexora</h1>
         <p class="lead">A corporate partner summit, invited through its own website: guests read about the evening, find the venue and the programme, and confirm in four short steps, in Georgian or English.</p>
-        <div class="case-hero__actions"><a class="wa-cta" href="../../#contact" data-wa-text="Hello INVITÉ! I saw NEXORA (corporate event website) on your website and I would like a similar event website."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>I want a similar event website</span></a></div>
+        <div class="case-hero__actions"><a class="wa-cta" href="../../#contact" data-wa-text="Hello INVITÉ! I saw NEXORA (corporate event website) on your website and I would like a similar event website."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>I want something similar</span></a></div>
       </div>
       <dl class="facts case-hero__facts">
         <div><dt class="label">Project</dt><dd>NEXORA Annual Partner Summit 2026</dd></div>
-        <div><dt class="label">Service</dt><dd>Interactive invitations</dd></div>
+        <div><dt class="label">Service</dt><dd><a href="../../invitations/">Interactive invitations</a></dd></div>
         <div><dt class="label">Industry</dt><dd>Corporate</dd></div>
         <div><dt class="label">Type</dt><dd>Corporate event experience, studio concept</dd></div>
         <div><dt class="label">Languages</dt><dd>Georgian (default), English</dd></div>
@@ -178,8 +184,8 @@
     </div>
 
     <figure class="case-cover">
-      <div class="browser case-shot sr">
-        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="label">digitalinvitee.github.io/nexora</span></div>
+      <div class="browser case-shot">
+        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="browser__view"><img src="../../assets/img/work/nexora/nexora-shot-hero-1600.webp" srcset="../../assets/img/work/nexora/nexora-shot-hero-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-hero-1600.webp 1600w" sizes="(max-width: 1520px) 94vw, 1408px" width="1600" height="1000" fetchpriority="high" decoding="async" alt="The first screen of the NEXORA website: Annual Partner Summit 2026 in a light serif over a glass building at dusk, with the date, time, venue and a Confirm attendance button."></div>
       </div>
       <div class="telemetry">
@@ -275,14 +281,14 @@
         </ol>
         <div class="scenes__frame" aria-hidden="true">
           <div class="browser">
-            <div class="browser__bar"><i></i><i></i><i></i><span class="label">digitalinvitee.github.io/nexora</span></div>
+            <div class="browser__bar"><i></i><i></i><i></i></div>
             <div class="browser__view" data-scene-frame>
-              <img class="is-active" data-shot="hero" src="../../assets/img/work/nexora/nexora-shot-hero-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-hero-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-hero-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-              <img data-shot="about" src="../../assets/img/work/nexora/nexora-shot-about-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-about-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-about-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-              <img data-shot="venue" src="../../assets/img/work/nexora/nexora-shot-venue-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-venue-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-venue-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-              <img data-shot="program" src="../../assets/img/work/nexora/nexora-shot-program-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-program-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-program-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-              <img data-shot="rsvp" src="../../assets/img/work/nexora/nexora-shot-rsvp-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-rsvp-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-rsvp-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="">
-              <img data-shot="pass" src="../../assets/img/work/nexora/nexora-shot-rsvp-pass-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-rsvp-pass-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-rsvp-pass-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+              <img class="is-active" data-shot="hero" src="../../assets/img/work/nexora/nexora-shot-hero-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-hero-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-hero-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The first screen: Annual Partner Summit 2026, with the date, time, venue and a Confirm attendance button.">
+              <img data-shot="about" src="../../assets/img/work/nexora/nexora-shot-about-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-about-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-about-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The About section on ivory: Moving forward, together, beside a short letter from the NEXORA leadership team.">
+              <img data-shot="venue" src="../../assets/img/work/nexora/nexora-shot-venue-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-venue-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-venue-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The venue section: a summit hall with a stage screen reading NEXORA Annual Partner Summit 2026, under the heading When and where.">
+              <img data-shot="program" src="../../assets/img/work/nexora/nexora-shot-program-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-program-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-program-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The programme: The evening ahead, with five times from 17:00 to 20:00 on a horizontal line.">
+              <img data-shot="rsvp" src="../../assets/img/work/nexora/nexora-shot-rsvp-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-rsvp-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-rsvp-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The RSVP section: Your presence matters and the reply deadline on navy, beside step one of the form, Will you be attending the event?">
+              <img data-shot="pass" src="../../assets/img/work/nexora/nexora-shot-rsvp-pass-960.webp" srcset="../../assets/img/work/nexora/nexora-shot-rsvp-pass-960.webp 960w, ../../assets/img/work/nexora/nexora-shot-rsvp-pass-1600.webp 1600w" sizes="62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The confirmation: You are on the guest list, a demo note, and a navy guest pass with the guest's name, company, date and time.">
             </div>
           </div>
         </div>
@@ -421,7 +427,7 @@
         <p class="label">Next case</p>
         <a href="../savane/">SAVANE Residences</a>
         <p class="body">Or tell us about your event.</p>
-        <div class="case-cta__actions"><a class="wa-cta wa-cta--solid" href="../../#contact" data-wa-text="Hello INVITÉ! I saw NEXORA (corporate event website) on your website and I would like a similar event website."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>I want a similar event website</span></a><a class="btn btn--text" href="../../#contact">Send a brief</a></div>
+        <div class="case-cta__actions"><a class="wa-cta wa-cta--solid" href="../../#contact" data-wa-text="Hello INVITÉ! I saw NEXORA (corporate event website) on your website and I would like a similar event website."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>I want something similar</span></a><a class="btn btn--text" href="../../#contact">Send a brief</a></div>
       </div>
     </div>
   </section>

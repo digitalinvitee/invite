@@ -4,17 +4,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>იურიდიული ინფორმაცია | INVITÉ Studio</title>
+<title>იურიდიული ინფორმაცია | INVITÉ</title>
 <meta name="description" content="INVITÉ Studio-ს ვებსაიტის იურიდიული ინფორმაცია: საიტის მფლობელის მონაცემები, კლიენტების ნამუშევრები და სავაჭრო ნიშნები, ავტორობა და ლიცენზიები.">
 
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INVITÉ">
+<meta property="og:locale" content="ka_GE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="იურიდიული ინფორმაცია | INVITÉ">
+<meta property="og:description" content="INVITÉ Studio-ს ვებსაიტის იურიდიული ინფორმაცია: საიტის მფლობელის მონაცემები, კლიენტების ნამუშევრები და სავაჭრო ნიშნები, ავტორობა და ლიცენზიები.">
+<meta property="og:url" content="https://invitee.ge/ka/legal/">
+<meta property="og:image" content="https://invitee.ge/assets/img/og/og-studio-ka.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INVITÉ: სტუდიის შექმნილი ვებსაიტი, კამპანია და ციფრული მოსაწვევი">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="იურიდიული ინფორმაცია | INVITÉ">
+<meta name="twitter:description" content="INVITÉ Studio-ს ვებსაიტის იურიდიული ინფორმაცია: საიტის მფლობელის მონაცემები, კლიენტების ნამუშევრები და სავაჭრო ნიშნები, ავტორობა და ლიცენზიები.">
+<meta name="twitter:image" content="https://invitee.ge/assets/img/og/og-studio-ka.jpg">
+<meta name="twitter:image:alt" content="INVITÉ: სტუდიის შექმნილი ვებსაიტი, კამპანია და ციფრული მოსაწვევი">
 <link rel="canonical" href="https://invitee.ge/ka/legal/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/legal/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/legal/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/legal/">
 <script>
-  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
-     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) to an English address opens the Georgian
+     page. An address under /ka/ is never left: whoever opened it asked for Georgian. Once the visitor picks a language with the switch (saved as invite.lang by
      js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
      another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
      ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
@@ -27,6 +43,7 @@
       var test = new URLSearchParams(location.search).get('lang');
       var want = test === 'ka' || test === 'en' ? test : null;
       if (!want) {
+        if (here === 'ka') return;
         var r = document.referrer && new URL(document.referrer);
         if (r && r.origin === location.origin) return;
         var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
@@ -45,20 +62,19 @@
 <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
-<link rel="preload" href="../../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/noto-sans-georgian-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="../../assets/fonts/noto-serif-georgian-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../css/fonts.css?v=2612152239">
-<link rel="stylesheet" href="../../css/tokens.css?v=2612152239">
-<link rel="stylesheet" href="../../css/base.css?v=2612152239">
-<link rel="stylesheet" href="../../css/components.css?v=2612152239">
-<link rel="stylesheet" href="../../css/legal.css?v=2612152239">
-<link rel="stylesheet" href="../../css/studio.css?v=2612152239">
-<link rel="stylesheet" href="../../css/motion.css?v=2612152239">
-<link rel="stylesheet" href="../../css/footer.css?v=2612152239">
-<link rel="stylesheet" href="../../css/georgian.css?v=2612152239">
+<link rel="preload" href="../../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=2612162254">
+<link rel="stylesheet" href="../../css/tokens.css?v=2612162254">
+<link rel="stylesheet" href="../../css/base.css?v=2612162254">
+<link rel="stylesheet" href="../../css/components.css?v=2612162254">
+<link rel="stylesheet" href="../../css/legal.css?v=2612162254">
+<link rel="stylesheet" href="../../css/studio.css?v=2612162254">
+<link rel="stylesheet" href="../../css/motion.css?v=2612162254">
+<link rel="stylesheet" href="../../css/footer.css?v=2612162254">
+<link rel="stylesheet" href="../../css/georgian.css?v=2612162254">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-<script type="module" src="../../js/main.js?v=2612152239"></script>
+<script type="module" src="../../js/main.js?v=2612162254"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {

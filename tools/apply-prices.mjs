@@ -32,6 +32,8 @@ const format = (v) => (Array.isArray(v) ? `${group(v[0])}-${group(v[1])}` : grou
 const amount = (v) => (Array.isArray(v) ? `${Math.round(v[0])}-${Math.round(v[1])}` : String(Math.round(v)));
 
 const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+/* English pages also show an approximate price in euro, at the rate in the file, rounded to 5 (to 1 under 100) */
+const euro = (v) => { const n = v / data._lari_per_euro; return `≈&nbsp;€${n < 100 ? Math.round(n) : group(Math.round(n / 5) * 5)}`; };
 const prices = new Map();
 for (const [g, items] of Object.entries(data)) {
   if (g.startsWith('_') || typeof items !== 'object') continue;
@@ -42,7 +44,13 @@ const seen = new Set(), unknown = [], changed = [], outputs = new Map();
 for (const page of PAGES) {
 const src = fs.readFileSync(path.join(ROOT, page), 'utf8');
 const before = changed.length;
-const out = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, text, close) => {
+const euros = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-eur="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, text, close) => {
+  if (!prices.has(key)) { unknown.push(key); return m; }
+  const next = euro(prices.get(key));
+  if (text !== next) changed.push(`${page} ${key}: ${text || '(empty)'} to ${next}`);
+  return open + next + close;
+});
+const out = euros.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, text, close) => {
   if (!prices.has(key)) { unknown.push(key); return m; }
   seen.add(key);
   const next = format(prices.get(key));
@@ -55,6 +63,15 @@ const out = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<
 });
 if (changed.length > before) outputs.set(page, out);
 }
+
+/* Prices written inside sentences (descriptions, questions, structured data) are plain text: each must be a price in the file. */
+const known = new Set([...prices.values()].flat().map((v) => String(Math.round(v))));
+const stray = PAGES.flatMap((page) => {
+  const text = (outputs.get(page) || fs.readFileSync(path.join(ROOT, page), 'utf8')).replace(/<!--[\s\S]*?-->/g, '').replace(/&nbsp;|\u00a0/g, '');
+  return [...text.matchAll(/(\d[\d,]*(?:–\d+)?)\s*₾/g)].map((m) => m[1].replace(/,/g, '')).filter((n) => !n.split('–').every((x) => known.has(x))).map((n) => `${page}: ${n} ₾`);
+});
+if (stray.length) console.error(`a sentence names a price that data/prices.json does not have (edit the text and its Georgian version):\n  ${[...new Set(stray)].join('\n  ')}`);
+if (stray.length && CHECK) process.exit(1);
 
 const unused = [...prices.keys()].filter((k) => !seen.has(k));
 if (unknown.length) console.error(`a page names prices that data/prices.json does not have: ${unknown.join(', ')}`);

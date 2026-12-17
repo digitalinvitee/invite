@@ -1,5 +1,4 @@
 {
-  "Casa Gelso: Opening campaign case study | INVITÉ Studio": "Casa Gelso: გახსნის კამპანია, პროექტის მიმოხილვა | INVITÉ Studio",
   "<a>INVITÉ</a><span>/</span><a>Campaigns</a><span>/</span><span>Casa Gelso</span>": "<a>INVITÉ</a><span>/</span><a>კამპანიები</a><span>/</span><span>Casa Gelso</span>",
   "Client project, Launch campaign, 2026": "კლიენტის პროექტი, ბრენდის წარდგენა, 2026",
   "Casa Gelso, Tbilisi": "Casa Gelso, თბილისი",
@@ -125,5 +124,6 @@
   "<a>Next case: Jetour</a> <a>Replay intro</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Jetour</a> <a>ინტროს გამეორება</a> <a>ქართული</a>",
   "Validated in the browser, with a hidden honeypot field against bots, then posted to a Google Apps Script web app that writes each reply to the client's Google Sheet.": "ბრაუზერში მოწმდება, ბოტებისგან დასაცავად ფარული ველით, შემდეგ კი იგზავნება Google Apps Script-ის ვებაპლიკაციაში, რომელიც თითოეულ პასუხს კლიენტის Google Sheet-ში წერს.",
   "Hello INVITÉ! I saw the Casa Gelso launch campaign on your website and I would like a similar launch.": "გამარჯობა, INVITÉ! თქვენს საიტზე ვნახე Casa Gelso-ს წარდგენის კამპანია და მსგავსი წარდგენა მინდა.",
-  "<a>Next case: Jetour</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Jetour</a> <a>ქართული</a>"
+  "<a>Next case: Jetour</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Jetour</a> <a>ქართული</a>",
+  "Casa Gelso: Opening campaign case study | INVITÉ": "Casa Gelso: გახსნის კამპანია | INVITÉ"
 }

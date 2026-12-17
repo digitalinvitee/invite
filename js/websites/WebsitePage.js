@@ -5,7 +5,7 @@
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
-import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612152239';
+import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612162254';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -28,6 +28,8 @@ function film(gsap) {
   const box = $('.wx-film'); if (!box) return;
   const pin = $('.wx-pin', box), stage = $('.wx-stage', box), page = $('.wx-stage__page', box), inside = $('.wx-stage__vid', box), phone = $('.wx-phone', box);
   const steps = $$('.wx-steps li', box), first = $$('.wx-first .wx-move', box), veil = $('.wx-veil', box);
+  /* The picture takes its new frame while out of the layout, so the browser does not count it as a page jump (CLS). */
+  stage.style.display = 'none';
   box.classList.add('is-film');
 
   const place = (wide) => {
@@ -85,8 +87,9 @@ function film(gsap) {
   /* arriving: the lamp comes up and the lines rise */
   if (scrollY < 40) {
     gsap.from('.wx-stage__photo img', { scale: 1.09, filter: 'brightness(.25)', duration: 2.2, ease: 'power2.out', clearProps: 'filter,transform' });
-    gsap.from('.wx-first .wx-rise', { yPercent: 46, opacity: 0, duration: 1.1, stagger: .12, delay: .25, ease: 'power3.out', clearProps: 'transform,opacity' });
   }
+  void box.offsetWidth;
+  stage.style.display = '';
 }
 
 function videos(still) {
@@ -105,14 +108,14 @@ function rest(gsap) {
   $$('.wx-case').forEach((c) => {
     gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 16 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
   });
-  $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 40, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: h, start: 'top 84%' } }));
+  $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 18, duration: .6, stagger: .06, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: h, start: 'top 84%' } }));
 
   /* the pictures of the plans say how much there is: one page that scrolls, five pages laid out, a site that does things */
   const one = $('.wx-plan__pic--one img');
   if (one) gsap.to(one, { yPercent: -62, duration: 13, ease: 'sine.inOut', repeat: -1, yoyo: true, scrollTrigger: { trigger: one.parentNode, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' } });
   const five = $('.wx-plan__pic--five');
   if (five) gsap.from($$('img', five), { x: 0, left: '23%', top: '31%', duration: 1.1, ease: 'power3.inOut', stagger: .05, scrollTrigger: { trigger: five, start: 'top 72%' } });
-  gsap.from('.wx-start b', { yPercent: 50, opacity: 0, duration: .9, stagger: .14, ease: 'power3.out', scrollTrigger: { trigger: '.wx-start ol', start: 'top 78%' } });
+  gsap.from('.wx-start b', { yPercent: 18, duration: .6, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.wx-start ol', start: 'top 78%' } });
 }
 
 export function initWebsitePage() {

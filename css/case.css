@@ -4,23 +4,43 @@
    NEXORA (ink, light wide caps, the invitation's own orange) · SAVANE (porcelain, Bodoni, forest green)
    ========================================================================== */
 
-.case { --case-accent: var(--accent); }
-.case--casa { --case-accent: #4F181F; }
-.case--jetour { --case-accent: #D06F3C; }
-.case--nexora { --case-accent: #F28A36; }   /* NEXORA orange: 7.9:1 on ink */
-.case--savane { --case-accent: #26372F; }   /* SAVANE forest: 10.4:1 on porcelain */
+/* The interface is the homepage's: Archivo headings, FiraGO text (and all Georgian), one orange word. The client's own
+   face and colour stay on the client's name. */
+@font-face { font-family: "Marcellus"; src: url("../assets/fonts/marcellus-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+html[lang] body.case { --case-accent: var(--accent); --font-sans: "FiraGO", system-ui, -apple-system, "Segoe UI", sans-serif; --case-disp: "Archivo", "FiraGO", system-ui, sans-serif; font-family: var(--font-sans); }
+html[lang] body.case :is(.case-statement, main h3, .telemetry .v) { font-family: var(--case-disp); font-weight: 600; }
+html[lang] body.case .case-statement em { font: inherit; color: #D9774F; }
+html[lang="ka"] body.case :is(.case-statement, main h3) { font-family: var(--font-sans); letter-spacing: -.01em; }
+html[lang="ka"] body.case .case-statement { font-size: var(--step-2); font-weight: 700; line-height: 1.25; max-width: 32ch; }
+html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacing: normal !important; }   /* FiraGO here, not the mono face */
+html[lang] body.case :is(.case-title--nexora, .case-title--kai) { font-family: "Archivo", sans-serif; }
+@font-face { font-family: "Orbitron"; src: url("../assets/fonts/orbitron-latin-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+html[lang] body.case .case-title--jetour { font-family: "Orbitron", sans-serif; font-weight: 700; letter-spacing: -.02em; font-size: clamp(3rem, 1.4rem + 7.6vw, 9rem); }
+html[lang] body.case--casa { --case-accent: #4F181F; }
+html[lang] body.case--jetour { --case-accent: #D06F3C; }
+html[lang] body.case--nexora { --case-accent: #F28A36; }   /* NEXORA orange: 7.9:1 on ink */
+html[lang] body.case--savane { --case-accent: #26372F; }   /* SAVANE forest: 10.4:1 on porcelain */
+html[lang] body.case--kai { --case-accent: #A14E34; }
+html[lang] body.case--solea { --case-accent: #6B5A3E; }
 
 /* ── Hero ── */
 .case-hero { padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3.5rem)); padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
 .case-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-l); align-items: end; }
 .case-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
 .case-hero__title-wrap { grid-column: 1 / span 8; display: grid; gap: var(--space-m); }
+.case-hero h1 { padding-bottom: .16em; }   /* the line is set tight: room for the letters that go below it */
 .case-hero__facts { grid-column: 9 / span 4; }
 @media (max-width: 60em) { .case-hero__title-wrap, .case-hero__facts { grid-column: 1 / -1; } }
 .case-title--casa { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.5rem, 2rem + 8vw, 10rem); line-height: .86; letter-spacing: -.03em; }
 .case-title--jetour { font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(3.25rem, 1.5rem + 9vw, 11rem); line-height: .84; }
 .case-title--nexora { font-weight: 300; font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2.75rem, 1.2rem + 7.6vw, 9.25rem); line-height: .9; }
 .case-title--savane { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.25rem, 1.8rem + 7.4vw, 9.5rem); line-height: .88; letter-spacing: -.03em; }
+.case-title--kai { font-weight: 300; letter-spacing: .12em; font-size: clamp(4rem, 2rem + 9vw, 11rem); line-height: .9; }
+.case-title--solea { font-family: "Marcellus", var(--font-serif); font-weight: 400; text-transform: uppercase; color: var(--case-accent); font-size: clamp(2.75rem, 1.6rem + 5vw, 6.75rem); line-height: 1; letter-spacing: -.01em; }
 .facts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--rule-strong); }
 .facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
 .facts dd { margin: 0; font-size: var(--step--1); color: var(--fg); }
@@ -60,17 +80,11 @@
 .case-section__body { grid-column: 4 / span 9; display: grid; gap: var(--space-l); min-width: 0; }
 @media (max-width: 53.75em) { .case-section__id, .case-section__body { grid-column: 1 / -1; } }
 .case-statement { font-size: var(--step-3); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; max-width: 26ch; text-wrap: balance; }
-.case-statement em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
-.case--casa .case-statement em { color: var(--case-accent); }
-.case--jetour .case-statement em { font-family: var(--font-sans); font-style: normal; font-weight: 600; color: var(--case-accent); }
-.case--nexora .case-statement em { color: var(--case-accent); }
-.case--savane .case-statement em { color: var(--case-accent); }
 
 /* Three acts */
 .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
 .act { border-top: 2px solid var(--case-accent); padding-top: var(--space-s); display: grid; gap: .6rem; align-content: start; }
-.act__quote { font-family: var(--font-serif); font-style: italic; font-size: var(--step-2); line-height: 1.15; }
-.case--jetour .act__quote { font-family: var(--font-mono); font-style: normal; font-size: var(--step-1); letter-spacing: .02em; }
+.act__quote { font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
 .act p { color: var(--fg-muted); font-size: var(--step--1); line-height: 1.6; }
 @media (max-width: 47.5em) { .acts { grid-template-columns: 1fr; } }
 
@@ -243,3 +257,5 @@
 /* Without arrow glyphs the closing links show what they are with an underline. */
 .case-cta__live a, .case-cta__next > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .case-cta__live a:hover, .case-cta__next > a:hover { text-decoration-color: currentColor; }
+
+.scene-step[id], .film[id] { scroll-margin-top: calc(var(--header-h) + 24px); }

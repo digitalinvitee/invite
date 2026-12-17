@@ -28,7 +28,7 @@ export default {
 
   consent: {
     label: 'Analytics consent',
-    text: 'May we count visits with Google Analytics? It helps us see which pages are useful. Nothing is sent unless you allow it.',
+    text: 'May we count visits with Google Analytics? Nothing is sent unless you allow it.',
     more: 'Privacy notice',
     allow: 'Allow',
     decline: 'No, thanks',

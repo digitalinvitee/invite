@@ -17,7 +17,7 @@
      page instead of JSON; that is reported as a failure, not a success.
    ========================================================================== */
 
-import { config } from '../config.js?v=2612152239';
+import { config } from '../config.js?v=2612162254';
 
 const APPS_SCRIPT = /^https:\/\/script\.google(usercontent)?\.com\//;
 
@@ -49,12 +49,13 @@ function subjectFor(kind, data) {
 export function toAppsScript(kind, data) {
   const isProject = kind === 'project';
   const projectType = isProject ? (data.category || '') : 'General Inquiry';
-  /* The project form asks for a phone, not an email, and its description is optional, but the script
+  /* In the project form the phone is required, the email and the description are optional, but the script
      needs an email and a description. So the description carries everything the visitor chose (with the
-     phone on top, as it is the way to answer), and the studio's own address stands in for the email. */
+     phone on top, as it is the way to answer), and the studio's own address stands in for a missing email. */
   const description = isProject
     ? [
         data.phone && `Phone: ${data.phone}`,
+        data.email && `Email: ${data.email}`,
         projectType && `Service: ${projectType}`,
         data.budget && `Package / budget: ${data.budget}`,
         data.timeline && `Date / timeline: ${data.timeline}`,

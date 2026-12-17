@@ -62,7 +62,6 @@
   /* Arriving from the intro, the headline has its own signal reveal (js/hero/HeroExperience.js). */
   .js:not([data-intro="none"]) .hero .chan__title { animation: none; }
   /* …and that reveal must win over the line above, or the headline would stay masked after the intro. */
-  .sr-ready .hero .chan__title.sr.is-in:not(.is-done) { animation: signal-in var(--dur-signature) steps(12, end) both; }
   .js .hero .chan__item--a { animation-delay: .2s; }
   .js .hero .chan__item--b { animation-delay: .34s; }
   .js .hero .chan__item--c { animation-delay: .48s; animation-name: hero-rise-phone; }

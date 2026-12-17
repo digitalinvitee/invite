@@ -3,24 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Digital campaigns for openings and launches from 590 ₾ | INVITÉ</title>
-<meta name="description" content="A Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style, so people know about your opening before it happens.">
+<title>Launch campaigns for openings from 590 ₾ | INVITÉ</title>
+<meta name="description" content="A launch campaign for your opening: a Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="INVITÉ Studio">
+<meta property="og:site_name" content="INVITÉ">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ka_GE">
-<meta property="og:title" content="Digital campaigns for openings and launches from 590 ₾ | INVITÉ">
-<meta property="og:description" content="A Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style, so people know about your opening before it happens.">
+<meta property="og:title" content="Launch campaigns for openings from 590 ₾ | INVITÉ">
+<meta property="og:description" content="A launch campaign for your opening: a Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style.">
 <meta property="og:url" content="https://invitee.ge/campaigns/">
-<meta property="og:image" content="https://invitee.ge/assets/img/og/og-home.jpg">
+<meta property="og:image" content="https://invitee.ge/assets/img/og/og-campaigns.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A new car coming out of the dark, on the campaigns page of INVITÉ">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Launch campaigns for openings from 590 ₾ | INVITÉ">
+<meta name="twitter:description" content="A launch campaign for your opening: a Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style.">
+<meta name="twitter:image" content="https://invitee.ge/assets/img/og/og-campaigns.jpg">
+<meta name="twitter:image:alt" content="A new car coming out of the dark, on the campaigns page of INVITÉ">
 <link rel="canonical" href="https://invitee.ge/campaigns/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/campaigns/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/campaigns/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/campaigns/">
 <script>
-  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
-     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) to an English address opens the Georgian
+     page. An address under /ka/ is never left: whoever opened it asked for Georgian. Once the visitor picks a language with the switch (saved as invite.lang by
      js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
      another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
      ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
@@ -33,6 +40,7 @@
       var test = new URLSearchParams(location.search).get('lang');
       var want = test === 'ka' || test === 'en' ? test : null;
       if (!want) {
+        if (here === 'ka') return;
         var r = document.referrer && new URL(document.referrer);
         if (r && r.origin === location.origin) return;
         var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
@@ -51,40 +59,68 @@
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612152239">
-<link rel="stylesheet" href="../css/tokens.css?v=2612152239">
-<link rel="stylesheet" href="../css/base.css?v=2612152239">
-<link rel="stylesheet" href="../css/components.css?v=2612152239">
-<link rel="stylesheet" href="../css/sections.css?v=2612152239">
-<link rel="stylesheet" href="../css/screens.css?v=2612152239">
-<link rel="stylesheet" href="../css/luxe.css?v=2612152239">
-<link rel="stylesheet" href="../css/studio.css?v=2612152239">
-<link rel="stylesheet" href="../css/motion.css?v=2612152239">
-<link rel="stylesheet" href="../css/campaigns.css?v=2612152239">
-<link rel="stylesheet" href="../css/campaign-page.css?v=2612152239">
-<link rel="stylesheet" href="../css/footer.css?v=2612152239">
+<link rel="preload" href="../assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin data-ka="noto-serif-georgian-var.woff firago-500.woff2 firago-400.woff2">
+<link rel="preload" href="../assets/fonts/firago-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=2612162254">
+<link rel="stylesheet" href="../css/tokens.css?v=2612162254">
+<link rel="stylesheet" href="../css/base.css?v=2612162254">
+<link rel="stylesheet" href="../css/components.css?v=2612162254">
+<link rel="stylesheet" href="../css/sections.css?v=2612162254">
+<link rel="stylesheet" href="../css/screens.css?v=2612162254">
+<link rel="stylesheet" href="../css/luxe.css?v=2612162254">
+<link rel="stylesheet" href="../css/studio.css?v=2612162254">
+<link rel="stylesheet" href="../css/motion.css?v=2612162254">
+<link rel="stylesheet" href="../css/campaigns.css?v=2612162254">
+<link rel="stylesheet" href="../css/campaign-page.css?v=2612162254">
+<link rel="stylesheet" href="../css/footer.css?v=2612162254">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Digital campaigns for openings and launches",
-  "description": "A Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style, so people know about your opening before it happens.",
-  "serviceType": "Campaigns",
-  "areaServed": {
-    "@type": "Country",
-    "name": "Georgia"
-  },
-  "provider": {
-    "@id": "https://invitee.ge/#studio"
-  },
+  "@id": "https://invitee.ge/campaigns/#service",
+  "name": "Launch campaigns for openings and events",
+  "description": "A launch campaign for your opening: a Coming Soon page, visuals for Instagram and Facebook and an invitation with registration, all in one style.",
+  "serviceType": "Launch campaign",
   "url": "https://invitee.ge/campaigns/",
-  "offers": {
-    "@type": "Offer",
-    "price": "590",
-    "priceCurrency": "GEL"
-  }
+  "image": "https://invitee.ge/assets/img/og/og-campaigns.jpg",
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Georgia"
+    },
+    "Worldwide"
+  ],
+  "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://invitee.ge/#studio",
+    "name": "INVITÉ",
+    "url": "https://invitee.ge/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Teaser",
+      "url": "https://invitee.ge/campaigns/#prices",
+      "price": "590",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "Launch",
+      "url": "https://invitee.ge/campaigns/#prices",
+      "price": "990",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "Full campaign",
+      "url": "https://invitee.ge/campaigns/#prices",
+      "price": "1290",
+      "priceCurrency": "GEL"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -118,10 +154,18 @@
     },
     {
       "@type": "Question",
-      "name": "How do I pay?",
+      "name": "How much does a launch campaign cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice."
+        "text": "The Teaser is 590 ₾, the Launch is 990 ₾ and the Full campaign is 1290 ₾. You pay by bank transfer: 50% when we start, 50% on delivery. Companies get an invoice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with clients outside Georgia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We work remotely and in English, from the first message to the launch. Tell us your country and we will send the price in euro."
       }
     }
   ]
@@ -135,7 +179,7 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "INVITÉ Studio",
+      "name": "INVITÉ",
       "item": "https://invitee.ge/"
     },
     {
@@ -147,7 +191,7 @@
   ]
 }
 </script>
-<script type="module" src="../js/main.js?v=2612152239"></script>
+<script type="module" src="../js/main.js?v=2612162254"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -240,7 +284,7 @@
         </li>
         <li class="ca-part">
           <button type="button" aria-pressed="false"><span class="ca-part__t">Visuals for Instagram and Facebook</span><span class="ca-part__p"><span>Posts, stories and animated visuals in one style. People recognise you before they have seen the product.</span></span></button>
-          <div class="ca-pane ca-trio"><img src="../assets/img/work/casa-gelso/casa-photo-2-1280.webp" loading="lazy" decoding="async" alt="Campaign visual: a red heart-shaped bag in two hands"><img src="../assets/img/work/casa-gelso/casa-reveal-sketch-1122.webp" loading="lazy" decoding="async" alt="Illustration: a woman in a red suit, seen from behind"><img src="../assets/img/work/casa-gelso/casa-photo-1-1280.webp" loading="lazy" decoding="async" alt="Campaign visual: black shoes with a golden chain heel"></div>
+          <div class="ca-pane ca-trio"><img src="../assets/img/work/casa-gelso/casa-photo-2-1280.webp" width="1280" height="1920" loading="lazy" decoding="async" alt="Campaign visual: a red heart-shaped bag in two hands"><img src="../assets/img/work/casa-gelso/casa-reveal-sketch-1122.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Illustration: a woman in a red suit, seen from behind"><img src="../assets/img/work/casa-gelso/casa-photo-1-1280.webp" width="1280" height="1920" loading="lazy" decoding="async" alt="Campaign visual: black shoes with a golden chain heel"></div>
         </li>
         <li class="ca-part">
           <button type="button" aria-pressed="false"><span class="ca-part__t">An invitation with registration</span><span class="ca-part__p"><span>A guest confirms from the phone, and before the opening you already know how many people are coming.</span></span></button>
@@ -286,10 +330,10 @@
         <p class="cp-lead">JETOUR Georgia presented a new model in Orbeti on 28 June 2026. The invitation opened with a film: first a light, then the numbers, and the whole car only at the end.</p>
       </div>
       <ol class="cp-film" role="list">
-        <li><img src="../assets/img/work/jetour/jetour-film-1-720.webp" style="--y:88%" loading="lazy" decoding="async" alt="Film frame: a headlight in the dark"><p><b>904 <i>hp</i></b></p></li>
-        <li><img src="../assets/img/work/jetour/jetour-film-2-720.webp" style="--y:24%" loading="lazy" decoding="async" alt="Film frame: the letters on the front of the car"><p><b>4.6 <i>s</i></b> 0–100 km/h</p></li>
-        <li><img src="../assets/img/work/jetour/jetour-film-5-720.webp" style="--y:52%" loading="lazy" decoding="async" alt="Film frame: the rear light"><p><b>1,400 <i>km</i></b> on one charge</p></li>
-        <li><img src="../assets/img/work/jetour/jetour-film-6-720.webp" style="--y:72%" loading="lazy" decoding="async" alt="Film frame: the whole car from the side"><p><b>28.06</b> Orbeti</p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-1-720.webp" width="720" height="1279" style="--y:88%" loading="lazy" decoding="async" alt="Film frame: a headlight in the dark"><p><b>904 <i>hp</i></b></p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-2-720.webp" width="720" height="1279" style="--y:24%" loading="lazy" decoding="async" alt="Film frame: the letters on the front of the car"><p><b>4.6 <i>s</i></b> 0–100 km/h</p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-5-720.webp" width="720" height="1279" style="--y:52%" loading="lazy" decoding="async" alt="Film frame: the rear light"><p><b>1,400 <i>km</i></b> on one charge</p></li>
+        <li><img src="../assets/img/work/jetour/jetour-film-6-720.webp" width="720" height="1279" style="--y:72%" loading="lazy" decoding="async" alt="Film frame: the whole car from the side"><p><b>28.06</b> Orbeti</p></li>
       </ol>
       <p class="ca-jet__more"><a class="ca-more" href="../work/jetour/">See the Jetour invitation in full</a></p>
     </div>
@@ -305,19 +349,19 @@
       <div class="ca-plans">
         <div class="ca-plan">
           <h3>Teaser</h3>
-          <div class="ca-plan__n"><p><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p><p>5 days</p></div>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span><span class="eur" data-en-only data-eur="brand.teaser">≈&nbsp;€215</span></p><p>5 days</p></div>
           <ul role="list"><li>Coming Soon page with a countdown and registration</li><li>5 visuals for Instagram and Facebook (post and story)</li></ul>
           <p class="ca-plan__go"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Teaser campaign."><span>I want the Teaser</span></a></p>
         </div>
         <div class="ca-plan">
           <h3>Launch</h3>
-          <div class="ca-plan__n"><p><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span></p><p>7–10 days</p></div>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span><span class="eur" data-en-only data-eur="brand.launch">≈&nbsp;€355</span></p><p>7–10 days</p></div>
           <ul role="list"><li class="is-base">Everything in the Teaser</li><li>3 animated visuals (reel or banner)</li><li>Invitation with registration for the opening</li></ul>
           <p class="ca-plan__go"><a class="cp-btn is-main" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Launch campaign."><span>I want the Launch</span></a></p>
         </div>
         <div class="ca-plan">
           <h3>Full campaign</h3>
-          <div class="ca-plan__n"><p><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span></p><p>14 days</p></div>
+          <div class="ca-plan__n"><p><span class="price" data-price="brand.full" data-amount="1290">1&nbsp;290&nbsp;₾</span><span class="eur" data-en-only data-eur="brand.full">≈&nbsp;€465</span></p><p>14 days</p></div>
           <ul role="list"><li class="is-base">Everything in the Launch</li><li>Ad setup on Facebook and Instagram</li></ul>
           <p class="ca-plan__go"><a class="cp-btn" href="../#contact" data-wa-text="Hello INVITÉ! I am interested in the Full campaign."><span>I want the Full campaign</span></a></p>
         </div>
@@ -341,7 +385,8 @@
         <details><summary>When does a business need a campaign?</summary><p>When you are opening a shop, restaurant or hotel, launching a new product or collection, or holding a company event.</p></details>
         <details><summary>How early should we start?</summary><p>A full campaign takes 14 days to make. Write to us at least a month before the opening, so that people have time to wait for it.</p></details>
         <details><summary>How many times can I ask for changes?</summary><p>Two rounds of changes are included in every package. Any further changes are agreed in advance.</p></details>
-        <details><summary>How do I pay?</summary><p>By bank transfer: 50% when we start, 50% on delivery. Companies get an invoice.</p></details>
+        <details><summary>How much does a launch campaign cost?</summary><p>The Teaser is 590 ₾, the Launch is 990 ₾ and the Full campaign is 1290 ₾. You pay by bank transfer: 50% when we start, 50% on delivery. Companies get an invoice.</p></details>
+        <details><summary>Do you work with clients outside Georgia?</summary><p>Yes. We work remotely and in English, from the first message to the launch. Tell us your country and we will send the price in euro.</p></details>
       </div>
     </div>
   </section>

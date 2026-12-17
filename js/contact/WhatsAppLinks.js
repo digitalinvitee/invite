@@ -5,7 +5,7 @@
    Here each link becomes a wa.me chat with the studio number from js/config.js (the same helper the
    footer and the contact form use). With no number set, the link keeps its href to the contact form. */
 
-import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612152239';
+import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612162254';
 
 export function initWhatsAppLinks() {
   if (!whatsappNumber()) return;
@@ -25,7 +25,7 @@ export function initWhatsAppLinks() {
 
 /* On a phone or tablet a round WhatsApp button stays in the corner (css/screens.css, .wa-float). It appears once the
    visitor has scrolled past the first screen and steps aside while the contact section or the footer is on screen,
-   where the same buttons are already in view. */
+   where the same buttons are already in view, and for as long as a price is behind it. */
 const WA_ICON = '<svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>';
 
 export function initWhatsAppFloat() {
@@ -40,10 +40,19 @@ export function initWhatsAppFloat() {
   a.innerHTML = WA_ICON;
   document.body.append(a);
 
-  let past = false, covered = false;
-  const update = () => a.classList.toggle('is-shown', past && !covered);
-  const onScroll = () => { const p = window.scrollY > window.innerHeight * .6; if (p !== past) { past = p; update(); } };
+  let past = false, covered = false, onPrice = false, queued = false;
+  const update = () => a.classList.toggle('is-shown', past && !covered && !onPrice);
+  const prices = Array.from(document.querySelectorAll('.price, [data-eur], .ca-plan__n'));
+  const overPrice = () => {
+    const size = a.offsetWidth, gap = 10;
+    if (!size) return false;
+    const left = a.offsetLeft - gap, top = a.offsetTop - gap, end = a.offsetTop + size + gap;
+    return prices.some((p) => { const r = p.getBoundingClientRect(); return r.width && r.right > left && r.bottom > top && r.top < end; });
+  };
+  const check = () => { queued = false; past = window.scrollY > window.innerHeight * .6; onPrice = past && overPrice(); update(); };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
   if ('IntersectionObserver' in window) {
     const seen = new Set();

@@ -3,24 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Digital invitations for weddings and birthdays from 75 ₾ | INVITÉ</title>
+<title>Digital invitations: weddings and events from 75 ₾ | INVITÉ</title>
 <meta name="description" content="Online invitations for weddings, birthdays and company events: one link with a map, a programme and RSVP. 20 guests or 1,000, the price is the same.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="INVITÉ Studio">
+<meta property="og:site_name" content="INVITÉ">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ka_GE">
-<meta property="og:title" content="Digital invitations for weddings and birthdays from 75 ₾ | INVITÉ">
+<meta property="og:title" content="Digital invitations: weddings and events from 75 ₾ | INVITÉ">
 <meta property="og:description" content="Online invitations for weddings, birthdays and company events: one link with a map, a programme and RSVP. 20 guests or 1,000, the price is the same.">
 <meta property="og:url" content="https://invitee.ge/invitations/">
-<meta property="og:image" content="https://invitee.ge/assets/img/og/og-home.jpg">
+<meta property="og:image" content="https://invitee.ge/assets/img/og/og-invitations.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green envelope tied with lace and closed with a wax seal, on the invitations page of INVITÉ">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Digital invitations: weddings and events from 75 ₾ | INVITÉ">
+<meta name="twitter:description" content="Online invitations for weddings, birthdays and company events: one link with a map, a programme and RSVP. 20 guests or 1,000, the price is the same.">
+<meta name="twitter:image" content="https://invitee.ge/assets/img/og/og-invitations.jpg">
+<meta name="twitter:image:alt" content="A green envelope tied with lace and closed with a wax seal, on the invitations page of INVITÉ">
 <link rel="canonical" href="https://invitee.ge/invitations/">
 <link rel="alternate" hreflang="en" href="https://invitee.ge/invitations/">
 <link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/invitations/">
 <link rel="alternate" hreflang="x-default" href="https://invitee.ge/invitations/">
 <script>
-  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) opens the Georgian page, a first visit
-     from anywhere else the English one. Once the visitor picks a language with the switch (saved as invite.lang by
+  /* Language by location: a first visit from Georgia (time zone Asia/Tbilisi) to an English address opens the Georgian
+     page. An address under /ka/ is never left: whoever opened it asked for Georgian. Once the visitor picks a language with the switch (saved as invite.lang by
      js/nav/Navigation.js), that choice wins. It never moves search engines, link previews or anyone arriving from
      another page of this site, and does nothing off invitee.ge and the local preview. Uses the hreflang links above.
      ?lang=ka or ?lang=en on any address tests it as if from Georgia or abroad (nothing is saved). */
@@ -33,6 +40,7 @@
       var test = new URLSearchParams(location.search).get('lang');
       var want = test === 'ka' || test === 'en' ? test : null;
       if (!want) {
+        if (here === 'ka') return;
         var r = document.referrer && new URL(document.referrer);
         if (r && r.origin === location.origin) return;
         var saved = null; try { saved = localStorage.getItem('invite.lang'); } catch (e) {}
@@ -51,41 +59,78 @@
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../assets/fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612152239">
-<link rel="stylesheet" href="../css/tokens.css?v=2612152239">
-<link rel="stylesheet" href="../css/base.css?v=2612152239">
-<link rel="stylesheet" href="../css/components.css?v=2612152239">
-<link rel="stylesheet" href="../css/sections.css?v=2612152239">
-<link rel="stylesheet" href="../css/screens.css?v=2612152239">
-<link rel="stylesheet" href="../css/luxe.css?v=2612152239">
-<link rel="stylesheet" href="../css/studio.css?v=2612152239">
-<link rel="stylesheet" href="../css/motion.css?v=2612152239">
-<link rel="stylesheet" href="../css/front.css?v=2612152239">
-<link rel="stylesheet" href="../css/invitations.css?v=2612152239">
-<link rel="stylesheet" href="../css/play.css?v=2612152239">
-<link rel="stylesheet" href="../css/footer.css?v=2612152239">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin data-ka="firago-700.woff2 firago-400.woff2">
+<link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=2612162254">
+<link rel="stylesheet" href="../css/tokens.css?v=2612162254">
+<link rel="stylesheet" href="../css/base.css?v=2612162254">
+<link rel="stylesheet" href="../css/components.css?v=2612162254">
+<link rel="stylesheet" href="../css/sections.css?v=2612162254">
+<link rel="stylesheet" href="../css/screens.css?v=2612162254">
+<link rel="stylesheet" href="../css/luxe.css?v=2612162254">
+<link rel="stylesheet" href="../css/studio.css?v=2612162254">
+<link rel="stylesheet" href="../css/motion.css?v=2612162254">
+<link rel="stylesheet" href="../css/front.css?v=2612162254">
+<link rel="stylesheet" href="../css/invitations.css?v=2612162254">
+<link rel="stylesheet" href="../css/play.css?v=2612162254">
+<link rel="stylesheet" href="../css/footer.css?v=2612162254">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://invitee.ge/invitations/#service",
   "name": "Digital invitations",
   "description": "Online invitations for weddings, birthdays and company events: one link with a map, a programme and RSVP. 20 guests or 1,000, the price is the same.",
-  "serviceType": "Invitations",
-  "areaServed": {
-    "@type": "Country",
-    "name": "Georgia"
-  },
-  "provider": {
-    "@id": "https://invitee.ge/#studio"
-  },
+  "serviceType": "Digital invitations",
   "url": "https://invitee.ge/invitations/",
-  "offers": {
-    "@type": "Offer",
-    "price": "75",
-    "priceCurrency": "GEL"
-  }
+  "image": "https://invitee.ge/assets/img/og/og-invitations.jpg",
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Georgia"
+    },
+    "Worldwide"
+  ],
+  "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://invitee.ge/#studio",
+    "name": "INVITÉ",
+    "url": "https://invitee.ge/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Simple",
+      "url": "https://invitee.ge/invitations/#prices",
+      "price": "75",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "Ready design",
+      "url": "https://invitee.ge/invitations/#prices",
+      "price": "129",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "Custom design",
+      "url": "https://invitee.ge/invitations/#prices",
+      "price": "249",
+      "priceCurrency": "GEL"
+    },
+    {
+      "@type": "Offer",
+      "name": "Corporate",
+      "url": "https://invitee.ge/invitations/#prices",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 690,
+        "priceCurrency": "GEL"
+      }
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -98,15 +143,7 @@
       "name": "How does the invitation open?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on their phone. There is no app to download."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will older guests be able to open it?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. If they can open a link, they can open the invitation."
+        "text": "With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on their phone. There is no app to download, so older guests can open it too."
       }
     },
     {
@@ -127,10 +164,10 @@
     },
     {
       "@type": "Question",
-      "name": "How many guests can an invitation be for?",
+      "name": "How much does a digital invitation cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no limit. 20 guests or 1,000, the price is the same."
+        "text": "A simple invitation is 75 ₾, a ready design is 129 ₾, a custom design is 249 ₾ and a corporate one starts at 690 ₾. 20 guests or 1,000, the price is the same."
       }
     },
     {
@@ -138,7 +175,15 @@
       "name": "How long does it take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An invitation takes from 24 hours to 10 days, a website from 7 days to 4 weeks. You get the exact timeline in the offer."
+        "text": "From 24 hours to 10 days, depending on the design. You get the exact timeline in the offer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with clients outside Georgia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We work remotely and in English, from the first message to the launch. Tell us your country and we will send the price in euro."
       }
     }
   ]
@@ -152,7 +197,7 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "INVITÉ Studio",
+      "name": "INVITÉ",
       "item": "https://invitee.ge/"
     },
     {
@@ -164,7 +209,7 @@
   ]
 }
 </script>
-<script type="module" src="../js/main.js?v=2612152239"></script>
+<script type="module" src="../js/main.js?v=2612162254"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -235,7 +280,7 @@
       </div>
       <div class="pl__side">
         <!-- the envelope is made by js/play/EnvelopeGame.js; this picture stands in until it starts -->
-        <div class="pl__stage"><img class="pl__still" src="../assets/img/play/oto.webp" width="839" height="574" alt="" fetchpriority="high"></div>
+        <div class="pl__stage"><img class="pl__still" src="../assets/img/play/oto.webp" width="839" height="574" alt="Green envelope tied with lace and closed with a wax seal" fetchpriority="high"></div>
         <div class="pl__foot"><p class="pl__hint" aria-live="polite"></p><a class="pl__live" href="#collection" target="_blank" rel="noopener">See it in full</a></div>
       </div>
     </div>
@@ -249,13 +294,13 @@
       <p class="pg-lead">Tap a guest and send them the link.</p>
       <div class="gs">
         <ul class="gs-floor" role="list">
-          <li class="gs-guest gs-guest--nino"><button type="button" data-guest="nino"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/nino.webp" width="464" height="860" alt="" loading="lazy" decoding="async"><span class="gs-name">Nino</span></button></li>
-          <li class="gs-guest gs-guest--levan"><button type="button" data-guest="levan"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/levan.webp" width="422" height="860" alt="" loading="lazy" decoding="async"><span class="gs-name">Levan</span></button></li>
-          <li class="gs-phone" aria-hidden="true"><div class="x-fon"><img src="../assets/img/play/sesili-inside.webp" width="585" height="5400" alt="" loading="lazy" decoding="async"></div></li>
-          <li class="gs-guest gs-guest--pair"><button type="button" data-guest="pair"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/pair.webp" width="516" height="860" alt="" loading="lazy" decoding="async"><span class="gs-name">Giorgi and Ana</span></button></li>
-          <li class="gs-guest gs-guest--tamar"><button type="button" data-guest="tamar"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/tamar.webp" width="443" height="860" alt="" loading="lazy" decoding="async"><span class="gs-name">Tamar</span></button></li>
+          <li class="gs-guest gs-guest--nino"><button type="button" data-guest="nino"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/nino.webp" width="464" height="860" alt="Illustration: a dancing guest in a light dress" loading="lazy" decoding="async"><span class="gs-name">Nino</span></button></li>
+          <li class="gs-guest gs-guest--levan"><button type="button" data-guest="levan"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/levan.webp" width="422" height="860" alt="Illustration: a dancing guest in a pink suit" loading="lazy" decoding="async"><span class="gs-name">Levan</span></button></li>
+          <li class="gs-phone" aria-hidden="true"><div class="x-fon"><img src="../assets/img/play/sesili-inside.webp" width="585" height="5400" alt="The wedding invitation of Sesili and Eduardi, opened" loading="lazy" decoding="async"></div></li>
+          <li class="gs-guest gs-guest--pair"><button type="button" data-guest="pair"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/pair.webp" width="516" height="860" alt="Illustration: a dancing couple" loading="lazy" decoding="async"><span class="gs-name">Giorgi and Ana</span></button></li>
+          <li class="gs-guest gs-guest--tamar"><button type="button" data-guest="tamar"><span class="gs-say" aria-hidden="true"></span><img src="../assets/img/play/g/tamar.webp" width="443" height="860" alt="Illustration: a dancing guest in a blue dress" loading="lazy" decoding="async"><span class="gs-name">Tamar</span></button></li>
         </ul>
-        <img class="gs-waiter" src="../assets/img/play/g/waiter.webp" width="473" height="760" alt="" loading="lazy" decoding="async">
+        <img class="gs-waiter" src="../assets/img/play/g/waiter.webp" width="473" height="760" alt="Illustration: a waiter with a tray" loading="lazy" decoding="async">
         <div class="gs-list" aria-live="polite">
           <p class="gs-list__head"><span>Guest list</span> <b>0</b></p>
           <ul role="list">
@@ -283,35 +328,35 @@
       <ul class="pr-cards" role="list">
         <li class="pr-card pr-card--simple">
           <button type="button" class="pr-pick" data-plan="simple" aria-pressed="false" aria-labelledby="pr-simple"></button>
-          <img class="pr-art" src="../assets/img/play/g/balloons.webp" width="334" height="760" alt="" loading="lazy" decoding="async">
+          <img class="pr-art" src="../assets/img/play/g/balloons.webp" width="334" height="760" alt="Illustration: balloons" loading="lazy" decoding="async">
           <h3 class="pr-name" id="pr-simple">Simple</h3>
-          <p class="pr-price"><span class="price" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p>
+          <p class="pr-price"><span class="price" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p><span class="eur" data-en-only data-eur="events.simple">≈&nbsp;€27</span>
           <p class="pr-time">24 hours</p>
           <p class="pr-use">Birthday, small party</p>
           <p class="pr-inc">One page: date, time, place, map, RSVP</p>
         </li>
         <li class="pr-card pr-card--ready">
           <button type="button" class="pr-pick" data-plan="ready" aria-pressed="true" aria-labelledby="pr-ready"></button>
-          <img class="pr-art" src="../assets/img/play/w/oto-flowers.webp" width="420" height="1170" alt="" loading="lazy" decoding="async">
+          <img class="pr-art" src="../assets/img/play/w/oto-flowers.webp" width="420" height="1170" alt="Illustration: a tall bouquet" loading="lazy" decoding="async">
           <h3 class="pr-name" id="pr-ready">Ready design</h3>
-          <p class="pr-price"><span class="price" data-price="events.ready" data-amount="129">129&nbsp;₾</span></p>
+          <p class="pr-price"><span class="price" data-price="events.ready" data-amount="129">129&nbsp;₾</span></p><span class="eur" data-en-only data-eur="events.ready">≈&nbsp;€47</span>
           <p class="pr-time">2 days</p>
           <p class="pr-use">Wedding, engagement, christening, anniversary</p>
           <p class="pr-inc">Our design with your details: programme, map, countdown, music, photos, guest list</p>
         </li>
         <li class="pr-card pr-card--custom">
           <button type="button" class="pr-pick" data-plan="custom" aria-pressed="false" aria-labelledby="pr-custom"></button>
-          <img class="pr-art" src="../assets/img/play/w/sesili-car.webp" width="513" height="559" alt="" loading="lazy" decoding="async">
+          <img class="pr-art" src="../assets/img/play/w/sesili-car.webp" width="513" height="559" alt="Illustration: a blue wedding car with flowers" loading="lazy" decoding="async">
           <h3 class="pr-name" id="pr-custom">Custom design</h3>
-          <p class="pr-price"><span class="price" data-price="events.custom" data-amount="249">249&nbsp;₾</span></p>
+          <p class="pr-price"><span class="price" data-price="events.custom" data-amount="249">249&nbsp;₾</span></p><span class="eur" data-en-only data-eur="events.custom">≈&nbsp;€90</span>
           <p class="pr-time">5–7 days</p>
           <p class="pr-inc">Everything in the ready design, but the design, colours and fonts are made for you</p>
         </li>
         <li class="pr-card pr-card--corporate">
           <button type="button" class="pr-pick" data-plan="corporate" aria-pressed="false" aria-labelledby="pr-corporate"></button>
-          <img class="pr-art" src="../assets/img/play/w/nexora-man.webp" width="349" height="1051" alt="" loading="lazy" decoding="async">
+          <img class="pr-art" src="../assets/img/play/w/nexora-man.webp" width="349" height="1051" alt="Illustration: a man in a black evening suit" loading="lazy" decoding="async">
           <h3 class="pr-name" id="pr-corporate">Corporate</h3>
-          <p class="pr-price"><span class="price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</span></p>
+          <p class="pr-price"><span class="price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</span></p><span class="eur" data-en-only data-eur="events.corporate">≈&nbsp;€250</span>
           <p class="pr-time">5–10 days</p>
           <p class="pr-use">Conference, party, opening</p>
           <p class="pr-inc">Your company’s style and logo, a registration form, the guest list in Excel, two languages</p>
@@ -336,17 +381,17 @@
       <p class="cl-ask"><span>Show me</span> <button type="button" data-turn="mood">beautiful</button> <span>invitations for</span> <button type="button" data-turn="for">any day</button></p>
       <p class="cl-count" aria-live="polite"></p>
       <ul class="cl-grid is-all" role="list">
-        <li class="cl-tile cl-tile--sesili" data-for="wedding" data-mood="tender fun"><a href="https://digitalinvitee.github.io/sesili-da-eduardi/" target="_blank" rel="noopener"><h3 class="cl-name">Sesili &amp; Eduardi</h3><p class="cl-kind">Wedding invitation</p><div class="cl-phone"><div><img src="../assets/img/play/sesili-inside.webp" width="585" height="5400" alt="" loading="lazy" decoding="async"></div></div></a></li>
-        <li class="cl-tile cl-tile--niko" data-for="birthday" data-mood="fun tender"><a href="https://digitalinvitee.github.io/NIKOS-BIRTHDAY/" target="_blank" rel="noopener"><h3 class="cl-name">Niko’s 1st</h3><p class="cl-kind">Birthday invitation</p><div class="cl-env"><img src="../assets/img/play/niko.webp" width="840" height="578" alt="" loading="lazy" decoding="async"></div></a></li>
-        <li class="cl-tile cl-tile--casa" data-for="company" data-mood="fun unusual"><a href="../work/casa-gelso/"><h3 class="cl-name">Casa Gelso</h3><p class="cl-kind">Opening invitation</p><div class="cl-phone"><div><img src="../assets/img/play/casa-inside.webp" width="585" height="4848" alt="" loading="lazy" decoding="async"></div></div></a></li>
-        <li class="cl-tile cl-tile--giorgi" data-for="wedding" data-mood="elegant fun"><a href="https://digitalinvitee.github.io/giorgi-da-mariami/" target="_blank" rel="noopener"><h3 class="cl-name">Giorgi &amp; Mariami</h3><p class="cl-kind">Wedding invitation</p><div class="cl-env"><img src="../assets/img/play/giorgi.webp" width="712" height="436" alt="" loading="lazy" decoding="async"></div></a></li>
-        <li class="cl-tile cl-tile--davit" data-for="wedding" data-mood="elegant tender"><a href="https://digitalinvitee.github.io/davitidaketo/" target="_blank" rel="noopener"><h3 class="cl-name">Davit &amp; Keto</h3><p class="cl-kind">Wedding invitation</p><div class="cl-phone"><div><img src="../assets/img/play/davit-inside.webp" width="585" height="3300" alt="" loading="lazy" decoding="async"></div></div></a></li>
-        <li class="cl-tile cl-tile--ana" data-for="birthday" data-mood="fun elegant"><a href="https://digitalinvitee.github.io/ANAS-BIRTHDAY/" target="_blank" rel="noopener"><h3 class="cl-name">Ana’s 37th</h3><p class="cl-kind">Birthday invitation</p><div class="cl-env"><img src="../assets/img/play/ana.webp" width="840" height="480" alt="" loading="lazy" decoding="async"></div></a></li>
-        <li class="cl-tile cl-tile--jetour" data-for="company" data-mood="unusual"><a href="../work/jetour/"><h3 class="cl-name">Jetour</h3><p class="cl-kind">Event campaign and invitation</p><div class="cl-phone"><div><img src="../assets/img/play/jetour-inside.webp" width="585" height="4740" alt="" loading="lazy" decoding="async"></div></div></a></li>
-        <li class="cl-tile cl-tile--oto" data-for="wedding" data-mood="tender"><a href="https://digitalinvitee.github.io/oto-da-tako/" target="_blank" rel="noopener"><h3 class="cl-name">Oto &amp; Tako</h3><p class="cl-kind">Wedding invitation</p><div class="cl-phone"><div><img src="../assets/img/play/oto-inside.webp" width="585" height="2295" alt="" loading="lazy" decoding="async"></div></div></a></li>
-        <li class="cl-tile cl-tile--nexora" data-for="company" data-mood="elegant unusual"><a href="../work/nexora/"><h3 class="cl-name">NEXORA</h3><p class="cl-kind">Corporate event invitation</p><div class="cl-phone"><div><img src="../assets/img/play/nexora-inside.webp" width="585" height="7223" alt="" loading="lazy" decoding="async"></div></div></a></li>
-        <li class="cl-tile cl-tile--keti" data-for="birthday" data-mood="elegant"><a href="https://digitalinvitee.github.io/KETIS-BIRTHDAY/" target="_blank" rel="noopener"><h3 class="cl-name">Keti’s 27th</h3><p class="cl-kind">Birthday invitation</p><div class="cl-env"><img src="../assets/img/play/keti.webp" width="1080" height="1060" alt="" loading="lazy" decoding="async"><img src="../assets/img/play/keti-hands.webp" width="1080" height="1060" alt="" loading="lazy" decoding="async"></div></a></li>
-        <li class="cl-tile cl-tile--yours"><a href="../#contact" data-wa-text="Hello INVITÉ! I would like an invitation of my own."><h3 class="cl-name">Yours goes here</h3><p class="cl-kind">Tell us what you imagine</p><img class="cl-bow" src="../assets/img/play/keti-seal.webp" width="186" height="186" alt="" loading="lazy" decoding="async"></a></li>
+        <li class="cl-tile cl-tile--sesili" data-for="wedding" data-mood="tender fun"><a href="https://digitalinvitee.github.io/sesili-da-eduardi/" target="_blank" rel="noopener"><h3 class="cl-name">Sesili &amp; Eduardi</h3><p class="cl-kind">Wedding invitation</p><div class="cl-phone"><div><img src="../assets/img/play/sesili-inside.webp" width="585" height="5400" alt="The wedding invitation of Sesili and Eduardi, opened" loading="lazy" decoding="async"></div></div></a></li>
+        <li class="cl-tile cl-tile--niko" data-for="birthday" data-mood="fun tender"><a href="https://digitalinvitee.github.io/NIKOS-BIRTHDAY/" target="_blank" rel="noopener"><h3 class="cl-name">Niko’s 1st</h3><p class="cl-kind">Birthday invitation</p><div class="cl-env"><img src="../assets/img/play/niko.webp" width="840" height="578" alt="Envelope of the invitation to Niko’s first birthday" loading="lazy" decoding="async"></div></a></li>
+        <li class="cl-tile cl-tile--casa" data-for="company" data-mood="fun unusual"><a href="../work/casa-gelso/"><h3 class="cl-name">Casa Gelso</h3><p class="cl-kind">Opening invitation</p><div class="cl-phone"><div><img src="../assets/img/play/casa-inside.webp" width="585" height="4848" alt="The Casa Gelso opening invitation, opened" loading="lazy" decoding="async"></div></div></a></li>
+        <li class="cl-tile cl-tile--giorgi" data-for="wedding" data-mood="elegant fun"><a href="https://digitalinvitee.github.io/giorgi-da-mariami/" target="_blank" rel="noopener"><h3 class="cl-name">Giorgi &amp; Mariami</h3><p class="cl-kind">Wedding invitation</p><div class="cl-env"><img src="../assets/img/play/giorgi.webp" width="712" height="436" alt="Envelope of the wedding invitation of Giorgi and Mariami" loading="lazy" decoding="async"></div></a></li>
+        <li class="cl-tile cl-tile--davit" data-for="wedding" data-mood="elegant tender"><a href="https://digitalinvitee.github.io/davitidaketo/" target="_blank" rel="noopener"><h3 class="cl-name">Davit &amp; Keto</h3><p class="cl-kind">Wedding invitation</p><div class="cl-phone"><div><img src="../assets/img/play/davit-inside.webp" width="585" height="3300" alt="The wedding invitation of Davit and Keto, opened" loading="lazy" decoding="async"></div></div></a></li>
+        <li class="cl-tile cl-tile--ana" data-for="birthday" data-mood="fun elegant"><a href="https://digitalinvitee.github.io/ANAS-BIRTHDAY/" target="_blank" rel="noopener"><h3 class="cl-name">Ana’s 37th</h3><p class="cl-kind">Birthday invitation</p><div class="cl-env"><img src="../assets/img/play/ana.webp" width="840" height="480" alt="Envelope of the invitation to Ana’s 37th birthday" loading="lazy" decoding="async"></div></a></li>
+        <li class="cl-tile cl-tile--jetour" data-for="company" data-mood="unusual"><a href="../work/jetour/"><h3 class="cl-name">Jetour</h3><p class="cl-kind">Event campaign and invitation</p><div class="cl-phone"><div><img src="../assets/img/play/jetour-inside.webp" width="585" height="4740" alt="The Jetour event invitation, opened" loading="lazy" decoding="async"></div></div></a></li>
+        <li class="cl-tile cl-tile--oto" data-for="wedding" data-mood="tender"><a href="https://digitalinvitee.github.io/oto-da-tako/" target="_blank" rel="noopener"><h3 class="cl-name">Oto &amp; Tako</h3><p class="cl-kind">Wedding invitation</p><div class="cl-phone"><div><img src="../assets/img/play/oto-inside.webp" width="585" height="2295" alt="The wedding invitation of Oto and Tako, opened" loading="lazy" decoding="async"></div></div></a></li>
+        <li class="cl-tile cl-tile--nexora" data-for="company" data-mood="elegant unusual"><a href="../work/nexora/"><h3 class="cl-name">NEXORA</h3><p class="cl-kind">Corporate event invitation</p><div class="cl-phone"><div><img src="../assets/img/play/nexora-inside.webp" width="585" height="7223" alt="The NEXORA corporate evening invitation, opened" loading="lazy" decoding="async"></div></div></a></li>
+        <li class="cl-tile cl-tile--keti" data-for="birthday" data-mood="elegant"><a href="https://digitalinvitee.github.io/KETIS-BIRTHDAY/" target="_blank" rel="noopener"><h3 class="cl-name">Keti’s 27th</h3><p class="cl-kind">Birthday invitation</p><div class="cl-env"><img src="../assets/img/play/keti.webp" width="1080" height="1060" alt="Red envelope of the invitation to Keti’s 27th birthday" loading="lazy" decoding="async"><img src="../assets/img/play/keti-hands.webp" width="1080" height="1060" alt="Two hands holding the red envelope" loading="lazy" decoding="async"></div></a></li>
+        <li class="cl-tile cl-tile--yours"><a href="../#contact" data-wa-text="Hello INVITÉ! I would like an invitation of my own."><h3 class="cl-name">Yours goes here</h3><p class="cl-kind">Tell us what you imagine</p><img class="cl-bow" src="../assets/img/play/keti-seal.webp" width="186" height="186" alt="Gold wax seal" loading="lazy" decoding="async"></a></li>
       </ul>
     </div>
   </section>
@@ -356,12 +401,12 @@
     <div class="x-wrap">
       <h2 class="x-h2 pg-h2" id="faq-title">Frequently asked questions</h2>
       <div class="fq">
-        <details class="fq-card"><summary>How does the invitation open?</summary><p>With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on their phone. There is no app to download.</p></details>
-        <details class="fq-card"><summary>Will older guests be able to open it?</summary><p>Yes. If they can open a link, they can open the invitation.</p></details>
+        <details class="fq-card"><summary>How does the invitation open?</summary><p>With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on their phone. There is no app to download, so older guests can open it too.</p></details>
         <details class="fq-card"><summary>Where do I see who is coming?</summary><p>The guests’ replies are collected automatically in a table that you can open on your phone too: the name, whether they are coming and with how many people.</p></details>
         <details class="fq-card"><summary>Can something be changed after it has been sent?</summary><p>Yes. The link stays the same, and every guest sees the change at once.</p></details>
-        <details class="fq-card"><summary>How many guests can an invitation be for?</summary><p>There is no limit. 20 guests or 1,000, the price is the same.</p></details>
-        <details class="fq-card"><summary>How long does it take?</summary><p>An invitation takes from 24 hours to 10 days, a website from 7 days to 4 weeks. You get the exact timeline in the offer.</p></details>
+        <details class="fq-card"><summary>How much does a digital invitation cost?</summary><p>A simple invitation is 75 ₾, a ready design is 129 ₾, a custom design is 249 ₾ and a corporate one starts at 690 ₾. 20 guests or 1,000, the price is the same.</p></details>
+        <details class="fq-card"><summary>How long does it take?</summary><p>From 24 hours to 10 days, depending on the design. You get the exact timeline in the offer.</p></details>
+        <details class="fq-card"><summary>Do you work with clients outside Georgia?</summary><p>Yes. We work remotely and in English, from the first message to the launch. Tell us your country and we will send the price in euro.</p></details>
       </div>
     </div>
   </section>

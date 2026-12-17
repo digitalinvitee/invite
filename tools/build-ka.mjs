@@ -41,6 +41,8 @@ const PAGES = [
   { src: 'work/jetour/index.html', dict: 'jetour' },
   { src: 'work/nexora/index.html', dict: 'nexora' },
   { src: 'work/savane/index.html', dict: 'savane' },
+  { src: 'work/kai/index.html', dict: 'kai' },
+  { src: 'work/solea-house/index.html', dict: 'solea-house' },
   { src: 'websites/index.html', dict: 'websites' },
   { src: 'campaigns/index.html', dict: 'campaigns' },
   { src: 'invitations/index.html', dict: 'invitations' }
@@ -57,7 +59,7 @@ const WRAPPERS = new Set('a b em i span strong small mark'.split(' '));      // 
 const SKIP = new Set(['script', 'style', 'svg', 'template']);
 const TEXT_ATTRS = new Set(['alt', 'aria-label', 'placeholder', 'data-step-name', 'data-wa-text']);
 const META_TEXT = new Set(['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt']);
-const LD_KEYS = new Set(['description', 'headline', 'alternativeHeadline', 'abstract', 'caption', 'name', 'text', 'slogan']);
+const LD_KEYS = new Set(['description', 'headline', 'alternativeHeadline', 'abstract', 'caption', 'name', 'text', 'slogan', 'serviceType']);
 const LD_KEEP = /^(https?:|mailto:|tel:|\+?\d[\d\s()-]{5,}$|\d{4}(-\d\d)?(-\d\d)?$)/;
 const hasLatin = (s) => /[A-Za-zÀ-ɏ]/.test(s.replace(/<[^>]*>/g, '').replace(/&[#\w]+;/g, ''));
 const ws = (s) => s.replace(/\s+/g, ' ').trim();
@@ -187,7 +189,8 @@ function lookupFor(pageDict, common) {
 
 function buildPage(page, common) {
   const srcPath = path.join(ROOT, page.src);
-  const src = fs.readFileSync(srcPath, 'utf8');
+  /* data-en-only: an element the Georgian page does without (prices in euro) */
+  const src = fs.readFileSync(srcPath, 'utf8').replace(/<([a-z]+)\b[^>]*\sdata-en-only\b[^>]*>[^<]*<\/\1>/g, '');
   const dict = readDict(page.dict);
   const look = lookupFor(dict, common);
   const { units, orphans } = findUnits(src);
@@ -296,6 +299,11 @@ function finish(html, page) {
       const id = attrValue(el, 'property') || attrValue(el, 'name');
       const a = attr(el, 'content');
       if (id === 'og:url' && a) edits.push({ start: a.start, end: a.end, text: pageUrl });
+      /* a share picture with Georgian words, when there is one: name-ka.jpg beside name.jpg */
+      if ((id === 'og:image' || id === 'twitter:image') && a) {
+        const to = a.value.replace(/\.jpg$/, '-ka.jpg');
+        if (fs.existsSync(path.join(ROOT, to.replace(`${SITE}/`, '')))) edits.push({ start: a.start, end: a.end, text: to });
+      }
       if (id === 'og:locale' && a) edits.push({ start: a.start, end: a.end, text: 'ka_GE' });
       if (id === 'og:locale:alternate' && a) edits.push({ start: a.start, end: a.end, text: 'en_US' });
     }
@@ -325,9 +333,15 @@ function finish(html, page) {
   const up = '../'.repeat(1 + dir.split('/').filter(Boolean).length);
   const links = [...walk(root)].filter((e) => e.name === 'link');
   const lastSheet = links.filter((e) => attrValue(e, 'rel') === 'stylesheet').pop();
-  const lastPreload = links.filter((e) => attrValue(e, 'rel') === 'preload').pop() || lastSheet;
+/* fonts of the first screen: data-ka on the first preload names the files the Georgian page needs instead */
+  const fonts = links.filter((e) => attrValue(e, 'rel') === 'preload' && attrValue(e, 'as') === 'font');
+  const kaFonts = fonts.length && attrValue(fonts[0], 'data-ka');
   if (lastSheet) edits.push({ start: lastSheet.end, end: lastSheet.end, text: `\n<link rel="stylesheet" href="${up}css/georgian.css">` });
-  if (lastPreload) edits.push({ start: lastPreload.end, end: lastPreload.end, text: ['sans', 'serif'].map((f) => `\n<link rel="preload" href="${up}assets/fonts/noto-${f}-georgian-var.woff" as="font" type="font/woff" crossorigin>`).join('') });
+  if (kaFonts) {
+    const list = kaFonts.split(' ').map((n) => `<link rel="preload" href="${up}assets/fonts/${n}" as="font" type="font/${n.endsWith('.woff') ? 'woff' : 'woff2'}" crossorigin>`).join('\n');
+    for (let i = edits.length - 1; i >= 0; i--) if (fonts.some((e) => edits[i].start >= e.start && edits[i].end <= e.end)) edits.splice(i, 1);
+    edits.push({ start: fonts[0].start, end: fonts[fonts.length - 1].end, text: list });
+  }
   /* comments are notes for the developer of the English page */
   for (const n of walk(root)) for (const c of (n.children || [])) if (c.type === 'comment') edits.push({ start: c.start, end: c.end, text: '' });
 

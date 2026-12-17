@@ -1,5 +1,4 @@
 {
-  "SAVANE Residences: Residential website concept | INVITÉ Studio": "SAVANE Residences: საცხოვრებელი ვებსაიტის კონცეფცია | INVITÉ Studio",
   "<a>INVITÉ</a><span>/</span><a>Websites</a><span>/</span><span>SAVANE</span>": "<a>INVITÉ</a><span>/</span><a>ვებსაიტები</a><span>/</span><span>SAVANE</span>",
   "Concept project, Residential website concept, 2026": "საკონცეფციო პროექტი, საცხოვრებელი ვებსაიტის კონცეფცია, 2026",
   "Savane": "=",
@@ -105,7 +104,6 @@
   "Explore the live concept": "გახსენით მოქმედი კონცეფცია",
   "Open SAVANE<span> (opens in a new tab)</span>": "SAVANE-ის გახსნა<span> (იხსნება ახალ ჩანართში)</span>",
   "Or tell us about your project.": "ან მოგვიყევით თქვენი პროექტის შესახებ.",
-  "A residential website concept by INVITÉ Studio for a fictional development: architecture, residence types and floor plans, a 3D building explorer and an apartment search, on clearly labelled demo data.": "INVITÉ Studio-ს საცხოვრებელი ვებსაიტის კონცეფცია გამოგონილი პროექტისთვის: არქიტექტურა, ბინების ტიპები და გეგმები, შენობის 3D დათვალიერება და ბინების ძიება, მკაფიოდ მონიშნულ სადემონსტრაციო მონაცემებზე.",
   "SAVANE Residences: a residential website concept with a 3D building explorer": "SAVANE Residences: საცხოვრებელი ვებსაიტის კონცეფცია შენობის 3D დათვალიერებით",
   "Architecture, residences, floor plans, a 3D building explorer and an apartment search in one destination. A concept project by INVITÉ Studio; the development is fictional.": "არქიტექტურა, ბინები, გეგმები, შენობის 3D დათვალიერება და ბინების ძიება ერთ სივრცეში. INVITÉ Studio-ს საკონცეფციო პროექტი; საცხოვრებელი კომპლექსი გამოგონილია.",
   "The word SAVANE beside the website's first screen, A quieter kind of luxury, labelled as a fictional development with demo data.": "სიტყვა SAVANE ვებსაიტის პირველი ეკრანის გვერდით, A quieter kind of luxury, წარწერით: გამოგონილი პროექტი, სადემონსტრაციო მონაცემები.",
@@ -144,5 +142,17 @@
   "A tabbed interiors gallery, six shared spaces, the neighbourhood by theme and a conceptual map.": "ინტერიერის გალერეა ჩანართებით, ექვსი საერთო სივრცე, უბანი თემების მიხედვით და საკონცეფციო რუკა.",
   "One source of data, two languages": "მონაცემების ერთი წყარო, ორი ენა",
   "The explorer, the list and the detail panels read one data file, so verified data would replace the demo in one place. Everything is in English and Georgian.": "3D დათვალიერება, სია და დეტალების პანელები ერთ მონაცემთა ფაილს კითხულობს, ამიტომ დადასტურებული მონაცემები დემოს ერთ ადგილას ჩაანაცვლებდა. ყველაფერი ინგლისურად და ქართულადაა.",
-  "<a>Next case: Casa Gelso</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Casa Gelso</a> <a>ქართული</a>"
+  "<a>Next case: Casa Gelso</a> <a>ქართული</a>": "<a>შემდეგი პროექტი: Casa Gelso</a> <a>ქართული</a>",
+  "New homes are often sold before they are finished, so buyers rely on renders, plans and the sales team. A brochure gives the figures, not the light, the materials or the street outside.": "ახალი სახლები ხშირად დასრულებამდე იყიდება, ამიტომ მყიდველი რენდერებს, გეგმებსა და გაყიდვების გუნდს ეყრდნობა. ბროშურა ციფრებს აჩვენებს, მაგრამ არა სინათლეს, მასალებსა და ქუჩას ფანჯრის მიღმა.",
+  "SAVANE shows how one website can carry both: the building and its materials, the residence types and floor plans, a 3D building explorer and an apartment search, the shared spaces and the neighbourhood, then a private consultation.": "SAVANE აჩვენებს, როგორ შეიძლება ერთმა ვებსაიტმა ორივე გადმოსცეს: შენობა და მისი მასალები, ბინების ტიპები და გეგმები, შენობის 3D დათვალიერება და ბინების ძიება, საერთო სივრცეები და უბანი, ბოლოს კი პირადი კონსულტაცია.",
+  "Character, then <em>choice</em>, then contact.": "ჯერ ხასიათი, შემდეგ <em>არჩევანი</em>, ბოლოს კონტაქტი.",
+  "Concept and name": "კონცეფცია და სახელი",
+  "Copy in English and Georgian": "ტექსტები ინგლისურად და ქართულად",
+  "Website design for computer and phone": "ვებსაიტის დიზაინი კომპიუტერისა და ტელეფონისთვის",
+  "3D building explorer": "3D შენობა",
+  "Apartment search and floor plans": "ბინების ძიება და გეგმები",
+  "Consultation request by WhatsApp": "კონსულტაციის მოთხოვნა WhatsApp-ით",
+  "Front-end code": "ფრონტენდ კოდი",
+  "SAVANE Residences: Residential website concept | INVITÉ": "SAVANE: უძრავი ქონების ვებსაიტის კონცეფცია | INVITÉ",
+  "A residential website concept by INVITÉ: architecture, floor plans, a 3D building explorer and an apartment search, on clearly labelled demo data.": "უძრავი ქონების ვებსაიტის კონცეფცია INVITÉ-სგან: არქიტექტურა, გეგმები, შენობის 3D დათვალიერება და ბინების ძიება სადემონსტრაციო მონაცემებზე."
 }

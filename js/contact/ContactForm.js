@@ -4,13 +4,13 @@
    protection, and an honest not-connected state.
    ========================================================================== */
 
-import { config } from '../config.js?v=2612152239';
-import { $, $$, el, tablist, loadScript } from '../core/dom.js?v=2612152239';
-import { t, language } from '../i18n/index.js?v=2612152239';
-import { isConfigured, send } from './FormService.js?v=2612152239';
-import { audio } from '../audio/AudioController.js?v=2612152239';
-import { motion } from '../core/motion.js?v=2612152239';
-import { whatsappUrl } from '../core/whatsapp.js?v=2612152239';
+import { config } from '../config.js?v=2612162254';
+import { $, $$, el, tablist, loadScript } from '../core/dom.js?v=2612162254';
+import { t, language } from '../i18n/index.js?v=2612162254';
+import { isConfigured, send } from './FormService.js?v=2612162254';
+import { audio } from '../audio/AudioController.js?v=2612162254';
+import { motion } from '../core/motion.js?v=2612162254';
+import { whatsappUrl } from '../core/whatsapp.js?v=2612162254';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_FILL_MS = 2500;   // humans take longer than this; most bots do not
@@ -20,7 +20,8 @@ const RULES = {
   project: [
     ['category', (v) => (v ? '' : t('form.category')), 'p-category-err'],
     ['name', (v) => (v.trim() ? '' : t('form.name'))],
-    ['phone', (v) => ((v.match(/\d/g) || []).length >= 6 ? '' : t('form.phone'))]
+    ['phone', (v) => ((v.match(/\d/g) || []).length >= 6 ? '' : t('form.phone'))],
+    ['email', (v) => (!v.trim() || EMAIL.test(v.trim()) ? '' : t('form.emailFormat'))]
   ],
   hello: [
     ['name', (v) => (v.trim() ? '' : t('form.name'))],
@@ -129,7 +130,7 @@ function setupForm(form, kind, connected) {
   const summary = (data) => {
     const shown = (name) => displayValue(form, name, data[name]);
     const lines = kind === 'project'
-      ? [t('form.draftProject'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftPhone')}: ${data.phone}`,
+      ? [t('form.draftProject'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftPhone')}: ${data.phone}`, data.email ? `${t('form.draftEmail')}: ${data.email}` : null,
         `${t('form.draftPlanning')}: ${shown('category')}`, data.timeline ? `${t('form.draftTimeline')}: ${data.timeline}` : null, data.guests ? `${t('form.draftGuests')}: ${data.guests}` : null,
         data.budget ? `${t('form.draftBudget')}: ${shown('budget')}` : null, data.source ? `${t('form.draftSource')}: ${shown('source')}` : null, data.description ? `\n${data.description}` : null]
       : [t('form.draftHello'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftEmail')}: ${data.email}`, '', data.message];
