@@ -1,5 +1,5 @@
-import en from './en.js?v=2612162254';
-import ka from './ka.js?v=2612162254';
+import en from './en.js?v=2612171051';
+import ka from './ka.js?v=2612171051';
 
 /* Register translations here, keyed by the <html lang> value. */
 const dictionaries = { en, ka };

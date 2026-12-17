@@ -5,10 +5,10 @@
    (never advances with reduced motion).
    ========================================================================== */
 
-import { $, $$, tablist } from '../core/dom.js?v=2612162254';
-import { strings } from '../i18n/index.js?v=2612162254';
-import { audio } from '../audio/AudioController.js?v=2612162254';
-import { motion } from '../core/motion.js?v=2612162254';
+import { $, $$, tablist } from '../core/dom.js?v=2612171051';
+import { strings } from '../i18n/index.js?v=2612171051';
+import { audio } from '../audio/AudioController.js?v=2612171051';
+import { motion } from '../core/motion.js?v=2612171051';
 
 export function initConnectedLaunch() {
   const journey = $('[data-journey]');

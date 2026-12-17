@@ -1,11 +1,12 @@
 /* ==========================================================================
    Case studies — one editorial system, two art directions:
    Casa Gelso (porcelain, Bodoni, wine thread) · JETOUR (ink, wide caps, carrot)
-   NEXORA (ink, light wide caps, the invitation's own orange) · SAVANE (porcelain, Bodoni, forest green)
+   NEXORA (ink, light wide caps, the invitation's own orange) · SAVANE (Fraunces, the blue and amber of an evening city)
    ========================================================================== */
 
 /* The interface is the homepage's: Archivo headings, FiraGO text (and all Georgian), one orange word. The client's own
    face and colour stay on the client's name. */
+@font-face { font-family: "Fraunces"; src: url("../assets/fonts/fraunces-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Marcellus"; src: url("../assets/fonts/marcellus-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -23,7 +24,7 @@ html[lang] body.case .case-title--jetour { font-family: "Orbitron", sans-serif; 
 html[lang] body.case--casa { --case-accent: #4F181F; }
 html[lang] body.case--jetour { --case-accent: #D06F3C; }
 html[lang] body.case--nexora { --case-accent: #F28A36; }   /* NEXORA orange: 7.9:1 on ink */
-html[lang] body.case--savane { --case-accent: #26372F; }   /* SAVANE forest: 10.4:1 on porcelain */
+html[lang] body.case--savane { --case-accent: #1B2238; }   /* SAVANE night blue */
 html[lang] body.case--kai { --case-accent: #A14E34; }
 html[lang] body.case--solea { --case-accent: #6B5A3E; }
 
@@ -38,7 +39,7 @@ html[lang] body.case--solea { --case-accent: #6B5A3E; }
 .case-title--casa { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.5rem, 2rem + 8vw, 10rem); line-height: .86; letter-spacing: -.03em; }
 .case-title--jetour { font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(3.25rem, 1.5rem + 9vw, 11rem); line-height: .84; }
 .case-title--nexora { font-weight: 300; font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2.75rem, 1.2rem + 7.6vw, 9.25rem); line-height: .9; }
-.case-title--savane { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.25rem, 1.8rem + 7.4vw, 9.5rem); line-height: .88; letter-spacing: -.03em; }
+.case-title--savane { font-family: "Fraunces", Georgia, serif; font-weight: 400; color: var(--case-accent); font-size: clamp(3.25rem, 1.8rem + 5.4vw, 7.5rem); line-height: .95; letter-spacing: -.035em; font-variation-settings: "SOFT" 0, "WONK" 0; }
 .case-title--kai { font-weight: 300; letter-spacing: .12em; font-size: clamp(4rem, 2rem + 9vw, 11rem); line-height: .9; }
 .case-title--solea { font-family: "Marcellus", var(--font-serif); font-weight: 400; text-transform: uppercase; color: var(--case-accent); font-size: clamp(2.75rem, 1.6rem + 5vw, 6.75rem); line-height: 1; letter-spacing: -.01em; }
 .facts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--rule-strong); }

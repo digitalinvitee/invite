@@ -124,22 +124,22 @@ export const projects = [
   /* A residential website concept. SAVANE is a fictional development made by the studio for its portfolio: the
      apartments, prices, availability and contact details on the site are demo data, and the site says so. Its status is
      'concept' (not client work); it is a working website, so its live address is shown. The screens are real, captured
-     from the live site (1600 × 1000 desktop, 390 × 844 phone). The 360° tour on the site is a labelled placeholder. */
+     from the live site (1600 × 1000 desktop, 390 × 844 phone). */
   {
     id: 'savane',
-    name: 'SAVANE Residences',
+    name: 'SAVANE',
     industry: 'Real Estate',
     services: ['make-an-impression'],
     status: 'concept',
-    projectType: 'Residential Website Concept',
+    projectType: 'Real Estate Website Concept',
     language: 'English, Georgian',
     year: '2026',
-    description: 'A residential website concept for a fictional development in Tbilisi: architecture and lifestyle told as one story, three residence types with floor plans, a 3D building explorer and an apartment search, built on clearly labelled demo data.',
-    deliverables: ['3D building explorer', 'Apartment search and filters', 'Floor plans and residence details', 'Interiors and amenities', 'Consultation requests', 'English, Georgian'],
-    coverImage: 'assets/img/work/savane/savane-shot-hero-960.webp',
-    coverSrcset: 'assets/img/work/savane/savane-shot-hero-960.webp 960w, assets/img/work/savane/savane-shot-hero-1600.webp 1600w',
+    description: 'A real estate website concept for a fictional development in Tbilisi: buyers choose a flat on the façade or in 3D and see its price and monthly payment, built on demo data.',
+    deliverables: ['Interactive façade', '3D building', 'A page for every flat', 'Payment calculator', 'Georgian, English'],
+    coverImage: 'assets/img/work/savane/savane-city-hero-en-960.webp',
+    coverSrcset: 'assets/img/work/savane/savane-city-hero-en-960.webp 960w, assets/img/work/savane/savane-city-hero-en-1600.webp 1600w',
     coverSize: [1600, 1000],
-    coverAlt: 'The first screen of the SAVANE Residences website: the line A quieter kind of luxury beside a stone residential building with planted terraces at golden hour.',
+    coverAlt: 'The first screen of the SAVANE website: A new home with a view of Tbilisi, above the old town at sunset.',
     caseStudyUrl: 'work/savane/',
     liveUrl: 'https://digitalinvitee.github.io/savane/'
   },

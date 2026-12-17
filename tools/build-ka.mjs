@@ -281,6 +281,9 @@ function finish(html, page) {
         if (/^([a-z][a-z0-9+.-]*:|\/\/|\/|#|\?)/i.test(url)) return part;
         const target = path.posix.normalize(path.posix.join(dir, url.split(/[?#]/)[0])).replace(/\/index\.html$/, '').replace(/\/$/, '').replace(/^\.$/, '');
         const isPage = (el.name === 'a') && PAGE_TARGETS.has(target);
+        /* a screen with Georgian words, when there is one: name-ka-960.webp beside name-en-960.webp */
+        const twin = target.replace(/-en-(\d+\.webp)$/, '-ka-$1');
+        if (twin !== target && fs.existsSync(path.join(ROOT, twin))) return lead + '../' + url.replace(/-en-(\d+\.webp)$/, '-ka-$1') + tail;
         return lead + (isPage ? url : '../' + url) + tail;
       }).join(',');
       if (out !== v) edits.push({ start: a.start, end: a.end, text: out });
