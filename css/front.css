@@ -524,3 +524,47 @@ html[lang="ka"] .front .x-studio__h { font-family: var(--x-body); font-weight: 7
   .front .x-studio__say { font-size: 17px; }
   .front .x-prices { padding-bottom: 104px; }
 }
+
+/* ═══ Hero figure: one ring, three branches (js/home/Orbit.js) ═══
+   The ring turns slowly; a light runs along it to the branch that is on, and the centre shows that branch's work.
+   Pointing at a branch (or focusing it) shows its sample; on its own the figure moves on every few seconds.
+   Without the script or with reduced motion it rests on Websites. */
+.front .x-orb { aspect-ratio: 1; --orb-or: var(--x-or); }
+.front .x-orb > * { position: absolute; }
+.front .x-orb__svg { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.front .x-orb__ticks { fill: none; stroke: var(--x-rule); stroke-width: 1; stroke-dasharray: 1 9.19; }
+.front .x-orb__spin { transform-origin: 320px 320px; animation: x-orb-spin 90s linear infinite; }
+.front .x-orb__ring { fill: none; stroke: var(--x-ink); stroke-width: 1; opacity: .22; }
+.front .x-orb__arc { fill: none; stroke: var(--orb-or); stroke-width: 3; stroke-linecap: round; }
+.front .x-orb__dot { fill: var(--orb-or); }
+.front .x-orb__comet { fill: var(--x-ink); opacity: .55; }
+.front .x-orb__br line { stroke: var(--x-ink); stroke-width: 1; opacity: .35; transition: opacity .3s, stroke .3s; }
+.front .x-orb__br circle { fill: var(--x-paper); stroke: var(--x-ink); stroke-width: 1.5; transition: fill .3s, stroke .3s, r .3s; }
+.front .x-orb__br.is-on line { stroke: var(--orb-or); opacity: 1; }
+.front .x-orb__br.is-on circle { fill: var(--orb-or); stroke: var(--orb-or); r: 9px; }
+@keyframes x-orb-spin { to { transform: rotate(360deg); } }
+
+.front .x-orb__stage { left: 22%; top: 22%; width: 56%; height: 56%; perspective: 1200px; }
+.front .x-orb__p { position: absolute; margin: 0; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden;
+  clip-path: circle(0% at var(--ox, 50%) var(--oy, 50%)); transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) scale(.96);
+  transition: clip-path .9s cubic-bezier(.7, 0, .2, 1), opacity .5s, transform .9s cubic-bezier(.2, .7, .2, 1), visibility 0s .9s; }
+.front .x-orb__p.is-on { opacity: 1; visibility: visible; clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) scale(1); z-index: 2;
+  transition: clip-path .9s cubic-bezier(.7, 0, .2, 1), opacity .2s, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+.front .x-orb__p--win > .x-win { width: 100%; box-shadow: 0 30px 60px -30px rgba(16, 16, 16, .45); }
+.front .x-orb__p--fon > .x-fon { width: 39%; box-shadow: 0 30px 60px -30px rgba(16, 16, 16, .45); }
+.front .x-orb__l { transform: translate(-50%, -50%); transition: background-color .25s, color .25s, transform .3s; }
+.front .x-orb__l.is-on { background: var(--orb-or); color: var(--x-ink); transform: translate(-50%, -50%) scale(1.06); }
+.front .x-orb__l.is-on::before { color: var(--x-ink); }
+.front .x-orb__l:focus-visible { outline: 2px solid var(--x-tc); outline-offset: 3px; }
+@media (max-width: 64em) {
+  .front .x-orb { aspect-ratio: 1; background: none; overflow: visible; max-width: 560px; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 40em) {
+  .front .x-orb { margin-top: 40px; width: 84%; }
+  .front .x-orb__l { font-size: 11px; height: 24px; padding: 0 9px; }
+  .front .x-orb__stage { left: 19%; top: 19%; width: 62%; height: 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .front .x-orb__spin { animation: none; }
+  .front .x-orb__p, .front .x-orb__p.is-on { transition: opacity .2s, visibility 0s; clip-path: none; transform: none; }
+}

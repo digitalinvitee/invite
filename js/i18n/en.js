@@ -5,7 +5,7 @@
 export default {
   sound: { on: 'Sound on', off: 'Sound off' },
 
-  film: { play: 'Play film', pause: 'Pause film' },
+  film: { play: 'Play video', pause: 'Pause video' },
   method: { stages: 'The four stages' },
   catalog: { statusAll: 'Showing all {count} projects', statusSome: 'Showing {shown} of {count} projects: {group}' },
 
@@ -30,7 +30,7 @@ export default {
     label: 'Analytics consent',
     text: 'May we count visits with Google Analytics? Nothing is sent unless you allow it.',
     more: 'Privacy notice',
-    allow: 'Allow',
+    allow: 'I agree',
     decline: 'No, thanks',
     settings: 'Analytics settings'
   },
@@ -52,7 +52,7 @@ export default {
     prepareCopy: 'Prepare my message',
     reviewType: 'Project type',
     reviewProject: 'Project',
-    reviewWhen: 'Date, guests and estimate',
+    reviewWhen: 'Date, guests and price',
     reviewTiming: 'Timing and estimate',
     reviewNone: 'Not given',
     reviewEdit: 'Edit',
@@ -63,7 +63,7 @@ export default {
     errorTitle: 'Your message did not send.',
     errorTimeout: 'The studio inbox took too long to answer, so we cannot confirm it arrived.',
     errorNetwork: 'We could not reach the studio inbox. Check your connection.',
-    errorRejected: 'It was not accepted ({detail}).',
+    errorRejected: 'The message was not accepted ({detail}).',
     errorGeneric: 'Something went wrong on the way.',
     errorText: 'Your answers are still here. Please try again in a moment.',
     errorTextEmail: 'Your answers are still here. Try again in a moment, or write to {email}.',
@@ -84,9 +84,9 @@ export default {
     draftEmail: 'Email',
     draftPhone: 'Phone or WhatsApp',
     draftGuests: 'Guests',
-    draftSource: 'Found us through',
+    draftSource: 'How you found us',
     draftCompany: 'Company or brand',
-    draftPlanning: 'Planning',
+    draftPlanning: 'Project type',
     draftTimeline: 'Timeline',
     draftBudget: 'Budget',
     draftNotes: 'Notes',
