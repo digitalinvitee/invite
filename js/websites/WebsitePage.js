@@ -1,11 +1,11 @@
 /* Websites page (GSAP + ScrollTrigger from vendor/).
    film()   the first screen: the photograph of the KAI restaurant, scrolled, shrinks into a window and turns out to be its website;
             the site then scrolls to the menu, and a phone books the table. On phones the photograph shrinks into the phone itself.
-   videos() films of real sites: loaded when near, played only while in view, a tap pauses them.
+   videos() films of real sites: loaded when near, played only while in view. The film is a link to the live site; the button in its corner pauses it.
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
-import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221908';
+import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221544';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -63,8 +63,8 @@ function film(gsap) {
         onRefreshInit: () => { from = place(wide); },
         onUpdate: (s) => {
           const t = s.progress * 10;
-          if (wide) { if (t > 6.7) play(5.1, 11.2); }
-          else if (t > 6.5) play(4.8, 11.2); else if (t > 4.1) play(0, 4.7);
+          if (wide) { if (t > 6.7) play(3.1, 8.1); }
+          else if (t > 6.5) play(3.1, 8.1); else if (t > 4.1) play(0, 3.1);
         },
       },
     });
@@ -96,17 +96,26 @@ function videos(still) {
   $$('video[data-play]').forEach((v) => {
     const src = () => { if (!v.getAttribute('src')) v.src = ka && v.dataset.srcKa ? v.dataset.srcKa : v.dataset.src; };
     if (ka && v.dataset.posterKa) v.poster = v.dataset.posterKa;
-    if (still || !('IntersectionObserver' in window)) { src(); v.controls = true; return; }
+    if (still || !('IntersectionObserver' in window)) { return; }
     let held = false;
     new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); src(); } }, { rootMargin: '700px 0px' }).observe(v);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) { src(); if (!held) v.play().catch(() => {}); } else v.pause(); }, { threshold: .3 }).observe(v);
-    v.addEventListener('click', () => { held = !v.paused; if (held) v.pause(); else v.play().catch(() => {}); });
+    const b = $('.wx-pause', v.closest('.wx-screen'));
+    if (!b) return;
+    const pause = b.getAttribute('aria-label'), play = ka ? 'ვიდეოს ჩართვა' : 'Play the video';
+    b.hidden = false;
+    b.addEventListener('click', () => {
+      held = !held;
+      if (held) v.pause(); else v.play().catch(() => {});
+      b.classList.toggle('is-held', held);
+      b.setAttribute('aria-label', held ? play : pause);
+    });
   });
 }
 
 function rest(gsap) {
   $$('.wx-case').forEach((c) => {
-    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 16 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
+    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 32 }, { scale: 1, borderRadius: 20, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
   });
   $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 18, duration: .6, stagger: .06, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: h, start: 'top 84%' } }));
 

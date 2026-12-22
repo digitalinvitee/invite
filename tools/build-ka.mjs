@@ -40,9 +40,6 @@ const PAGES = [
   { src: 'work/casa-gelso/index.html', dict: 'casa-gelso' },
   { src: 'work/jetour/index.html', dict: 'jetour' },
   { src: 'work/nexora/index.html', dict: 'nexora' },
-  { src: 'work/savane/index.html', dict: 'savane' },
-  { src: 'work/kai/index.html', dict: 'kai' },
-  { src: 'work/solea-house/index.html', dict: 'solea-house' },
   { src: 'websites/index.html', dict: 'websites' },
   { src: 'campaigns/index.html', dict: 'campaigns' },
   { src: 'invitations/index.html', dict: 'invitations' }
@@ -190,7 +187,10 @@ function lookupFor(pageDict, common) {
 function buildPage(page, common) {
   const srcPath = path.join(ROOT, page.src);
   /* data-en-only: an element the Georgian page does without (prices in euro) */
-  const src = fs.readFileSync(srcPath, 'utf8').replace(/<([a-z]+)\b[^>]*\sdata-en-only\b[^>]*>[^<]*<\/\1>/g, '');
+  const src = fs.readFileSync(srcPath, 'utf8')
+    /* data-ka-href: the address the Georgian page uses instead (a site with its own Georgian version) */
+    .replace(/href="[^"]*" data-ka-href="([^"]*)"/g, 'href="$1"')
+    .replace(/<([a-z]+)\b[^>]*\sdata-en-only\b[^>]*>[^<]*<\/\1>/g, '');
   const dict = readDict(page.dict);
   const look = lookupFor(dict, common);
   const { units, orphans } = findUnits(src);

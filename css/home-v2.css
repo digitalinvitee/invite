@@ -1,13 +1,13 @@
 /* Home page, second pass (21 Dec 2026): one way of moving across the whole page.
    The hero ring, the website and campaign showcases all open their work the same way: the screen unrolls
    from the top, the phone rises a beat later, the price or name follows; a thin orange line is the timer.
-   The invitations sit on white among illustrated guests. Loaded after css/front.css, scoped to body.front.
+   The invitations sit on paper among illustrated guests. Loaded after css/front.css, scoped to body.front.
    Scripts: js/home/Orbit.js (ring), js/home/Showcase.js (showcases, reveals, guests). */
 
 .front {
   --v2-ease: cubic-bezier(.7, 0, .2, 1);
   --v2-out: cubic-bezier(.2, .8, .2, 1);
-  --v2-or: #D97745;
+  --v2-or: var(--signal);
 }
 
 /* ═══ Hero ring ═══ */
@@ -33,7 +33,7 @@
 .front .x-orb__main { left: 34%; top: -6%; width: 32%; }
 .front .x-orb__ph--l { left: 8%; right: auto; bottom: auto; top: 10%; width: 25%; }
 .front .x-orb__ill { right: 4%; top: -8%; width: 15%; height: auto; }
-.front .x-orb__price { left: 0; right: 0; bottom: -17%; text-align: center; font: 500 14px/1.2 var(--x-mono); color: var(--x-tc); }
+.front .x-orb__price { left: 0; right: 0; bottom: -17%; text-align: center; font: 500 14px/1.2 var(--x-body); color: var(--x-tc); }
 .front .x-orb__price .price { font: inherit; color: inherit; }
 
 /* one shared unfolding, used by the ring and the showcases */
@@ -87,7 +87,7 @@
 .front .x-sc:last-child .x-mi__c { border-bottom: 1px solid var(--x-rule); }
 .front .x-sc .x-mi__c .x-mi__n, html[lang="ka"] .front .x-sc .x-mi__c .x-mi__n { grid-area: n; font: 600 clamp(26px, 2.5vw, 38px)/1.05 var(--x-disp); letter-spacing: -.03em; color: var(--x-mid); transition: color .4s, translate .5s var(--v2-out); }
 html[lang="ka"] .front .x-sc .x-mi__c .x-mi__n { font-family: var(--x-body); font-weight: 700; letter-spacing: -.01em; }
-.front .x-sc .x-mi__c .x-mi__t { grid-area: t; font: 13px/1.45 var(--x-mono); color: var(--x-mid); transition: color .4s; }
+.front .x-sc .x-mi__c .x-mi__t { grid-area: t; font: 13px/1.45 var(--x-body); color: var(--x-mid); transition: color .4s; }
 .front .x-sc .x-tag { grid-area: tag; align-self: center; }
 .front .x-sc.is-on .x-mi__n { color: var(--x-ink); translate: 12px 0; }
 .front .x-sc.is-on .x-mi__t { color: var(--x-tc); translate: 12px 0; }
@@ -143,10 +143,9 @@ html[lang="ka"] .front .x-sc .x-mi__c .x-mi__n { font-family: var(--x-body); fon
 .front .x-five.is-in li:nth-child(4) .x-five__line { transition-delay: .6s; }
 .front .x-five.is-in li:nth-child(5) .x-five__line { transition-delay: .8s; }
 
-/* ═══ Invitations: white, among the guests ═══ */
-.front .x-inv { background: #FFFFFF; }
+/* ═══ Invitations: on paper, among the guests ═══ */
+.front .x-inv { background: var(--x-paper); }
 .front .x-inv .x-run { border-color: var(--x-ink); }
-.front .x-inv .x-run__name { color: var(--v2-or); }
 .front .x-stagebox { position: relative; }
 .front .x-guests { position: absolute; inset: -40px 0 0; pointer-events: none; }
 .front .x-gu { position: absolute; height: auto; translate: 0 var(--sy, 0); transform-origin: 50% 100%; animation: v2-sway 7s ease-in-out infinite alternate; }

@@ -4,7 +4,8 @@
 
 .legal-hero { padding-top: calc(var(--header-h) + clamp(2rem, 6vh, 5rem)); padding-bottom: clamp(2rem, 1.5rem + 3vw, 4rem); display: grid; gap: var(--space-m); }
 .legal-hero .crumbs { margin-bottom: clamp(1rem, .5rem + 2vw, 2.5rem); }
-.legal-hero h1 { font-size: var(--step-5); max-width: 14ch; }
+html[lang] body .legal-hero h1 { font-family: var(--s-disp); font-weight: var(--s-w); font-stretch: 100%; font-size: var(--s-h1); line-height: var(--s-l1); letter-spacing: var(--s-t1); max-width: 14em; }
+html[lang] body .legal-body :is(h2, h3) { font-family: var(--s-disp); font-weight: var(--s-w); letter-spacing: var(--s-t3); line-height: 1.25; }
 .legal-hero .lead { max-width: 48ch; }
 .legal-draft { max-width: 62ch; }
 

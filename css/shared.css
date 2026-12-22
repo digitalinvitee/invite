@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Shared: the few rules of the earlier homepage layers (sections.css, screens.css, luxe.css) that the home,
+   websites, campaigns and invitations pages still use. Those three files (over 100 KB) are kept for reference
+   and are no longer loaded. Loaded before studio.css, in the place they had.
+   ========================================================================== */
+
+:root {
+  --lux-shadow:
+    0 1px 0 rgba(255, 255, 255, .7) inset,
+    0 0 0 1px rgba(38, 28, 20, .06),
+    0 22px 34px -22px rgba(38, 28, 20, .28),
+    0 70px 110px -50px rgba(38, 28, 20, .42);
+}
+
+/* — The dark contact room, with a line of light across its top (js/home/HomeMotion.js sets --arrive) — */
+.contact { position: relative; }
+.contact::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--signal) 18%, var(--signal) 82%, transparent);
+  box-shadow: 0 0 14px 1px rgb(217 119 79 / .45);
+  transform: scaleX(var(--arrive, 1)); opacity: var(--arrive, 1);
+  transition: transform 1.6s var(--ease-out), opacity 1.2s ease;
+}
+
+/* — The line of light under the header: how far down the page you are — */
+.scroll-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal-deep); transform: scaleX(var(--sp, 0)); transform-origin: left; pointer-events: none; z-index: 1; }
+[data-cursor] { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .scroll-line { display: none; } }
+
+/* — "from" and "a month" are written around a price here, so the number stays the only text in it — */
+.is-from::before { content: "from "; font-size: .62em; font-weight: 400; letter-spacing: 0; color: var(--fg-muted); }
+.is-month::after { content: " / month"; font-size: .62em; font-weight: 400; letter-spacing: 0; color: var(--fg-muted); }
+
+/* — The sliding mark of the price tabs — */
+.ptabs__ink { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); border-radius: 999px; background: var(--ink); transform: translateX(var(--x, 4px)); transition: transform .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1); }
+
+.display em, h1 em, h2 em, h3 em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit; letter-spacing: inherit; font-variation-settings: normal; }

@@ -1,4 +1,4 @@
-/* Invitations page cover: one real envelope. Break the seal, the flap opens and the invitation comes out.
+/* Invitations page cover: one real envelope. One tap breaks the seal, the flap opens and the invitation comes out.
    "flap" is the top flap's outline and "seal" the wax seal [centre x, centre y, width], both in parts of the picture's own width and height. */
 
 const IMG = new URL('../../assets/img/play/', import.meta.url).href;
@@ -11,12 +11,12 @@ const ENVELOPE = [
 const WORDS = {
   ka: {
     kind: { wedding: 'საქორწილო მოსაწვევი', birthday: 'დაბადების დღის მოსაწვევი', corporate: 'კორპორატიული მოსაწვევი' },
-    seal: ['დააჭირეთ ბეჭედს', 'კიდევ!', 'ერთიც და გატყდება!'],
+    seal: 'დააჭირეთ ბეჭედს',
     breakSeal: 'ბეჭდის გატეხა', open: 'მოსაწვევის გახსნა',
   },
   en: {
     kind: { wedding: 'wedding invitation', birthday: 'birthday invitation', corporate: 'corporate event invitation' },
-    seal: ['Tap the seal', 'Again!', 'One more and it breaks!'],
+    seal: 'Tap the seal',
     breakSeal: 'break the seal', open: 'open the invitation',
   },
 };
@@ -59,8 +59,11 @@ const build = (e) => {
 };
 const el = build(ENVELOPE);
 el.classList.add('is-front');
+/* the picture already on the page becomes the envelope's own, so it is not drawn (and measured) twice */
+const still = stage.querySelector('.pl__still');
+if (still) { still.className = ''; still.alt = ''; still.draggable = false; el.querySelector('.ev__base img').replaceWith(still); }
 stage.replaceChildren(el);
-hint.textContent = T.seal[0];
+hint.textContent = T.seal;
 game.querySelector('.pl__live').href = LIVE + ENVELOPE.url;
 
 const phone = document.createElement('div');
@@ -69,7 +72,7 @@ phone.innerHTML = '<div class="x-fon"><div class="pl__scroll" tabindex="0" role=
 const screen = phone.querySelector('.pl__scroll');
 const page = phone.querySelector('img');
 
-let taps = 0;
+let tapped = false;
 const state = (...names) => ['is-open', 'is-out', 'is-read'].forEach((n) => game.classList.toggle(n, names.includes(n)));
 
 /* ── opening ── */
@@ -99,16 +102,15 @@ const open = async () => {
   if (!calm) glide();
 };
 
-const tap = () => {
-  if (game.classList.contains('is-open')) return;
-  taps = calm ? 3 : taps + 1;
-  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(taps === 3 ? [20, 30, 40] : 14);
-  if (taps >= 3) { open(); return; }
+/* one tap: the seal cracks, and a moment later it breaks */
+const tap = async () => {
+  if (tapped) return;
+  tapped = true;
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([20, 30, 40]);
   load();
-  el.dataset.taps = String(taps);
-  hint.textContent = T.seal[taps];
-  el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit');
-  burst(...centreOf(el.querySelector('.ev__seal')), 12, 420, ENVELOPE.colors.slice(0, 2));
+  el.classList.add('is-hit');
+  await wait(240);
+  open();
 };
 
 /* the invitation scrolls by itself until someone takes over */

@@ -19,18 +19,17 @@ html[lang="ka"] body { --d-weight: 620; --d-width: 80%; --d-track: -.012em; --d-
 body { font-weight: 400; font-stretch: 100%; }
 
 /* ── One voice for every headline ─────────────────────────────────────── */
-html[lang] body :is(.top__title, .svx__title, .scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .gal__head h1, .footer__statement, .display) {
+html[lang] body :is(.top__title, .svx__title, .scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .others__title, .ask__title, .gal__title, .gal__head h1, .footer__statement, .display) {
   font-family: var(--font-sans); font-weight: var(--d-weight); font-stretch: var(--d-width); font-style: normal;
   letter-spacing: var(--d-track); line-height: var(--d-lead); text-wrap: balance;
 }
 html[lang] body .top__title { font-size: clamp(2.75rem, .6rem + 10vw, 10.5rem); max-width: none; }
 html[lang] body .svx__title { font-size: clamp(2.75rem, .6rem + 8.4vw, 9.5rem); max-width: 13em; }
-html[lang] body :is(.scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .gal__head h1) { font-size: clamp(2.5rem, .7rem + 5.8vw, 7.5rem); }
+html[lang] body :is(.scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .others__title, .ask__title, .gal__title, .gal__head h1) { font-size: clamp(2.5rem, .7rem + 5.8vw, 7.5rem); }
 html[lang] body .footer__statement { font-size: clamp(2.25rem, .8rem + 4.6vw, 6rem); max-width: 14ch; }
-html[lang] body .contact__title { max-width: 16ch; }
 html[lang="ka"] body .top__title { font-size: clamp(2.2rem, .5rem + 7.2vw, 8rem); }
 html[lang="ka"] body .svx__title { font-size: clamp(2.1rem, .5rem + 5.6vw, 6.5rem); }
-html[lang="ka"] body :is(.scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .contact__title, .others__title, .ask__title, .gal__title, .gal__head h1) { font-size: clamp(2rem, .6rem + 4vw, 5.25rem); }
+html[lang="ka"] body :is(.scene__title, .who__title, .pricing__title, .works__title, .reasons__title, .process__title, .faq__title, .others__title, .ask__title, .gal__title, .gal__head h1) { font-size: clamp(2rem, .6rem + 4vw, 5.25rem); }
 html[lang="ka"] body .footer__statement { font-size: clamp(1.9rem, .7rem + 3.2vw, 4.25rem); }
 /* no single word set apart: the whole headline carries the weight */
 html[lang] body :is(.display, h1, h2, h3) em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit; letter-spacing: inherit; line-height: inherit; padding: 0; font-variation-settings: normal; }

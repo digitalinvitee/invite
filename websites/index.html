@@ -59,21 +59,19 @@
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin data-ka="noto-serif-georgian-var.woff firago-500.woff2 firago-400.woff2">
-<link rel="preload" href="../assets/fonts/firago-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin data-ka="firago-700.woff2 firago-400.woff2">
 <link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612221908">
-<link rel="stylesheet" href="../css/tokens.css?v=2612221908">
-<link rel="stylesheet" href="../css/base.css?v=2612221908">
-<link rel="stylesheet" href="../css/components.css?v=2612221908">
-<link rel="stylesheet" href="../css/sections.css?v=2612221908">
-<link rel="stylesheet" href="../css/screens.css?v=2612221908">
-<link rel="stylesheet" href="../css/luxe.css?v=2612221908">
-<link rel="stylesheet" href="../css/studio.css?v=2612221908">
-<link rel="stylesheet" href="../css/motion.css?v=2612221908">
-<link rel="stylesheet" href="../css/campaigns.css?v=2612221908">
-<link rel="stylesheet" href="../css/websites.css?v=2612221908">
-<link rel="stylesheet" href="../css/footer.css?v=2612221908">
+<link rel="stylesheet" href="../css/fonts.css?v=2612221544">
+<link rel="stylesheet" href="../css/tokens.css?v=2612221544">
+<link rel="stylesheet" href="../css/base.css?v=2612221544">
+<link rel="stylesheet" href="../css/components.css?v=2612221544">
+<link rel="stylesheet" href="../css/shared.css?v=2612221544">
+<link rel="stylesheet" href="../css/studio.css?v=2612221544">
+<link rel="stylesheet" href="../css/motion.css?v=2612221544">
+<link rel="stylesheet" href="../css/campaigns.css?v=2612221544">
+<link rel="stylesheet" href="../css/websites.css?v=2612221544">
+<link rel="stylesheet" href="../css/system.css?v=2612221544">
+<link rel="stylesheet" href="../css/footer.css?v=2612221544">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -204,7 +202,7 @@
 </script>
 <script src="../vendor/gsap.min.js" defer></script>
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="../js/main.js?v=2612221908"></script>
+<script type="module" src="../js/main.js?v=2612221544"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -268,116 +266,118 @@
       <div class="wx-stage">
         <picture class="wx-stage__photo"><source media="(max-width: 64em)" srcset="../assets/img/work/kai/kai-room-m-900.webp"><img src="../assets/img/work/kai/kai-room-2000.webp" srcset="../assets/img/work/kai/kai-room-1200.webp 1200w, ../assets/img/work/kai/kai-room-2000.webp 2000w" sizes="100vw" width="2000" height="1250" fetchpriority="high" alt="A chef at the counter of the KAI restaurant in the evening"></picture>
         <img class="wx-stage__page" src="../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt="The whole KAI restaurant website on one page">
-        <video class="wx-stage__vid" muted playsinline preload="none" poster="../assets/img/work/kai/kai-m-hero-780.webp" data-src="../assets/video/kai-phone.mp4" aria-hidden="true" tabindex="-1"></video>
+        <video class="wx-stage__vid" muted playsinline preload="none" poster="../assets/img/work/kai/kai-m-hero-780.webp" data-src="../assets/video/kai-booking.mp4" aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="wx-veil"></div>
       <div class="wx-first">
         <div class="cp-wrap">
-          <h1 class="wx-h1 wx-move" id="svc-title"><span class="wx-h1__what wx-rise">Website design in Tbilisi</span> <span class="wx-lit wx-rise">A website that</span> <span class="wx-lit wx-rise">sells for you</span></h1>
+          <h1 class="s-h1 wx-h1 wx-move" id="svc-title"><span class="wx-kind wx-rise">Website design in Tbilisi</span> <span class="wx-lit wx-rise">A website that</span> <em class="wx-lit wx-rise">sells for you</em></h1>
           <div class="wx-first__row">
-            <p class="wx-lead wx-move">Customers see at any time what you do, what it costs and how to order from you. We make websites for any business, from a salon to a construction company.</p>
+            <p class="s-lead wx-move">Customers see at any time what you do, what it costs and how to order from you. We make websites for any business, from a salon to a construction company.</p>
             <div class="wx-acts wx-move">
-              <div><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><span>Message us on WhatsApp</span></a></div>
-              <div><span class="price is-from" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></div>
+              <div><a class="x-btn x-btn--paper" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a></div>
+              <div><span class="price is-from s-price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></div>
             </div>
           </div>
         </div>
       </div>
       <ol class="wx-steps cp-wrap" role="list">
-        <li><h2 class="wx-say"><span class="wx-lit wx-rise">They see you</span></h2><p>It is the same room, only now as a website: <a class="wx-in" href="../work/kai/">KAI</a>, our restaurant concept. On the very first screen a visitor sees where they have landed.</p></li>
-        <li><h2 class="wx-say"><span class="wx-lit wx-rise">They choose</span></h2><p>The menu, services and prices are right there. Nobody needs to call to find out the price.</p></li>
-        <li><h2 class="wx-say"><span class="wx-lit wx-rise">They book</span></h2><p>A booking, an order or a message straight from the phone, even at three in the morning.</p></li>
+        <li><h2 class="s-h2 wx-say"><span class="wx-lit wx-rise">They see you</span></h2><p>It is the same room, only now as a website: <a class="wx-in" href="https://digitalinvitee.github.io/KAI/" target="_blank" rel="noopener">KAI</a>, our restaurant concept. On the very first screen a visitor sees where they have landed.</p></li>
+        <li><h2 class="s-h2 wx-say"><span class="wx-lit wx-rise">They choose</span></h2><p>The menu, services and prices are right there. Nobody needs to call to find out the price.</p></li>
+        <li><h2 class="s-h2 wx-say"><span class="wx-lit wx-rise">They book</span></h2><p>A booking, an order or a message straight from the phone, even at three in the morning.</p></li>
       </ol>
-      <div class="wx-phone" aria-hidden="true"><video muted playsinline preload="none" width="390" height="844" poster="../assets/img/work/kai/kai-m-hero-780.webp" data-src="../assets/video/kai-phone.mp4" tabindex="-1"></video></div>
+      <div class="wx-phone" aria-hidden="true"><video muted playsinline preload="none" width="390" height="844" poster="../assets/img/work/kai/kai-m-hero-780.webp" data-src="../assets/video/kai-booking.mp4" tabindex="-1"></video></div>
     </div>
   </section>
 
   <!-- ═══ SAVANE ═══ -->
-  <section class="wx-case wx-savane theme-dark" aria-labelledby="savane-title">
-    <div class="cp-wrap wx-case__head">
-      <h2 class="wx-name" id="savane-title"><span class="wx-lit">SAVANE</span> <small>Flats are chosen before the first meeting</small></h2>
-      <p class="wx-lead">A real estate website, our concept. A lit window is a free flat. The buyer taps it and immediately sees the price and the monthly payment.</p>
+  <section class="s-sec s-paper wx-case wx-savane" aria-labelledby="savane-title">
+    <div class="cp-wrap s-head">
+      <h2 class="s-h2 wx-name" id="savane-title"><span class="wx-lit">SAVANE</span> <small>Flats are chosen before the first meeting</small></h2>
+      <p class="s-lead">A real estate website, our concept. A lit window is a free flat. The buyer taps it and immediately sees the price and the monthly payment.</p>
     </div>
-    <div class="wx-screen"><video data-play muted loop playsinline preload="none" width="1440" height="900" poster="../assets/video/savane-city-en.webp" data-src="../assets/video/savane-city-en.mp4" data-src-ka="../assets/video/savane-city-ka.mp4" data-poster-ka="../assets/video/savane-city-ka.webp" aria-label="Video of the SAVANE website: the windows light up, the building turns and a flat is chosen"></video></div>
+    <div class="wx-screen"><a class="wx-open" href="https://digitalinvitee.github.io/savane/en/" data-ka-href="https://digitalinvitee.github.io/savane/" target="_blank" rel="noopener" aria-label="SAVANE: open the live website (opens in a new tab)"><video data-play muted loop playsinline preload="none" width="1440" height="900" poster="../assets/video/savane-city-en.webp" data-src="../assets/video/savane-city-en.mp4" data-src-ka="../assets/video/savane-city-ka.mp4" data-poster-ka="../assets/video/savane-city-ka.webp" aria-label="Video of the SAVANE website: the windows light up, the building turns and a flat is chosen"></video></a><button class="wx-pause" type="button" aria-label="Pause the video" hidden></button></div>
     <div class="cp-wrap"><div class="wx-acts">
-      <div><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I saw SAVANE (real estate website) on your website and I would like a similar website."><span>I want a similar website</span></a></div>
-      <div><a class="wx-link" href="../work/savane/">See the project</a></div>
+      <div><a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I saw SAVANE (real estate website) on your website and I would like a similar website."><span>I want a similar website</span></a></div>
+      <div><a class="x-link" href="https://digitalinvitee.github.io/savane/en/" data-ka-href="https://digitalinvitee.github.io/savane/" target="_blank" rel="noopener">Open the website</a></div>
     </div></div>
   </section>
 
   <!-- ═══ SOLÉA HOUSE ═══ -->
-  <section class="wx-case wx-solea" aria-labelledby="solea-title">
-    <div class="cp-wrap wx-case__head">
-      <h2 class="wx-name" id="solea-title"><span class="wx-lit">SOLÉA HOUSE</span> <small>First you will want to be there, then you will book</small></h2>
-      <p class="wx-lead">A hotel website, our concept. Large photos create the mood, and the dates can be checked from the very first screen.</p>
+  <section class="s-sec s-paper wx-case wx-solea" aria-labelledby="solea-title">
+    <div class="cp-wrap s-head">
+      <h2 class="s-h2 wx-name" id="solea-title"><span class="wx-lit">SOLÉA HOUSE</span> <small>First you will want to be there, then you will book</small></h2>
+      <p class="s-lead">A hotel website, our concept. Large photos create the mood, and the dates can be checked from the very first screen.</p>
     </div>
-    <div class="wx-screen"><video data-play muted loop playsinline preload="none" width="1440" height="810" poster="../assets/video/solea.webp" data-src="../assets/video/solea.mp4" aria-label="Video of the SOLÉA HOUSE website: from the first screen to the rooms and the gallery"></video></div>
+    <div class="wx-screen"><a class="wx-open" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener" aria-label="SOLÉA HOUSE: open the live website (opens in a new tab)"><video data-play muted loop playsinline preload="none" width="1440" height="810" poster="../assets/video/solea.webp" data-src="../assets/video/solea.mp4" aria-label="Video of the SOLÉA HOUSE website: from the first screen to the rooms and the gallery"></video></a><button class="wx-pause" type="button" aria-label="Pause the video" hidden></button></div>
     <div class="cp-wrap"><div class="wx-acts">
-      <div><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I saw SOLÉA HOUSE (boutique hotel website) on your website and I would like a similar website."><span>I want a similar website</span></a></div>
-      <div><a class="wx-link" href="../work/solea-house/">See the project</a></div>
+      <div><a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I saw SOLÉA HOUSE (boutique hotel website) on your website and I would like a similar website."><span>I want a similar website</span></a></div>
+      <div><a class="x-link" href="https://digitalinvitee.github.io/solea-house/" target="_blank" rel="noopener">Open the website</a></div>
     </div></div>
   </section>
 
   <!-- ═══ Prices ═══ -->
-  <section class="wx-prices theme-dark" id="prices" aria-labelledby="prices-title">
+  <section class="s-sec s-band wx-prices" id="prices" aria-labelledby="prices-title">
     <div class="cp-wrap">
-      <h2 class="wx-h2" id="prices-title"><span class="wx-lit wx-rise">Which website do you need?</span></h2>
-      <p class="wx-lead wx-prices__lead">Fixed prices. You pay 50% when we start, and the rest after you have seen the finished version on your phone.</p>
+      <div class="s-head">
+        <h2 class="s-h2 wx-h2" id="prices-title"><span class="wx-lit wx-rise">Which website do you need?</span></h2>
+        <p class="s-lead">Fixed prices. You pay 50% when we start, and the rest after you have seen the finished version on your phone.</p>
+      </div>
       <ol class="wx-plans" role="list">
-        <li class="wx-plan">
+        <li class="wx-plan s-card">
           <div class="wx-plan__pic wx-plan__pic--one" aria-hidden="true"><img src="../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt="The whole KAI restaurant website on one page"></div>
-          <div class="wx-plan__top"><h3>One-page</h3><p class="wx-plan__for">For a salon, a café, a specialist</p></div>
-          <div class="wx-plan__sum"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span><span class="eur" data-en-only data-eur="web.onepage">≈&nbsp;€205</span><p>ready in 7 days, 1 year of domain and hosting included</p></div>
-          <ul class="wx-plan__list" role="list"><li>Everything on one page</li><li>About you and your services</li><li>Prices and photos</li><li>Map and contact</li></ul>
-          <div class="wx-plan__go"><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like a one-page website."><span>I want one page</span></a></div>
+          <div class="wx-plan__top"><h3 class="s-h3">One-page</h3><p class="wx-plan__for">For a salon, a café, a specialist</p></div>
+          <div class="wx-plan__sum"><span class="price s-price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span><span class="eur" data-en-only data-eur="web.onepage">≈&nbsp;€205</span><p>ready in 7 days, 1 year of domain and hosting included</p></div>
+          <ul class="wx-plan__list s-list" role="list"><li>Everything on one page</li><li>About you and your services</li><li>Prices and photos</li><li>Map and contact</li></ul>
+          <div class="wx-plan__go"><a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I would like a one-page website."><span>I want one page</span></a></div>
         </li>
-        <li class="wx-plan">
+        <li class="wx-plan s-card">
           <div class="wx-plan__pic wx-plan__pic--five" aria-hidden="true"><img src="../assets/img/work/savane/savane-city-hero-en-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: first screen"><img src="../assets/img/work/savane/savane-city-facade-en-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: building page"><img src="../assets/img/work/savane/savane-city-homes-en-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: apartments page"><img src="../assets/img/work/savane/savane-city-garden-en-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: shared spaces page"><img src="../assets/img/work/savane/savane-city-flat-en-960.webp" width="960" height="600" loading="lazy" decoding="async" alt="SAVANE website: page of one apartment"></div>
-          <div class="wx-plan__top"><h3>Business website</h3><p class="wx-most">Chosen most often</p><p class="wx-plan__for">For a company, a clinic, a construction company</p></div>
-          <div class="wx-plan__sum"><span class="price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</span><span class="eur" data-en-only data-eur="web.business">≈&nbsp;€420</span><p>ready in 14 days, 1 year of domain and hosting included</p></div>
-          <ul class="wx-plan__list" role="list"><li>Up to 5 separate pages</li><li>Home, services and prices</li><li>Photos or projects</li><li>Contact page</li></ul>
-          <div class="wx-plan__go"><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like a business website."><span>I want a business website</span></a></div>
+          <div class="wx-plan__top"><h3 class="s-h3">Business website</h3><p class="s-tag">Chosen most often</p><p class="wx-plan__for">For a company, a clinic, a construction company</p></div>
+          <div class="wx-plan__sum"><span class="price s-price" data-price="web.business" data-amount="1160">1&nbsp;160&nbsp;₾</span><span class="eur" data-en-only data-eur="web.business">≈&nbsp;€420</span><p>ready in 14 days, 1 year of domain and hosting included</p></div>
+          <ul class="wx-plan__list s-list" role="list"><li>Up to 5 separate pages</li><li>Home, services and prices</li><li>Photos or projects</li><li>Contact page</li></ul>
+          <div class="wx-plan__go"><a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I would like a business website."><span>I want a business website</span></a></div>
         </li>
-        <li class="wx-plan">
+        <li class="wx-plan s-card">
           <div class="wx-plan__pic wx-plan__pic--more" aria-hidden="true"><img src="../assets/img/work/kai/kai-shot-booking-1600.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Choosing a table, a date and a time on the KAI website"></div>
-          <div class="wx-plan__top"><h3>With extra features</h3><p class="wx-plan__for">For a hotel, a restaurant, a shop</p></div>
-          <div class="wx-plan__sum"><span class="price is-from" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</span><span class="eur" data-en-only data-eur="web.features">≈&nbsp;€675</span><p>ready in 3–4 weeks, 1 year of domain and hosting included</p></div>
-          <ul class="wx-plan__list" role="list"><li>Online booking</li><li>Catalogue</li><li>Blog and admin panel</li><li>Several languages</li></ul>
-          <div class="wx-plan__go"><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like a website with extra features."><span>I want extra features</span></a></div>
+          <div class="wx-plan__top"><h3 class="s-h3">With extra features</h3><p class="wx-plan__for">For a hotel, a restaurant, a shop</p></div>
+          <div class="wx-plan__sum"><span class="price is-from s-price" data-price="web.features" data-amount="1875">1&nbsp;875&nbsp;₾</span><span class="eur" data-en-only data-eur="web.features">≈&nbsp;€675</span><p>ready in 3–4 weeks, 1 year of domain and hosting included</p></div>
+          <ul class="wx-plan__list s-list" role="list"><li>Online booking</li><li>Catalogue</li><li>Blog and admin panel</li><li>Several languages</li></ul>
+          <div class="wx-plan__go"><a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I would like a website with extra features."><span>I want extra features</span></a></div>
         </li>
       </ol>
       <div class="wx-every">
-        <h3>All three include</h3>
-        <ul role="list"><li>The domain for 1 year, in your name</li><li>Hosting for 1 year, with no monthly fee to us</li><li>A separate layout for the phone, tablet and computer</li><li>Two rounds of changes</li></ul>
+        <h3 class="s-h3">All three include</h3>
+        <ul class="s-list" role="list"><li>The domain for 1 year, in your name</li><li>Hosting for 1 year, with no monthly fee to us</li><li>A separate layout for the phone, tablet and computer</li><li>Two rounds of changes</li></ul>
       </div>
       <div class="wx-every wx-every--adds">
-        <h3>If you need more</h3>
-        <div>
-          <dl>
-            <div><dt>Extra language</dt><dd><span class="price" data-price="web.extra-language" data-amount="95">95&nbsp;₾</span></dd></div>
-            <div><dt>Care: small changes, updates and technical checks</dt><dd><span class="price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</span></dd></div>
+        <h3 class="s-h3">If you need more</h3>
+        <dl class="s-rows">
+            <div><dt>Extra language</dt><dd><span class="price s-price s-price--s" data-price="web.extra-language" data-amount="95">95&nbsp;₾</span></dd></div>
+            <div><dt>Care: small changes, updates and technical checks</dt><dd><span class="price is-month s-price s-price--s" data-price="web.care" data-amount="99">99&nbsp;₾</span></dd></div>
           </dl>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- ═══ How it starts ═══ -->
-  <section class="wx-start" aria-labelledby="start-title">
+  <section class="s-sec s-paper wx-start" aria-labelledby="start-title">
     <div class="cp-wrap">
-      <h2 class="wx-h2" id="start-title">First you see it, then you pay the rest</h2>
+      <h2 class="s-h2 wx-h2" id="start-title">First you see it, then you pay the rest</h2>
       <ol role="list">
-        <li><b aria-hidden="true">1</b><h3>You write to us</h3><p>You tell us what you do. Within 24 hours you get the price and the timeline.</p></li>
-        <li><b aria-hidden="true">2</b><h3>You pay half and we start</h3><p>You send us your texts and photos, and we build the website.</p></li>
-        <li><b aria-hidden="true">3</b><h3>You check it on your phone</h3><p>Two rounds of changes are included in the price. You pay the rest after you have seen the finished website.</p></li>
+        <li><b aria-hidden="true">1</b><h3 class="s-h3">Write to us</h3><p>On WhatsApp or with the form: what you do and what you need.</p></li>
+        <li><b aria-hidden="true">2</b><h3 class="s-h3">You get an offer within 24 hours</h3><p>In writing: what is included, the timeline and the exact price.</p></li>
+        <li><b aria-hidden="true">3</b><h3 class="s-h3">We start</h3><p>You pay 50% and send us your texts and photos.</p></li>
+        <li><b aria-hidden="true">4</b><h3 class="s-h3">You check it on your phone</h3><p>You see the finished website. Two rounds of changes are included in the price.</p></li>
+        <li><b aria-hidden="true">5</b><h3 class="s-h3">We launch</h3><p>You pay the remaining 50% and the website goes live.</p></li>
       </ol>
-      <a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><span>Message us on WhatsApp</span></a>
+      <a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
     </div>
   </section>
 
-  <section class="cp-sec cp-faq theme-dark" id="faq" aria-labelledby="faq-title">
-    <div class="cp-wrap cp-faq__in">
-      <h2 class="cp-h2" id="faq-title">Frequently asked questions</h2>
+  <section class="s-sec s-paper s-faq" id="faq" aria-labelledby="faq-title">
+    <div class="cp-wrap s-faq__in">
+      <h2 class="s-h2" id="faq-title">Frequently asked questions</h2>
       <div>
         <details><summary>How long does it take?</summary><p>A website takes from 7 days to 4 weeks. You get the exact timeline in the offer.</p></details>
         <details><summary>Will the domain be mine, and is it included in the price?</summary><p>Yes. The price of every website includes the domain and the hosting for 1 year. The domain is registered in your name. From the second year, renewal is paid separately.</p></details>
@@ -389,14 +389,14 @@
     </div>
   </section>
 
-  <section class="cp-sec cp-end theme-dark" aria-labelledby="ask-title">
+  <section class="s-sec s-ink cp-end theme-dark" aria-labelledby="ask-title">
     <picture class="cp-end__pic" aria-hidden="true"><img src="../assets/img/work/savane/savane-city-evening-1670.webp" srcset="../assets/img/work/savane/savane-city-evening-1000.webp 1000w, ../assets/img/work/savane/savane-city-evening-1670.webp 1670w" sizes="100vw" width="1670" height="862" loading="lazy" decoding="async" alt="The SAVANE building in the evening, with lit windows"></picture>
     <div class="cp-wrap">
-      <h2 class="wx-h2" id="ask-title"><span class="wx-lit wx-rise">Let’s start</span> <span class="wx-lit wx-rise">your website</span></h2>
-      <p class="cp-lead">Write to us what you do. Within 24 hours we will tell you which website fits your business and budget.</p>
+      <h2 class="s-h2 wx-h2" id="ask-title"><span class="wx-lit wx-rise">Let’s start</span> <span class="wx-lit wx-rise">your website</span></h2>
+      <p class="s-lead cp-lead">Write to us what you do. Within 24 hours we will tell you which website fits your business and budget.</p>
       <div class="wx-acts">
-        <div><a class="wx-btn" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><span>Message us on WhatsApp</span></a></div>
-        <div><a class="wx-link" href="../#contact">Fill in the form</a></div>
+        <div><a class="x-btn x-btn--paper" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a></div>
+        <div><a class="x-link" href="../#contact">Fill in the form</a></div>
       </div>
       <nav class="cp-others" aria-label="Other services">
         <ul role="list"><li><a href="../campaigns/">Campaigns</a></li><li><a href="../invitations/">Invitations</a></li></ul>
