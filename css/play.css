@@ -10,6 +10,7 @@
 .front .pl { position: relative; z-index: 3; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 0 clamp(40px, 6vw, 96px); min-height: clamp(660px, 100svh, 860px); padding-top: 96px; padding-bottom: 48px; }
 .inv-page .pl__info .s-lead { margin-top: 24px !important; max-width: 27em; }
 .pl__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+.pl__info { position: relative; z-index: 3; }
 .pl__side { position: relative; z-index: 2; min-width: 0; }
 .pl__stage { position: relative; height: clamp(440px, calc(100svh - 220px), 620px); }
 .pl__foot { position: relative; z-index: 9; display: grid; place-items: center; height: 44px; }
