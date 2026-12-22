@@ -6,3 +6,4 @@ release/*.zip
 Thumbs.db
 .claude/settings.local.json
 node_modules/
+__pycache__/

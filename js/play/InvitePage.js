@@ -1,7 +1,7 @@
 /* Invitations page below the first screen: the guests who dance, the price cards and the collection that sorts itself.
    Words the page itself does not carry are here in both languages; the rest is in invitations/index.html. */
 
-import { whatsappUrl } from '../core/whatsapp.js?v=2612221544';
+import { whatsappUrl } from '../core/whatsapp.js?v=2612221745';
 
 const WORDS = {
   ka: {

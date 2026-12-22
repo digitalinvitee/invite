@@ -5,7 +5,7 @@
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
-import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221544';
+import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221745';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -115,15 +115,11 @@ function videos(still) {
 
 function rest(gsap) {
   $$('.wx-case').forEach((c) => {
-    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 32 }, { scale: 1, borderRadius: 20, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
+/* the camera steps back from the screen until the whole set is in view */
+    gsap.fromTo($('.wx-set__in', c), { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: $('.wx-set', c), start: 'top bottom', end: 'center center', scrub: .6 } });
   });
   $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 18, duration: .6, stagger: .06, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: h, start: 'top 84%' } }));
 
-  /* the pictures of the plans say how much there is: one page that scrolls, five pages laid out, a site that does things */
-  const one = $('.wx-plan__pic--one img');
-  if (one) gsap.to(one, { yPercent: -62, duration: 13, ease: 'sine.inOut', repeat: -1, yoyo: true, scrollTrigger: { trigger: one.parentNode, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' } });
-  const five = $('.wx-plan__pic--five');
-  if (five) gsap.from($$('img', five), { x: 0, left: '23%', top: '31%', duration: 1.1, ease: 'power3.inOut', stagger: .05, scrollTrigger: { trigger: five, start: 'top 72%' } });
   gsap.from('.wx-start b', { yPercent: 18, duration: .6, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.wx-start ol', start: 'top 78%' } });
 }
 

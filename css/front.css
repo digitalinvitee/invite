@@ -2,7 +2,6 @@
    uses its wrap and phone frame. Type, buttons, cards, questions and colours come from css/system.css and css/tokens.css;
    the --x-* names below only point to them. Everything is scoped to body.front. */
 
-
 body.front {
   --x-paper: var(--porcelain); --x-ink: var(--ink); --x-band: var(--porcelain-2); --x-rule: var(--s-rule); --x-mid: #666666; --x-text: var(--ink-3);
   --x-or: var(--signal); --x-tc: var(--signal-deep); --x-or-l: var(--s-or-l);
@@ -16,9 +15,6 @@ body.front {
 /* ── layout ── */
 .front .x-wrap { box-sizing: border-box; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--x-pad); }
 .front .x-g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
-.front .x-full { grid-column: 1 / -1; }
-
-/* ── type ── */
 
 /* ── buttons and links ── */
 .front .x-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
@@ -27,40 +23,13 @@ body.front {
 .front main [tabindex="-1"]:focus { outline: none; }
 
 /* ── screens: browser window and phone ── */
-.front .x-win { background: var(--x-paper); box-shadow: 0 40px 80px -40px rgba(16, 16, 16, .5); }
-.front .x-chr { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
-.front .x-chr i { width: 8px; height: 8px; border-radius: 50%; background: var(--x-rule); }
-.front .x-chr span { margin: 0 auto; padding: 2px 12px; background: var(--x-band); border-radius: 999px; font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-text); }
-.front .x-win > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .front .x-fon { padding: 6px; box-sizing: border-box; background: var(--x-ink); border-radius: 26px; box-shadow: 0 40px 80px -40px rgba(16, 16, 16, .55); }
 .front .x-fon img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; }
 .front .x-dark .x-fon { background: #262626; }
-
-/* ── hero ── */
-.front .x-hero { padding: 48px 0 104px; }
-.front .x-hero__grid { align-items: center; }
-.front .x-hero__copy { grid-column: 1 / 7; }
-.front .x-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.front .x-hero__facts { list-style: none; margin-top: 48px; padding: 16px 0 0; border-top: 1px solid var(--x-rule); display: flex; flex-wrap: wrap; gap: 8px 28px; font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-text); }
-
-.front .x-col { grid-column: 7 / 13; position: relative; aspect-ratio: 644 / 632; container-type: inline-size; }
-.front .x-col > * { position: absolute; }
-.front .x-col__cam { left: 14%; top: 4.1%; width: 86%; z-index: 1; }
-.front .x-col__web { left: 34%; top: 52.5%; width: 66%; z-index: 2; }
-.front .x-col__inv { left: 5%; top: 47.5%; width: 21%; z-index: 4; }
-.front .x-lb { z-index: 5; display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; background: var(--x-ink); color: var(--x-paper); border-radius: 999px; font: 500 13px/1 var(--x-body); text-decoration: none; white-space: nowrap; }
-.front .x-lb b { font-weight: 500; color: var(--x-or); }
-.front .x-lb:hover { background: var(--x-or); color: var(--x-ink); }
-.front .x-lb:hover b { color: var(--x-ink); }
-.front .x-col__l1 { left: calc(34% + 16px); top: 50.5%; }
-.front .x-col__l3 { left: calc(14% + 16px); top: 2.1%; }
-.front .x-col__l4 { left: calc(5% + 12px); top: 45.4%; }
+.front .x-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 3.4vw, 48px); }
 
 /* ── service sections ── */
-.front .x-run { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; padding-top: 28px; border-top: 1px solid currentColor; }
-.front .x-run__price { padding-bottom: 12px; font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-tc); }
-.front .x-dark .x-run__price { color: var(--x-or); }
-.front .x-run .price { font: inherit; color: inherit; }
+.front .x-run { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
 .front .x-run .is-from::before, .front .x-run .is-from::after { font-size: 1em; color: inherit; }
 
 .front .x-foot { margin-top: 104px; align-items: start; }
@@ -68,51 +37,9 @@ body.front {
 .front .x-rules li { padding-top: 24px; border-top: 1px solid currentColor; }
 .front .x-rules p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--x-text); }
 .front .x-cta { grid-column: 10 / 13; padding-top: 24px; }
-.front .x-cta .x-links, .front .x-cta2 .x-links { margin-top: 20px; }
+.front .x-cta .x-links { margin-top: 20px; }
 
-/* strips that move from right to left; on touch screens they scroll with a finger */
-.front .x-mq { margin-top: 88px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--x-pad); padding: 0 var(--x-pad) 48px; scrollbar-width: none; }
-.front .x-mq::-webkit-scrollbar { display: none; }
-.front .x-mq__t { display: flex; width: max-content; }
-.front .x-mq__s { display: flex; align-items: flex-start; }
-.front .x-mq__s[aria-hidden] { display: none; }
-.front .x-mi { flex: none; display: block; width: 640px; margin-right: 32px; color: inherit; text-decoration: none; scroll-snap-align: start; }
-.front .x-mi--story { width: 207px; }
-.front .x-mi__f { position: relative; }
-.front .x-mi__ph { position: absolute; right: 5%; bottom: -40px; width: 20%; z-index: 2; }
-.front .x-mi__c { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-top: 64px; padding-top: 14px; border-top: 1px solid currentColor; }
-.front .x-mi__c b { font: 600 24px/1.1 var(--x-disp); letter-spacing: -.02em; }
-.front .x-mi__c span { font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-tc); }
-.front .x-dark .x-mi__c span { color: var(--x-or); }
-.front .x-mi:hover .x-mi__c b { color: var(--x-or); }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .front .x-mq { overflow: hidden; padding: 0 0 48px; scroll-snap-type: none; }
-  .front .x-mq__s[aria-hidden] { display: flex; }
-  .front .x-mq__t { animation: x-mq var(--d, 60s) linear infinite; }
-  .front .x-mq:hover .x-mq__t, .front .x-mq:focus-within .x-mq__t { animation-play-state: paused; }
-}
-@keyframes x-mq { to { transform: translateX(-50%); } }
-
-/* SEO */
-.front .x-steps { list-style: none; padding: 0; }
-.front .x-steps li { position: relative; padding: 0 0 24px 24px; border-left: 1px solid var(--x-rule); }
-.front .x-steps li:last-child { padding-bottom: 0; }
-.front .x-steps li.is-on::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 100%; background: var(--x-or); }
-.front .x-steps h3 { font: 600 28px/1.1 var(--x-disp); letter-spacing: -.02em; color: var(--x-mid); }
-.front .x-steps li.is-on h3 { color: var(--x-ink); }
-.front .x-steps p { margin-top: 10px; font-size: 17px; line-height: 1.55; color: var(--x-text); }
-.front .x-cta2 { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.front .x-cta2 .x-links { margin-top: 0; }
-.front .x-gd { display: flex; gap: 1.3cqw; }
-.front .x-gd i { width: 5.8cqw; height: 5.8cqw; border-radius: 50%; border: 1px solid var(--x-mid); }
-.front .x-gp { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.front .x-gp i { background: var(--x-text); }
-.front .x-gp i:nth-child(2) { background: var(--x-mid); }
-.front .x-gl { display: flex; flex-direction: column; gap: 1cqw; }
-.front .x-gl i { display: block; height: 1cqw; width: 80%; background: var(--x-text); }
-.front .x-gl i + i { width: 60%; }
-
-/* campaigns: dark, opened like an envelope */
+/* campaigns: dark */
 .front .x-dark { background: var(--x-ink); color: var(--x-paper); }
 .front .x-tl { grid-column: 1 / 10; list-style: none; margin-top: 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; border-top: 1px solid var(--x-mid); }
 .front .x-tl li { position: relative; padding-top: 32px; }
@@ -123,16 +50,6 @@ body.front {
 
 /* invitations */
 .front .x-inv { padding-bottom: 160px; }
-.front .x-trio { margin-top: 96px; display: flex; justify-content: center; align-items: flex-start; gap: 96px; }
-.front .x-trio > a { display: block; width: 240px; margin-top: 80px; color: inherit; text-decoration: none; }
-.front .x-trio > a:nth-child(2) { width: 280px; margin-top: 0; }
-.front .x-trio .x-fon { padding: 8px; border-radius: 36px; }
-.front .x-trio .x-fon img { border-radius: 28px; }
-.front .x-trio > a:nth-child(2) .x-fon { border-radius: 40px; }
-.front .x-trio > a:nth-child(2) .x-fon img { border-radius: 32px; }
-.front .x-trio .x-mi__c { margin-top: 24px; }
-.front .x-trio > a:hover .x-mi__c b { color: var(--x-or); }
-.front .x-inv .x-inv__all { margin-top: 72px; text-align: center; }
 .front .x-inv .x-rules { margin-top: 112px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .front .x-inv__cta { margin-top: 72px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; }
 
@@ -155,7 +72,6 @@ body.front {
 .front .x-plan__price .price { font: inherit; }
 .front .x-plan__time { grid-area: time; margin-top: 8px; text-align: right; font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-text); }
 .front .x-tk__more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; margin-top: 32px; }
-.front .x-tk__more--solo .x-tk__note { grid-column: 2; }
 .front .x-tk__sub { font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-text); }
 .front .x-adds div { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--x-band); font-size: 16px; }
 .front .x-adds dd { font-weight: 500; white-space: nowrap; }
@@ -177,11 +93,6 @@ body.front {
 .front .x-five li.is-pay .x-five__line::before { background: var(--x-or); }
 .front .x-five p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--x-text); }
 
-/* ── questions ── */
-
-/* ── shared parts in the same type ── */
-.front .site-footer::after { content: none; }
-
 /* ── Georgian: FiraGO, no capitals, accent by colour ── */
 html[lang="ka"] .front .x-run .is-from::after { font-size: 1em; color: inherit; }
 
@@ -189,48 +100,24 @@ html[lang="ka"] .front .x-run .is-from::after { font-size: 1em; color: inherit; 
 
 /* ── tablet ── */
 @media (max-width: 64em) {
-  .front .x-hero__copy, .front .x-col, .front .x-rules, .front .x-cta, .front .x-tl { grid-column: 1 / -1; }
-  .front .x-col { margin-top: 56px; }
+.front .x-hero__copy, .front .x-rules, .front .x-cta, .front .x-tl { grid-column: 1 / -1; }
   .front .x-cta { padding-top: 40px; }
   .front .x-five { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .front .x-five__line { margin-right: 0; }
-  .front .x-trio { gap: 40px; }
 }
 
 /* ── phone ── */
 @media (max-width: 40em) {
-  .front .x-hero { padding: 28px 0 56px; }
-  .front .x-hero__actions { flex-direction: column; gap: 10px; margin-top: 24px; }
+    .front .x-hero__actions { flex-direction: column; gap: 10px; margin-top: 24px; }
   .front .x-hero__actions .x-btn { width: 100%; }
-  .front .x-hero__facts { flex-direction: column; gap: 0; padding: 0; border: 0; margin-top: 24px; font: 500 13px/1.4 var(--x-body); }
-  .front .x-hero__facts li { padding: 10px 0; border-top: 1px solid var(--x-rule); }
-  .front .x-hero__facts li:last-child { border-bottom: 1px solid var(--x-rule); }
-  .front .x-col { aspect-ratio: 350 / 400; margin-top: 32px; background: var(--x-band); overflow: hidden; }
-  .front .x-col__web, .front .x-col__l1 { display: none; }
-  .front .x-col__cam { left: 4.5%; top: 6%; width: 70%; }
-  .front .x-col__inv { left: auto; right: 5.5%; top: 21%; width: 40%; }
-  .front .x-col__l3 { left: 8%; top: 3%; }
-  .front .x-col__l4 { left: auto; right: 9%; top: 18%; }
   .front .x-run { padding-top: 12px; }
-  .front .x-run__price { padding: 0; font: 500 13px/1.4 var(--x-body); }
-  .front .x-mq { margin-top: 32px; padding-bottom: 32px; }
-  .front .x-mi { width: 300px; margin-right: 16px; }
-  .front .x-mi--story { width: 104px; }
-  .front .x-mi__ph { bottom: -20px; }
-  .front .x-mi__c { margin-top: 32px; }
-  .front .x-mi__c b { font-size: 17px; }
   .front .x-foot { margin-top: 32px; }
   .front .x-rules { grid-template-columns: 1fr; row-gap: 24px; }
-  .front .x-rules p, .front .x-steps p { font-size: 15px; }
-  .front .x-cta .x-btn, .front .x-cta2 .x-btn, .front .x-inv__cta .x-btn { width: 100%; }
-  .front .x-steps h3 { font-size: 21px; }
+.front .x-rules p { font-size: 15px; }
+  .front .x-cta .x-btn, .front .x-inv__cta .x-btn { width: 100%; }
   .front .x-tl { grid-template-columns: 1fr; row-gap: 28px; border-top: 0; margin-top: 0; }
   .front .x-tl li { padding: 0 0 0 28px; }
   .front .x-tl li::before { top: 6px; }
-  .front .x-trio { justify-content: flex-start; gap: 16px; margin: 32px calc(var(--x-pad) * -1) 0; padding: 0 var(--x-pad); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .front .x-trio > a, .front .x-trio > a:nth-child(2) { flex: none; width: 200px; margin-top: 0; scroll-snap-align: start; }
-  .front .x-inv .x-inv__all { margin-top: 36px; }
-  .front .x-inv__all .x-btn { width: 100%; }
   .front .x-inv .x-rules { margin-top: 48px; grid-template-columns: 1fr; }
   .front .x-inv__cta { margin-top: 40px; justify-content: flex-start; }
   .front .x-inv { padding-bottom: 72px; }
@@ -241,7 +128,6 @@ html[lang="ka"] .front .x-run .is-from::after { font-size: 1em; color: inherit; 
   .front .x-plan__name, .front .x-plan__price { font-size: 21px; }
   .front .x-plan__time { text-align: left; margin-top: 0; }
   .front .x-tk__more { grid-template-columns: 1fr; row-gap: 20px; }
-  .front .x-tk__more--solo .x-tk__note { grid-column: 1; }
   .front .x-perf::before { left: -20px; } .front .x-perf::after { right: -20px; }
   .front .x-perf::before, .front .x-perf::after { width: 40px; height: 40px; top: 4px; }
   .front .x-perf i { left: 32px; right: 32px; }
@@ -250,117 +136,11 @@ html[lang="ka"] .front .x-run .is-from::after { font-size: 1em; color: inherit; 
   .front .x-five__top { height: 40px; }
   .front .x-five__n { font-size: 40px; }
 }
-
-/* markup details: dots drawn by CSS, caption in two lines, numbered labels */
-.front .x-chr::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--x-rule); box-shadow: 14px 0 var(--x-rule), 28px 0 var(--x-rule); margin-right: 28px; flex: none; }
-.front .x-mi__n { font: 600 24px/1.1 var(--x-disp); letter-spacing: -.02em; }
-.front .x-mi__t { font: 400 var(--s-small)/1.45 var(--x-body); color: var(--x-tc); }
-.front .x-dark .x-mi__t { color: var(--x-or); }
-.front .x-mi:hover .x-mi__n, .front .x-trio > a:hover .x-mi__n { color: var(--x-or); }
-.front .x-lb::before { content: attr(data-n); font-weight: 500; color: var(--x-or); }
-.front .x-lb:hover::before { color: var(--x-ink); }
 .front .x-links { list-style: none; padding: 0; margin: 0; }
-html[lang="ka"] .front .x-mi__n { font-family: var(--x-body); font-weight: 700; letter-spacing: -.01em; }
-@media (max-width: 40em) { .front .x-mi__n { font-size: 17px; } }
-.front .x-hero { padding-top: clamp(32px, 6vw, 96px); }
-.front .x-hero { padding-top: clamp(96px, 8vw, 120px); }
-@media (max-width: 40em) {
-  .front .x-trio { scroll-padding-inline: var(--x-pad); }
-}
 
-/* hero collage, second arrangement: the Jetour cover large on top, its title left clear */
-@media (min-width: 40.01em) {
-  .front .x-col__cam { left: 22%; top: 4%; width: 78%; }
-  .front .x-col__inv { left: 3%; top: 41%; width: 20%; }
-  .front .x-col__web { left: 38%; top: 55%; width: 62%; }
-  .front .x-col__l3 { left: calc(22% + 16px); top: 2%; }
-  .front .x-col__l4 { left: calc(3% + 12px); top: 39%; }
-  .front .x-col__l1 { left: calc(38% + 16px); top: 53%; }
-}
-@media (min-width: 40.01em) {
-  .front .x-col__inv { top: 50%; }
-  .front .x-col__l4 { top: 48%; }
-}
-
-/* hero collage, third arrangement: a larger phone playing the live invitation on the left,
-   Jetour on top, KAI below, the Google card on the right where the two windows meet */
-@media (min-width: 40.01em) {
-  .front .x-col { aspect-ratio: 644 / 640; }
-  .front .x-col__cam { left: 26%; top: 4%; width: 74%; }
-  .front .x-col__inv { left: 0; top: 20%; width: 28%; z-index: 4; }
-  .front .x-col__web { left: 34%; top: 54%; width: 66%; }
-  .front .x-col__l3 { left: calc(26% + 16px); top: 2%; }
-  .front .x-col__l4 { left: 14px; top: 18%; }
-  .front .x-col__l1 { left: calc(34% + 16px); top: 52%; }
-}
-.front .x-col__inv { border-radius: 30px; padding: 7px; }
 .front .x-fon video { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 23px; background: #1d2418; }
-/* the envelope photo in the hero phone, a little closer so the envelope reads at this size */
-.front .x-col__inv { overflow: hidden; }
-.front .x-col__inv img { transform: scale(1.12); transform-origin: 50% 52%; }
-.front .x-col__inv > img { border-radius: 23px; }
-/* hero copy sized to the collage beside it: starts with the Jetour window, ends with KAI */
-@media (min-width: 64.01em) {
-  .front .x-hero__grid { align-items: center; }
-  .front .x-hero__copy { padding-top: 40px; }
-  .front .x-hero__actions { margin-top: 40px; }
-}
-@media (min-width: 64.01em) {
-  .front .x-hero__copy { padding-top: 24px; }
-  .front .x-hero__actions { margin-top: 48px; }
-}
-@media (min-width: 64.01em) {
-  .front .x-hero__copy { padding-top: 40px; }
-}
-
-/* SEO: the full Google profile carries real photos of the salon (the bare one on the left stays empty on purpose) */
-/* the bare profile has one photo of the door and nothing else */
-.front .x-g2__ph { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-/* before: a map pin and a name, nothing else; after: photos, rating, where it is and the website */
-.front .x-g2__ph { display: none; }
-
-/* phone: all four in the collage, the same arrangement as on a laptop, scaled down */
-@media (max-width: 40em) {
-  .front .x-col { aspect-ratio: 644 / 640; background: none; overflow: visible; margin-top: 40px; }
-  .front .x-col__web, .front .x-col__l1 { display: block; }
-  .front .x-col__l1 { display: inline-flex; }
-  .front .x-col__cam { left: 26%; top: 4%; width: 74%; }
-  .front .x-col__inv { left: 0; right: auto; top: 20%; width: 28%; padding: 4px; border-radius: 18px; }
-  .front .x-col__inv img { border-radius: 14px; }
-  .front .x-col__web { left: 38%; top: 54%; width: 58%; }
-  .front .x-col__l3 { left: calc(26% + 8px); right: auto; top: 1%; }
-  .front .x-col__l4 { left: 6px; right: auto; top: 16.5%; }
-  .front .x-col__l1 { left: calc(38% + 8px); top: 50.5%; }
-  .front .x-lb { height: 20px; padding: 0 8px; gap: 5px; font-size: 10px; }
-  .front .x-chr { height: 18px; padding: 0 7px; }
-  .front .x-chr::before { width: 5px; height: 5px; box-shadow: 9px 0 var(--x-rule), 18px 0 var(--x-rule); margin-right: 18px; }
-  .front .x-chr span { font-size: 8px; padding: 1px 6px; }
-}
-@media (max-width: 40em) {
-  .front .x-col { aspect-ratio: 644 / 600; }
-}
-
-/* project rows move on their own on every screen, as on a laptop (reduced motion keeps the swipe row) */
-@media (prefers-reduced-motion: no-preference) {
-  .front .x-mq { overflow: hidden; padding-left: 0; padding-right: 0; scroll-snap-type: none; }
-  .front .x-mq__s[aria-hidden] { display: flex; }
-  .front .x-mq__t { animation: x-mq var(--d, 60s) linear infinite; }
-}
-@media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
-  .front .x-mq__t { animation-duration: calc(var(--d, 60s) * .55); }
-}
-/* invitations: the second set only exists for the loop */
-.front .x-trio > .x-trio__dup { display: none; }
-/* on phones the three invitations run right to left on their own, like the project rows; nobody has to swipe */
-@media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
-  .front .x-inv { overflow-x: clip; }
-  .front .x-trio { width: max-content; gap: 0; margin: 32px 0 0; padding: 0; overflow: visible; scroll-snap-type: none; animation: x-mq 26s linear infinite; }
-  .front .x-trio > a, .front .x-trio > a:nth-child(2) { margin-right: 16px; scroll-snap-align: none; }
-  .front .x-trio > .x-trio__dup { display: block; }
-}
-
-/* Georgian labels are set in FiraGO on these pages, not in the mono face, so their word spaces stay as they are */
-html[lang="ka"] body.front :is(.label, .label span, .footer__tools a, .footer__tools button):not(:lang(en)) { word-spacing: normal !important; }
+html[lang="ka"] body.front :is(.label, .label span):not(:lang(en)) { word-spacing: normal !important; }
+@media (max-width: 40em) { html[lang] body.front :is(.x-inv__cta, .x-cta) .x-btn { padding-inline: 16px; } }
 
 /* ── Contact: what to say on the left, one short form on the right ── */
 .front .contact { padding-block: clamp(72px, 9vw, 136px); }
@@ -377,27 +157,6 @@ html[lang="ka"] body.front :is(.label, .label span, .footer__tools a, .footer__t
 @media (max-width: 64em) { .front .ct { grid-template-columns: 1fr; gap: 44px; } }
 @media (max-width: 40em) { .front .ct__form .form__foot { grid-template-columns: 1fr; } .front .ct__form .btn--send { width: 100%; } }
 
-/* ── homepage, the three services: a smaller title, one light line under it, always in the same place.
-   Project captions are written the same way: the name, the kind of work under it. No italics. ── */
-.front .x-run { align-items: baseline; padding-bottom: 0; }
-.front .x-run .x-run__price { padding: 0; font: 400 17px/1.3 var(--x-body); }
-.front .x-mi .x-mi__c, .front .x-trio .x-mi__c { display: block; }
-.front .x-mi__c .x-mi__n,
-html[lang="ka"] .front .x-mi__c .x-mi__n { font: 600 18px/1.3 var(--x-body); letter-spacing: 0; }
-.front .x-mi__c .x-mi__t { margin-top: 2px; font: 400 14px/1.45 var(--x-body); }
-.front .x-chr span { font-family: var(--x-body); font-size: 11px; }
-@media (max-width: 40em) {
-  .front .x-run .x-run__price { font-size: 16px; }
-  .front .x-mi__c .x-mi__n, html[lang="ka"] .front .x-mi__c .x-mi__n { font-size: 16px; }
-  .front .x-chr span { font-size: 9px; }
-}
-
-
-/* ── a small tag: our own concepts, and the package most people choose ── */
-.front .x-tag { display: inline-block; padding: 3px 9px; border: 1px solid currentColor; border-radius: 999px; font: 500 12px/1.35 var(--x-body); white-space: nowrap; }
-.front .x-mi__c { position: relative; }
-.front .x-mi__c .x-tag { position: absolute; right: 0; top: 16px; }
-
 /* ── the studio: who makes it ── */
 .front .x-studio { padding: 112px 0; }
 .front .x-studio__in { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 64px; align-items: end; }
@@ -411,7 +170,6 @@ html[lang="ka"] .front .x-mi__c .x-mi__n { font: 600 18px/1.3 var(--x-body); let
   .front .x-studio { padding: 88px 0; }
 }
 @media (max-width: 40em) {
-  .front .x-mi__c .x-tag { top: 14px; font-size: 11px; }
   .front .x-studio { padding: 56px 0; }
 }
 
@@ -426,11 +184,9 @@ html[lang="ka"] .front .x-mi__c .x-mi__n { font: 600 18px/1.3 var(--x-body); let
 .front .x-plan .s-tag { margin-top: 10px; }
 .front .x-five h3 { margin-top: 22px; }
 .front .x-tl h3, .front .x-rules h3 { text-wrap: balance; }
-.front .x-win { border-radius: 12px; overflow: hidden; }
 html[lang] body.front .ct .contact__title { max-width: 12em; }
 .front .ct .contact__title em { white-space: nowrap; }
 @media (max-width: 40em) {
   .front .x-hero__lead { font-size: 17px; }
   .front .x-five h3 { margin-top: 14px; }
 }
-@media (max-width: 40em) { html[lang] body.front :is(.x-inv__all, .x-inv__cta, .x-cta) .x-btn { padding-inline: 16px; } }

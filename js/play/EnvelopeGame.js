@@ -1,29 +1,19 @@
-/* Invitations page cover: one real envelope. One tap breaks the seal, the flap opens and the invitation comes out.
-   "flap" is the top flap's outline and "seal" the wax seal [centre x, centre y, width], both in parts of the picture's own width and height. */
+/* Invitations page cover: one envelope. One tap breaks the seal, the flap opens and the invitation comes out.
+   The envelope is a rendered film (tools/scenes/envelope.py, assets/video/envelope.mp4) that stands still on its first
+   picture until it is tapped. When it ends, a real phone with the whole invitation takes the place of the filmed one:
+   PLACE is where the filmed phone stands in the last picture, in parts of the picture (left, top, width). */
 
 const IMG = new URL('../../assets/img/play/', import.meta.url).href;
-const LIVE = 'https://digitalinvitee.github.io/';
-
-const ENVELOPE = [
-  { id: 'oto', name: { ka: 'ოთო და თაკო', en: 'Oto & Tako' }, kind: 'wedding', url: 'oto-da-tako/', size: [839, 574], w: 600, wm: 88, ink: '#232B14', flat: '#E3E7CF', hand: 'GL Kupiura',
-    flap: '0 .02 .02 0 .98 0 1 .02 .54 .66 .5 .68 .46 .66', fold: 0, seal: [.5, .6, .18], baked: true, lining: '#EFE8D8', gap: '#252E16', colors: ['#4D5A2E', '#FFFFFF', '#EFE8D8', '#8FA05A'] },
-][0];
+const FILM = new URL('../../assets/video/envelope.mp4', import.meta.url).href;
+const LIVE = 'https://digitalinvitee.github.io/oto-da-tako/';
+const PLACE = [.4075, .196, .184];
+const COLORS = ['#4D5A2E', '#FFFFFF', '#EFE8D8', '#8FA05A'];
 const WORDS = {
-  ka: {
-    kind: { wedding: 'საქორწილო მოსაწვევი', birthday: 'დაბადების დღის მოსაწვევი', corporate: 'კორპორატიული მოსაწვევი' },
-    seal: 'დააჭირეთ ბეჭედს',
-    breakSeal: 'ბეჭდის გატეხა', open: 'მოსაწვევის გახსნა',
-  },
-  en: {
-    kind: { wedding: 'wedding invitation', birthday: 'birthday invitation', corporate: 'corporate event invitation' },
-    seal: 'Tap the seal',
-    breakSeal: 'break the seal', open: 'open the invitation',
-  },
+  ka: { seal: 'დააჭირეთ ბეჭედს', open: 'ოთო და თაკო: ბეჭდის გატეხა', page: 'ოთო და თაკო: საქორწილო მოსაწვევი' },
+  en: { seal: 'Tap the seal', open: 'Oto & Tako: break the seal', page: 'Oto & Tako: wedding invitation' },
 };
 const LANG = document.documentElement.lang === 'ka' ? 'ka' : 'en';
 const T = WORDS[LANG];
-
-const nameOf = (e) => e.name[LANG];
 
 export function initEnvelopeGame() {
 
@@ -36,35 +26,21 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
 const small = () => matchMedia('(max-width: 40em)').matches;
 
-/* ── build the envelope ── */
-const build = (e) => {
-  const [W, H] = e.size;
-  const pts = e.flap.split(' ').map(Number).map((v, i) => (v * (i % 2 ? H : W)).toFixed(1)).join(' ');
-  const [sx, sy, sd] = e.seal;
-  const shape = (fill) => `<polygon points="${pts}" fill="${fill}"/>${e.baked ? `<circle cx="${sx * W}" cy="${sy * H}" r="${sd * W * .52}" fill="${fill}"/>` : ''}`;
-  const svg = (inner) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${inner}</svg>`;
-  const photo = (attr) => `<image href="${IMG}${e.id}.webp" width="${W}" height="${H}" preserveAspectRatio="none" ${attr}/>`;
-  const el = document.createElement('div');
-  el.className = `ev ev--${e.id}${e.baked ? '' : ' ev--seal'}`;
-  el.style.cssText = `--w:${e.w}px;--wm:${e.wm};--ratio:${W} / ${H};--fold:${e.fold * 100}%;--sx:${sx * 100}%;--sy:${sy * 100}%;--sd:${sd * 100}%;--sh:${(sd * 100 / (e.ratio || 1)).toFixed(2)}cqw;--lift:${e.lift || 0}px`;
-  el.innerHTML = `<div class="ev__body">
-    <div class="ev__layer ev__base"><img src="${IMG}${e.id}.webp" alt="" draggable="false"></div>
-    <div class="ev__layer ev__gap">${svg(shape(e.gap))}</div>
-    <div class="ev__layer ev__pocket">${svg(`<defs><mask id="m-${e.id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${shape('#000')}</mask></defs>${photo(`mask="url(#m-${e.id})"`)}`)}</div>
-    <div class="ev__layer ev__flap"><div class="ev__lining">${svg(`<polygon points="${pts}" fill="${e.lining}" stroke="${e.lining}" stroke-linejoin="round"/>`)}</div><div class="ev__front">${svg(`<defs><clipPath id="c-${e.id}"><polygon points="${pts}"/></clipPath></defs>${photo(`clip-path="url(#c-${e.id})"`)}`)}</div></div>
-    ${e.hands ? `<div class="ev__layer ev__hands"><img src="${IMG}${e.id}-hands.webp" alt=""></div>` : ''}
-    <button class="ev__seal" type="button" aria-label="${nameOf(e)}: ${T.breakSeal}">${e.baked ? '' : `<img class="ev__whole" src="${IMG}${e.id}-seal.webp" alt="">`}<img class="ev__half ev__half--a" src="${IMG}${e.id}-seal.webp" alt=""><img class="ev__half ev__half--b" src="${IMG}${e.id}-seal.webp" alt=""><svg class="ev__crack" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M62 6L53 26L68 46L52 70L66 94L57 114"/></svg></button>
-  </div>`;
-  return el;
-};
-const el = build(ENVELOPE);
-el.classList.add('is-front');
-/* the picture already on the page becomes the envelope's own, so it is not drawn (and measured) twice */
-const still = stage.querySelector('.pl__still');
-if (still) { still.className = ''; still.alt = ''; still.draggable = false; el.querySelector('.ev__base img').replaceWith(still); }
-stage.replaceChildren(el);
+const env = stage.querySelector('.pl__env');
+const seal = document.createElement('button');
+seal.type = 'button'; seal.className = 'pl__seal'; seal.setAttribute('aria-label', T.open);
+env.append(seal);
 hint.textContent = T.seal;
-game.querySelector('.pl__live').href = LIVE + ENVELOPE.url;
+game.querySelector('.pl__live').href = LIVE;
+
+/* the film waits on its first picture, which is the still already on the page */
+let film = null;
+if (!calm) {
+  film = document.createElement('video');
+  film.muted = true; film.playsInline = true; film.preload = 'auto'; film.tabIndex = -1; film.setAttribute('aria-hidden', 'true');
+  film.src = FILM;
+  env.insertBefore(film, seal);
+}
 
 const phone = document.createElement('div');
 phone.className = 'pl__phone';
@@ -72,45 +48,48 @@ phone.innerHTML = '<div class="x-fon"><div class="pl__scroll" tabindex="0" role=
 const screen = phone.querySelector('.pl__scroll');
 const page = phone.querySelector('img');
 
-let tapped = false;
-const state = (...names) => ['is-open', 'is-out', 'is-read'].forEach((n) => game.classList.toggle(n, names.includes(n)));
-
 /* ── opening ── */
 const load = () => {
-  const e = ENVELOPE, src = `${IMG}${e.id}-inside.webp`;
-  if (page.src !== src) { page.src = src; screen.setAttribute('aria-label', `${nameOf(e)}: ${T.kind[e.kind]}`); }
+  if (!page.src) { page.src = `${IMG}oto-inside.webp`; screen.setAttribute('aria-label', T.page); }
   return page.decode().catch(() => {});
 };
 
-const open = async () => {
-  const e = ENVELOPE, ready = load();
-  el.querySelector('.ev__body').append(phone);
-  screen.scrollTop = 0;
-  const wide = matchMedia('(min-width: 64.01em)').matches;
-  const tall = wide ? Math.min(600, stage.offsetHeight - 14) : small() ? 516 : 570;
-  phone.style.setProperty('--ph', `${tall}px`);
-  state('is-open');
-  burst(...centreOf(el.querySelector('.ev__seal')), small() ? 70 : 110, 900, e.colors);
-  await Promise.all([wait(600), ready]);
-  state('is-open', 'is-out');
-  await wait(620);
-  /* on computers the phone stands in the middle of the stage, on phones the stage grows for it */
-  state('is-open', 'is-out', 'is-read');
-  const full = wide ? stage.offsetHeight : small() ? 540 : 600;
-  phone.style.setProperty('--rise', `${Math.round(full * (.5 - (small() ? .62 : .58)))}px`);
-  await wait(800);
-  if (!calm) glide();
-};
+/* plays to the end; resolves early if the film cannot play, so the invitation always comes out */
+const roll = () => new Promise((done) => {
+  if (!film) { done(); return; }
+  const cap = setTimeout(done, 6000), end = () => { clearTimeout(cap); done(); };
+  film.addEventListener('ended', end, { once: true });
+  film.addEventListener('error', end, { once: true });
+  film.addEventListener('playing', () => env.classList.add('is-rolling'), { once: true });
+  film.play().catch(end);
+});
 
-/* one tap: the seal cracks, and a moment later it breaks */
+let tapped = false;
 const tap = async () => {
   if (tapped) return;
   tapped = true;
   if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([20, 30, 40]);
-  load();
-  el.classList.add('is-hit');
-  await wait(240);
-  open();
+  const ready = load();
+  game.classList.add('is-open');
+  burst(...centreOf(seal), small() ? 70 : 110, 900, COLORS);
+  await Promise.all([roll(), ready]);
+
+  /* the real phone stands exactly on the filmed one, then comes to the front */
+  const wide = matchMedia('(min-width: 64.01em)').matches;
+  const tall = wide ? Math.min(600, stage.offsetHeight - 14) : small() ? 516 : 570;
+  phone.style.setProperty('--ph', `${tall}px`);
+  stage.append(phone);
+  screen.scrollTop = 0;
+  const e = env.getBoundingClientRect(), p = phone.getBoundingClientRect(), k = e.width * PLACE[2] / p.width;
+  phone.style.transform = `translate(${e.left + e.width * (PLACE[0] + PLACE[2] / 2) - p.left - p.width / 2}px, ${e.top + e.height * PLACE[1] + p.height * k / 2 - p.top - p.height / 2}px) scale(${k})`;
+  phone.classList.add('is-out');
+  void phone.offsetWidth;
+  await wait(120);
+  game.classList.add('is-read');
+  phone.classList.add('is-front');
+  phone.style.transform = 'none';
+  await wait(900);
+  if (!calm) glide();
 };
 
 /* the invitation scrolls by itself until someone takes over */
@@ -168,13 +147,5 @@ function centreOf(el) {
   return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2];
 }
 
-el.addEventListener('click', (ev) => { if (!ev.target.closest('.pl__phone')) tap(); });
-
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm) {
-  hero.addEventListener('pointermove', (e) => {
-    const b = el.getBoundingClientRect(), clamp = (v) => Math.max(-1, Math.min(1, v));
-    hero.style.setProperty('--tx', clamp((e.clientX - b.left - b.width / 2) / b.width).toFixed(3));
-    hero.style.setProperty('--ty', clamp((e.clientY - b.top - b.height / 2) / b.height).toFixed(3));
-  });
-}
+env.addEventListener('click', tap);
 }
