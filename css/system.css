@@ -18,6 +18,8 @@
 @font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 /* ── faces: set on the body, so they win over the older page tokens ── */
+/* the root too: otherwise the browser downloads the old faces for nothing */
+html:root[lang] { font-family: "FiraGO", system-ui, sans-serif; }
 html[lang] body { --font-sans: var(--s-body); --font-mono: var(--s-body); font-family: var(--s-body); background-color: var(--bg); color: var(--fg); }
 
 /* ── type (margins are the page's business: every page resets them to 0 in its own file) ── */

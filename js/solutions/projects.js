@@ -360,8 +360,8 @@ export const projects = [
         alt: 'After the RSVP: You are on the guest list, a note that this demo did not send the reply, and a dark guest pass with the guest name, company, date and time.'
       }
     ],
-    coverImage: 'assets/img/work/nexora/nexora-shot-hero-960.webp',
-    coverSrcset: 'assets/img/work/nexora/nexora-shot-hero-960.webp 960w, assets/img/work/nexora/nexora-shot-hero-1600.webp 1600w',
+    coverImage: 'assets/img/work/nexora/nexora-shot-hero-en-960.webp',
+    coverSrcset: 'assets/img/work/nexora/nexora-shot-hero-en-960.webp 960w, assets/img/work/nexora/nexora-shot-hero-en-1600.webp 1600w',
     coverSize: [1600, 1000],
     coverAlt: 'The first screen of the NEXORA website: Annual Partner Summit 2026 in a light serif over a glass building at dusk, with the date, time, venue and a Confirm attendance button.',
     caseStudyUrl: 'work/nexora/',

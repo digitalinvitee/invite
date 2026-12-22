@@ -228,8 +228,7 @@ Two projects were added to the portfolio, in both languages, without changing th
 | Images | `assets/img/work/nexora/` | `assets/img/work/savane/` |
 
 Every image is a real capture of the live site (desktop 1600 × 1000 and 960 × 600, phone 390 × 844 at 1× and 2×, WebP),
-taken in headless Chrome in November 2026; the share images `assets/img/og/og-nexora.jpg` is built
-from those captures in the studio's type. Both projects are also in `js/solutions/projects.js`, which
+taken in headless Chrome in November 2026; the share pictures `assets/img/og/share-*.jpg` of every page are made by `tools/og.mjs`. Both projects are also in `js/solutions/projects.js`, which
 `render-solutions.mjs --check` validates. The case-study order is Casa Gelso → Jetour → NEXORA → Casa Gelso,
 and the footers of every page list all four. Georgian text is in `i18n/ka/nexora.json`; where a case
 study quotes a site, it uses that site's own Georgian wording.

@@ -190,3 +190,6 @@ html[lang] body.front .ct .contact__title { max-width: 12em; }
   .front .x-hero__lead { font-size: 17px; }
   .front .x-five h3 { margin-top: 14px; }
 }
+
+/* a link that stands alone is easy to hit: at least 28 px high, with nothing moved around it */
+.front .x-links a, .front .form__privacy a { display: inline-block; padding-block: 4px; margin-block: -4px; }

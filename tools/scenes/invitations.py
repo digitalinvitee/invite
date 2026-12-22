@@ -39,7 +39,7 @@ def custom(w,h,sp):
         e=empty('a',(x,y,W*1.082+.045),(-6,0,r));phone(im,W,e,.96,'#C9B8B0')
     cam((0,-12,2.5),(0,0,.88),128)
 def corporate(w,h,sp):
-    room(w,h,sp,'#CCDAEC');e=empty('a',(-.32,.4,.86),(-6,0,9));slab('nexora/nexora-shot-hero-ka-1600.webp' if KA else 'nexora/nexora-shot-hero-1600.webp',2.4,e,.96,frame='#2A2E38',d=.06)
+    room(w,h,sp,'#CCDAEC');e=empty('a',(-.32,.4,.86),(-6,0,9));slab('nexora/nexora-shot-hero-ka-1600.webp' if KA else 'nexora/nexora-shot-hero-en-1600.webp',2.4,e,.96,frame='#2A2E38',d=.06)
     e=empty('b',(1.10,-.45,.78),(-6,0,-14));phone('nexora/nexora-m-pass-780.webp',.68,e,.92);cam((0,-12,2.5),(.05,0,.86),126)
 KA=False
 S={'sealed':guests(False),'opened':guests(True),'simple':simple,'ready':ready,'custom':custom,'corporate':corporate}

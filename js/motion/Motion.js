@@ -10,7 +10,7 @@
    Nothing here runs for visitors who ask for less motion.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612221803';
+import { motion } from '../core/motion.js?v=2612221821';
 
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const fine = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
