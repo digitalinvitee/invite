@@ -61,18 +61,18 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin data-ka="firago-700.woff2 firago-400.woff2">
 <link rel="preload" href="../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612221544">
-<link rel="stylesheet" href="../css/tokens.css?v=2612221544">
-<link rel="stylesheet" href="../css/base.css?v=2612221544">
-<link rel="stylesheet" href="../css/components.css?v=2612221544">
-<link rel="stylesheet" href="../css/shared.css?v=2612221544">
-<link rel="stylesheet" href="../css/studio.css?v=2612221544">
-<link rel="stylesheet" href="../css/motion.css?v=2612221544">
-<link rel="stylesheet" href="../css/front.css?v=2612221544">
-<link rel="stylesheet" href="../css/invitations.css?v=2612221544">
-<link rel="stylesheet" href="../css/play.css?v=2612221544">
-<link rel="stylesheet" href="../css/system.css?v=2612221544">
-<link rel="stylesheet" href="../css/footer.css?v=2612221544">
+<link rel="stylesheet" href="../css/fonts.css?v=2612221634">
+<link rel="stylesheet" href="../css/tokens.css?v=2612221634">
+<link rel="stylesheet" href="../css/base.css?v=2612221634">
+<link rel="stylesheet" href="../css/components.css?v=2612221634">
+<link rel="stylesheet" href="../css/shared.css?v=2612221634">
+<link rel="stylesheet" href="../css/studio.css?v=2612221634">
+<link rel="stylesheet" href="../css/motion.css?v=2612221634">
+<link rel="stylesheet" href="../css/front.css?v=2612221634">
+<link rel="stylesheet" href="../css/invitations.css?v=2612221634">
+<link rel="stylesheet" href="../css/play.css?v=2612221634">
+<link rel="stylesheet" href="../css/system.css?v=2612221634">
+<link rel="stylesheet" href="../css/footer.css?v=2612221634">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -208,7 +208,7 @@
   ]
 }
 </script>
-<script type="module" src="../js/main.js?v=2612221544"></script>
+<script type="module" src="../js/main.js?v=2612221634"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -278,8 +278,8 @@
         </div>
       </div>
       <div class="pl__side">
-        <!-- the envelope is made by js/play/EnvelopeGame.js; this picture stands in until it starts -->
-        <div class="pl__stage"><img class="pl__still" src="../assets/img/play/oto.webp" width="839" height="574" alt="Green envelope tied with lace and closed with a wax seal" fetchpriority="high"></div>
+        <!-- the still is the first picture of the film; js/play/EnvelopeGame.js plays it -->
+        <div class="pl__stage"><div class="pl__env"><img src="../assets/img/play/envelope-880.webp" width="880" height="880" alt="A green envelope closed with a gold wax seal" fetchpriority="high"></div></div>
         <div class="pl__foot"><p class="pl__hint" aria-live="polite"></p><a class="pl__live" href="#collection" target="_blank" rel="noopener">See it in full</a></div>
       </div>
     </div>
@@ -290,7 +290,7 @@
   <section class="s-sec pg pg--how" id="how" aria-labelledby="how-title">
     <div class="x-wrap">
       <div class="s-head">
-        <h2 class="s-h2" id="how-title">A digital invitation: one link for all your guests</h2>
+        <h2 class="s-h1" id="how-title">A digital invitation: one link for all your guests</h2>
         <p class="s-lead">Tap a guest and send them the link.</p>
       </div>
       <div class="gs">
@@ -325,7 +325,7 @@
   <section class="s-sec pg pg--prices" id="prices" aria-labelledby="prices-title">
     <div class="x-wrap">
       <div class="s-head">
-        <h2 class="s-h2" id="prices-title">Prices</h2>
+        <h2 class="s-h1" id="prices-title">Prices</h2>
         <p class="s-lead">Fixed prices. You pay 50% when we start, and the rest after you have seen the finished version on your phone.</p>
       </div>
       <ul class="pr-cards" role="list">
@@ -380,7 +380,7 @@
   <!-- ═══ The collection: what is inside each invitation, sorted by a sentence you can change ═══ -->
   <section class="s-sec pg pg--coll" id="collection" aria-labelledby="work-title">
     <div class="x-wrap">
-      <h2 class="s-h2" id="work-title">Invitation collection</h2>
+      <h2 class="s-h1" id="work-title">Invitation collection</h2>
       <p class="cl-ask"><span>Show me</span> <button type="button" data-turn="mood">beautiful</button> <span>invitations for</span> <button type="button" data-turn="for">any day</button></p>
       <p class="cl-count" aria-live="polite"></p>
       <ul class="cl-grid is-all" role="list">
@@ -403,7 +403,7 @@
   <!-- ═══ Questions ═══ -->
   <section class="s-sec pg pg--faq s-faq" id="faq" aria-labelledby="faq-title">
     <div class="x-wrap s-faq__in">
-      <h2 class="s-h2" id="faq-title">Frequently asked questions</h2>
+      <h2 class="s-h1" id="faq-title">Frequently asked questions</h2>
       <div>
         <details><summary>How does the invitation open?</summary><p>With a link. The guest taps the link in WhatsApp, Viber, Messenger or an SMS, and the invitation opens on the phone. No app needs to be downloaded, so older guests can open it easily too.</p></details>
         <details><summary>Where do I see who is coming?</summary><p>The guests’ replies are collected automatically in a table that also opens on the phone: the name, whether they are coming and with how many people.</p></details>
@@ -418,7 +418,7 @@
   <!-- ═══ The end: one slim line ═══ -->
   <section class="s-sec s-ink s-end theme-dark" aria-labelledby="ask-title">
     <div class="x-wrap s-end__in">
-      <h2 class="s-h2" id="ask-title">Write to us and you will get a reply within <em>24 hours</em></h2>
+      <h2 class="s-h1" id="ask-title">Write to us and you will get a reply within <em>24 hours</em></h2>
       <a class="x-btn x-btn--paper" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order an invitation."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
     </div>
   </section>

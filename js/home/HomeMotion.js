@@ -1,7 +1,7 @@
 /* Homepage: a 2 px line under the header shows how far down the page you are. Look: css/sections.css. */
 
-import { motion } from '../core/motion.js?v=2612221544';
-import { $ } from '../core/dom.js?v=2612221544';
+import { motion } from '../core/motion.js?v=2612221634';
+import { $ } from '../core/dom.js?v=2612221634';
 
 export function initHomeMotion() {
   if (!motion.reduced) scrollLine();

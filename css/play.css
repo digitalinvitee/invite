@@ -1,6 +1,5 @@
 /* Invitations page, first screen: the text on the left, one real envelope on the right (15 Dec 2026).
-   The envelope is made by js/play/EnvelopeGame.js. Loaded after invitations.css.
-   States on .pl: is-open (flap up, seal falls), is-out (phone rises), is-read (phone in front). */
+   States on .pl: is-open (the film plays), is-read (the real phone in front). */
 
 
 .front.inv-page .inv-play { position: relative; overflow: clip; padding: 0; color: var(--ink); background: var(--c-sage); }
@@ -18,64 +17,30 @@
 .front .pl__hint { margin: 0; font: 400 16px/1.3 var(--x-body); color: var(--ink); }
 .front .pl__live { visibility: hidden; padding: 12px 0; color: var(--ink); font: 500 16px/1.2 var(--x-body); text-underline-offset: 5px; }
 
-/* ── one envelope ── */
-.front .pl__still { position: absolute; left: 50%; top: 50%; width: 600px; height: auto; translate: -50% -50%; filter: drop-shadow(0 6px 6px rgba(16, 8, 8, .22)) drop-shadow(0 42px 42px rgba(16, 8, 8, .34)); }
-.ev { position: absolute; left: 50%; top: calc(50% + var(--lift, 0px)); width: min(var(--w), calc(var(--w) * (100svh / 800px))); width: var(--w); aspect-ratio: var(--ratio); translate: calc(-50% + var(--dx, 0px)) -50%; transform: translate(var(--ox, 0), 0) rotate(var(--or, 0deg)); transition: transform .85s cubic-bezier(.2, .9, .25, 1), top .6s cubic-bezier(.4, 0, .2, 1), visibility 0s .85s; visibility: hidden; cursor: pointer; container-type: inline-size; }
-.ev.is-front { visibility: visible; transition-delay: 0s; }
-.ev.is-dragged, .ev.is-placed { transition: none; }
-.ev__body { position: absolute; inset: 0; transition: transform .25s ease-out; }
-.ev.is-front .ev__body { transform: perspective(1200px) rotateX(calc(var(--ty, 0) * -6deg)) rotateY(calc(var(--tx, 0) * 8deg)); }
-.ev__layer { position: absolute; inset: 0; pointer-events: none; }
-.ev__layer svg, .ev__layer img { display: block; width: 100%; height: 100%; overflow: visible; user-select: none; -webkit-user-drag: none; }
-.ev__base { z-index: 0; filter: drop-shadow(0 1cqw 1cqw rgba(16, 8, 8, .22)) drop-shadow(0 7cqw 7cqw rgba(16, 8, 8, .34)); }
-.ev__gap { z-index: 1; opacity: 0; }
-.ev__pocket { z-index: 3; visibility: hidden; }
-.ev__flap { z-index: 4; visibility: hidden; transform-origin: 50% var(--fold); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.5, 0, .25, 1), z-index 0s .3s; }
-.ev__flap > * { position: absolute; inset: 0; }
-.ev__front { transform: translateZ(.6px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.ev__hands { z-index: 5; }
-
-/* the seal */
-.ev__seal { position: absolute; z-index: 6; left: var(--sx); top: var(--sy); width: var(--sd); height: var(--sh); translate: -50% -50%; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.ev--seal .ev__seal { filter: drop-shadow(0 1cqw 1.2cqw rgba(16, 16, 16, .35)); }
-.front main .ev__seal:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 50%; }
-.ev__seal img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
-.ev__half { visibility: hidden; }
-.ev__half--a { clip-path: polygon(-5% -5%, 52% -5%, 44% 22%, 57% 38%, 43% 58%, 55% 78%, 47% 105%, -5% 105%); }
-.ev__half--b { clip-path: polygon(52% -5%, 105% -5%, 105% 105%, 47% 105%, 55% 78%, 43% 58%, 57% 38%, 44% 22%); }
-.ev__crack { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; overflow: visible; fill: none; stroke: rgba(30, 8, 6, .72); stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .18s ease-out; }
-.ev.is-hit .ev__crack { opacity: 1; stroke-dashoffset: 0; }
+/* ── the envelope: a still, and the film of its opening over it ── */
+.pl__env { position: absolute; left: 50%; top: 50%; width: min(118%, 780px); aspect-ratio: 1; translate: -50% -52%; cursor: pointer; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; transition: opacity .6s; }
+.front .pl__env > :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.pl__env > video { opacity: 0; }
+.pl__env.is-rolling > video { opacity: 1; }
+.pl__seal { position: absolute; left: 47.4%; top: 57%; width: 12%; aspect-ratio: 1; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.front main .pl__seal:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.pl.is-open .pl__env { cursor: auto; }
+.pl.is-open .pl__seal { visibility: hidden; }
+.pl.is-open .pl__hint { opacity: 0; }
 
 /* ── the phone with the real invitation ── */
-.pl__phone { position: absolute; z-index: 2; left: 50%; top: 50%; width: calc(var(--ph, 540px) * .49 + 14px); translate: -50% -50%; visibility: hidden; transform: translateY(6%) scale(.3); transition: transform .6s cubic-bezier(.3, 0, .2, 1); cursor: auto; }
+.pl__phone { position: absolute; z-index: 2; left: 50%; top: 50%; width: calc(var(--ph, 540px) * .49 + 14px); translate: -50% -50%; visibility: hidden; cursor: auto; }
 .front .pl__phone .x-fon { width: 100%; padding: 7px; border-radius: 38px; border-color: #141010; background: #141010; box-sizing: border-box; box-shadow: 0 40px 80px -24px rgba(16, 8, 8, .55); }
 .pl__scroll { height: var(--ph, 540px); overflow-y: auto; border-radius: 31px; scrollbar-width: none; background: #fff; }
 .pl__scroll::-webkit-scrollbar { display: none; }
 .front main .pl__scroll:focus-visible { outline: 3px solid var(--ink); outline-offset: 10px; }
 .front .inv-play .pl__scroll img { display: block; width: 100%; height: auto; border-radius: 0; }
 
-/* ── opening ── */
-.pl.is-open .ev.is-front { cursor: auto; top: calc(58% + var(--lift, 0px)); }
-.pl.is-open .is-front .ev__seal { pointer-events: none; }
-.pl.is-open .is-front :is(.ev__whole, .ev__crack) { visibility: hidden; opacity: 0; }
-.pl.is-open .is-front .ev__half { visibility: visible; animation: pl-fall-a .95s cubic-bezier(.3, 0, .9, .6) forwards; }
-.pl.is-open .is-front .ev__half--b { animation-name: pl-fall-b; }
-.pl.is-open .is-front :is(.ev__pocket, .ev__flap) { visibility: visible; }
-.pl.is-open .is-front .ev__gap { opacity: 1; }
-.pl.is-open .is-front .ev__flap { transform: perspective(1200px) rotateX(180deg); z-index: 1; }
-.pl.is-open .pl__hint { opacity: 0; }
-.pl.is-out .pl__phone { visibility: visible; transform: translateY(-28%) scale(.44); }
-.pl.is-out .ev.is-front .ev__body { transform: none; }
-.pl.is-read .pl__phone { z-index: 8; transform: translateY(var(--rise, 0)); }
+.pl__phone.is-out { visibility: visible; }
+.pl__phone.is-front { z-index: 8; transition: transform .85s cubic-bezier(.3, 0, .1, 1); }
 .pl.is-read .pl__live { visibility: visible; }
 .pl.is-read .pl__hint { visibility: hidden; }
-@keyframes pl-fall-a { 25% { transform: translate(-22%, -16%) rotate(-16deg); } to { transform: translate(-120%, 420%) rotate(-130deg); opacity: 0; } }
-@keyframes pl-fall-b { 25% { transform: translate(22%, -20%) rotate(14deg); } to { transform: translate(130%, 400%) rotate(150deg); opacity: 0; } }
-
-@media (prefers-reduced-motion: no-preference) {
-  .ev.is-hit .ev__body { animation: pl-hit .32s ease-out; }
-}
-@keyframes pl-hit { 30% { transform: rotate(-1.8deg) scale(.975); } 65% { transform: rotate(1.4deg) scale(1.01); } }
+.pl.is-read .pl__env { opacity: .55; }
 
 /* ── tablets and phones: the text, then the envelope ── */
 @media (max-width: 64em) {
@@ -87,10 +52,8 @@
   .front .pl { padding-top: 104px; padding-bottom: 32px; }
   .pl__buy { margin-top: 24px; gap: 14px 18px; }
   .front .pl__buy .x-btn { padding: 0 20px; }
-  .pl__stage { height: 290px; margin-top: 20px; }
+  .pl__stage { height: 350px; margin-top: 8px; }
+  .pl__env { width: 112vw; }
   .pl.is-read .pl__stage { height: 540px; }
-  .ev { width: calc(var(--wm) * 1vw); }
-  .front .pl__still { width: 88vw; filter: drop-shadow(0 .88vw .88vw rgba(16, 8, 8, .22)) drop-shadow(0 6.16vw 6.16vw rgba(16, 8, 8, .34)); }
-  .pl.is-open .ev.is-front { top: 62%; }
 }
 @media (prefers-reduced-motion: reduce) { .inv-play, .inv-play * { transition-duration: .01s !important; animation-duration: .01s !important; } }
