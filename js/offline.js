@@ -1229,7 +1229,7 @@ __exports.initEnvelopeGame = initEnvelopeGame;
 /* ── js/play/InvitePage.js ── */
 __defs["play/InvitePage.js"] = function (__exports, __url) {
 'use strict';
-/* Invitations page below the first screen: the guests who dance, the price cards and the collection that sorts itself.
+/* Invitations page below the first screen: the guests and their phones, the price cards and the collection that sorts itself.
    Words the page itself does not carry are here in both languages; the rest is in invitations/index.html. */
 
 const { whatsappUrl } = __require("core/whatsapp.js");
@@ -1261,48 +1261,31 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms));
 const again = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
 
-/* ── the guests: an envelope flies to whoever is touched, they answer and start to dance ── */
+/* ── the guests: the envelope on the phone that is touched opens, and its owner answers ── */
 function guests() {
   const box = $('.gs');
   if (!box) return;
   const heads = { nino: 1, levan: 1, pair: 2, tamar: 1 };
-  const people = $$('.gs-guest', box), all = $('.gs-all'), count = $('.gs-list__head b', box), waiter = $('.gs-waiter', box);
-  const start = all.textContent, phone = $('.gs-phone', box);
+  const people = $$('.gs-guest', box), all = $('.gs-all'), count = $('.gs-list__head b', box);
+  const start = all.textContent;
   let run = 0;
   const id = (li) => li.querySelector('button').dataset.guest;
   const row = (li) => $(`[data-row="${id(li)}"]`, box);
 
-  const fly = async (li) => {
-    if (calm) return;
-    const to = li.querySelector('img').getBoundingClientRect(), base = box.getBoundingClientRect();
-    const src = phone.offsetWidth ? phone.getBoundingClientRect() : { left: base.left + base.width / 2, top: base.top + base.height / 2, width: 0, height: 0 };
-    const card = document.createElement('img');
-    card.className = 'gs-card'; card.alt = ''; card.src = new URL('../../assets/img/play/sesili.webp', __url).href;
-    box.append(card);
-    const x0 = src.left - base.left + src.width / 2 - 32, y0 = src.top - base.top + src.height * .35;
-    const x1 = to.left - base.left + to.width / 2 - 32, y1 = to.top - base.top + to.height * .3;
-    const move = card.animate([
-      { transform: `translate(${x0}px, ${y0}px) scale(.3)` },
-      { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 90}px) rotate(${x1 > x0 ? 14 : -14}deg) scale(1.15)`, offset: .5 },
-      { transform: `translate(${x1}px, ${y1}px) scale(.55)` },
-    ], { duration: 640, easing: 'cubic-bezier(.4, 0, .4, 1)' });
-    await Promise.race([move.finished.catch(() => {}), wait(900)]);   // a page in the background never finishes an animation
-    card.remove();
-  };
   const refresh = () => {
     const came = people.filter((p) => p.classList.contains('is-in'));
     const n = came.reduce((s, p) => s + heads[id(p)], 0);
     if (count.textContent !== String(n)) { count.textContent = String(n); again(count, 'is-new'); }
     const full = came.length === people.length;
     all.textContent = full ? T.again : came.length ? T.more : start;
-    if (full) again(waiter, 'is-going');
   };
   const invite = async (li) => {
     if (li.classList.contains('is-in') || li.dataset.busy) return;
     const mine = run, who = id(li), unsure = who === 'levan' && !li.classList.contains('is-maybe');
     li.dataset.busy = '1';
     li.classList.remove('is-said');
-    await fly(li);
+    li.classList.add('is-open');
+    await wait(620);   // the invitation opens first, then the guest answers
     delete li.dataset.busy;
     if (mine !== run) return;
     $('.gs-say', li).textContent = unsure ? T.maybe : T.yes[who] || T.fine;
@@ -1314,8 +1297,7 @@ function guests() {
   all.addEventListener('click', async () => {
     if (people.every((p) => p.classList.contains('is-in'))) {
       run += 1;
-      people.forEach((li) => [li, row(li)].forEach((el) => el.classList.remove('is-in', 'is-said', 'is-maybe')));
-      waiter.classList.remove('is-going');
+      people.forEach((li) => [li, row(li)].forEach((el) => el.classList.remove('is-open', 'is-in', 'is-said', 'is-maybe')));
       refresh();
       return;
     }

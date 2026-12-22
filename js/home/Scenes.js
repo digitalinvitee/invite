@@ -7,7 +7,7 @@
    Stage    the names under a wide scene choose which one is shown. On narrow screens the scenes are a row to swipe.
    Reveal   [data-in] blocks get .is-in once they are on screen (the timelines draw their line). */
 
-import { motion } from '../core/motion.js?v=2612221745';
+import { motion } from '../core/motion.js?v=2612221803';
 
 const FILM = new URL('../../assets/video/home-ring.mp4', import.meta.url).href;
 const STEP = 1.2, DWELL = 5200;       // seconds of film per part, milliseconds between turns

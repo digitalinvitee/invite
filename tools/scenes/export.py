@@ -31,3 +31,6 @@ for p,q,n,ws in J:
 O=O[:-len('websites/')]+'campaigns/';os.makedirs(O,exist_ok=True)
 for p,q,n,w in(('cp_visuals_d1280.png','cp_visuals_d480.png','visuals',1280),('cp_rsvp_d1280.png','cp_rsvp_d480.png','rsvp',1280),('cp_pk1_d960.png','cp_pk1_d480.png','pack-1',960),('cp_pk2_d960.png','cp_pk1_d480.png','pack-2',960),('cp_pk3_d960.png','cp_pk3_d480.png','pack-3',960)):
     sv(Image.open(p if os.path.exists(p) else q).convert('RGB'),n,w)
+O=O[:-len('campaigns/')]+'play/'
+for k,n,w in(('sealed_1760','guests-sealed',1760),('opened_1760','guests-opened',1760),('simple_760','pack-simple',760),('ready_760','pack-ready',760),('custom_760','pack-custom',760),('corporate_760','pack-corporate-en',760),('corporate-ka_760','pack-corporate-ka',760)):
+    if os.path.exists(f'iv_{k}.png'):sv(Image.open(f'iv_{k}.png').convert('RGB'),n,w)
