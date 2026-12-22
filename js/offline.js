@@ -1001,7 +1001,10 @@ function ring(root) {
       v.currentTime = current * STEP + .005;
       v.addEventListener('seeked', () => { video = v; t = 0; box.classList.add('is-live'); }, { once: true });
     }, { once: true });
-    v.src = FILM; box.append(v); v.load();
+    /* the whole film is fetched first: jumping to a picture then works on every server, and the turn never waits */
+    fetch(FILM).then((r) => { if (!r.ok) throw new Error('film'); return r.blob(); })
+      .then((b) => { v.src = URL.createObjectURL(b); box.append(v); v.load(); })
+      .catch(() => {});
   };
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load, { once: true });
 }

@@ -7,7 +7,7 @@
    Stage    the names under a wide scene choose which one is shown. On narrow screens the scenes are a row to swipe.
    Reveal   [data-in] blocks get .is-in once they are on screen (the timelines draw their line). */
 
-import { motion } from '../core/motion.js?v=2612221737';
+import { motion } from '../core/motion.js?v=2612221745';
 
 const FILM = new URL('../../assets/video/home-ring.mp4', import.meta.url).href;
 const STEP = 1.2, DWELL = 5200;       // seconds of film per part, milliseconds between turns
@@ -70,7 +70,10 @@ function ring(root) {
       v.currentTime = current * STEP + .005;
       v.addEventListener('seeked', () => { video = v; t = 0; box.classList.add('is-live'); }, { once: true });
     }, { once: true });
-    v.src = FILM; box.append(v); v.load();
+    /* the whole film is fetched first: jumping to a picture then works on every server, and the turn never waits */
+    fetch(FILM).then((r) => { if (!r.ok) throw new Error('film'); return r.blob(); })
+      .then((b) => { v.src = URL.createObjectURL(b); box.append(v); v.load(); })
+      .catch(() => {});
   };
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load, { once: true });
 }
