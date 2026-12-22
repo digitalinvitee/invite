@@ -140,7 +140,6 @@ export const projects = [
     coverSrcset: 'assets/img/work/savane/savane-city-hero-en-960.webp 960w, assets/img/work/savane/savane-city-hero-en-1600.webp 1600w',
     coverSize: [1600, 1000],
     coverAlt: 'The first screen of the SAVANE website: A new home with a view of Tbilisi, above the old town at sunset.',
-    caseStudyUrl: 'work/savane/',
     liveUrl: 'https://digitalinvitee.github.io/savane/'
   },
 

@@ -1781,7 +1781,7 @@ __defs["websites/WebsitePage.js"] = function (__exports, __url) {
 /* Websites page (GSAP + ScrollTrigger from vendor/).
    film()   the first screen: the photograph of the KAI restaurant, scrolled, shrinks into a window and turns out to be its website;
             the site then scrolls to the menu, and a phone books the table. On phones the photograph shrinks into the phone itself.
-   videos() films of real sites: loaded when near, played only while in view, a tap pauses them.
+   videos() films of real sites: loaded when near, played only while in view. The film is a link to the live site; the button in its corner pauses it.
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
@@ -1876,11 +1876,20 @@ function videos(still) {
   $$('video[data-play]').forEach((v) => {
     const src = () => { if (!v.getAttribute('src')) v.src = ka && v.dataset.srcKa ? v.dataset.srcKa : v.dataset.src; };
     if (ka && v.dataset.posterKa) v.poster = v.dataset.posterKa;
-    if (still || !('IntersectionObserver' in window)) { src(); v.controls = true; return; }
+    if (still || !('IntersectionObserver' in window)) { return; }
     let held = false;
     new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); src(); } }, { rootMargin: '700px 0px' }).observe(v);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) { src(); if (!held) v.play().catch(() => {}); } else v.pause(); }, { threshold: .3 }).observe(v);
-    v.addEventListener('click', () => { held = !v.paused; if (held) v.pause(); else v.play().catch(() => {}); });
+    const b = $('.wx-pause', v.closest('.wx-screen'));
+    if (!b) return;
+    const pause = b.getAttribute('aria-label'), play = ka ? 'ვიდეოს ჩართვა' : 'Play the video';
+    b.hidden = false;
+    b.addEventListener('click', () => {
+      held = !held;
+      if (held) v.pause(); else v.play().catch(() => {});
+      b.classList.toggle('is-held', held);
+      b.setAttribute('aria-label', held ? play : pause);
+    });
   });
 }
 

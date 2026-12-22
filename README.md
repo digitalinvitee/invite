@@ -1,6 +1,6 @@
 # INVITÉ Studio website
 
-The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; four case studies (Casa Gelso, Jetour, NEXORA, SAVANE), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
+The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; three case studies (Casa Gelso, Jetour, NEXORA), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
 
 The homepage sections added in the November 2026 refresh were styled in `css/sections.css` (what is still used is in `css/shared.css`) and are moved by `js/home/HomeMotion.js`; `docs/REFRESH.md` explains the decisions.
 
@@ -41,7 +41,7 @@ work/index.html         only sends old links to the homepage (the gallery was re
 work/casa-gelso/        case study
 work/jetour/            case study
 work/nexora/            case study (studio concept: corporate event invitation, 003)
-work/savane/            case study (concept project: residential website, 002)
+work/kai/ savane/ solea-house/   only send old links to the live websites (the case pages of the concept websites were removed in December 2026)
 privacy/  legal/        notices (DRAFTS, see below)
 404.html                "No signal" page; self-contained, assumes the site is at the domain root
 css/                    tokens.css (design tokens) → base → components → page styles
@@ -157,7 +157,7 @@ The files in the ZIP sit at its root (`index.html`, `CNAME`, `css/`, `js/`, `ass
 
 1. Keep the **`CNAME`** file. It contains one line, `invitee.ge`, and it is what keeps the custom domain attached to the site; a publish without it can drop the domain setting.
 2. `404.html` assumes the site is served at the domain root, which is the case on `invitee.ge`.
-3. After publishing, open https://invitee.ge/ in a private window (a first visit plays the intro), then `/work/casa-gelso/`, `/work/jetour/`, `/work/nexora/` and `/work/savane/`, and send one real test through the contact form (see below).
+3. After publishing, open https://invitee.ge/ in a private window (a first visit plays the intro), then `/work/casa-gelso/`, `/work/jetour/` and `/work/nexora/`, and send one real test through the contact form (see below).
 
 ## Contact form: Google Apps Script
 
@@ -224,12 +224,12 @@ Two projects were added to the portfolio, in both languages, without changing th
 | Label | Studio concept, live (the site's own footer says NEXORA is fictional; its RSVP runs in presentation mode) | Concept project (a fictional development on labelled demo data; `status: 'concept'`) |
 | Homepage | Project block after the three phones in 003 (window and phone, Jetour's axis), plus a link in *Open a live invitation* | Third website in 002 (two windows, KAI's composition) |
 | Work gallery | *Corporate events* (phone) | *Make an impression* (wide window) |
-| Case study | `work/nexora/`, `ka/work/nexora/` | `work/savane/`, `ka/work/savane/` |
+| Case study | `work/nexora/`, `ka/work/nexora/` | Removed; the covers open the live site |
 | Images | `assets/img/work/nexora/` | `assets/img/work/savane/` |
 
 Every image is a real capture of the live site (desktop 1600 × 1000 and 960 × 600, phone 390 × 844 at 1× and 2×, WebP),
-taken in headless Chrome in November 2026; the share images `assets/img/og/og-nexora.jpg` and `og-savane.jpg` are built
+taken in headless Chrome in November 2026; the share images `assets/img/og/og-nexora.jpg` is built
 from those captures in the studio's type. Both projects are also in `js/solutions/projects.js`, which
-`render-solutions.mjs --check` validates. The case-study order is Casa Gelso → Jetour → NEXORA → SAVANE → Casa Gelso,
-and the footers of every page list all four. Georgian text is in `i18n/ka/nexora.json` and `savane.json`; where a case
+`render-solutions.mjs --check` validates. The case-study order is Casa Gelso → Jetour → NEXORA → Casa Gelso,
+and the footers of every page list all four. Georgian text is in `i18n/ka/nexora.json`; where a case
 study quotes a site, it uses that site's own Georgian wording.

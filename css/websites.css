@@ -58,6 +58,12 @@ html[lang] body.web-page .wx-name { font-weight: 400; line-height: .95; color: i
 .wx-name small { display: block; margin-top: .8em; font: 500 clamp(19px, 1.7vw, 26px)/1.4 "FiraGO", system-ui, sans-serif; letter-spacing: 0; text-wrap: balance; }
 .wx-screen { position: relative; margin: clamp(36px, 4vw, 60px) auto 0; width: min(100% - 2 * var(--cp-pad), 1440px); overflow: hidden; background: #0c0c0c; box-shadow: 0 50px 140px rgba(0, 0, 0, .38); }
 .cam-page .wx-screen video { display: block; width: 100%; max-width: none; height: auto; cursor: pointer; }
+.wx-open { display: block; color: inherit; }
+.cam-page .wx-open:focus-visible { outline: 3px solid var(--wx-cream); outline-offset: -6px; }
+.wx-pause { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(12, 12, 12, .62); color: #fff; cursor: pointer; }
+.wx-pause[hidden] { display: none; }
+.wx-pause::before { content: ""; position: absolute; inset: 15px 16px; border: solid currentColor; border-width: 0 4px; }
+.wx-pause.is-held::before { inset: 14px 14px 14px 17px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .cam-page .wx-case .wx-acts { margin-top: 40px; }
 .wx-savane { background: radial-gradient(70vw 60vh at 82% 0, #7E78B4, transparent 72%), linear-gradient(180deg, #232B49, #1B2238 46%, #12172A); color: #F1F2FA; }
 html[lang] body.web-page .wx-savane .wx-name { font-family: "Fraunces", Georgia, serif; font-size: clamp(54px, 6.6vw, 104px); letter-spacing: -.035em; }

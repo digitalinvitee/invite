@@ -253,3 +253,4 @@ projects. Browser bar colours (`theme-color`, `site.webmanifest`) follow the new
 - **Process.** The websites page tells the same five steps as the homepage.
 - **Contrast.** `--x-or-l` is the orange for large titles on light grounds; `--x-mid` is darker.
 - **Speed.** `css/shared.css` holds the few rules still used from `sections.css`, `screens.css` and `luxe.css`, which the four main pages no longer load (about 100 KB less each). The four display fonts of the invitations page are WOFF2.
+- **Concept websites.** KAI, SAVANE and SOLÉA HOUSE have no case pages any more: their covers and films open the live sites in a new tab. The old addresses only redirect. SAVANE opens in the language of the page (`data-ka-href`, read by `tools/build-ka.mjs`).
