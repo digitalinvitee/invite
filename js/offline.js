@@ -1075,7 +1075,7 @@ __defs["play/EnvelopeGame.js"] = function (__exports, __url) {
 const IMG = new URL('../../assets/img/play/', __url).href;
 const FILM = new URL('../../assets/video/envelope.mp4', __url).href;
 const LIVE = 'https://digitalinvitee.github.io/oto-da-tako/';
-const PLACE = [.38, .12, .24];
+const PLACE = [.4075, .196, .184];
 const COLORS = ['#4D5A2E', '#FFFFFF', '#EFE8D8', '#8FA05A'];
 const WORDS = {
   ka: { seal: 'დააჭირეთ ბეჭედს', open: 'ოთო და თაკო: ბეჭდის გატეხა', page: 'ოთო და თაკო: საქორწილო მოსაწვევი' },
