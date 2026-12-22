@@ -88,8 +88,8 @@ Chromium, local server, uncompressed files. The home film is downloaded once but
 
 - 31 to 52 requests for each page: up to 13 separate stylesheets, and JavaScript modules that load one after another.
 - Fonts are about 405 KB on most pages.
-- No JavaScript errors, no missing files and no sideways scrolling at 390 px and 1440 px.
-- Every page has one `h1`, and every image has an `alt` attribute.
+- All 20 pages (both languages, Christmas Tale and 404) were opened at 390 px and 1440 px: no JavaScript errors, no missing files, no sideways scrolling.
+- Each shows one `h1`, and every image has an `alt` attribute. The 404 page holds two `h1` in its code, one for each language, and shows one.
 
 Not done here: Lighthouse or Core Web Vitals on the live domain, Safari, Firefox, real phones, screen readers.
 
@@ -109,7 +109,7 @@ Not done here: Lighthouse or Core Web Vitals on the live domain, Safari, Firefox
 | | |
 |---|---|
 | Host | GitHub Pages, public repository |
-| Method | GitHub's own `pages-build-deployment`; the last deployments are all from `main`. There is no custom workflow |
+| Method | GitHub's own `pages-build-deployment`; all 55 deployments on record are from `main`. There is no custom workflow |
 | Domain | `CNAME` contains `invitee.ge` |
 | Consequence | Every push to `main` publishes immediately. There is no staging site |
 | Side effect | The whole repository is published, including `docs/`, `tools/`, `server/` and `data/`. The internal pricing research in `docs/REFRESH.md` can be opened by anyone |
@@ -121,9 +121,9 @@ The exact Pages settings could not be read with the available access. The table 
 | Branch | Where | Note |
 |---|---|---|
 | `main` | GitHub | Production, `c86b6ce`. The local copy of `main` in the audit workspace is older (`4b8d0e5`) and was left alone |
-| `redesign-v2` | Local only | New, from `c86b6ce` |
+| `redesign-v2` | GitHub, as a backup | New, from `c86b6ce`. Not merged and not published |
 | `claude/gifted-euler-36tugl` | GitHub | Merged; same commit as `main` |
 | `master`, `backup-before-new-site-2026-11-29` | GitHub | Same commit `09b7e52`, November site |
 | `backup-old-site`, `backup-before-2026-10-26-update` | GitHub | Earlier versions |
 
-All pull requests are closed. No open work was found.
+All six pull requests are closed. No open work was found.

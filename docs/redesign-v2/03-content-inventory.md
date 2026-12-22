@@ -156,7 +156,7 @@ There are no Terms of Service.
 | L2 | The privacy notice does not mention the phone number, which the form requires. It still lists company, timeline and budget, which the form no longer asks for |
 | L3 | The legal notice does not list FiraGO, now the main text font |
 | L4 | `README.md` says there is no analytics; Google Analytics 4 is active after consent |
-| L5 | If a visitor leaves the email empty, the script puts the studio's own address in its place, so a reply from the notification email would go to the studio itself |
+| L5 | If a visitor leaves the email empty, the script puts the studio's own address in its place, so, with the script kept in `server/`, a reply to the notification email would go to the studio itself |
 
 ### Missing information
 

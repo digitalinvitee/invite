@@ -110,4 +110,4 @@ Improve: put "from" and "/ month" into the HTML, pause controls for every moving
 | Publishing by accident | Work only on `redesign-v2`; nothing on `main` until approval |
 | Heavy motion on phones | Limits agreed in advance, tests on real devices |
 | Georgian text falling behind | Build stops when a key is missing |
-| Work kept in one place | `redesign-v2` is local only; see decision P1 |
+| Losing work in progress | `redesign-v2` is backed up on GitHub (`08`, D12); each later push needs Mariam's instruction |

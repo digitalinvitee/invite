@@ -5,7 +5,7 @@ A recommendation becomes a decision only when Mariam approves it; it then moves 
 
 ## 1. Confirmed decisions
 
-Source: Mariam's Phase 01 brief, 22 December 2026.
+Source: Mariam's Phase 01 brief, 22 December 2026, unless another source is given.
 
 | № | Decision |
 |---|---|
@@ -20,6 +20,7 @@ Source: Mariam's Phase 01 brief, 22 December 2026.
 | D9 | No existing file is deleted |
 | D10 | The new site is bilingual, Georgian and English |
 | D11 | Font, colour, animation and design choices are not part of Phase 01 |
+| D12 | The branch `redesign-v2` is pushed to GitHub as a backup. It is not merged or published. Approved by Mariam on 22 December 2026 (was P1) |
 
 ## 2. Recommendations, not approved
 
@@ -37,7 +38,6 @@ Source: Mariam's Phase 01 brief, 22 December 2026.
 
 | № | Question | Needed for |
 |---|---|---|
-| P1 | May `redesign-v2` be pushed to GitHub as a backup? Pushing this branch would not deploy the site, but the repository is public | Now: the branch exists only in a temporary workspace |
 | P2 | Is R1 (Vite) approved? | Technical phase |
 | P3 | Where and what is AURELIA? | Projects |
 | P4 | Which weddings and birthdays are real commissions, and who has agreed to be shown? | Projects |
@@ -58,3 +58,4 @@ Source: Mariam's Phase 01 brief, 22 December 2026.
 | Date | Entry |
 |---|---|
 | 22 December 2026 | Phase 01: branch `redesign-v2` created locally from `c86b6ce`; eight documents written; no other file changed; nothing pushed or deployed |
+| 22 December 2026 | P1 approved, now D12: `redesign-v2` pushed to GitHub as a backup. `main` and the live site unchanged |

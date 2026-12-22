@@ -97,9 +97,10 @@ All live, all in Georgian unless noted. Oto & Tako, Giorgi & Mariami, Davit & Ke
 
 ## 5. AURELIA
 
-No project with this name was found: not in the files or history available here, not in the four older branches, not among the
-account's 60 repositories by name, not by code search, and not at `/aurelia/`, `/AURELIA/` or `/Aurelia/`. It may exist under
-another name, on Mariam's computer, or as a plan. **Mariam should say where it is.** Nothing was assumed.
+No project with this name was found: not in this repository (files, the recent history available here, four older branches), not
+among the names of the account's 60 repositories, not in the text of 54 live pages of those repositories, and not at `/aurelia/`,
+`/AURELIA/` or `/Aurelia/`. The source files of the other repositories were not searched. It may exist under another name, on
+Mariam's computer, or as a plan. **Mariam should say where it is.** Nothing was assumed.
 
 ## 6. Other projects found in the GitHub account
 

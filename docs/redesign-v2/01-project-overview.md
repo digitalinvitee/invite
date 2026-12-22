@@ -40,9 +40,10 @@ identity, business development, lead generation, conversion, simple navigation, 
 | Item | State |
 |---|---|
 | Production source | GitHub repository `digitalinvitee/invite`, branch `main`, commit `c86b6ce` (latest GitHub Pages deployment: 22 December 2026, build and deploy successful) |
-| Working branch | `redesign-v2`, created locally from the same commit `c86b6ce` |
+| Working branch | `redesign-v2`, created from the same commit `c86b6ce` |
 | Uncommitted work before branching | None. The working tree was clean and there were no stashes |
-| Pushed or deployed in this phase | Nothing |
+| Pushed | Only the branch `redesign-v2`, as a backup, after Mariam approved it (`08`, D12) |
+| Deployed or merged into `main` | Nothing |
 | Files changed outside `docs/redesign-v2/` | None |
 
 ## Documents
