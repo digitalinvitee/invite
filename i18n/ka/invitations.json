@@ -15,7 +15,6 @@
   "Niko’s 1st birthday": "ნიკოს 1-ლი დაბადების დღე",
   "Choose an invitation": "აირჩიეთ მოსაწვევი",
   "<a>I want one like this</a><a>See it in full</a>": "<a>ასეთი მინდა</a><a>სრულად ნახვა</a>",
-  "Tap a guest and send them the link.": "შეეხეთ სტუმარს და გაუგზავნეთ ბმული.",
   "Send it to everyone": "გაუგზავნეთ ყველას",
   "Order on WhatsApp": "შეუკვეთეთ WhatsApp-ზე",
   "Yours will be here": "აქ თქვენი იქნება",
@@ -45,5 +44,10 @@
   "A green envelope with lace and a wax seal, INVITÉ’s invitations page": "მწვანე კონვერტი მაქმანითა და ცვილის ბეჭდით, INVITÉ-ს მოსაწვევების გვერდი",
   "A Christmas Tale": "საშობაო ზღაპარი",
   "Corporate party invitation": "კორპორატიული წვეულების მოსაწვევი",
-  "Green storybook cover with a snowy Christmas house, a nutcracker and a red wax seal": "ზღაპრის წიგნის მწვანე ყდა თოვლიანი სახლით, მაკნატუნათი და წითელი ცვილის ბეჭდით"
+  "Green storybook cover with a snowy Christmas house, a nutcracker and a red wax seal": "ზღაპრის წიგნის მწვანე ყდა თოვლიანი სახლით, მაკნატუნათი და წითელი ცვილის ბეჭდით",
+  "Tap a guest’s phone and send them the link.": "შეეხეთ სტუმრის ტელეფონს და გაუგზავნეთ ბმული.",
+  "The invitation to Niko’s first birthday on a phone": "ნიკოს პირველი დაბადების დღის მოსაწვევი ტელეფონზე",
+  "The invitation of Oto and Tako on a phone beside a green envelope with a wax seal": "ოთოსა და თაკოს მოსაწვევი ტელეფონზე, გვერდით მწვანე კონვერტი ცვილის ბეჭდით",
+  "Three custom invitations on three phones": "სამი ინდივიდუალური მოსაწვევი სამ ტელეფონზე",
+  "The NEXORA invitation on a large screen and a guest pass on a phone": "NEXORA-ს მოსაწვევი დიდ ეკრანზე და სტუმრის საშვი ტელეფონზე"
 }

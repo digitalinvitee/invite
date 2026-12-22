@@ -14,6 +14,7 @@ folder outside the repository; the renders are written there.
 | The ring beside the contact form | `python3 …/ring_dark.py 1200 1000 24` | `dark_1200.png` |
 | Websites page: two sets, three plans | `pages.py 2000 1125 18 d savane solea`, `pages.py 900 900 14 m savane solea`, `pages.py 960 640 16 d one five five-ka more`; `SAVANE_SHOT`, `SOLEA_SHOT` and `BOOKING_SHOT` name a frame of each film | `pg_*.png` |
 | Campaigns page | `campaigns.py 1280 800 16 d visuals rsvp`, `campaigns.py 960 640 16 d pk1 pk2 pk3` | `cp_*.png` |
+| Invitations page: guests, packages | `invitations.py 760 640 16 simple ready custom corporate corporate-ka`, `invitations.py 1760 1000 14 sealed opened` | `iv_*.png` |
 | The envelope, 61 pictures | `mkdir env; envelope.py 880 880 10 $(seq 0 60)`, then `envelope_film.sh` | `assets/video/envelope.mp4` |
 | Pictures for the page | `python3 …/export.py` | `assets/img/home/` |
 | The film of the ring | `bash …/film.sh` | `assets/video/home-ring.mp4` |

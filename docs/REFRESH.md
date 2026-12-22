@@ -277,3 +277,5 @@ Buttons, cards, colours and type are now the same everywhere. The home page set 
 - Websites: the SAVANE and SOLÉA HOUSE films play on a screen inside their sets.
 - Campaigns: the Casa Gelso visuals, the invitation and the three packages.
 - Invitations: the envelope is a rendered film; without it the invitation simply comes to the front.
+  The guests are four phones whose envelopes open when touched, and the four packages have their own sets
+  (`tools/scenes/invitations.py`).
