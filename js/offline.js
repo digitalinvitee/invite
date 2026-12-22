@@ -940,6 +940,7 @@ __defs["home/Scenes.js"] = function (__exports, __url) {
 
 const { motion } = __require("core/motion.js");
 
+const FILM = new URL('../../assets/video/home-ring.mp4', __url).href;
 const STEP = 1.2, DWELL = 5200;       // seconds of film per part, milliseconds between turns
 
 function initScenes() {
@@ -1000,7 +1001,7 @@ function ring(root) {
       v.currentTime = current * STEP + .005;
       v.addEventListener('seeked', () => { video = v; t = 0; box.classList.add('is-live'); }, { once: true });
     }, { once: true });
-    v.src = root.dataset.src; box.append(v); v.load();
+    v.src = FILM; box.append(v); v.load();
   };
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load, { once: true });
 }

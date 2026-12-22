@@ -266,3 +266,14 @@ Buttons, cards, colours and type are now the same everywhere. The home page set 
 - **Invitations** keep a little colour: five soft tones (`--c-*` at the top of `css/invitations.css`), always with ink text.
 - **Projects** show their own fonts and colours in their pictures and films, not in the interface around them.
 - Removed: the decorative and per-project fonts and `js/home/Front.js` (the old question tabs).
+
+## Rendered 3D sets (22 December 2026)
+
+- Every large picture is now a 3D set made in Blender from the real screens; the scenes and how to render them again are
+  in `tools/scenes/` (start with its README).
+- Homepage: the orange ring on the first screen (`js/home/Scenes.js`, `css/home-3d.css`) plays a film of one turn and
+  falls back to three stills. The illustrations behind the invitations are gone. `home-v2.css`, `Orbit.js` and
+  `Showcase.js` were removed.
+- Websites: the SAVANE and SOLÉA HOUSE films play on a screen inside their sets.
+- Campaigns: the Casa Gelso visuals, the invitation and the three packages.
+- Invitations: the envelope is a rendered film; without it the invitation simply comes to the front.
