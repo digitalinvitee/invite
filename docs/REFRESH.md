@@ -279,3 +279,11 @@ Buttons, cards, colours and type are now the same everywhere. The home page set 
 - Invitations: the envelope is a rendered film; without it the invitation simply comes to the front.
   The guests are four phones whose envelopes open when touched, and the four packages have their own sets
   (`tools/scenes/invitations.py`).
+
+## Audit of the live site (22 December 2026)
+
+- Share pictures are now `assets/img/og/share-*.jpg`, made by `tools/og.mjs` from the same 3D scenes as the pages.
+- `404.html` is in Georgian, and in English for addresses outside `/ka/`.
+- The Georgian NEXORA page shows the Georgian first screen; its link to SAVANE no longer leads to a missing page.
+- Phones get a lighter ring film (`home-ring-720.mp4`); the smallest labels are 13 px.
+- Still open: the owner's legal details, highlighted in `legal/` and `privacy/`.

@@ -940,7 +940,7 @@ __defs["home/Scenes.js"] = function (__exports, __url) {
 
 const { motion } = __require("core/motion.js");
 
-const FILM = new URL('../../assets/video/home-ring.mp4', __url).href;
+const FILM = new URL(`../../assets/video/${matchMedia('(max-width: 48em)').matches ? 'home-ring-720' : 'home-ring'}.mp4`, __url).href;   // phones get the lighter film
 const STEP = 1.2, DWELL = 5200;       // seconds of film per part, milliseconds between turns
 
 function initScenes() {

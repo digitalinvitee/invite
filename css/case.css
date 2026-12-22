@@ -51,7 +51,7 @@ html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacin
 .telemetry div + div { padding-left: 1rem; }
 .telemetry div:last-child { border-right: 0; }
 .telemetry .v { font-weight: 600; font-stretch: 125%; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.75rem); letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
-.telemetry .v small { font-size: .42em; color: var(--fg-muted); margin-left: .25rem; letter-spacing: 0; font-stretch: 100%; }
+.telemetry .v small { font-size: max(.42em, 13px); color: var(--fg-muted); margin-left: .25rem; letter-spacing: 0; font-stretch: 100%; }
 @media (max-width: 47.5em) {
   .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .telemetry div:nth-child(2) { border-right: 0; }
