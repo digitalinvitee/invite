@@ -10,8 +10,9 @@
 @font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 body.front {
-  --x-paper: #F7F7F5; --x-ink: #101010; --x-band: #E8E8E6; --x-rule: #BDBDBB; --x-mid: #777777; --x-text: #262626;
+  --x-paper: #F7F7F5; --x-ink: #101010; --x-band: #E8E8E6; --x-rule: #BDBDBB; --x-mid: #666666; --x-text: #262626;
   --x-or: #D9774F; --x-tc: #A8482A;
+  --x-or-l: #C9623A;   /* the orange for large titles on light grounds: at least 3:1 */
   --x-body: "FiraGO", system-ui, -apple-system, "Segoe UI", sans-serif;
   --x-disp: "Archivo", "FiraGO", system-ui, sans-serif;
   --x-it: "Bodoni Moda", "FiraGO", serif;

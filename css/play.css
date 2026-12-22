@@ -2,10 +2,10 @@
    The envelope is made by js/play/EnvelopeGame.js. Loaded after invitations.css.
    States on .pl: is-open (flap up, seal falls), is-out (phone rises), is-read (phone in front). */
 
-@font-face { font-family: "GL Kupiura"; src: url("../assets/fonts/play/gl-kupiura.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Geoperf"; src: url("../assets/fonts/play/geoperf.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "GL Erekles Stamba"; src: url("../assets/fonts/play/gl-erekles-stamba.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "BPG Nino Mtavruli"; src: url("../assets/fonts/play/bpg-nino-mtavruli.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "GL Kupiura"; src: url("../assets/fonts/play/gl-kupiura.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geoperf"; src: url("../assets/fonts/play/geoperf.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "GL Erekles Stamba"; src: url("../assets/fonts/play/gl-erekles-stamba.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BPG Nino Mtavruli"; src: url("../assets/fonts/play/bpg-nino-mtavruli.woff2") format("woff2"); font-display: swap; }
 
 .front.inv-page .inv-play { --ink: #232B14; --flat: #EAEEDD; --x-ink: var(--ink); --x-text: var(--ink); --x-mid: var(--ink); --x-paper: var(--flat); position: relative; overflow: clip; padding: 0; color: var(--ink); background: var(--flat); }
 .inv-play a, .inv-play h1, .inv-play p, .inv-play button { transition: color .5s, background-color .5s, border-color .5s, opacity .4s; }
@@ -26,7 +26,7 @@
 .front .pl__live { visibility: hidden; padding: 12px 0; color: var(--ink); font: 500 16px/1.2 var(--x-body); text-underline-offset: 5px; }
 
 /* ── one envelope ── */
-.front .pl__still { position: absolute; left: 50%; top: 50%; width: 480px; max-width: 82vw; height: auto; translate: -50% -50%; }
+.front .pl__still { position: absolute; left: 50%; top: 50%; width: 600px; height: auto; translate: -50% -50%; filter: drop-shadow(0 6px 6px rgba(16, 8, 8, .22)) drop-shadow(0 42px 42px rgba(16, 8, 8, .34)); }
 .ev { position: absolute; left: 50%; top: calc(50% + var(--lift, 0px)); width: min(var(--w), calc(var(--w) * (100svh / 800px))); width: var(--w); aspect-ratio: var(--ratio); translate: calc(-50% + var(--dx, 0px)) -50%; transform: translate(var(--ox, 0), 0) rotate(var(--or, 0deg)); transition: transform .85s cubic-bezier(.2, .9, .25, 1), top .6s cubic-bezier(.4, 0, .2, 1), visibility 0s .85s; visibility: hidden; cursor: pointer; container-type: inline-size; }
 .ev.is-front { visibility: visible; transition-delay: 0s; }
 .ev.is-dragged, .ev.is-placed { transition: none; }
@@ -51,9 +51,7 @@
 .ev__half--a { clip-path: polygon(-5% -5%, 52% -5%, 44% 22%, 57% 38%, 43% 58%, 55% 78%, 47% 105%, -5% 105%); }
 .ev__half--b { clip-path: polygon(52% -5%, 105% -5%, 105% 105%, 47% 105%, 55% 78%, 43% 58%, 57% 38%, 44% 22%); }
 .ev__crack { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; overflow: visible; fill: none; stroke: rgba(30, 8, 6, .72); stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .18s ease-out; }
-.ev[data-taps] .ev__crack { opacity: 1; }
-.ev[data-taps="1"] .ev__crack { stroke-dashoffset: .55; }
-.ev[data-taps="2"] .ev__crack { stroke-dashoffset: 0; }
+.ev.is-hit .ev__crack { opacity: 1; stroke-dashoffset: 0; }
 
 /* ── the phone with the real invitation ── */
 .pl__phone { position: absolute; z-index: 2; left: 50%; top: 50%; width: calc(var(--ph, 540px) * .49 + 14px); translate: -50% -50%; visibility: hidden; transform: translateY(6%) scale(.3); transition: transform .6s cubic-bezier(.3, 0, .2, 1); cursor: auto; }
@@ -102,6 +100,7 @@
   .pl__stage { height: 290px; margin-top: 20px; }
   .pl.is-read .pl__stage { height: 540px; }
   .ev { width: calc(var(--wm) * 1vw); }
+  .front .pl__still { width: 88vw; filter: drop-shadow(0 .88vw .88vw rgba(16, 8, 8, .22)) drop-shadow(0 6.16vw 6.16vw rgba(16, 8, 8, .34)); }
   .pl.is-open .ev.is-front { top: 62%; }
 }
 @media (prefers-reduced-motion: reduce) { .inv-play, .inv-play * { transition-duration: .01s !important; animation-duration: .01s !important; } }

@@ -146,7 +146,8 @@ html[lang="ka"] .front .x-sc .x-mi__c .x-mi__n { font-family: var(--x-body); fon
 /* ═══ Invitations: white, among the guests ═══ */
 .front .x-inv { background: #FFFFFF; }
 .front .x-inv .x-run { border-color: var(--x-ink); }
-.front .x-inv .x-run__name { color: var(--v2-or); }
+.front .x-inv .x-run__name { color: var(--x-or-l); }
+html[lang] body.front .x-hero__title em { color: var(--x-or-l); }
 .front .x-stagebox { position: relative; }
 .front .x-guests { position: absolute; inset: -40px 0 0; pointer-events: none; }
 .front .x-gu { position: absolute; height: auto; translate: 0 var(--sy, 0); transform-origin: 50% 100%; animation: v2-sway 7s ease-in-out infinite alternate; }

@@ -7,7 +7,7 @@
    Reveal     [data-in] blocks are marked .is-in once they scroll into view (timelines draw their line).
    Guests     the illustrated guests around the invitations drift at different speeds as the page scrolls. */
 
-import { motion } from '../core/motion.js?v=2612221908';
+import { motion } from '../core/motion.js?v=2612221529';
 
 const DWELL = 5200;
 

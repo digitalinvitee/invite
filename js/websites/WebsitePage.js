@@ -5,7 +5,7 @@
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
-import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221908';
+import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221529';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -63,8 +63,8 @@ function film(gsap) {
         onRefreshInit: () => { from = place(wide); },
         onUpdate: (s) => {
           const t = s.progress * 10;
-          if (wide) { if (t > 6.7) play(5.1, 11.2); }
-          else if (t > 6.5) play(4.8, 11.2); else if (t > 4.1) play(0, 4.7);
+          if (wide) { if (t > 6.7) play(3.1, 8.1); }
+          else if (t > 6.5) play(3.1, 8.1); else if (t > 4.1) play(0, 3.1);
         },
       },
     });

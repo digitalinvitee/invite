@@ -63,19 +63,17 @@
 <link rel="preload" href="../../assets/fonts/noto-serif-georgian-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../../assets/fonts/firago-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/fonts.css?v=2612221908">
-<link rel="stylesheet" href="../../css/tokens.css?v=2612221908">
-<link rel="stylesheet" href="../../css/base.css?v=2612221908">
-<link rel="stylesheet" href="../../css/components.css?v=2612221908">
-<link rel="stylesheet" href="../../css/sections.css?v=2612221908">
-<link rel="stylesheet" href="../../css/screens.css?v=2612221908">
-<link rel="stylesheet" href="../../css/luxe.css?v=2612221908">
-<link rel="stylesheet" href="../../css/studio.css?v=2612221908">
-<link rel="stylesheet" href="../../css/motion.css?v=2612221908">
-<link rel="stylesheet" href="../../css/campaigns.css?v=2612221908">
-<link rel="stylesheet" href="../../css/websites.css?v=2612221908">
-<link rel="stylesheet" href="../../css/footer.css?v=2612221908">
-<link rel="stylesheet" href="../../css/georgian.css?v=2612221908">
+<link rel="stylesheet" href="../../css/fonts.css?v=2612221529">
+<link rel="stylesheet" href="../../css/tokens.css?v=2612221529">
+<link rel="stylesheet" href="../../css/base.css?v=2612221529">
+<link rel="stylesheet" href="../../css/components.css?v=2612221529">
+<link rel="stylesheet" href="../../css/shared.css?v=2612221529">
+<link rel="stylesheet" href="../../css/studio.css?v=2612221529">
+<link rel="stylesheet" href="../../css/motion.css?v=2612221529">
+<link rel="stylesheet" href="../../css/campaigns.css?v=2612221529">
+<link rel="stylesheet" href="../../css/websites.css?v=2612221529">
+<link rel="stylesheet" href="../../css/footer.css?v=2612221529">
+<link rel="stylesheet" href="../../css/georgian.css?v=2612221529">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">
 {
@@ -206,7 +204,7 @@
 </script>
 <script src="../../vendor/gsap.min.js" defer></script>
 <script src="../../vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="../../js/main.js?v=2612221908"></script>
+<script type="module" src="../../js/main.js?v=2612221529"></script>
 <script>
   /* Opened straight from a folder (file://)? Load the offline copy of the scripts and fonts. */
   if (location.protocol === 'file:') (function (d) {
@@ -268,7 +266,7 @@
       <div class="wx-stage">
         <picture class="wx-stage__photo"><source media="(max-width: 64em)" srcset="../../assets/img/work/kai/kai-room-m-900.webp"><img src="../../assets/img/work/kai/kai-room-2000.webp" srcset="../../assets/img/work/kai/kai-room-1200.webp 1200w, ../../assets/img/work/kai/kai-room-2000.webp 2000w" sizes="100vw" width="2000" height="1250" fetchpriority="high" alt="მზარეული რესტორან KAI-ს დახლთან საღამოს"></picture>
         <img class="wx-stage__page" src="../../assets/img/work/kai/kai-page-1400.webp" width="1400" height="3238" loading="lazy" decoding="async" alt="რესტორან KAI-ს მთელი ვებსაიტი ერთ გვერდზე">
-        <video class="wx-stage__vid" muted playsinline preload="none" poster="../../assets/img/work/kai/kai-m-hero-780.webp" data-src="../../assets/video/kai-phone.mp4" aria-hidden="true" tabindex="-1"></video>
+        <video class="wx-stage__vid" muted playsinline preload="none" poster="../../assets/img/work/kai/kai-m-hero-780.webp" data-src="../../assets/video/kai-booking.mp4" aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="wx-veil"></div>
       <div class="wx-first">
@@ -288,7 +286,7 @@
         <li><h2 class="wx-say"><span class="wx-lit wx-rise">ირჩევენ</span></h2><p>მენიუ, სერვისები და ფასები იქვეა. ფასის გასაგებად დარეკვა აღარ სჭირდებათ.</p></li>
         <li><h2 class="wx-say"><span class="wx-lit wx-rise">ჯავშნიან</span></h2><p>ჯავშანი, შეკვეთა ან შეტყობინება პირდაპირ ტელეფონიდან, თუნდაც ღამის სამ საათზე.</p></li>
       </ol>
-      <div class="wx-phone" aria-hidden="true"><video muted playsinline preload="none" width="390" height="844" poster="../../assets/img/work/kai/kai-m-hero-780.webp" data-src="../../assets/video/kai-phone.mp4" tabindex="-1"></video></div>
+      <div class="wx-phone" aria-hidden="true"><video muted playsinline preload="none" width="390" height="844" poster="../../assets/img/work/kai/kai-m-hero-780.webp" data-src="../../assets/video/kai-booking.mp4" tabindex="-1"></video></div>
     </div>
   </section>
 
@@ -363,9 +361,11 @@
     <div class="cp-wrap">
       <h2 class="wx-h2" id="start-title">ჯერ ნახავთ, მერე გადაიხდით დანარჩენს</h2>
       <ol role="list">
-        <li><b aria-hidden="true">1</b><h3>მოგვწერთ</h3><p>გვეტყვით, რას აკეთებთ. 24 საათში მიიღებთ ფასსა და ვადას.</p></li>
-        <li><b aria-hidden="true">2</b><h3>იხდით ნახევარს და ვიწყებთ</h3><p>გვიგზავნით ტექსტებსა და ფოტოებს, ჩვენ კი საიტს ვაწყობთ.</p></li>
-        <li><b aria-hidden="true">3</b><h3>ამოწმებთ თქვენს ტელეფონზე</h3><p>ორი რაუნდი ცვლილება ფასში შედის. დანარჩენს მზა საიტის ნახვის შემდეგ იხდით.</p></li>
+        <li><b aria-hidden="true">1</b><h3>მოგვწერეთ</h3><p>WhatsApp-ზე ან ფორმით: რას აკეთებთ და რა გჭირდებათ.</p></li>
+        <li><b aria-hidden="true">2</b><h3>მიიღებთ შეთავაზებას 24 საათში</h3><p>წერილობით: რა შედის, ვადა და ზუსტი ფასი.</p></li>
+        <li><b aria-hidden="true">3</b><h3>ვიწყებთ</h3><p>იხდით 50%-ს და გვიგზავნით ტექსტებსა და ფოტოებს.</p></li>
+        <li><b aria-hidden="true">4</b><h3>ამოწმებთ ტელეფონზე</h3><p>ნახავთ მზა საიტს. ორი რაუნდი ცვლილება ფასში შედის.</p></li>
+        <li><b aria-hidden="true">5</b><h3>ვუშვებთ</h3><p>იხდით დარჩენილ 50%-ს და საიტი ეშვება.</p></li>
       </ol>
       <a class="wx-btn" href="../#contact" data-wa-text="გამარჯობა INVITÉ! მინდა საიტის შეკვეთა."><span>მოგვწერეთ WhatsApp-ზე</span></a>
     </div>

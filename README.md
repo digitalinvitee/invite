@@ -2,7 +2,7 @@
 
 The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; four case studies (Casa Gelso, Jetour, NEXORA, SAVANE), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
 
-The homepage sections added in the November 2026 refresh are styled in `css/sections.css` and moved by `js/home/HomeMotion.js`; `docs/REFRESH.md` explains the decisions.
+The homepage sections added in the November 2026 refresh were styled in `css/sections.css` (what is still used is in `css/shared.css`) and are moved by `js/home/HomeMotion.js`; `docs/REFRESH.md` explains the decisions.
 
 There is no build step. It is plain HTML, CSS and JavaScript (native ES modules). GSAP is kept in `vendor/`, and the fonts are self-hosted, so the site makes no requests to outside CDNs or font services.
 

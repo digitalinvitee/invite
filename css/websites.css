@@ -105,9 +105,10 @@ html[lang="ka"] .cam-page .wx-every .is-month::after { color: inherit; }
 
 /* ── 4. how it starts ── */
 .wx-start { padding: clamp(76px, 8.4vw, 128px) 0; background: radial-gradient(80vw 80vh at 18% 62%, rgba(214, 116, 48, .5), transparent 70%), linear-gradient(180deg, var(--wx-night), #43200F 48%, var(--wx-night)); color: var(--wx-cream); }
-.cam-page .wx-start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); }
+.cam-page .wx-start ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px clamp(20px, 2.4vw, 36px); margin-top: clamp(40px, 5vw, 72px); }
 .wx-start b { display: block; font: 400 clamp(56px, 5vw, 78px)/.95 "Fraunces", Georgia, serif; letter-spacing: -.05em; width: fit-content; padding-right: .06em; background: var(--wx-lamp); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cam-page .wx-start h3 { margin-top: 22px; }
+@media (max-width: 64em) { .cam-page .wx-start ol { grid-template-columns: repeat(2, 1fr); } }
 .cam-page .wx-start p { margin-top: 10px; font-size: var(--cp-text); line-height: 1.6; text-wrap: pretty; }
 .cam-page .wx-start .wx-btn { margin-top: 56px; }
 

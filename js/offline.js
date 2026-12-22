@@ -1228,7 +1228,7 @@ __exports.initGallery = initGallery;
 /* ── js/play/EnvelopeGame.js ── */
 __defs["play/EnvelopeGame.js"] = function (__exports, __url) {
 'use strict';
-/* Invitations page cover: one real envelope. Break the seal, the flap opens and the invitation comes out.
+/* Invitations page cover: one real envelope. One tap breaks the seal, the flap opens and the invitation comes out.
    "flap" is the top flap's outline and "seal" the wax seal [centre x, centre y, width], both in parts of the picture's own width and height. */
 
 const IMG = new URL('../../assets/img/play/', __url).href;
@@ -1241,12 +1241,12 @@ const ENVELOPE = [
 const WORDS = {
   ka: {
     kind: { wedding: 'საქორწილო მოსაწვევი', birthday: 'დაბადების დღის მოსაწვევი', corporate: 'კორპორატიული მოსაწვევი' },
-    seal: ['დააჭირეთ ბეჭედს', 'კიდევ!', 'ერთიც და გატყდება!'],
+    seal: 'დააჭირეთ ბეჭედს',
     breakSeal: 'ბეჭდის გატეხა', open: 'მოსაწვევის გახსნა',
   },
   en: {
     kind: { wedding: 'wedding invitation', birthday: 'birthday invitation', corporate: 'corporate event invitation' },
-    seal: ['Tap the seal', 'Again!', 'One more and it breaks!'],
+    seal: 'Tap the seal',
     breakSeal: 'break the seal', open: 'open the invitation',
   },
 };
@@ -1289,8 +1289,11 @@ const build = (e) => {
 };
 const el = build(ENVELOPE);
 el.classList.add('is-front');
+/* the picture already on the page becomes the envelope's own, so it is not drawn (and measured) twice */
+const still = stage.querySelector('.pl__still');
+if (still) { still.className = ''; still.alt = ''; still.draggable = false; el.querySelector('.ev__base img').replaceWith(still); }
 stage.replaceChildren(el);
-hint.textContent = T.seal[0];
+hint.textContent = T.seal;
 game.querySelector('.pl__live').href = LIVE + ENVELOPE.url;
 
 const phone = document.createElement('div');
@@ -1299,7 +1302,7 @@ phone.innerHTML = '<div class="x-fon"><div class="pl__scroll" tabindex="0" role=
 const screen = phone.querySelector('.pl__scroll');
 const page = phone.querySelector('img');
 
-let taps = 0;
+let tapped = false;
 const state = (...names) => ['is-open', 'is-out', 'is-read'].forEach((n) => game.classList.toggle(n, names.includes(n)));
 
 /* ── opening ── */
@@ -1329,16 +1332,15 @@ const open = async () => {
   if (!calm) glide();
 };
 
-const tap = () => {
-  if (game.classList.contains('is-open')) return;
-  taps = calm ? 3 : taps + 1;
-  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(taps === 3 ? [20, 30, 40] : 14);
-  if (taps >= 3) { open(); return; }
+/* one tap: the seal cracks, and a moment later it breaks */
+const tap = async () => {
+  if (tapped) return;
+  tapped = true;
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([20, 30, 40]);
   load();
-  el.dataset.taps = String(taps);
-  hint.textContent = T.seal[taps];
-  el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit');
-  burst(...centreOf(el.querySelector('.ev__seal')), 12, 420, ENVELOPE.colors.slice(0, 2));
+  el.classList.add('is-hit');
+  await wait(240);
+  open();
 };
 
 /* the invitation scrolls by itself until someone takes over */
@@ -1841,8 +1843,8 @@ function film(gsap) {
         onRefreshInit: () => { from = place(wide); },
         onUpdate: (s) => {
           const t = s.progress * 10;
-          if (wide) { if (t > 6.7) play(5.1, 11.2); }
-          else if (t > 6.5) play(4.8, 11.2); else if (t > 4.1) play(0, 4.7);
+          if (wide) { if (t > 6.7) play(3.1, 8.1); }
+          else if (t > 6.5) play(3.1, 8.1); else if (t > 4.1) play(0, 3.1);
         },
       },
     });
@@ -2051,7 +2053,8 @@ function initWhatsAppLinks() {
 
 /* On a phone or tablet a round WhatsApp button stays in the corner (css/screens.css, .wa-float). It appears once the
    visitor has scrolled past the first screen and steps aside while the contact section or the footer is on screen,
-   where the same buttons are already in view, and for as long as a price is behind it. */
+   where the same buttons are already in view, while a price, a link or a button is behind it, and while the visitor
+   scrolls down to read: it never sits on the text being read, and a small scroll up brings it back. */
 const WA_ICON = '<svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg>';
 
 function initWhatsAppFloat() {
@@ -2066,16 +2069,21 @@ function initWhatsAppFloat() {
   a.innerHTML = WA_ICON;
   document.body.append(a);
 
-  let past = false, covered = false, onPrice = false, queued = false;
-  const update = () => a.classList.toggle('is-shown', past && !covered && !onPrice);
-  const prices = Array.from(document.querySelectorAll('.price, [data-eur], .ca-plan__n'));
-  const overPrice = () => {
+  let past = false, covered = false, blocked = false, up = false, lastY = window.scrollY, queued = false;
+  const update = () => a.classList.toggle('is-shown', past && up && !covered && !blocked);
+  const keep = Array.from(document.querySelectorAll('.price, [data-eur], .ca-plan__n, main a, main button, main input, main summary'));
+  const overSomething = () => {
     const size = a.offsetWidth, gap = 10;
     if (!size) return false;
     const left = a.offsetLeft - gap, top = a.offsetTop - gap, end = a.offsetTop + size + gap;
-    return prices.some((p) => { const r = p.getBoundingClientRect(); return r.width && r.right > left && r.bottom > top && r.top < end; });
+    return keep.some((p) => { const r = p.getBoundingClientRect(); return r.width && r.right > left && r.bottom > top && r.top < end; });
   };
-  const check = () => { queued = false; past = window.scrollY > window.innerHeight * .6; onPrice = past && overPrice(); update(); };
+  const check = () => {
+    queued = false;
+    const y = Math.max(0, window.scrollY);
+    if (Math.abs(y - lastY) > 8) { up = y < lastY; lastY = y; }
+    past = window.scrollY > window.innerHeight * .6; blocked = past && up && overSomething(); update();
+  };
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });

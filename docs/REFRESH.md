@@ -244,3 +244,12 @@ The warm ivory and charcoal surfaces became neutral white (`#FAFAFA`, raised `#F
 unchanged and is now the only colour in the interface: rules, numbers, focus, active states and the hero's accent word.
 Project colours inside case studies (Casa Gelso wine, SAVANE forest, JETOUR carrot) are kept, since they belong to those
 projects. Browser bar colours (`theme-color`, `site.webmanifest`) follow the new surfaces.
+
+## Audit fixes (22 December 2026)
+
+- **KAI film.** `assets/video/kai-booking.mp4` replaces `kai-phone.mp4`: the same recording without the two moments where the page had not painted yet. The times in `js/websites/WebsitePage.js` match the new cut.
+- **Envelope.** One tap breaks the seal (it took three). The picture in the page becomes the envelope's own, so it is not drawn twice.
+- **WhatsApp button on phones.** Hidden while scrolling down, back on a small scroll up, never over a price, link, button or field.
+- **Process.** The websites page tells the same five steps as the homepage.
+- **Contrast.** `--x-or-l` is the orange for large titles on light grounds; `--x-mid` is darker.
+- **Speed.** `css/shared.css` holds the few rules still used from `sections.css`, `screens.css` and `luxe.css`, which the four main pages no longer load (about 100 KB less each). The four display fonts of the invitations page are WOFF2.
