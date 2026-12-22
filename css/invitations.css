@@ -97,8 +97,6 @@ html[lang="en"] .pr-price .is-from::before { margin-right: 6px; }
 .inv-page .cl-count { margin: 12px 0 0; min-height: 24px; text-align: center; font-size: 15px; line-height: 1.6; }
 .front.inv-page .cl-grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .cl-tile[hidden] { display: none; }
-/* unfiltered, the empty place takes two columns and closes the last row */
-.cl-grid.is-all .cl-tile--yours { grid-column: span 2; }
 .front.inv-page .cl-grid.is-none { grid-template-columns: minmax(0, 300px); justify-content: center; }
 .cl-tile a { position: relative; display: block; height: 468px; box-sizing: border-box; padding: 24px 20px 0; border-radius: 28px; overflow: clip; background: var(--tb); color: var(--ti); text-decoration: none; text-align: center; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
 .cl-tile a:hover { transform: translateY(-6px); }
@@ -119,6 +117,9 @@ html[lang="en"] .pr-price .is-from::before { margin-right: 6px; }
 .cl-tile--niko { --tb: #F4E1AE; --ti: #4A2C22; --a: 42.5; --z: 66; --tf: "Geoperf"; } .cl-tile--davit { --tb: #F2CFD1; --ti: #5E0714; --a: 55; --z: 66; --tf: "GL Erekles Stamba"; }
 .cl-tile--ana { --tb: #E6B4BB; --ti: #3A0D1E; --a: 25; --z: 52; } .cl-tile--giorgi { --tb: #CFCBA4; --ti: #1D130E; --a: 33.5; --z: 60; }
 .cl-tile--jetour { --tb: #2A2625; --ti: #F3E9DC; --a: 0; --z: 44; } .cl-tile--casa { --tb: #E9D9CB; --ti: #5E0B1B; --a: 25; --z: 52; }
+.cl-tile--tale { --tb: #B4323C; --ti: #FCF1DC; }
+.front.inv-page .cl-tile--tale .cl-env { place-items: start center; margin-top: 16px; }
+.front.inv-page .cl-tile--tale .cl-env img { width: min(74%, 212px); }
 .cl-tile--yours { --tb: transparent; --ti: var(--pi); }
 .cl-tile--yours a { border: 3px dashed var(--pi); padding-top: 92px; }
 .front.inv-page .cl-bow { display: block; width: 132px; height: auto; margin: 44px auto 0; transition: transform .5s cubic-bezier(.3, 1.7, .5, 1); }
