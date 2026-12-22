@@ -5,7 +5,7 @@
    rest()   names, screens and plans arrive as they are reached.
    Without GSAP, or with reduced motion, everything stands still and reads in full. */
 
-import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221531';
+import { motion, getGsap, hasScrollTrigger } from '../core/motion.js?v=2612221544';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -115,7 +115,7 @@ function videos(still) {
 
 function rest(gsap) {
   $$('.wx-case').forEach((c) => {
-    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 16 }, { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
+    gsap.fromTo($('.wx-screen', c), { scale: .94, borderRadius: 32 }, { scale: 1, borderRadius: 20, ease: 'none', scrollTrigger: { trigger: $('.wx-screen', c), start: 'top 96%', end: 'top 22%', scrub: .6 } });
   });
   $$('.web-page .wx-h2').forEach((h) => gsap.from(h.children.length ? h.children : h, { yPercent: 18, duration: .6, stagger: .06, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: h, start: 'top 84%' } }));
 

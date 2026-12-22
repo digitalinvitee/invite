@@ -4,29 +4,20 @@
    NEXORA (ink, light wide caps, the invitation's own orange) · SAVANE (Fraunces, the blue and amber of an evening city)
    ========================================================================== */
 
-/* The interface is the homepage's: Archivo headings, FiraGO text (and all Georgian), one orange word. The client's own
-   face and colour stay on the client's name. */
-@font-face { font-family: "Fraunces"; src: url("../assets/fonts/fraunces-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Marcellus"; src: url("../assets/fonts/marcellus-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-html[lang] body.case { --case-accent: var(--accent); --font-sans: "FiraGO", system-ui, -apple-system, "Segoe UI", sans-serif; --case-disp: "Archivo", "FiraGO", system-ui, sans-serif; font-family: var(--font-sans); }
-html[lang] body.case :is(.case-statement, main h3, .telemetry .v) { font-family: var(--case-disp); font-weight: 600; }
-html[lang] body.case .case-statement em { font: inherit; color: #D9774F; }
-html[lang="ka"] body.case :is(.case-statement, main h3) { font-family: var(--font-sans); letter-spacing: -.01em; }
-html[lang="ka"] body.case .case-statement { font-size: var(--step-2); font-weight: 700; line-height: 1.25; max-width: 32ch; }
-html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacing: normal !important; }   /* FiraGO here, not the mono face */
-html[lang] body.case :is(.case-title--nexora, .case-title--kai) { font-family: "Archivo", sans-serif; }
-@font-face { font-family: "Orbitron"; src: url("../assets/fonts/orbitron-latin-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-html[lang] body.case .case-title--jetour { font-family: "Orbitron", sans-serif; font-weight: 700; letter-spacing: -.02em; font-size: clamp(3rem, 1.4rem + 7.6vw, 9rem); }
-html[lang] body.case--casa { --case-accent: #4F181F; }
-html[lang] body.case--jetour { --case-accent: #D06F3C; }
-html[lang] body.case--nexora { --case-accent: #F28A36; }   /* NEXORA orange: 7.9:1 on ink */
-html[lang] body.case--savane { --case-accent: #1B2238; }   /* SAVANE night blue */
-html[lang] body.case--kai { --case-accent: #A14E34; }
-html[lang] body.case--solea { --case-accent: #6B5A3E; }
+/* The page speaks the site's own language (css/system.css): the same headings, text, buttons and one orange. A project shows
+   its own face and colours in its pictures, its palette and its film, not in the interface. */
+html[lang] body.case { --case-accent: var(--accent); --case-disp: var(--s-disp); }
+html[lang] body.case.case--jetour, html[lang] body.case.case--nexora { --case-accent: var(--signal); }
+html[lang] body.case .case-hero h1 { font-family: var(--s-disp); font-weight: var(--s-w); font-stretch: 100%; font-style: normal; font-size: var(--s-h1); line-height: var(--s-l1); letter-spacing: var(--s-t1); text-transform: none; color: inherit; }
+html[lang] body.case .case-statement { font-family: var(--s-disp); font-weight: var(--s-w); font-size: clamp(24px, 2.6vw, 38px); line-height: 1.2; letter-spacing: var(--s-t3); max-width: 26em; }
+html[lang] body.case .case-statement em { font: inherit; color: var(--s-or-l); }
+html[lang] body.case.case--jetour .case-statement em, html[lang] body.case.case--nexora .case-statement em { color: var(--signal); }
+html[lang] body.case main h3 { font-family: var(--s-disp); font-weight: var(--s-w); letter-spacing: var(--s-t3); line-height: 1.25; }
+html[lang] body.case .telemetry .v { font-family: var(--s-num); font-weight: 600; }
+html[lang] body.case .case-cta__live a { font-family: var(--s-disp); font-weight: var(--s-w); font-size: var(--s-h2); line-height: var(--s-l2); }
+html[lang] body.case .case-hero .lead { font-size: var(--s-lead); line-height: 1.55; }
+html[lang] body.case :is(.browser, .cine, .frame, .case-shot .browser__view) { border-radius: 12px; overflow: hidden; }
+html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacing: normal !important; }
 
 /* ── Hero ── */
 .case-hero { padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3.5rem)); padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
@@ -36,12 +27,6 @@ html[lang] body.case--solea { --case-accent: #6B5A3E; }
 .case-hero h1 { padding-bottom: .16em; }   /* the line is set tight: room for the letters that go below it */
 .case-hero__facts { grid-column: 9 / span 4; }
 @media (max-width: 60em) { .case-hero__title-wrap, .case-hero__facts { grid-column: 1 / -1; } }
-.case-title--casa { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--case-accent); font-size: clamp(3.5rem, 2rem + 8vw, 10rem); line-height: .86; letter-spacing: -.03em; }
-.case-title--jetour { font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(3.25rem, 1.5rem + 9vw, 11rem); line-height: .84; }
-.case-title--nexora { font-weight: 300; font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2.75rem, 1.2rem + 7.6vw, 9.25rem); line-height: .9; }
-.case-title--savane { font-family: "Fraunces", Georgia, serif; font-weight: 400; color: var(--case-accent); font-size: clamp(3.25rem, 1.8rem + 5.4vw, 7.5rem); line-height: .95; letter-spacing: -.035em; font-variation-settings: "SOFT" 0, "WONK" 0; }
-.case-title--kai { font-weight: 300; letter-spacing: .12em; font-size: clamp(4rem, 2rem + 9vw, 11rem); line-height: .9; }
-.case-title--solea { font-family: "Marcellus", var(--font-serif); font-weight: 400; text-transform: uppercase; color: var(--case-accent); font-size: clamp(2.75rem, 1.6rem + 5vw, 6.75rem); line-height: 1; letter-spacing: -.01em; }
 .facts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--rule-strong); }
 .facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
 .facts dd { margin: 0; font-size: var(--step--1); color: var(--fg); }

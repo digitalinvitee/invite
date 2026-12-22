@@ -7,11 +7,11 @@
 
 :root {
   /* — Palette — */
-  --porcelain: #FAFAFA;   /* gallery white, a breath of warmth */
-  --porcelain-2: #EFEFEF;   /* travertine, light */
+  --porcelain: #F7F7F5;   /* paper */
+  --porcelain-2: #E8E8E6;   /* band */
   --porcelain-3: #E2E2E2;   /* travertine */
-  --ink: #0B0B0B;   /* espresso */
-  --ink-2: #151515;
+  --ink: #101010;   /* the one dark */
+  --ink-2: #1A1A1A;
   --ink-3: #262626;
   --silver: #D4D4D4;
   --graphite: #4A4A4A;   /* text on white only */
@@ -96,7 +96,34 @@
   --radius-s: 6px;
   --hairline: 1px;
 
+  /* — The design system (css/system.css): every page takes its type, spacing and cards from these — */
+  --s-body: "FiraGO", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --s-disp: "Archivo", "FiraGO", system-ui, sans-serif;
+  --s-num: "Archivo", "FiraGO", system-ui, sans-serif;
+  --s-h1: clamp(40px, 5.2vw, 76px);   --s-l1: 1;      --s-t1: -.045em;
+  --s-h2: clamp(32px, 4vw, 58px);     --s-l2: 1.06;   --s-t2: -.035em;
+  --s-h3: clamp(20px, 1.7vw, 24px);                   --s-t3: -.02em;
+  --s-w: 600;
+  --s-lead: clamp(17px, 1.35vw, 19px);
+  --s-text: 17px;
+  --s-small: 14px;
+  --s-sum: clamp(38px, 3.5vw, 50px);   /* a price on a card */
+  --s-or-l: #C9623A;   /* the orange for large titles on light grounds: at least 3:1 */
+  --s-rule: #BDBDBB;
+  --s-r: 20px;
+  --s-in: clamp(22px, 2.1vw, 30px);    /* inside a card */
+  --s-sec: clamp(72px, 8.6vw, 128px);  /* above and below a section */
+  --s-gap: clamp(36px, 4.2vw, 60px);   /* between a title and its content */
+  --s-pad: clamp(20px, 4.45vw, 64px);  /* page margin */
+
   color-scheme: light;
+}
+/* Georgian: FiraGO bold for headings (Archivo has no Georgian letters), a step smaller and more open, as the letters are wider */
+html[lang="ka"] {
+  --s-disp: "FiraGO", system-ui, sans-serif; --s-w: 700;
+  --s-h1: clamp(34px, 4.4vw, 64px); --s-l1: 1.12; --s-t1: 0;
+  --s-h2: clamp(28px, 3.4vw, 50px); --s-l2: 1.18; --s-t2: 0;
+  --s-t3: 0;
 }
 
 /* Phones: the two smallest steps stop shrinking, so labels and captions stay readable (12 px and 14 px).

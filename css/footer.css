@@ -1,5 +1,5 @@
 /* Footer: one short row, the same on every page. Name, three contacts with icons, the two legal links. */
-html[lang] body .foot { position: relative; z-index: 1; margin: 0; padding: 0; background: #0B0B0B; color: #fff; border-top: 1px solid rgba(255, 255, 255, .16); font: 500 16px/1.4 "Mona Sans", "Noto Sans Georgian", system-ui, sans-serif; font-stretch: 100%; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+html[lang] body .foot { position: relative; z-index: 1; margin: 0; padding: 0; background: #101010; color: #F7F7F5; border-top: 1px solid rgba(255, 255, 255, .16); font: 500 16px/1.4 var(--s-body); font-stretch: 100%; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
 html[lang] body .foot * { font-family: inherit; letter-spacing: 0; word-spacing: normal !important; }
 html[lang] body .foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 36px clamp(20px, 4.45vw, 64px) calc(36px + env(safe-area-inset-bottom, 0px)); }
 html[lang] body .foot :is(p, ul) { margin: 0; padding: 0; list-style: none; max-width: none; color: inherit; }

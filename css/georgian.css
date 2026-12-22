@@ -119,13 +119,6 @@ html[lang="ka"] .invite .btn { white-space: normal; text-align: left; }
 html[lang="ka"] .swatch { grid-template-columns: minmax(0, 1fr); }
 html[lang="ka"] .swatch b { overflow-wrap: anywhere; }
 
-/* ── Labels in the mono face ────────────────────────────────────────────── */
-/* Their Georgian letters come from Noto Sans, but the space between words would still be the mono font's (0.6 em),
-   which pulls a label apart. It is brought back to an ordinary word space. Latin-only labels are left alone. */
-html[lang="ka"] :is(.label, .sound-toggle, .menu__row button, .menu__row a, .field__opt, .footer__tools button, .footer__tools a,
-  .cx__sub, .jetour__toggle, .hud__tl, .hud__br, .contact__wa-app, .copy-box pre, .review__edit, .sol__toggle, .sol-detail__close,
-  .pcard__status, .case--jetour .act__quote, .film__toggle, .film__overlay span, .cine__hud, mark.todo, .store-table th,
-  .legal-dl dt, .intro__controls .btn, .btn--live):not(:lang(en)) { word-spacing: -.26em; }
 @media (max-width: 40em) { html[lang="ka"] .trio__name { font-size: .75rem; } }
 
 /* ── Service titles: same drawing, Georgian letterforms (bold, lower case, outline first line) ── */
@@ -142,15 +135,12 @@ html[lang="ka"] .svc__l1 { font-size: min(calc(99cqi / var(--fit1, 1)), calc(99c
 
 /* ── Homepage sections (css/sections.css) ───────────────────────────────── */
 html[lang="ka"] .hero__eyebrow { font-size: var(--step--1); }
-html[lang="ka"] .hero__eyebrow > span:not(:lang(en)) { word-spacing: -.26em; }   /* Georgian letters, mono word spaces: see "Labels in the mono face" */
 html[lang="ka"] .offer__name { font-size: var(--step-2); line-height: 1.25; }
 html[lang="ka"] .svc__text { font-size: var(--step-0); line-height: 1.7; }
 html[lang="ka"] :is(.studio2__title, .process__title) { line-height: 1.22; }
-html[lang="ka"] .contact__title { max-width: 10em; line-height: 1.2; }
 html[lang="ka"] .why__title { line-height: 1.35; }
 html[lang="ka"] .process__name { font-size: var(--step-1); line-height: 1.35; }
-html[lang="ka"] .svc__tags li, html[lang="ka"] .offer__go { word-spacing: normal; }
-html[lang="ka"] .svc__kind { word-spacing: -.26em; }
+
 
 /* ── Conversion pieces added in November 2026 ───────────────────────────── */
 /* WhatsApp actions: Georgian labels are a word longer than the English ones; they may wrap inside the pill rather

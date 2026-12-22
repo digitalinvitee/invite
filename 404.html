@@ -10,12 +10,14 @@
 <!-- Self-contained on purpose: GitHub Pages serves this file at whatever address was missing,
      so relative paths would break. Links and fonts assume the site sits at the domain root. -->
 <style>
-  @font-face { font-family: "Archivo"; src: url("/assets/fonts/mona-sans-var.woff2") format("woff2"); font-weight: 300 800; font-stretch: 75% 125%; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: "FiraGO"; src: url("/assets/fonts/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "FiraGO"; src: url("/assets/fonts/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "VT323"; src: url("/assets/fonts/vt323.woff2") format("woff2"); font-display: swap; }
-  :root { --ink: #0B0B0B; --porcelain: #FAFAFA; --silver: #D8CFC2; --mist: #B0A396; --signal: #D9774F; }
+  :root { --ink: #101010; --porcelain: #F7F7F5; --silver: #D6D6D3; --mist: #ACACA8; --signal: #D9774F; }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: var(--ink); color: var(--porcelain); font-family: "Archivo", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: grid; place-items: center; overflow: hidden; }
+  body { margin: 0; background: var(--ink); color: var(--porcelain); font-family: "FiraGO", system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: grid; place-items: center; overflow: hidden; }
   .static { position: fixed; inset: -50%; opacity: .16; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: snow .5s steps(5) infinite; }
@@ -23,17 +25,17 @@
   .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.75)); }
   @keyframes snow { 0% { transform: translate(0, 0); } 20% { transform: translate(-7%, 4%); } 40% { transform: translate(5%, -6%); } 60% { transform: translate(-3%, 7%); } 80% { transform: translate(6%, 2%); } 100% { transform: translate(0, 0); } }
   main { position: relative; z-index: 1; width: min(100% - 32px, 640px); text-align: center; display: grid; gap: 1.25rem; justify-items: center; }
-  .crt { font-family: "VT323", ui-monospace, monospace; font-size: clamp(3.5rem, 2rem + 9vw, 7.5rem); line-height: .9; letter-spacing: .04em; color: #fff; text-shadow: -3px 0 rgba(255, 60, 60, .55), 3px 0 rgba(80, 200, 255, .55), 0 0 18px rgba(184, 196, 255, .45); animation: jitter 3.2s steps(1) infinite; }
+  .crt { font-family: "VT323", ui-monospace, monospace; font-size: clamp(3.5rem, 2rem + 9vw, 7.5rem); line-height: .9; letter-spacing: .04em; color: #fff; text-shadow: -3px 0 rgba(255, 60, 60, .55), 3px 0 rgba(80, 200, 255, .55), 0 0 18px rgba(217, 119, 79, .45); animation: jitter 3.2s steps(1) infinite; }
   @keyframes jitter { 0%, 86%, 100% { transform: none; } 88% { transform: translateX(-6px) skewX(-4deg); } 90% { transform: translateX(4px); } 92% { transform: none; } }
-  .label { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mist); }
-  h1 { margin: 0; font-weight: 500; letter-spacing: -.03em; line-height: 1.08; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem); }
+  .label { font-size: 14px; color: var(--mist); }
+  h1 { margin: 0; font-family: "Archivo", "FiraGO", system-ui, sans-serif; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; font-size: clamp(30px, 4.2vw, 48px); }
   p { margin: 0; color: var(--silver); line-height: 1.6; max-width: 44ch; }
-  .line { width: min(70vw, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--signal) 18%, #fff 50%, var(--signal) 82%, transparent); box-shadow: 0 0 12px 1px rgba(184, 196, 255, .55); }
+  .line { width: min(70vw, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--signal) 18%, #fff 50%, var(--signal) 82%, transparent); box-shadow: 0 0 12px 1px rgba(217, 119, 79, .55); }
   nav { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .5rem; }
-  nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.3rem; border-radius: 999px; border: 1px solid rgba(250, 250, 250, .32); color: var(--porcelain); text-decoration: none; font-weight: 500; font-size: .95rem; }
+  nav a { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(247, 247, 245, .32); color: var(--porcelain); text-decoration: none; font-weight: 500; font-size: 16px; }
   nav a:first-child { background: var(--porcelain); color: var(--ink); border-color: var(--porcelain); }
-  nav a:hover { border-color: var(--signal); }
-  nav a:first-child:hover { background: var(--signal); }
+  nav a:hover { border-color: var(--porcelain); }
+  nav a:first-child:hover { background: #E8E8E6; }
   a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .static, .crt { animation: none; } }
 </style>

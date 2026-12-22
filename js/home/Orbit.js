@@ -8,7 +8,7 @@
    - It runs only while on screen and in a visible tab. With reduced motion nothing moves on its own and the
      samples simply swap. */
 
-import { motion } from '../core/motion.js?v=2612221531';
+import { motion } from '../core/motion.js?v=2612221544';
 
 const C = 320, R = 262;                                     // must match the SVG in index.html
 const ANGLE = { web: -150, cam: -30, inv: 90 };             // the same angles place the labels in index.html

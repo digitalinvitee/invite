@@ -254,3 +254,15 @@ projects. Browser bar colours (`theme-color`, `site.webmanifest`) follow the new
 - **Contrast.** `--x-or-l` is the orange for large titles on light grounds; `--x-mid` is darker.
 - **Speed.** `css/shared.css` holds the few rules still used from `sections.css`, `screens.css` and `luxe.css`, which the four main pages no longer load (about 100 KB less each). The four display fonts of the invitations page are WOFF2.
 - **Concept websites.** KAI, SAVANE and SOLÉA HOUSE have no case pages any more: their covers and films open the live sites in a new tab. The old addresses only redirect. SAVANE opens in the language of the page (`data-ka-href`, read by `tools/build-ka.mjs`).
+
+## One style on every page (December 2026)
+
+Buttons, cards, colours and type are now the same everywhere. The home page set the language; the other pages follow it.
+
+- **Where it lives.** Values in `css/tokens.css` (the `--s-*` names), shared pieces in `css/system.css`. Page files hold only layout. `--x-*` in `css/front.css` only points to the tokens.
+- **Type.** Archivo for English headings and all prices and numbers; FiraGO for text and for every Georgian heading. Three heading sizes: `.s-h1`, `.s-h2`, `.s-h3`; `.s-lead`, `.s-price`.
+- **Colour.** Paper `#F7F7F5`, band `#E8E8E6`, ink `#101010`, one orange `#D9774F` (`#C9623A` for large words on light).
+- **Pieces.** One pill button of 56 px (`.x-btn`, and `.btn`, `.wa-cta` drawn the same), `.x-link`, `.s-card` (radius 20 px), `.s-tag`, `.s-head`, `.s-list`, `.s-rows`, `.s-faq` (`<details>`, no script), `.s-end`.
+- **Invitations** keep a little colour: five soft tones (`--c-*` at the top of `css/invitations.css`), always with ink text.
+- **Projects** show their own fonts and colours in their pictures and films, not in the interface around them.
+- Removed: the decorative and per-project fonts and `js/home/Front.js` (the old question tabs).

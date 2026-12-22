@@ -10,13 +10,13 @@
    Nothing here runs for visitors who ask for less motion.
    ========================================================================== */
 
-import { motion } from '../core/motion.js?v=2612221531';
+import { motion } from '../core/motion.js?v=2612221544';
 
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const fine = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const HERO = '.x-hero__copy, .svx__copy, .case-hero__title-wrap, .gal__head';
-const TITLES = '.x-h2, .x-wx, .x-run__name, .x-studio__h, .x-tk__h, .cp-h2, .contact__title, .case-statement';
+const TITLES = '.s-h2, .x-h2, .case-statement';
 
 export function initMotion() {
   if (motion.reduced) return;

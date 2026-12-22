@@ -2,22 +2,15 @@
    The envelope is made by js/play/EnvelopeGame.js. Loaded after invitations.css.
    States on .pl: is-open (flap up, seal falls), is-out (phone rises), is-read (phone in front). */
 
-@font-face { font-family: "GL Kupiura"; src: url("../assets/fonts/play/gl-kupiura.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Geoperf"; src: url("../assets/fonts/play/geoperf.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "GL Erekles Stamba"; src: url("../assets/fonts/play/gl-erekles-stamba.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "BPG Nino Mtavruli"; src: url("../assets/fonts/play/bpg-nino-mtavruli.woff2") format("woff2"); font-display: swap; }
 
-.front.inv-page .inv-play { --ink: #232B14; --flat: #EAEEDD; --x-ink: var(--ink); --x-text: var(--ink); --x-mid: var(--ink); --x-paper: var(--flat); position: relative; overflow: clip; padding: 0; color: var(--ink); background: var(--flat); }
+.front.inv-page .inv-play { position: relative; overflow: clip; padding: 0; color: var(--ink); background: var(--c-sage); }
 .inv-play a, .inv-play h1, .inv-play p, .inv-play button { transition: color .5s, background-color .5s, border-color .5s, opacity .4s; }
 .pl__confetti { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; }
 
 /* ── layout ── */
 .front .pl { position: relative; z-index: 3; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 0 clamp(40px, 6vw, 96px); min-height: clamp(660px, 100svh, 860px); padding-top: 96px; padding-bottom: 48px; }
-.front.inv-page .pl__title { margin: 0; text-align: left; font-size: clamp(44px, 5vw, 72px); line-height: 1.1; color: var(--ink); text-wrap: balance; }
-.front.inv-page .pl__info .x-hero__lead { margin: 24px 0 0; max-width: 27em; font-size: 18px; line-height: 1.55; color: var(--ink); }
+.inv-page .pl__info .s-lead { margin-top: 24px !important; max-width: 27em; }
 .pl__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-.front.inv-page .pl__buy .inv-hero__price { margin: 0; font-size: 26px; color: var(--ink); }
-.front.inv-page .pl__buy .inv-hero__price * { color: inherit; }
 .pl__side { position: relative; z-index: 2; min-width: 0; }
 .pl__stage { position: relative; height: clamp(440px, calc(100svh - 220px), 620px); }
 .pl__foot { position: relative; z-index: 9; display: grid; place-items: center; height: 44px; }
@@ -92,11 +85,8 @@
 }
 @media (max-width: 40em) {
   .front .pl { padding-top: 104px; padding-bottom: 32px; }
-  .front.inv-page .pl__title { font-size: 38px; }
-  .front.inv-page .pl__info .x-hero__lead { margin-top: 16px; font-size: 16px; }
   .pl__buy { margin-top: 24px; gap: 14px 18px; }
   .front .pl__buy .x-btn { padding: 0 20px; }
-  .front.inv-page .pl__buy .inv-hero__price { font-size: 22px; }
   .pl__stage { height: 290px; margin-top: 20px; }
   .pl.is-read .pl__stage { height: 540px; }
   .ev { width: calc(var(--wm) * 1vw); }
