@@ -8,6 +8,6 @@
     html { scroll-behavior: auto; }
     .iv-loading img, .iv-drawing { animation: none; }
     .iv-btn:hover, .iv-invite:hover .iv-invite__env, .iv-work:hover img { transform: none; }
-    .iv-invite__page, .iv-invite__env, .iv-work img, .iv-plus, .iv-navlink::after { transition: none; }
+    .iv-invite__page, .iv-invite__env, .iv-work img, .iv-plus { transition: none; }
   }
 }

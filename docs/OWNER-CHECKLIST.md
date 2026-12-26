@@ -1,5 +1,7 @@
 # Before you publish: what only you can confirm
 
+> 26 December 2026: the site is in English only, and KAI, SAVANE and SOLÉA HOUSE are no longer shown. Points about them below no longer apply.
+
 Everything below needs real information or your permission. Nothing here was invented to fill a gap: where a fact is
 missing, the site either leaves it out or shows an honest placeholder.
 
@@ -10,7 +12,6 @@ missing, the site either leaves it out or shows an honest placeholder.
    registered), the studio and privacy email, the hosting provider (GitHub Pages is assumed), the Google entity and email
    provider behind the contact form, and how long enquiries are kept. Fill them in, have someone qualified review them,
    then delete the `<meta name="robots" content="noindex">` line in each and add both pages to `sitemap.xml`.
-   Run `node tools/build-ka.mjs` afterwards so the Georgian notices match.
 2. **Send one real message through the live contact form** and check that the row appears in the Inquiries sheet and
    the email arrives (steps in `README.md`). It has only been tested against a mock. The project-type chips now read
    Advertising / Launch campaign / Website / Invitation or event / Something else / Not sure yet, but the values your
@@ -53,13 +54,8 @@ missing, the site either leaves it out or shows an honest placeholder.
     mobile data; compressing them to WebP would make it several times lighter.
 18. **Mary's 21st** was removed from the site on 15 December 2026, at the owner's request.
 
-19. **Price calculator: confirm the names and prices.** The calculator is step 1 of the project brief (contact section).
-    Prices come from `data/prices.json`, set by the studio (see `docs/REFRESH.md`). Options:
-    one-page / business website, basic / extended care (monthly), birthday invitation, ready / custom design, private
-    evening invitation, corporate event invitation, reply list, custom illustration, social media visuals, animated banners, ad video, Coming
-    Soon page, new product launch website, extra visual, extra format, extra language (100 ₾, invitations 50 ₾). No admin panel is
-    offered. Correct any name that means something else, and say what `brand.campaign` (2 990 ₾) includes if it should
-    appear.
+19. **Prices.** Set by the owner on 26 December 2026, in euro only, in `data/prices.json`. Still to confirm: see "Waiting for the
+    owner", point 7, in `docs/brand/ROADMAP.md`. The price calculator this point was about is no longer on the site.
 
 ## Small things on other sites
 

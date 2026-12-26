@@ -1,5 +1,7 @@
 # Update: invite_final_9 → invite_final_10 (the complete premium refinement)
 
+> Written before the redesign and kept as history. Since 26 December 2026 the site is in English only and shows no website projects. What holds now: `CLAUDE.md` and `docs/brand/`.
+
 The brief asked for the site as it stands, refined and not rebuilt, with the phone first and the approved desktop kept. The identity (Porcelain, ink and lavender; Archivo, Bodoni Moda Italic and JetBrains Mono), the television intro, the four services and their names, the real work, the contact form and the RSVP of the wedding invitations are all as before. The ZIP has the same 223 files as invite_final_9: 23 changed (this note included), 1 added (`CNAME`, which holds `invitee.ge`) and 1 removed (`vendor/ScrollTrigger.min.js`, which no script used). **Nothing was deployed or pushed.**
 
 In the tables, *on a phone* means a screen up to 40 em wide (640 px at the normal text size; the breakpoints are in `em`, so they follow the reader's text size). Two rows say otherwise: the intro's shorter run is for screens up to 35 em (560 px), and its tap-to-skip is for any touch screen.

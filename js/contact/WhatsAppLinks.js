@@ -1,7 +1,7 @@
 /* WhatsApp actions under projects and in the contact section.
 
    Markup: <a class="wa-cta" href="#contact" data-wa-text="The message the chat opens with">…</a>
-   The message is plain text in the page, so the Georgian build translates it like any other text.
+   The message is plain text in the page.
    Here each link becomes a wa.me chat with the studio number from js/config.js (the same helper the
    footer and the contact form use). With no number set, the link keeps its href to the contact form. */
 
@@ -9,7 +9,6 @@ import { whatsappNumber, whatsappUrl } from '../core/whatsapp.js?v=2612221821';
 
 export function initWhatsAppLinks() {
   if (!whatsappNumber()) return;
-  const newTab = document.documentElement.lang === 'ka' ? '(იხსნება WhatsApp-ში)' : '(opens WhatsApp)';
   document.querySelectorAll('a[data-wa-text]').forEach((link) => {
     link.href = whatsappUrl(link.dataset.waText.trim());
     link.target = '_blank';
@@ -17,7 +16,7 @@ export function initWhatsAppLinks() {
     if (!link.querySelector('.sr-only')) {
       const hint = document.createElement('span');
       hint.className = 'sr-only';
-      hint.textContent = ` ${newTab}`;
+      hint.textContent = ' (opens WhatsApp)';
       link.append(hint);
     }
   });
@@ -31,19 +30,18 @@ const WA_ICON = '<svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true
 
 export function initWhatsAppFloat() {
   if (!whatsappNumber() || document.querySelector('.wa-float')) return;
-  const ka = document.documentElement.lang === 'ka';
   const a = document.createElement('a');
   a.className = 'wa-float';
-  a.href = whatsappUrl(ka ? 'გამარჯობა INVITÉ! კითხვა მაქვს.' : 'Hello INVITÉ! I have a question.');
+  a.href = whatsappUrl('Hello INVITÉ! I have a question.');
   a.target = '_blank';
   a.rel = 'noopener';
-  a.setAttribute('aria-label', ka ? 'მოგვწერეთ WhatsApp-ზე (იხსნება WhatsApp-ში)' : 'Message us on WhatsApp (opens WhatsApp)');
+  a.setAttribute('aria-label', 'Message us on WhatsApp (opens WhatsApp)');
   a.innerHTML = WA_ICON;
   document.body.append(a);
 
   let past = false, covered = false, blocked = false, up = false, lastY = window.scrollY, queued = false;
   const update = () => a.classList.toggle('is-shown', past && up && !covered && !blocked);
-  const keep = Array.from(document.querySelectorAll('.price, [data-eur], .ca-plan__n, main a, main button, main input, main summary'));
+  const keep = Array.from(document.querySelectorAll('.price, main a, main button, main input, main summary'));
   const overSomething = () => {
     const size = a.offsetWidth, gap = 10;
     if (!size) return false;

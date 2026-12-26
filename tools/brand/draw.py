@@ -285,6 +285,35 @@ def wordmark():
         a.save('logo', 'INVITÉ')
 
 
+def navigation():
+    """Drawings of the site header. nav-lines.json goes into every page as inline SVG (tools/build-nav.mjs), so it is kept small."""
+    import json
+    lines = {}
+    def line(id, d, width, taper=.7, dry=False, step=5.0):
+        a = Art('nav-' + id, 200, 14)
+        shape = unary_union([Polygon(r).buffer(0) for r in a.stroke(d, width, taper, dry, .25)])
+        lines[id] = re.sub(r'(\d)\.0(?=\D)', r'\1', out(a.rings(shape, .15, step)))
+    line('u1', 'M4 8Q50 3 98 7Q150 11 196 5', 5.5, .5, step=7)
+    line('u2', 'M4 5Q40 11 92 8Q146 4 195 9', 5.5, .55, step=7)
+    line('u3', 'M5 9Q38 4 84 6Q128 9 162 6Q182 5 196 8', 5.5, .5, step=7)
+    line('down', 'M3 4Q6 8 9.5 11Q13 8 17 3.5', 3.4, .85, step=2.2)
+    line('go', 'M4.5 20Q11 12 19 5.5M8 5Q14 4 20 4.5Q20.5 10 19.5 16.5', 3.6, .85, step=2.6)
+    line('b1', 'M5 10Q14 8 32 10.5', 4.4, .8, step=3.5)
+    line('b2', 'M6 18.5Q18 20 30 18', 4.4, .8, step=3.5)
+    line('b3', 'M4.5 27Q18 25.5 31 27.5', 4.4, .8, step=3.5)
+    path = ROOT / 'decor/nav-lines.json'
+    path.write_text(json.dumps(lines, indent=1) + '\n', encoding='utf-8')
+
+    a = Art('header-line', 2880, 12)                           # the edge of the header: one long stroke, wider than any screen
+    pts = np.arange(0, 2881, 160); y = a.rng.uniform(4.6, 7.4, len(pts))
+    d = f'M-10 {y[0]:.1f}' + ''.join(f'Q{pts[i] + 80} {y[i] + a.rng.uniform(-1.6, 1.6):.1f} {pts[i + 1]} {y[i + 1]:.1f}' for i in range(len(pts) - 1))
+    a.brush(d, BLUE, 5, .92, False, .5); a.save()
+
+    a = Art('sheet', 480, 320); a.fit = ' width="480" height="320"'                                 # a card of cream paper with a painted outline, cut in nine by border-image
+    edge = Polygon(sample('M9 13Q120 7 240 10T471 8Q474 90 470 160T473 311Q350 313 240 309T8 313Q11 230 7 160T9 13Z', 4)[0]).buffer(0)
+    a.paint(a.rings(edge.buffer(2.5), .5, 6), BLUE, 0, 0); a.paint(a.rings(edge.buffer(-1), .5, 6), CREAM, 0, 0); a.save()
+
+
 def paper():
     """a seamless sheet of paper grain, neutral grey, meant for mix-blend-mode: multiply"""
     from PIL import Image
@@ -301,6 +330,6 @@ def paper():
 
 
 if __name__ == '__main__':
-    decor(); wordmark(); paper()
+    decor(); wordmark(); navigation(); paper()
     files = sorted(ROOT.rglob('*.svg')) + sorted(ROOT.rglob('*.webp'))
     print(len(files), 'files,', sum(f.stat().st_size for f in files) // 1024, 'KB')

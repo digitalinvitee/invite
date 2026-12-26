@@ -1,0 +1,640 @@
+{
+  "_about": "Every project of the studio, in one place. tools/build-projects.mjs reads it: it writes the campaigns on the homepage and the collection on the invitations page, and it checks that nothing hidden or archived is left anywhere on the public site. The folder begins with an underscore, so GitHub Pages does not publish this file. Fields and rules: docs/brand/PROJECTS.md",
+  "visibility": {
+    "public": "shown on the site",
+    "hidden": "not shown, for example because it is not finished yet",
+    "archived": "taken off the site, its files are kept in _archive/"
+  },
+  "status": {
+    "client": "made for a client",
+    "concept": "an idea of the studio, labelled as a concept wherever it is shown",
+    "unconfirmed": "nobody has confirmed yet which of the two it is; never call it client work until the owner says so"
+  },
+  "kinds": {
+    "invitation": {
+      "wedding": "Weddings",
+      "birthday": "Birthdays",
+      "private": "Private events",
+      "corporate": "Corporate invitations"
+    },
+    "campaign": {
+      "animated": "Animated campaigns",
+      "character": "Character-driven campaigns",
+      "illustrated-launch": "Illustrated brand launches",
+      "interactive-ad": "Interactive advertising",
+      "product-reveal": "Product reveal experiences",
+      "seasonal": "Seasonal campaigns",
+      "experimental": "Experimental digital campaigns",
+      "corporate-event": "Corporate events"
+    },
+    "website": {
+      "playful": "Playful interactive websites",
+      "character": "Character-driven websites",
+      "illustrated-shop": "Illustrated ecommerce",
+      "restaurant": "Creative restaurant websites",
+      "hospitality": "Interactive hospitality websites",
+      "elegant": "Elegant and sophisticated websites",
+      "experimental": "Experimental digital experiences",
+      "high-end": "High-end editorial websites"
+    }
+  },
+  "projects": [
+    {
+      "id": "jetour",
+      "category": "campaign",
+      "kind": "product-reveal",
+      "title": "Jetour",
+      "description": {
+        "en": "A bilingual invitation to a private drive from Tbilisi to Orbeti that behaves like the display of the car: an intro film, a countdown, the programme and two ways to reply."
+      },
+      "visualStyle": "Night drive darks, warm cream and one copper accent",
+      "industry": "Automotive",
+      "year": "2026",
+      "status": "client",
+      "visibility": "public",
+      "featured": true,
+      "order": 1,
+      "desktopPreview": "assets/img/work/jetour/jetour-shot-hero-1600.webp",
+      "mobilePreview": "assets/img/work/jetour/jetour-m-hero-780.webp",
+      "videoPreview": "assets/video/jetour-intro-540.mp4",
+      "liveUrl": "https://digitalinvitee.github.io/JETOUR/",
+      "caseStudyUrl": "work/jetour/",
+      "home": {
+        "line": "Event campaign and invitation",
+        "alt": "The Jetour Georgia campaign on a large screen and phones, reflected in a black floor under red light",
+        "wide": "assets/img/home/jetour-en",
+        "phone": "assets/img/home/jetour-m-en"
+      },
+      "catalogue": {
+        "order": 10,
+        "name": "Jetour",
+        "occasion": "Car launch event",
+        "for": ["corporate"],
+        "style": ["cinematic", "modern"],
+        "color": ["black", "red"],
+        "features": ["countdown", "map", "programme", "dresscode", "languages"],
+        "languages": 2,
+        "package": "corporate",
+        "availability": "made-for-one",
+        "cover": "assets/img/work/jetour/cover",
+        "coverAlt": "A car headlight and a driver in deep red light",
+        "opened": "assets/img/work/jetour/opened",
+        "openedAlt": "A countdown and an orange car seen from above",
+        "inside": {
+          "src": "assets/img/play/jetour-inside.webp",
+          "width": 585,
+          "height": 4740
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "casa-gelso",
+      "category": "campaign",
+      "kind": "illustrated-launch",
+      "title": "Casa Gelso",
+      "description": {
+        "en": "The opening of a luxury fashion house in Tbilisi in three acts and three languages: an illustrated teaser, a brand reveal and a private invitation."
+      },
+      "visualStyle": "Wine, ivory and a hand drawn line",
+      "industry": "Luxury fashion",
+      "year": "2026",
+      "status": "client",
+      "visibility": "public",
+      "featured": true,
+      "order": 2,
+      "desktopPreview": "assets/img/work/casa-gelso/casa-shot-teaser-1600.webp",
+      "mobilePreview": "assets/img/work/casa-gelso/casa-m-teaser-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/casa-gelso/",
+      "caseStudyUrl": "work/casa-gelso/",
+      "home": {
+        "line": "Opening campaign",
+        "alt": "The Casa Gelso opening campaign on a large screen and a phone, on ivory plinths against a wine-red wall",
+        "wide": "assets/img/home/casa",
+        "phone": "assets/img/home/casa-m"
+      },
+      "catalogue": {
+        "order": 9,
+        "name": "Casa Gelso",
+        "occasion": "Store opening",
+        "for": ["corporate"],
+        "style": ["luxury", "illustrated", "modern"],
+        "color": ["red", "cream"],
+        "features": ["map", "calendar", "languages"],
+        "languages": 3,
+        "package": "corporate",
+        "availability": "made-for-one",
+        "cover": "assets/img/work/casa-gelso/cover",
+        "coverAlt": "A fashion drawing of a woman in a red suit",
+        "opened": "assets/img/work/casa-gelso/opened",
+        "openedAlt": "A fashion drawing of a woman in a black dress",
+        "inside": {
+          "src": "assets/img/play/casa-inside.webp",
+          "width": 585,
+          "height": 4848
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "nexora",
+      "category": "invitation",
+      "kind": "corporate",
+      "title": "NEXORA",
+      "description": {
+        "en": "A corporate summit invitation as a bilingual website: the programme, a countdown, a four step reply and a guest pass."
+      },
+      "visualStyle": "Night blue, warm ivory and one orange signal",
+      "industry": "Corporate events",
+      "year": "2026",
+      "status": "concept",
+      "visibility": "public",
+      "featured": false,
+      "order": 3,
+      "desktopPreview": "assets/img/work/nexora/nexora-shot-hero-en-1600.webp",
+      "mobilePreview": "assets/img/work/nexora/nexora-m-hero-en-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/nexora/",
+      "caseStudyUrl": "work/nexora/",
+      "catalogue": {
+        "order": 11,
+        "name": "NEXORA",
+        "occasion": "Company evening",
+        "for": ["corporate"],
+        "style": ["cinematic", "modern"],
+        "color": ["black", "blue"],
+        "features": ["countdown", "map", "programme", "calendar", "dresscode", "languages"],
+        "languages": 2,
+        "package": "corporate",
+        "availability": "made-for-one",
+        "cover": "assets/img/work/nexora/cover",
+        "coverAlt": "A letter N made of points of light on a night sky",
+        "opened": "assets/img/work/nexora/opened",
+        "openedAlt": "A couple in evening dress and the words Black Tie",
+        "inside": {
+          "src": "assets/img/play/nexora-inside.webp",
+          "width": 585,
+          "height": 7223
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "christmas-tale",
+      "category": "invitation",
+      "kind": "corporate",
+      "title": "A Christmas Tale",
+      "description": {
+        "en": "A storybook invitation to a company Christmas party."
+      },
+      "visualStyle": "Storybook, evergreen and gold",
+      "industry": "Corporate events",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 4,
+      "desktopPreview": null,
+      "mobilePreview": null,
+      "videoPreview": null,
+      "liveUrl": "christmas-tale/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 4,
+        "name": "A Christmas Tale",
+        "occasion": "Company party",
+        "for": ["corporate", "seasonal"],
+        "style": ["illustrated", "playful"],
+        "color": ["green", "red"],
+        "features": ["map", "programme", "dresscode"],
+        "languages": 1,
+        "package": "corporate",
+        "availability": "made-for-one",
+        "cover": "assets/img/work/christmas-tale/cover",
+        "coverAlt": "A green storybook with a snowy Christmas house",
+        "opened": "assets/img/work/christmas-tale/opened",
+        "openedAlt": "A red truck with a Christmas tree on a storybook page",
+        "inside": {
+          "src": "assets/img/play/tale-inside.webp",
+          "width": 585,
+          "height": 3120
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "sesili-da-eduardi",
+      "category": "invitation",
+      "kind": "wedding",
+      "title": "Sesili & Eduardi",
+      "description": {
+        "en": "A wedding invitation behind an embossed blue envelope."
+      },
+      "visualStyle": "Tender, sky blue and red wax",
+      "industry": "Weddings",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 5,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/sesili-da-eduardi/se-m-phone-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/sesili-da-eduardi/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 1,
+        "name": "Sesili & Eduardi",
+        "occasion": "Wedding",
+        "for": ["wedding"],
+        "style": ["romantic", "illustrated"],
+        "color": ["blue", "red"],
+        "features": ["countdown", "map", "programme", "calendar", "dresscode"],
+        "languages": 1,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/sesili-da-eduardi/cover",
+        "coverAlt": "A pale blue embossed envelope with a red wax seal",
+        "opened": "assets/img/work/sesili-da-eduardi/opened",
+        "openedAlt": "A blue watercolour wedding car under the names of the couple",
+        "inside": {
+          "src": "assets/img/play/sesili-inside.webp",
+          "width": 585,
+          "height": 5400
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "niko-birthday",
+      "category": "invitation",
+      "kind": "birthday",
+      "title": "Niko’s 1st birthday",
+      "description": {
+        "en": "An invitation to a first birthday with a circus tent and balloons."
+      },
+      "visualStyle": "Playful, watercolour circus",
+      "industry": "Birthdays",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 6,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/niko-birthday/niko-m-hero-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/NIKOS-BIRTHDAY/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 6,
+        "name": "Niko’s 1st birthday",
+        "occasion": "First birthday",
+        "for": ["birthday", "kids"],
+        "style": ["playful", "illustrated"],
+        "color": ["cream", "red"],
+        "features": ["countdown", "programme"],
+        "languages": 1,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/niko-birthday/cover",
+        "coverAlt": "An airmail envelope with a wax seal, a moon and balloons",
+        "opened": "assets/img/work/niko-birthday/opened",
+        "openedAlt": "A watercolour circus tent under paper flags",
+        "inside": {
+          "src": "assets/img/play/niko-inside.webp",
+          "width": 585,
+          "height": 5400
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "giorgi-da-mariami",
+      "category": "invitation",
+      "kind": "wedding",
+      "title": "Giorgi & Mariami",
+      "description": {
+        "en": "A wedding invitation that opens from a sealed envelope."
+      },
+      "visualStyle": "Elegant and warm",
+      "industry": "Weddings",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 7,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/giorgi-da-mariami/gm-m-opened-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/giorgi-da-mariami/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 7,
+        "name": "Giorgi & Mariami",
+        "occasion": "Wedding",
+        "for": ["wedding"],
+        "style": ["elegant", "minimal"],
+        "color": ["brown", "cream"],
+        "features": ["countdown", "map", "programme", "dresscode"],
+        "languages": 1,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/giorgi-da-mariami/cover",
+        "coverAlt": "A dark brown envelope with a card half out",
+        "opened": "assets/img/work/giorgi-da-mariami/opened",
+        "openedAlt": "The card with the names of the couple and a ring",
+        "inside": {
+          "src": "assets/img/play/giorgi-inside.webp",
+          "width": 585,
+          "height": 5835
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "davit-da-keto",
+      "category": "invitation",
+      "kind": "wedding",
+      "title": "Davit & Keto",
+      "description": {
+        "en": "A wedding invitation in two languages, with a countdown and the details of the day."
+      },
+      "visualStyle": "Elegant and tender",
+      "industry": "Weddings",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 8,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/davit-da-keto/dk-m-details-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/davitidaketo/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 5,
+        "name": "Davit & Keto",
+        "occasion": "Wedding",
+        "for": ["wedding"],
+        "style": ["elegant", "floral", "romantic"],
+        "color": ["burgundy"],
+        "features": ["countdown", "photos", "map", "languages"],
+        "languages": 2,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/davit-da-keto/cover",
+        "coverAlt": "A white lace envelope with a calla lily on burgundy",
+        "opened": "assets/img/work/davit-da-keto/opened",
+        "openedAlt": "An open envelope with white tulips and a vinyl record",
+        "inside": {
+          "src": "assets/img/play/davit-inside.webp",
+          "width": 585,
+          "height": 3300
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "ana-birthday",
+      "category": "invitation",
+      "kind": "birthday",
+      "title": "Ana’s 37th birthday",
+      "description": {
+        "en": "A birthday evening with an illustrated cover, the programme, the dress code and music."
+      },
+      "visualStyle": "Cream, rose and evening lights",
+      "industry": "Birthdays",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 9,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/ana-birthday/ana-m-cover-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/ANAS-BIRTHDAY/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 2,
+        "name": "Ana’s 37th birthday",
+        "occasion": "Birthday",
+        "for": ["birthday", "private"],
+        "style": ["illustrated", "playful"],
+        "color": ["cream", "pink"],
+        "features": ["map", "programme", "dresscode"],
+        "languages": 1,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/ana-birthday/cover",
+        "coverAlt": "An illustrated evening party on an envelope with a pink wax seal",
+        "opened": "assets/img/work/ana-birthday/opened",
+        "openedAlt": "A birthday evening with garlands and a woman in a pink dress",
+        "inside": {
+          "src": "assets/img/play/ana-inside.webp",
+          "width": 585,
+          "height": 5064
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "oto-da-tako",
+      "category": "invitation",
+      "kind": "wedding",
+      "title": "Oto & Tako",
+      "description": {
+        "en": "A wedding invitation in deep green and cream: a sealed envelope, a lace card and the schedule of the day."
+      },
+      "visualStyle": "Deep green, cream and lace",
+      "industry": "Weddings",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 10,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/oto-da-tako/oto-m-invitation-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/oto-da-tako/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 3,
+        "name": "Oto & Tako",
+        "occasion": "Wedding",
+        "for": ["wedding"],
+        "style": ["romantic", "floral", "elegant"],
+        "color": ["green"],
+        "features": ["photos", "map", "programme"],
+        "languages": 1,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/oto-da-tako/cover",
+        "coverAlt": "A green envelope tied with lace and two butterflies",
+        "opened": "assets/img/work/oto-da-tako/opened",
+        "openedAlt": "White calla lilies, a green envelope and a lace card",
+        "inside": {
+          "src": "assets/img/play/oto-inside.webp",
+          "width": 585,
+          "height": 2295
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "keti-birthday",
+      "category": "invitation",
+      "kind": "birthday",
+      "title": "Keti’s 27th birthday",
+      "description": {
+        "en": "A birthday invitation in a wine red envelope, passed from hand to hand."
+      },
+      "visualStyle": "Wine red, sculptural",
+      "industry": "Birthdays",
+      "year": "2026",
+      "status": "unconfirmed",
+      "visibility": "public",
+      "featured": false,
+      "order": 11,
+      "desktopPreview": null,
+      "mobilePreview": "assets/img/work/keti-birthday/keti-m-centred-780.webp",
+      "videoPreview": null,
+      "liveUrl": "https://digitalinvitee.github.io/KETIS-BIRTHDAY/",
+      "caseStudyUrl": null,
+      "catalogue": {
+        "order": 8,
+        "name": "Keti’s 27th birthday",
+        "occasion": "Birthday",
+        "for": ["birthday", "private"],
+        "style": ["elegant", "minimal"],
+        "color": ["burgundy"],
+        "features": ["map", "dresscode"],
+        "languages": 1,
+        "package": "signature",
+        "availability": "design",
+        "cover": "assets/img/work/keti-birthday/cover",
+        "coverAlt": "Two gloved hands holding a burgundy envelope with a gold seal",
+        "opened": "assets/img/work/keti-birthday/opened",
+        "openedAlt": "A cream birthday card on burgundy, closed with wax",
+        "inside": {
+          "src": "assets/img/play/keti-inside.webp",
+          "width": 585,
+          "height": 2700
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "kai",
+      "category": "website",
+      "kind": "restaurant",
+      "title": "KAI",
+      "description": {
+        "en": "A restaurant website concept with a menu and table booking."
+      },
+      "visualStyle": "Dark, quiet, hinoki wood",
+      "industry": "Restaurants",
+      "year": "2026",
+      "status": "concept",
+      "visibility": "archived",
+      "featured": false,
+      "order": 12,
+      "desktopPreview": "_archive/websites/assets/img/work/kai/kai-shot-hero-1600.webp",
+      "mobilePreview": "_archive/websites/assets/img/work/kai/kai-m-hero-780.webp",
+      "videoPreview": "_archive/websites/assets/video/kai-booking.mp4",
+      "liveUrl": "https://digitalinvitee.github.io/KAI/",
+      "caseStudyUrl": null
+    },
+    {
+      "id": "savane",
+      "category": "website",
+      "kind": "high-end",
+      "title": "SAVANE",
+      "description": {
+        "en": "A real estate website concept where a flat is chosen on the building itself."
+      },
+      "visualStyle": "Evening city, blue and amber",
+      "industry": "Real estate",
+      "year": "2026",
+      "status": "concept",
+      "visibility": "archived",
+      "featured": false,
+      "order": 13,
+      "desktopPreview": "_archive/websites/assets/img/work/savane/savane-city-hero-en-1600.webp",
+      "mobilePreview": "_archive/websites/assets/img/work/savane/savane-city-m-hero-en-780.webp",
+      "videoPreview": "_archive/websites/assets/video/savane-city-en.mp4",
+      "liveUrl": "https://digitalinvitee.github.io/savane/",
+      "caseStudyUrl": null
+    },
+    {
+      "id": "solea-house",
+      "category": "website",
+      "kind": "hospitality",
+      "title": "SOLÉA HOUSE",
+      "description": {
+        "en": "A boutique hotel website concept with large photographs and date search on the first screen."
+      },
+      "visualStyle": "Limestone, sun and linen",
+      "industry": "Hospitality",
+      "year": "2026",
+      "status": "concept",
+      "visibility": "archived",
+      "featured": false,
+      "order": 14,
+      "desktopPreview": "_archive/websites/assets/img/work/solea-house/solea-shot-hero-1600.webp",
+      "mobilePreview": null,
+      "videoPreview": "_archive/websites/assets/video/solea.mp4",
+      "liveUrl": "https://digitalinvitee.github.io/solea-house/",
+      "caseStudyUrl": null
+    }
+  ],
+  "catalogue": {
+    "_about": "What the invitations page can filter by, in the order it shows. A choice that no public invitation has is not shown. Every feature was checked in the code of the live invitation on 26 December 2026; an animated opening, music and RSVP are in all of them, so they are not a filter.",
+    "for": {
+      "wedding": "Weddings",
+      "birthday": "Birthdays",
+      "kids": "Kids",
+      "private": "Private celebrations",
+      "corporate": "Corporate events",
+      "seasonal": "Seasonal"
+    },
+    "style": {
+      "elegant": "Elegant",
+      "romantic": "Romantic",
+      "minimal": "Minimal",
+      "playful": "Playful",
+      "illustrated": "Illustrated",
+      "luxury": "Luxury",
+      "cinematic": "Cinematic",
+      "floral": "Floral",
+      "modern": "Modern"
+    },
+    "color": {
+      "cream": ["Cream", "#F3E3C3"],
+      "pink": ["Pink", "#E58FA6"],
+      "red": ["Red", "#C0283A"],
+      "burgundy": ["Burgundy", "#5A0E1C"],
+      "brown": ["Brown", "#4A2A20"],
+      "green": ["Green", "#4F6238"],
+      "blue": ["Blue", "#8EAED2"],
+      "black": ["Black", "#141216"]
+    },
+    "features": {
+      "countdown": "Countdown",
+      "programme": "Programme",
+      "map": "Map",
+      "photos": "Photos",
+      "calendar": "Add to calendar",
+      "dresscode": "Dress code",
+      "languages": "More than one language"
+    },
+    "package": {
+      "signature": "Signature",
+      "corporate": "Corporate"
+    },
+    "availability": {
+      "design": "can be ordered again with other names and details",
+      "made-for-one": "made for one company; we make a new one in its spirit"
+    }
+  }
+}

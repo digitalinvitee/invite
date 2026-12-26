@@ -82,17 +82,10 @@
 .front .x-tl.is-in li > * { opacity: 1; translate: 0 0; }
 .front .x-tl.is-in li:nth-child(2)::before, .front .x-tl.is-in li:nth-child(2) > * { transition-delay: .45s; }
 .front .x-tl.is-in li:nth-child(3)::before, .front .x-tl.is-in li:nth-child(3) > * { transition-delay: .9s; }
-.front .x-five__line { transform-origin: left; transform: scaleX(0); transition: transform .9s var(--h3-ease); }
-.front .x-five.is-in .x-five__line { transform: none; }
-.front .x-five.is-in li:nth-child(2) .x-five__line { transition-delay: .2s; }
-.front .x-five.is-in li:nth-child(3) .x-five__line { transition-delay: .4s; }
-.front .x-five.is-in li:nth-child(4) .x-five__line { transition-delay: .6s; }
-.front .x-five.is-in li:nth-child(5) .x-five__line { transition-delay: .8s; }
 
 /* ═══ Calm for those who ask for less motion ═══ */
 @media (prefers-reduced-motion: reduce) {
   .front :is(.h3-view, .h3-view img, .h3-flat img, .h3-ring__stage > img, .x-tl *, .x-tl::before, .x-five__line) { transition: none !important; }
-  .front .x-tl::before, .front .x-five__line { transform: none; }
   .front .x-tl li::before { scale: 1; }
   .front .x-tl li > * { opacity: 1; translate: none; }
 }

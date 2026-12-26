@@ -1,0 +1,115 @@
+/* ==========================================================================
+   INVITÉ design system: the one look every page shares (22 December 2026).
+   Loaded last (before footer.css and georgian.css) on the home, websites, campaigns, invitations, case and legal pages.
+
+   One palette   paper #F7F7F5, band #E8E8E6, ink #101010, one orange. The values are in tokens.css.
+   One type      Archivo for English headings and all prices, FiraGO for text and for everything in Georgian.
+                 Six sizes: --s-h1, --s-h2, --s-h3, --s-lead, --s-text, --s-small. A page never sets its own.
+   One button    .x-btn, a 56 px pill: --ink on light, --paper on dark, --line for the second action; .x-link for text links.
+   One card      .s-card: paper, radius --s-r, the same padding, name, price and time wherever a price is shown.
+   One rhythm    .s-sec for the space around a section, .s-head for a title with its lead, .s-faq, .s-end.
+
+   What a page may add is its content: photos, films and, on the invitations page, soft colours behind them (--c-*).
+   ========================================================================== */
+
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("../assets/fonts/firago-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ── faces: set on the body, so they win over the older page tokens ── */
+/* the root too: otherwise the browser downloads the old faces for nothing */
+html:root[lang] { font-family: "FiraGO", system-ui, sans-serif; }
+html[lang] body { --font-sans: var(--s-body); --font-mono: var(--s-body); font-family: var(--s-body); background-color: var(--bg); color: var(--fg); }
+
+/* ── type (margins are the page's business: every page resets them to 0 in its own file) ── */
+html[lang] body :is(.s-h1, .s-h2, .s-h3) { font-family: var(--s-disp); font-weight: var(--s-w); font-stretch: 100%; font-style: normal; text-transform: none; color: inherit; text-wrap: balance; }
+html[lang] body .s-h1 { font-size: var(--s-h1); line-height: var(--s-l1); letter-spacing: var(--s-t1); }
+html[lang] body .s-h2 { font-size: var(--s-h2); line-height: var(--s-l2); letter-spacing: var(--s-t2); max-width: 20em; }
+html[lang] body .s-h3 { font-size: var(--s-h3); line-height: 1.25; letter-spacing: var(--s-t3); }
+html[lang] body :is(.s-h1, .s-h2) em { font: inherit; letter-spacing: inherit; color: var(--s-or-l); }
+html[lang] body .theme-dark :is(.s-h1, .s-h2) em, html[lang] body .s-ink :is(.s-h1, .s-h2) em { color: var(--signal); }
+html[lang] body .s-lead { max-width: 32em; font: 400 var(--s-lead)/1.55 var(--s-body); letter-spacing: 0; text-wrap: pretty; }
+html[lang] body .s-price { font-family: var(--s-num); font-weight: 600; font-size: var(--s-sum); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; color: inherit; }
+html[lang] body .s-price .price { font: inherit; letter-spacing: inherit; color: inherit; }
+html[lang] body .s-price:is(.is-from, .is-month)::before, html[lang] body .s-price:is(.is-from, .is-month)::after,
+html[lang] body .s-price :is(.is-from, .is-month)::before, html[lang] body .s-price :is(.is-from, .is-month)::after { font: 500 max(.42em, 14px)/1 var(--s-body); letter-spacing: 0; color: inherit; }
+html[lang] body .s-price--s { font-size: 20px; }
+html[lang] body :is(.wx-first, .cp-hero, .pl__buy) .s-price { font-size: clamp(24px, 2.4vw, 34px); }   /* beside a button on a first screen */
+
+/* ── sections ── */
+html[lang] body .s-sec { padding-block: var(--s-sec); }
+html[lang] body .s-band { background: var(--porcelain-2); color: var(--ink); }
+html[lang] body .s-paper { background: var(--porcelain); color: var(--ink); }
+html[lang] body .s-ink { background: var(--ink); color: var(--porcelain); }
+html[lang] body .s-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 64px; align-items: end; }
+
+/* ── buttons ── */
+html[lang] body .x-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 56px; height: auto; max-width: 100%; padding: 8px 28px; border: 1px solid var(--ink); border-radius: 999px; font: 500 16px/1.25 var(--s-body); letter-spacing: 0; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+html[lang] body .x-btn svg { flex: none; width: 18px; height: 18px; }
+html[lang] body .x-btn--ink { background: var(--ink); color: var(--porcelain); }
+html[lang] body .x-btn--ink:hover { background: var(--ink-3); border-color: var(--ink-3); }
+html[lang] body .x-btn--line { background: transparent; color: var(--ink); }
+html[lang] body .x-btn--line:hover { background: var(--ink); color: var(--porcelain); }
+html[lang] body .x-btn--paper { background: var(--porcelain); border-color: var(--porcelain); color: var(--ink); }
+html[lang] body .x-btn--paper:hover { background: var(--porcelain-2); border-color: var(--porcelain-2); }
+html[lang] body .x-link { display: inline-flex; align-items: center; min-height: 44px; font: 500 16px/1.4 var(--s-body); color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+html[lang] body .x-link:hover { text-decoration-thickness: 2px; }
+/* the older button of the header, the form and the case pages: the same pill */
+/* WhatsApp actions that js/contact/WhatsAppLinks.js knows by name: the same pill, with the same line icon */
+html[lang] body .wa-cta { gap: 10px; box-sizing: border-box; min-height: 56px; padding: 8px 28px; border: 1px solid var(--rule-strong); border-radius: 999px; font: 500 16px/1.25 var(--s-body); letter-spacing: 0; }
+html[lang] body .wa-cta .wa-cta__icon { width: 18px; height: 18px; padding: 0; border-radius: 0; background: none; color: inherit; }
+html[lang] body .wa-cta--solid { background: var(--ink); border-color: var(--ink); color: var(--porcelain); }
+html[lang] body .wa-cta--solid:hover { background: var(--ink-3); border-color: var(--ink-3); color: var(--porcelain); }
+html[lang] body .theme-dark .wa-cta--solid, html[lang] body.theme-dark .wa-cta--solid { background: var(--porcelain); border-color: var(--porcelain); color: var(--ink); }
+html[lang] body .theme-dark .wa-cta--solid:hover, html[lang] body.theme-dark .wa-cta--solid:hover { background: var(--porcelain-2); border-color: var(--porcelain-2); color: var(--ink); }
+html[lang] body .btn:not(.btn--sm, .btn--text) { min-height: 56px; padding-inline: 28px; font: 500 16px/1.25 var(--s-body); letter-spacing: 0; }
+html[lang] body .btn--sm { font: 500 15px/1.2 var(--s-body); letter-spacing: 0; min-height: 44px; padding-inline: 20px; }
+html[lang] body .btn--primary { --btn-bg: var(--ink); --btn-fg: var(--porcelain); --btn-border: var(--ink); }
+html[lang] body .btn--primary:hover { --btn-bg: var(--ink-3); --btn-fg: var(--porcelain); --btn-border: var(--ink-3); }
+html[lang] body.theme-dark main .btn--primary, html[lang] body :is(.theme-dark, .site-header[data-tone="dark"], .menu, .consent) .btn--primary { --btn-bg: var(--porcelain); --btn-fg: var(--ink); --btn-border: var(--porcelain); }
+html[lang] body.theme-dark main .btn--primary:hover, html[lang] body :is(.theme-dark, .site-header[data-tone="dark"], .menu, .consent) .btn--primary:hover { --btn-bg: var(--porcelain-2); --btn-fg: var(--ink); --btn-border: var(--porcelain-2); }
+
+/* ── cards ── */
+html[lang] body .s-card { box-sizing: border-box; border-radius: var(--s-r); background: var(--porcelain); color: var(--ink); }
+html[lang] body .s-tag { display: inline-block; padding: 5px 12px; border: 0; border-radius: 999px; background: var(--signal); color: var(--ink); font: 500 14px/1.3 var(--s-body); letter-spacing: 0; }
+html[lang] body .s-tag--quiet { background: rgba(16, 16, 16, .08); }
+/* price cards: three or four side by side, their rows on the same lines */
+html[lang] body .s-list { list-style: none; font: 400 var(--s-text)/1.5 var(--s-body); }
+html[lang] body .s-list > li { padding: 13px 0; border-top: 1px solid var(--rule); text-wrap: pretty; }
+/* extra prices: a name, a line, a sum */
+html[lang] body .s-rows { margin: 0; font: 400 var(--s-text)/1.5 var(--s-body); }
+html[lang] body .s-rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; border-top: 1px solid var(--s-rule); }
+html[lang] body .s-rows :is(dt, dd) { margin: 0; }
+
+/* ── questions ── */
+html[lang] body .s-faq__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px 64px; align-items: start; }
+html[lang] body .s-faq details { border-top: 1px solid var(--s-rule); }
+html[lang] body .s-faq details:last-child { border-bottom: 1px solid var(--s-rule); }
+html[lang] body .s-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; box-sizing: border-box; min-height: 76px; padding: 16px 0; list-style: none; cursor: pointer; font: 500 clamp(18px, 1.4vw, 20px)/1.4 var(--s-body); letter-spacing: 0; -webkit-tap-highlight-color: transparent; }
+html[lang] body .s-faq summary::-webkit-details-marker { display: none; }
+html[lang] body .s-faq summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate .3s ease; }
+html[lang] body .s-faq details[open] summary::after { rotate: 45deg; }
+html[lang] body .s-faq details p { margin: 0; max-width: 40em; padding: 0 48px 26px 0; font: 400 var(--s-text)/1.6 var(--s-body); text-wrap: pretty; }
+
+/* ── the last line of a page ── */
+html[lang] body .s-end__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; }
+html[lang] body .s-end .s-h2 { max-width: 14em; }
+
+html[lang] body main :is(a, button, summary, input, textarea, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media (max-width: 64em) {
+  html[lang] body .s-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48em) {
+  html[lang] body .s-faq__in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  html[lang] body .s-faq summary { min-height: 66px; }
+  html[lang] body .s-faq details p { padding-right: 24px; }
+  html[lang] body .s-end .x-btn { width: 100%; }
+  html[lang] body .x-btn { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { html[lang] body :is(.x-btn, .s-faq summary::after) { transition: none; } }
+/* a first screen's price goes under the button when there is no room beside it */
+html[lang] body :is(.wx-first__row, .pl__buy, .cp-hero) > div:has(> .x-btn) { flex-wrap: wrap; }
+/* long Georgian words on a phone */
+@media (max-width: 40em) { html[lang="ka"] body .legal-hero h1 { font-size: clamp(25px, 7.4vw, 30px); overflow-wrap: anywhere; } }

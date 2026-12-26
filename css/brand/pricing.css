@@ -1,0 +1,104 @@
+/* INVITÉ STUDIO: prices. The folder with three tabs on the homepage (#prices) and the packages on the three service pages.
+   The markup is written by tools/apply-prices.mjs from data/prices.json. Without a cascade layer, like websites.css, which it needs. */
+
+.iv-site--pink { background: var(--iv-pink); }
+.pr { --rule: var(--iv-blue); --hot: var(--iv-cherry-700); }
+.iv-site--pink.pr, .pr [data-tone="campaigns"] { --hot: var(--iv-cherry-900); }
+.pr :is([data-tone="invitations"], [data-tone="websites"]) { --hot: var(--iv-cherry-800); }
+
+.pr-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end; }
+.pr-head h2 span { display: block; }
+html[lang] body .iv-site .pr-head .pr-lead { font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.4375rem); }
+html[lang] body .iv-site .pr-head .pr-fine { margin-top: 10px; font-size: 1.0625rem; }
+
+/* ── packages: one sheet, four columns ── */
+html[lang] body .iv-site .pr-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(32px, 3.6vw, 56px); border-block: 2.5px solid var(--rule); }
+.pr-plan { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 12px; padding: 28px clamp(14px, 1.7vw, 28px) 34px; }
+.pr-plans--short > .pr-plan { grid-row: span 5; }
+.pr-plan + .pr-plan { border-left: 2.5px dotted var(--rule); }
+.pr-plan:first-child { padding-left: 0; }
+.pr-plan:last-child { padding-right: 0; }
+html[lang] body .iv-site .pr-plan :is(h3, h4) { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 6px 12px; margin: 0; font: 900 clamp(1.5rem, 1.25rem + .8vw, 2rem)/1.12 var(--iv-display); color: inherit; }
+.pr-tag { padding: .3em .7em .36em; border-radius: var(--iv-cut-field); background: var(--iv-blue); color: var(--iv-cream); font: 700 .9375rem/1.1 var(--iv-text); letter-spacing: 0; }
+html[lang] body .iv-site .pr-plan p { font-size: 1.0625rem; }
+html[lang] body .iv-site .pr-plan .pr-plan__price { font: 900 clamp(2rem, 1.3rem + 1.9vw, 3.25rem)/1 var(--iv-display); color: var(--hot); }
+.pr-plan__price small { font: 700 1.0625rem/1 var(--iv-text); letter-spacing: 0; }
+html[lang] body .iv-site .pr-plan .pr-plan__time { font-weight: 700; }
+.pr-plan li { position: relative; padding: 4px 0 4px 26px; font-size: 1rem; line-height: 1.4; }
+.pr-plan li::before { content: ""; position: absolute; left: 0; top: 9px; width: 15px; height: 12px; background: var(--hot); -webkit-mask: url("../../assets/brand/decor/mask-tick.svg") center / 100% 100% no-repeat; mask: url("../../assets/brand/decor/mask-tick.svg") center / 100% 100% no-repeat; }
+html[lang] body .iv-site .pr-plan .pr-plan__note { margin-top: 12px; font-size: 1rem; line-height: 1.4; }
+.pr-plan .iv-btn { align-self: end; justify-self: start; }
+
+/* ── extras like a menu, terms beside them ── */
+.pr-more { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(32px, 6vw, 96px); margin-top: clamp(32px, 3.4vw, 52px); }
+html[lang] body .iv-site .pr-extras dl { margin: 10px 0 0; }
+.pr-extras dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 9px 0; border-bottom: 2.5px dotted var(--rule); font: 500 1.0625rem/1.4 var(--iv-text); }
+.pr-extras dt small { display: block; font: 500 .9375rem/1.4 var(--iv-text); }
+.pr-extras dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.pr-extras dd small { font: inherit; }
+.pr-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px clamp(24px, 3vw, 48px); align-content: start; }
+html[lang] body .iv-site .pr-more h3 { font-size: 1.375rem; }
+html[lang] body .iv-site .pr-terms p { margin-top: 6px; font-size: 1.0625rem; }
+html[lang] body .iv-site .pr-form { margin-top: 24px; }
+
+/* ── homepage: a folder with three index tabs ── */
+.pr-folder { position: relative; margin-top: clamp(28px, 3vw, 44px); padding-top: clamp(56px, 6vw, 92px); }
+.pr-folder__cat { position: absolute; z-index: 0; right: clamp(24px, 5vw, 84px); top: 0; width: clamp(150px, 15vw, 224px); height: auto; }
+.pr-tabs { position: relative; z-index: 1; display: flex; gap: 6px; padding-left: 18px; }
+.pr-tabs[hidden] { display: none; }
+.pr-tabs button { min-height: 54px; padding: .4em 1.15em .5em; border: 0; border-radius: 20px 24px 0 0 / 24px 20px 0 0; background: var(--tone); color: var(--iv-blue); font: 900 clamp(1.125rem, 1rem + .6vw, 1.5rem)/1.1 var(--iv-display); cursor: pointer; transform: translateY(8px); transition: transform var(--iv-press) var(--iv-spring); touch-action: manipulation; }
+.pr-tabs button[aria-selected="true"] { transform: none; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
+@media (hover: hover) { .pr-tabs button:hover { transform: translateY(3px); } .pr-tabs button[aria-selected="true"]:hover { transform: none; } }
+.pr-tabs button:focus-visible { outline: 3px solid var(--iv-blue); outline-offset: -6px; }
+.pr [data-tone="invitations"] { --tone: var(--iv-butter); }
+.pr [data-tone="campaigns"] { --tone: var(--iv-pink); }
+.pr [data-tone="websites"] { --tone: var(--iv-mint); }
+.pr-panel { position: relative; z-index: 1; margin-top: -1px; padding: clamp(10px, 1.2vw, 18px) clamp(20px, 3vw, 48px) clamp(20px, 2vw, 32px); border-radius: 18px 22px 20px 24px / 22px 18px 24px 20px; background: var(--tone); }
+.pr-panel[hidden] { display: none; }
+.pr-panel + .pr-panel { margin-top: 24px; }
+.has-tabs .pr-panel { margin-top: -1px; }
+html[lang] body .iv-site .pr-panel__name { padding-top: 14px; }
+html[lang] body .iv-site .has-tabs .pr-panel__name { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[lang] body .iv-site .pr-panel .pr-plans { margin-top: 0; border: 0; border-bottom: 2.5px solid var(--rule); }
+.pr-panel .pr-plan { grid-row: span 5; }
+html[lang] body .iv-site .pr-panel__more { margin-top: 12px; }
+
+/* ── the five steps ── */
+.pr-steps { margin-top: clamp(56px, 6vw, 96px); scroll-margin-top: 110px; }
+html[lang] body .iv-site .pr-steps h2 { font: 900 clamp(1.875rem, 1.3rem + 2.1vw, 3.25rem)/1.05 var(--iv-display); text-wrap: balance; }
+html[lang] body .iv-site .pr-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px clamp(18px, 2.2vw, 36px); margin: clamp(24px, 2.6vw, 40px) 0 0; padding: 0; list-style: none; }
+.pr-steps li > span { display: flex; align-items: center; gap: 12px; font: 900 clamp(2.25rem, 1.8rem + 1.4vw, 3.25rem)/1 var(--iv-display); color: var(--iv-cherry-700); }
+.pr-steps b { padding: .3em .7em .36em; border-radius: var(--iv-cut-field); background: var(--iv-butter); color: var(--iv-blue); font: 700 1rem/1.1 var(--iv-text); }
+html[lang] body .iv-site .pr-steps h3 { margin-top: 12px; font-size: 1.375rem; }
+html[lang] body .iv-site .pr-steps p { margin-top: 6px; font-size: 1.0625rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pr-panel.is-new .pr-plan { animation: pr-in .36s var(--iv-ease) backwards; }
+  .pr-panel.is-new .pr-plan:nth-child(2) { animation-delay: .04s; } .pr-panel.is-new .pr-plan:nth-child(3) { animation-delay: .08s; } .pr-panel.is-new .pr-plan:nth-child(4) { animation-delay: .12s; }
+}
+@keyframes pr-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .pr-tabs button { transition: none; } }
+
+@media (max-width: 68em) {
+  html[lang] body .iv-site .pr-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-plan:nth-child(n + 3) { border-top: 2.5px dotted var(--rule); }
+  .pr-plan:nth-child(3) { border-left: 0; padding-left: 0; }
+  .pr-plan:nth-child(2) { padding-right: 0; }
+  html[lang] body .iv-site .pr-steps ol { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}
+@media (max-width: 56em) {
+  .pr-head, .pr-more { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40em) {
+  html[lang] body .iv-site .pr-plans { grid-template-columns: minmax(0, 1fr); }
+  .pr-plan { display: block; padding: 24px 0 28px; }
+  .pr-plan + .pr-plan { border-left: 0; border-top: 2.5px dotted var(--rule); }
+  .pr-plan > * + * { margin-top: 10px !important; }
+  .pr-plan .iv-btn { margin-top: 18px !important; }
+  .pr-folder { margin-inline: calc(var(--head-edge) * -1); padding-top: 104px; }
+  .pr-folder__cat { right: 20px; width: 132px; }
+  .pr-tabs { gap: 3px; padding-inline: 8px; }
+  .pr-tabs button { flex: 1 1 auto; padding-inline: .35em; font-size: clamp(1rem, 4.7vw, 1.25rem); }
+  .pr-panel { padding-inline: var(--head-edge); border-radius: 0; }
+  html[lang] body .iv-site .pr-steps ol { grid-template-columns: minmax(0, 1fr); }
+}

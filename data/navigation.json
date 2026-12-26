@@ -1,0 +1,57 @@
+{
+  "_about": "The site menu. tools/build-nav.mjs writes it into every page. Addresses are written from the site root. \"ready\": false keeps an entry out of the pages until its content exists. \"temporary\" says where a link should go later.",
+
+  "cta": { "label": "Let’s Talk", "to": "#contact" },
+  "whatsapp": { "label": "WhatsApp", "text": "Hello INVITÉ! I have a project in mind and would like to talk." },
+
+  "items": [
+    {
+      "id": "invitations", "label": "Invitations", "to": "invitations/", "accent": "cherry", "opens": "Open the Invitations list",
+      "character": { "src": "assets/brand/characters/invi/poses/invi-envelope-sly-bust-440.webp", "width": 440, "height": 451 },
+      "menu": [
+        { "label": "All Invitations", "to": "invitations/" },
+        { "label": "Weddings", "to": "invitations/#weddings" },
+        { "label": "Birthdays", "to": "invitations/#birthdays" },
+        { "label": "Private Events", "to": "invitations/#private", "ready": false, "why": "The collection has no private events besides weddings and birthdays." },
+        { "label": "Corporate Invitations", "to": "invitations/#corporate" }
+      ]
+    },
+    {
+      "id": "campaigns", "label": "Campaigns", "to": "campaigns/", "accent": "pink", "opens": "Open the Campaigns list",
+      "character": null, "waiting": "TÉ tangled in a ceremonial ribbon",
+      "menu": [
+        { "label": "All Campaigns", "to": "campaigns/" },
+        { "label": "Brand Openings", "to": "campaigns/#casa-gelso", "temporary": "The Casa Gelso opening, until campaigns can be sorted by kind." },
+        { "label": "Product Launches", "to": "campaigns/#jetour", "temporary": "The Jetour model launch, until campaigns can be sorted by kind." },
+        { "label": "Event Campaigns", "to": "campaigns/#events", "ready": false, "why": "No event campaign on the site besides Jetour, which already stands under Product Launches." },
+        { "label": "Selected Projects", "to": "#campaigns", "temporary": "The campaigns on the homepage, until /work/ is a page again." }
+      ]
+    },
+    {
+      "id": "websites", "label": "Websites", "to": "websites/", "accent": "green", "opens": "Open the Websites list",
+      "character": null, "waiting": "INVI working at a computer",
+      "menu": [
+        { "label": "All Websites", "to": "websites/" },
+        { "label": "Business Websites", "to": "websites/#prices", "temporary": "The three kinds of website with their prices, until there is a section of its own." },
+        { "label": "Interactive Websites", "to": "websites/#interactive" },
+        { "label": "Selected Projects", "to": "work/", "ready": false, "why": "No website project is public. Turn this on with the first one (docs/brand/PROJECTS.md)." }
+      ]
+    },
+    { "id": "work", "label": "Work", "to": "#campaigns", "accent": "orange", "sections": ["campaigns", "invitations"], "temporary": "The real client projects on the homepage. /work/ only redirects home at the moment." },
+    { "id": "pricing", "label": "Pricing", "to": "#prices", "accent": "orange", "sections": ["prices"], "temporary": "The price section of the homepage, until /pricing/ exists." },
+    { "id": "studio", "label": "Studio", "to": "#studio", "accent": "orange", "sections": ["studio"] }
+  ],
+
+  "_looks": "butter: the studio's own pages. paper and night: pages about client work and concepts, where the header is black and white and has no characters.",
+  "pages": [
+    { "file": "index.html", "look": "butter" },
+    { "file": "invitations/index.html", "look": "butter", "current": "invitations" },
+    { "file": "campaigns/index.html", "look": "butter", "current": "campaigns" },
+    { "file": "websites/index.html", "look": "butter", "current": "websites" },
+    { "file": "privacy/index.html", "look": "butter" },
+    { "file": "legal/index.html", "look": "butter" },
+    { "file": "work/casa-gelso/index.html", "look": "paper", "current": "work" },
+    { "file": "work/jetour/index.html", "look": "night", "current": "work" },
+    { "file": "work/nexora/index.html", "look": "night", "current": "work" }
+  ]
+}

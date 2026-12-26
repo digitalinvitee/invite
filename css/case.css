@@ -1,7 +1,7 @@
 /* ==========================================================================
    Case studies — one editorial system, two art directions:
    Casa Gelso (porcelain, Bodoni, wine thread) · JETOUR (ink, wide caps, carrot)
-   NEXORA (ink, light wide caps, the invitation's own orange) · SAVANE (Fraunces, the blue and amber of an evening city)
+   NEXORA (ink, light wide caps, the invitation's own orange)
    ========================================================================== */
 
 /* The page speaks the site's own language (css/system.css): the same headings, text, buttons and one orange. A project shows
@@ -17,7 +17,6 @@ html[lang] body.case .telemetry .v { font-family: var(--s-num); font-weight: 600
 html[lang] body.case .case-cta__live a { font-family: var(--s-disp); font-weight: var(--s-w); font-size: var(--s-h2); line-height: var(--s-l2); }
 html[lang] body.case .case-hero .lead { font-size: var(--s-lead); line-height: 1.55; }
 html[lang] body.case :is(.browser, .cine, .frame, .case-shot .browser__view) { border-radius: 12px; overflow: hidden; }
-html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacing: normal !important; }
 
 /* ── Hero ── */
 .case-hero { padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3.5rem)); padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
@@ -199,12 +198,12 @@ html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacin
 .scroller:focus-visible { outline-offset: 6px; }
 .case--jetour .site-footer, .case--nexora .site-footer { border-top: 1px solid var(--rule); }
 
-/* A plain statement of what is real and what is demonstration (NEXORA, SAVANE) */
+/* A plain statement of what is real and what is demonstration (NEXORA) */
 .case-notice { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem 1rem; align-items: baseline; padding: .9rem 1rem; border: 1px solid var(--rule-strong); border-left: 2px solid var(--case-accent); max-width: 68rem; }
 .case-notice p { font-size: var(--step--1); color: var(--fg-muted); line-height: 1.6; max-width: 80ch; }
 @media (max-width: 40em) { .case-notice { grid-template-columns: 1fr; } }
 
-/* A screen in a browser frame, at its own proportion (cover of NEXORA and SAVANE) */
+/* A screen in a browser frame, at its own proportion (cover of NEXORA) */
 .case-shot { margin: 0; }
 .case-shot .browser__view { aspect-ratio: 16 / 10; }
 .case-shot .browser__view img { visibility: visible; }
@@ -217,7 +216,7 @@ html[lang="ka"] body.case main *, html[lang="ka"] body.case .label { word-spacin
 .duo figure:nth-child(1) { grid-column: span 8; }
 .duo figure:nth-child(2) { grid-column: span 4; }
 @media (max-width: 47.5em) { .duo figure:nth-child(n) { grid-column: 1 / -1; } }
-/* A desktop screen beside the same page on a phone (NEXORA, SAVANE) */
+/* A desktop screen beside the same page on a phone (NEXORA) */
 .duo--device { align-items: center; }
 .duo--device .frame { aspect-ratio: 16 / 10; border: 1px solid var(--rule); }
 .duo--device .phone { width: min(100%, 240px); justify-self: center; }

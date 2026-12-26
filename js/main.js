@@ -16,9 +16,12 @@ function start() {
   safe('navigation', () => initNavigation());
 
   if (page === 'home') {
+    safe('party', () => import('./home/Party.js?v=2612221821').then((m) => m.initParty()));
+    safe('stories', () => import('./home/Stories.js?v=2612221821').then((m) => m.initStories()));
     safe('home-motion', () => import('./home/HomeMotion.js?v=2612221821').then((m) => m.initHomeMotion()));
     safe('contact', () => import('./contact/ContactForm.js?v=2612221821').then((m) => m.initContactForm()));
     safe('screens', () => import('./screens/Screens.js?v=2612221821').then((m) => m.initScreens()));
+    safe('prices', () => import('./home/Prices.js?v=2612221821').then((m) => m.initPrices()));
     safe('scenes', () => import('./home/Scenes.js?v=2612221821').then((m) => m.initScenes()));
   }
 
@@ -28,10 +31,13 @@ function start() {
 
   if (page === 'service') {
     safe('screens', () => import('./screens/Screens.js?v=2612221821').then((m) => m.initScreens()));
-    if (document.querySelector('.inv-play')) safe('envelopes', () => import('./play/EnvelopeGame.js?v=2612221821').then((m) => m.initEnvelopeGame()));
-    if (document.querySelector('.inv-page')) safe('invite-page', () => import('./play/InvitePage.js?v=2612221821').then((m) => m.initInvitePage()));
+    if (document.querySelector('.inv-shop')) {
+      safe('catalogue', () => import('./invitations/Catalogue.js?v=2612221821').then((m) => m.initCatalogue()));
+      safe('demo', () => import('./invitations/Demo.js?v=2612221821').then((m) => m.initDemo()));
+      safe('invitation-extras', () => import('./invitations/Extras.js?v=2612221821').then((m) => m.initExtras()));
+    }
     if (document.querySelector('.cam-page')) safe('campaign-page', () => import('./campaigns/CampaignPage.js?v=2612221821').then((m) => m.initCampaignPage()));
-    if (document.querySelector('.web-page')) safe('website-page', () => import('./websites/WebsitePage.js?v=2612221821').then((m) => m.initWebsitePage()));
+    if (document.querySelector('[data-story]')) safe('stories', () => import('./home/Stories.js?v=2612221821').then((m) => m.initStories()));
   }
 
   if (page === 'case') {

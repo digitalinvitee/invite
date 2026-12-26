@@ -30,12 +30,6 @@
 .scene__price, .svx__price, .others__price { font-weight: 300; letter-spacing: -.035em; }
 .scene__num, .show__num { color: var(--signal-deep); font-weight: 500; }
 
-html[lang="ka"] body :is(.top__title, .scene__title, .pricing__title, .works__title, .reasons__title, .process__title,
-  .who__title, .svx__title, .others__title, .ask__title, .contact__title, .faq__title) { font-weight: 400; letter-spacing: -.02em; }
-html[lang="ka"] body .top__title { font-size: clamp(2.25rem, 1rem + 3.1vw, 4.5rem); line-height: 1.08; }
-html[lang="ka"] body .scene__title { font-size: clamp(1.875rem, 1rem + 2.2vw, 3.5rem); line-height: 1.12; }
-html[lang="ka"] body .who__title { font-size: clamp(2rem, 1rem + 2.5vw, 3.75rem); line-height: 1.12; }
-
 /* — "Who we work with": a quiet, centred pause between the hero and the services — */
 @media (min-width: 64em) {
   .who { row-gap: clamp(3rem, 5vw, 4.5rem); padding-block: clamp(6rem, 10vw, 10rem); }

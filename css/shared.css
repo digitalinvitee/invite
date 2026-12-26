@@ -28,10 +28,7 @@
 @media (prefers-reduced-motion: reduce) { .scroll-line { display: none; } }
 
 /* — "from" and "a month" are written around a price here, so the number stays the only text in it — */
-.is-from::before { content: "from "; font-size: .62em; font-weight: 400; letter-spacing: 0; color: var(--fg-muted); }
-.is-month::after { content: " / month"; font-size: .62em; font-weight: 400; letter-spacing: 0; color: var(--fg-muted); }
 
 /* — The sliding mark of the price tabs — */
-.ptabs__ink { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); border-radius: 999px; background: var(--ink); transform: translateX(var(--x, 4px)); transition: transform .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1); }
 
 .display em, h1 em, h2 em, h3 em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit; letter-spacing: inherit; font-variation-settings: normal; }

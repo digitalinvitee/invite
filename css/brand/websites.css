@@ -1,0 +1,53 @@
+/* INVITÉ STUDIO: the website service. The section on the homepage (#websites) and the first four parts of websites/.
+   No examples of websites here until the first new project is public: docs/brand/PROJECTS.md.
+   Without a cascade layer, like header.css and services.css. The scene with INVI, TÉ and the computer is css/brand/services.css. */
+
+.iv-site { position: relative; padding-block: clamp(64px, 7.6vw, 124px); background: var(--iv-cream); color: var(--iv-blue); font: 400 1rem/1.5 var(--iv-text); }
+.iv-site--mint { background: var(--iv-mint); }
+.iv-site--butter { background: var(--iv-butter); }
+.iv-site--blue { background: var(--iv-blue); color: var(--iv-cream); }
+.iv-site__in { box-sizing: border-box; width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--head-edge); }
+html[lang] body .iv-site :is(h1, h2, h3, p:where(:not(.iv-stage p)), ul) { margin: 0; padding: 0; list-style: none; color: inherit; }
+html[lang] body .iv-site .iv-site__title { max-width: 9.5em; font: 900 clamp(2.5rem, 1.5rem + 4.3vw, 5.75rem)/1 var(--iv-display); letter-spacing: var(--iv-track-display); text-wrap: balance; }
+html[lang] body .iv-site h3 { font: 900 clamp(1.5rem, 1.25rem + .95vw, 2.125rem)/1.12 var(--iv-display); letter-spacing: -.005em; text-wrap: balance; }
+html[lang] body .iv-site p:where(:not(.iv-stage p)) { font: 500 clamp(1.0625rem, 1rem + .25vw, 1.25rem)/1.5 var(--iv-text); text-wrap: pretty; }
+html[lang] body .iv-site .iv-btn { --face: var(--iv-cherry-700); color: var(--type); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+
+.iv-site__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end; }
+.iv-site__go { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }
+html[lang] body .iv-site p.iv-site__price.iv-site__price { font-weight: 700; white-space: nowrap; }
+.iv-site .iv-site__price .price, .iv-site .iv-site__price .price::before { font: inherit; letter-spacing: 0; color: inherit; }
+.iv-site__three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 64px); margin-top: clamp(44px, 5.4vw, 84px) !important; }
+html[lang] body .iv-site .iv-site__three p:not(.iv-stage p) { margin-top: 12px; max-width: 24em; }
+html[lang] body .iv-site p.iv-site__more.iv-site__more { margin-top: clamp(32px, 3.6vw, 52px); }
+html[lang] body .iv-site a.iv-more { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 6px; }
+html[lang] body .iv-site a.iv-more:hover { text-decoration-thickness: 4px; }
+html[lang] body .iv-site a.iv-more:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+
+/* ── websites/: the first screen ── */
+.iv-site--hero { padding: calc(var(--header-h) + clamp(20px, 2.4vw, 40px)) 0 0; overflow: clip; }
+.iv-site--hero .iv-site__in { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 24px clamp(20px, 3vw, 52px); align-items: center; }
+html[lang] body .iv-site--hero .iv-site__title { max-width: none; font-size: clamp(2.875rem, 1.5rem + 5vw, 6.5rem); line-height: .97; }
+html[lang] body .iv-site--hero p.iv-site__lead.iv-site__lead { max-width: 27em; margin-top: clamp(16px, 1.8vw, 28px); font-size: clamp(1.125rem, 1rem + .5vw, 1.4375rem); }
+.iv-solo { width: 100%; max-width: 780px; margin-inline: auto; padding-bottom: clamp(18px, 2vw, 34px); }
+
+/* ── what a website can do: two lists, set large ── */
+.iv-site__can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 96px); margin-top: clamp(40px, 4.8vw, 76px); }
+html[lang] body .iv-site .iv-site__can h3 { font: 700 clamp(1.0625rem, 1rem + .25vw, 1.25rem)/1.4 var(--iv-text); color: var(--iv-butter); }
+html[lang] body .iv-site .iv-site__can > :last-child h3 { color: var(--iv-pink); }
+.iv-site__can li { padding: .12em 0; font: 900 clamp(1.625rem, 1.15rem + 1.9vw, 3.125rem)/1.14 var(--iv-display); letter-spacing: -.008em; text-wrap: balance; }
+
+@media (max-width: 60em) {
+  .iv-site__head { grid-template-columns: minmax(0, 1fr); }
+  .iv-site--hero .iv-site__in { grid-template-columns: minmax(0, 1fr); }
+  html[lang] body .iv-site--hero .iv-site__title { font-size: clamp(2.875rem, 12vw, 6rem); }
+  .iv-solo { max-width: 620px; }
+}
+@media (max-width: 48em) {
+  .iv-site__three, .iv-site__can { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40em) {
+  .iv-site--hero .iv-site__in { gap: 18px; }
+  .iv-solo { width: auto; max-width: none; margin-inline: calc(var(--head-edge) * -1); padding-bottom: 34px; }
+  .iv-site__go .iv-btn { width: 100%; min-height: 60px; font-size: 1.25rem; }
+}

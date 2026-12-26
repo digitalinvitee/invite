@@ -1,6 +1,30 @@
 # INVI and TÉ
 
-Status: **no illustrations yet.** They are supplied separately. Every place for them is a labelled `.iv-slot`. Do not draw them in code.
+Status: **one illustration of each cat arrived on 26 December 2026.** They are the reference for every later picture. Do not draw the cats in code, do not repaint them and do not change their proportions. A place whose picture is missing has no picture: use good typography, or a labelled `.iv-slot` on a working page.
+
+| File in `assets/brand/characters/` | What | Used |
+|---|---|---|
+| `invi/poses/invi-envelope-sly-800.webp` | INVI, whole figure, holding an envelope with a heart | not yet |
+| `invi/poses/invi-envelope-sly-waist-800.webp` | the same, to the thigh | homepage hero, in the cake |
+| `invi/poses/invi-envelope-sly-bust-440.webp` | the same, to the hip | list under Invitations |
+| `te/poses/te-wishing-happy-640.webp` | TÉ, whole figure, paws together, looking up, icing on the nose | homepage hero, beside the cake |
+| `te/poses/te-wishing-happy-peek-560.webp` | the same, to the paws | menu on phones, at the bottom edge |
+
+### Still needed for the header
+
+| Where | Picture |
+|---|---|
+| List under Campaigns | TÉ tangled in a ceremonial ribbon |
+| List under Websites | INVI working at a computer |
+
+Both to the waist or the hip, at least 880 px wide, transparent. Add the file and its size to `character` in `data/navigation.json`; the list makes room by itself.
+
+### What the arrived pictures settle
+
+- Texture: wax crayon or dry gouache with visible grain, and an uneven black line around paws, eyes and the envelope. Later pictures follow this.
+- INVI's hat ends in a red flower, and INVI's chest is a narrow cream drop.
+- TÉ has a cream muzzle and belly, dark orange stripes and a striped tail.
+- Their red, orange and blue are more saturated than our tokens. That is fine for a character and is not a reason to change the palette.
 
 | | INVI | TÉ |
 |---|---|---|
@@ -40,4 +64,27 @@ First, one approved turnaround of each cat, then:
 
 Also: the working file (PSD, Procreate or AI) and written transfer of the rights to use the characters on the web, in print and in animation.
 
+### Layers for the hero
+
+Both pictures are flat: one layer each. Until layers exist the cats only move and lean as a whole. No blinking, no waving, no bending of the picture.
+
+| | Layers, in the pose already on the page |
+|---|---|
+| INVI | `body` to the thigh, `head` without the hat, `hat`, `eyes-open` without pupils, `pupils`, `eyes-closed`, `mouth-smirk`, `mouth-open`, `arm-left` (on the hip), `arm-right`, `envelope`, `tail` |
+| TÉ | `body`, `head`, `eyes-open` without pupils, `pupils`, `eyes-closed`, `mouth-open`, `mouth-closed`, `arm-left`, `arm-right`, `tail`, `neckerchief` |
+
+One canvas per cat, everything painted on under the overlaps. In code they go inside `[data-invi]` and `[data-te]` instead of the one `<img>`, and the new movements into `act.invi` and `act.te` in `js/home/Party.js`.
+
 File names are in `ASSETS.md`.
+
+### Poses for the three service scenes
+
+Until these arrive the scenes use the two supplied poses, with props in front of and behind them. So INVI has no scissors in the paw and no glasses, and TÉ stands or looks out but does not climb.
+
+| Scene | INVI | TÉ |
+|---|---|---|
+| Invitations | walking up, envelope held out | coming out of a mailbox, paws on the lip |
+| Campaigns | holding oversized blue scissors with both paws | tangled in a red ceremonial ribbon, surprised |
+| Websites | round blue glasses, at the keyboard, seen from the side | climbing over a monitor, one paw reaching down |
+
+Layers: as for the hero, plus `glasses`, `paw-reach`, `tail` in every pose. In code they go inside `[data-invi]` and `[data-te]` of the scene, the new movements into its story in `js/home/Stories.js`.

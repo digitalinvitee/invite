@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INVITÉ Studio | Digital invitations, campaigns and websites</title>
+<meta name="description" content="We make the internet more fun with digital invitations, creative campaigns and custom websites. An independent studio in Tbilisi, working with clients everywhere.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INVITÉ">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="INVITÉ Studio | Digital invitations, campaigns and websites">
+<meta property="og:description" content="We make the internet more fun with digital invitations, creative campaigns and custom websites. An independent studio in Tbilisi, working with clients everywhere.">
+<meta property="og:url" content="https://invitee.ge/">
+<meta property="og:image" content="https://invitee.ge/assets/img/og/share-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="INVI, a black cat in a party hat, and TÉ, a round orange cat, with the words We make the internet more fun">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="INVITÉ Studio | Digital invitations, campaigns and websites">
+<meta name="twitter:description" content="We make the internet more fun with digital invitations, creative campaigns and custom websites. An independent studio in Tbilisi, working with clients everywhere.">
+<meta name="twitter:image" content="https://invitee.ge/assets/img/og/share-studio.jpg">
+<meta name="twitter:image:alt" content="INVI, a black cat in a party hat, and TÉ, a round orange cat, with the words We make the internet more fun">
+<link rel="canonical" href="https://invitee.ge/">
+<meta name="theme-color" content="#FFF2A6">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/brand/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/brand/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=2612221821">
+<link rel="stylesheet" href="css/tokens.css?v=2612221821">
+<link rel="stylesheet" href="css/base.css?v=2612221821">
+<link rel="stylesheet" href="css/components.css?v=2612221821">
+<link rel="stylesheet" href="css/home.css?v=2612221821">
+<link rel="stylesheet" href="css/shared.css?v=2612221821">
+<link rel="stylesheet" href="css/studio.css?v=2612221821">
+<link rel="stylesheet" href="css/motion.css?v=2612221821">
+<link rel="stylesheet" href="css/front.css?v=2612221821">
+<link rel="stylesheet" href="css/home-3d.css?v=2612221821">
+<link rel="stylesheet" href="css/system.css?v=2612221821">
+<link rel="stylesheet" href="css/footer.css?v=2612221821">
+<link rel="stylesheet" href="css/brand/tokens.css">
+<link rel="stylesheet" href="css/brand/fonts.css">
+<link rel="stylesheet" href="css/brand/components.css">
+<link rel="stylesheet" href="css/brand/header.css">
+<link rel="stylesheet" href="css/brand/hero.css">
+<link rel="stylesheet" href="css/brand/services.css">
+<link rel="stylesheet" href="css/brand/websites.css">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<script>
+  /* The party opens once per visit: the cats wait inside until js/home/Party.js starts it. Skipped for reduced motion,
+     for a link to a section, and when storage is closed. If the script never comes, css/brand/hero.css shows everyone after 5 s. */
+  try { if (!location.hash && !sessionStorage.getItem('invite.party') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('iv-waiting'); } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://invitee.ge/#studio",
+  "name": "INVITÉ",
+  "alternateName": "INVITÉ Studio",
+  "slogan": "We make the internet more fun.",
+  "url": "https://invitee.ge/",
+  "logo": "https://invitee.ge/assets/icons/icon-512.png",
+  "image": "https://invitee.ge/assets/img/og/share-studio.jpg",
+  "description": "INVITÉ Studio is an independent creative digital studio in Tbilisi that works with clients worldwide. It makes digital invitations, creative campaigns and custom websites at a fixed price.",
+  "foundingDate": "2026",
+  "founder": {
+    "@type": "Person",
+    "name": "Mariam Kajaia"
+  },
+  "telephone": "+995 599 29 89 12",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+995 599 29 89 12",
+    "url": "https://wa.me/995599298912",
+    "availableLanguage": [
+      "ka",
+      "en",
+      "ru"
+    ]
+  },
+  "priceRange": "75 to 1,875 ₾",
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Georgia"
+    },
+    "Worldwide"
+  ],
+  "knowsLanguage": [
+    "ka",
+    "en",
+    "ru"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Digital invitations",
+        "url": "https://invitee.ge/invitations/"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 75,
+        "priceCurrency": "GEL"
+      },
+      "url": "https://invitee.ge/invitations/"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Creative campaigns",
+        "url": "https://invitee.ge/campaigns/"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 590,
+        "priceCurrency": "GEL"
+      },
+      "url": "https://invitee.ge/campaigns/"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Custom websites",
+        "url": "https://invitee.ge/websites/"
+      },
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 570,
+        "priceCurrency": "GEL"
+      },
+      "url": "https://invitee.ge/websites/"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tbilisi",
+    "addressCountry": "GE"
+  },
+  "sameAs": [
+    "https://www.instagram.com/invitee.ge/"
+  ],
+  "email": "digitalinvite8@gmail.com"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://invitee.ge/#website",
+  "name": "INVITÉ",
+  "alternateName": [
+    "INVITÉ Studio",
+    "invitee.ge"
+  ],
+  "url": "https://invitee.ge/",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://invitee.ge/#studio"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An invitation takes from 24 hours to 10 days, a website from 7 days to 4 weeks. You get the exact timeline in the offer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many changes can I ask for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every package includes two rounds of changes. If you need more, we agree on them first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages can my project be in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any language your guests or customers speak. We make invitations, campaigns and websites in English, Georgian, Russian and beyond."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with clients outside Georgia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We work remotely and in English, from the first message to launch day. Tell us where you are and we will send you the price in euro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I own the website and the domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both are yours, and the domain is registered in your name."
+      }
+    }
+  ]
+}
+</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script type="module" src="js/main.js?v=2612221821"></script>
+<script>
+  /* Opened straight from a folder (file://)? Browsers block modules and web fonts there, so load
+     the single-file copy of the scripts and the embedded fonts instead (made by tools/build-offline.py).
+     The live site never uses them. */
+  if (location.protocol === 'file:') (function (d) {
+    var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/fonts-offline.css'; d.head.appendChild(l);
+    var s = d.createElement('script'); s.src = 'js/offline.js'; d.head.appendChild(s);
+  })(document);
+</script>
+</head>
+<body data-page="home" class="front">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- nav:start. Written by tools/build-nav.mjs from data/navigation.json. Edit those, not this block. -->
+<svg class="iv-drawn" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="iv-u1" d="M194.2 5.9Q197.4 4.9 194.1 4.5Q190.7 4.2 187.2 4.6Q183.7 4.9 180.2 5.2Q176.6 5.6 173.1 5.8Q169.5 6.1 166 6.2Q162.5 6.4 158.9 6.5Q155.4 6.6 151.8 6.7Q148.3 6.9 144.7 6.9Q141.2 6.9 137.6 6.9Q134.1 6.9 130.6 6.8Q127 6.6 123.5 6.4Q119.9 6.1 116.4 5.8Q112.9 5.6 109.3 5.3Q105.8 5 102.3 4.7Q98.7 4.4 95.2 4.1Q91.7 3.8 88.1 3.5Q84.6 3.2 81 3Q77.5 2.8 74 2.6Q70.4 2.5 66.9 2.4Q63.3 2.3 59.8 2.4Q56.2 2.5 52.7 2.6Q49.1 2.6 45.6 2.7Q42 2.8 38.5 3Q35 3.1 31.4 3.2Q27.9 3.3 24.3 3.5Q20.8 3.7 17.3 4Q13.7 4.3 10.2 4.6Q6.7 4.9 4 6.5Q1.3 8.1 4.1 9.4Q6.9 10.7 10.4 10.4Q13.9 10.2 17.5 9.9Q21 9.6 24.6 9.4Q28.1 9.2 31.6 8.9Q35.2 8.6 38.7 8.4Q42.2 8.2 45.8 8.2Q49.3 8.1 52.9 8.1Q56.4 8 60 8.1Q63.5 8.1 67.1 8.2Q70.6 8.2 74.2 8.3Q77.7 8.4 81.2 8.6Q84.8 8.7 88.3 9Q91.9 9.2 95.4 9.5Q98.9 9.7 102.5 10Q106 10.3 109.6 10.4Q113.1 10.5 116.7 10.5Q120.2 10.6 123.8 10.5Q127.3 10.5 130.8 10.4Q134.4 10.3 137.9 10.3Q141.5 10.2 145 10.1Q148.6 10 152.1 9.8Q155.7 9.7 159.2 9.4Q162.7 9.2 166.3 8.9Q169.8 8.6 173.3 8.4Q176.9 8.1 180.4 7.9Q184 7.6 187.5 7.3Q191 6.9 194.2 5.9Z"/><path id="iv-u2" d="M7.8 3.2Q4.3 2.8 4.2 4.9Q4.1 7 7.5 7.7Q10.9 8.3 14.4 8.8Q17.8 9.3 21.3 9.7Q24.8 10.1 28.3 10.4Q31.8 10.7 35.3 10.9Q38.8 11.2 42.3 11.4Q45.8 11.6 49.3 11.8Q52.8 11.9 56.3 12Q59.8 12.2 63.3 12.1Q66.8 12.1 70.3 11.9Q73.8 11.8 77.3 11.6Q80.8 11.4 84.3 11.1Q87.8 10.9 91.3 10.7Q94.8 10.4 98.3 10.2Q101.8 9.9 105.3 9.7Q108.8 9.4 112.3 9.2Q115.8 9 119.3 8.8Q122.8 8.6 126.3 8.5Q129.9 8.4 133.4 8.4Q136.9 8.4 140.4 8.4Q143.9 8.4 147.4 8.5Q150.9 8.6 154.4 8.6Q157.9 8.6 161.4 8.6Q164.9 8.6 168.4 8.7Q171.9 8.8 175.4 8.9Q179 9 182.5 9.3Q186 9.5 189.4 9.8Q192.9 10 193.1 8.9Q193.3 7.7 189.8 7.4Q186.4 7.1 182.9 6.8Q179.4 6.6 175.9 6.2Q172.4 5.9 168.9 5.6Q165.4 5.2 161.9 5Q158.4 4.7 154.9 4.5Q151.4 4.3 147.9 4.2Q144.4 4.1 140.9 4Q137.4 4 133.9 3.9Q130.4 3.9 126.9 3.9Q123.3 3.9 119.8 4Q116.3 4 112.8 4.1Q109.3 4.3 105.8 4.5Q102.3 4.8 98.8 5Q95.3 5.2 91.8 5.5Q88.3 5.7 84.8 5.8Q81.3 5.9 77.8 6Q74.3 6 70.8 6Q67.3 6 63.8 6.1Q60.3 6.1 56.8 6Q53.2 6 49.7 6Q46.2 5.9 42.7 5.8Q39.2 5.6 35.7 5.4Q32.2 5.2 28.7 5Q25.2 4.8 21.7 4.5Q18.2 4.2 14.7 3.9Q11.2 3.6 7.8 3.2Z"/><path id="iv-u3" d="M5.8 10.9Q8.9 11.5 12.4 11Q15.9 10.5 19.4 10.1Q22.9 9.8 26.5 9.5Q30 9.2 33.5 9Q37 8.8 40.6 8.6Q44.1 8.4 47.6 8.1Q51.2 7.9 54.7 7.7Q58.2 7.6 61.7 7.5Q65.3 7.5 68.8 7.5Q72.3 7.6 75.9 7.7Q79.4 7.9 82.9 8.1Q86.5 8.3 90 8.5Q93.5 8.7 97.1 8.8Q100.6 9 104.1 9.1Q107.7 9.2 111.2 9.4Q114.7 9.5 118.3 9.7Q121.8 9.8 125.3 9.8Q128.9 9.8 132.4 9.7Q135.9 9.6 139.4 9.4Q143 9.1 146.5 8.8Q150 8.6 153.5 8.3Q157.1 8.1 160.6 7.8Q164.1 7.5 167.7 7.5Q171.2 7.4 174.7 7.5Q178.3 7.5 181.8 7.7Q185.3 7.9 188.8 8.3Q192.3 8.8 194.3 7.9Q196.3 7 193 6Q189.7 5 186.3 4.5Q182.8 4 179.2 3.8Q175.7 3.5 172.2 3.5Q168.6 3.5 165.1 3.7Q161.5 3.9 158 4.2Q154.5 4.5 151 4.7Q147.4 4.8 143.9 5Q140.4 5.1 136.8 5.2Q133.3 5.3 129.8 5.4Q126.2 5.5 122.7 5.6Q119.2 5.6 115.6 5.6Q112.1 5.5 108.6 5.3Q105 5.1 101.5 4.9Q98 4.6 94.5 4.4Q90.9 4.1 87.4 3.9Q83.9 3.7 80.4 3.6Q76.8 3.5 73.3 3.4Q69.7 3.4 66.2 3.3Q62.7 3.3 59.1 3.2Q55.6 3.2 52.1 3.2Q48.5 3.3 45 3.4Q41.5 3.6 38 3.8Q34.4 4 30.9 4.2Q27.4 4.5 23.8 4.7Q20.3 4.9 16.8 5.1Q13.3 5.3 9.7 5.6Q6.2 6 4.5 8.1Q2.7 10.3 5.8 10.9Z"/><path id="iv-down" d="M17.9 4.3Q18.5 3.3 17.5 2.8Q16.4 2.2 15.5 2.8Q14.6 3.4 13.8 4.2Q13 5 12.2 5.9Q11.4 6.7 10.7 7.6Q9.9 8.5 9.1 8.2Q8.2 7.8 7.4 7Q6.6 6.1 6 5.2Q5.3 4.2 4.5 3.4Q3.8 2.5 2.8 2.9Q1.8 3.2 1.8 4.1Q1.8 5.1 2.4 6.1Q3 7.1 3.8 7.9Q4.6 8.7 5.5 9.4Q6.4 10.2 7.4 10.6Q8.4 11.1 9.4 11.2Q10.5 11.2 11.5 10.8Q12.5 10.3 13.3 9.5Q14.1 8.7 14.9 7.9Q15.7 7 16.4 6.2Q17.2 5.3 17.9 4.3Z"/><path id="iv-go" d="M9.1 2.8Q7.7 2.9 7 3.9Q6.2 5 7.1 5.8Q7.9 6.6 9.2 6.4Q10.4 6.2 11.7 6Q13.1 5.7 14.2 6.2Q15.4 6.7 14.4 7.6Q13.4 8.4 12.3 9.3Q11.3 10.1 10.3 11Q9.3 11.9 8.4 12.9Q7.5 13.8 6.6 14.8Q5.6 15.8 4.8 16.8Q3.9 17.8 3.3 19Q2.7 20.1 3.8 20.9Q4.9 21.7 5.9 20.8Q6.8 20 7.7 19Q8.5 18 9.4 17Q10.3 16 11.2 15Q12.2 14.1 13.1 13.1Q14.1 12.2 15 11.2Q15.9 10.3 16.9 9.4Q17.9 8.5 18.2 9.8Q18.5 11.1 18.5 12.5Q18.5 13.8 18.4 15.1Q18.3 16.4 19.4 16.7Q20.4 16.9 20.8 15.6Q21.2 14.3 21.4 13Q21.6 11.7 21.7 10.4Q21.9 9 21.9 7.7Q21.9 6.4 21.3 5.3Q20.6 4.2 19.5 3.6Q18.3 3 17 2.8Q15.7 2.5 14.4 2.6Q13 2.6 11.7 2.6Q10.4 2.7 9.1 2.8Z"/><path id="iv-b1" d="M4.6 10.6Q5.4 11.7 7.2 11.4Q8.9 11.2 10.7 11.2Q12.5 11.2 14.2 11.4Q16 11.6 17.8 11.7Q19.5 11.8 21.3 11.8Q23.1 11.9 24.9 11.9Q26.6 11.9 28.4 11.9Q30.2 12 31.5 11.4Q32.9 10.8 32 9.8Q31.2 8.9 29.5 8.5Q27.8 8 26 7.7Q24.3 7.4 22.5 7.2Q20.8 7 19 6.8Q17.2 6.7 15.4 6.8Q13.7 6.8 11.9 7Q10.1 7.3 8.4 7.6Q6.7 7.9 5.3 8.7Q3.9 9.5 4.6 10.6Z"/><path id="iv-b2" d="M30.6 18.9Q32 17.8 30.5 16.9Q29.1 16 27.3 16.1Q25.5 16.3 23.8 16.6Q22.1 16.9 20.3 17.1Q18.6 17.3 16.8 17.3Q15.1 17.3 13.3 17.2Q11.5 17 9.8 16.8Q8.1 16.6 6.4 16.8Q4.8 17.1 4.9 18.5Q5.1 20 6.7 20.4Q8.3 20.8 10 20.9Q11.8 21 13.5 21.1Q15.3 21.2 17 21.2Q18.8 21.1 20.5 21Q22.3 20.8 24 20.6Q25.8 20.5 27.5 20.2Q29.3 20 30.6 18.9Z"/><path id="iv-b3" d="M6.7 28.5Q8.5 28.6 10.3 28.7Q12.1 28.7 14 28.8Q15.8 28.8 17.6 28.8Q19.5 28.8 21.3 28.8Q23.1 28.7 25 28.7Q26.8 28.6 28.6 28.6Q30.4 28.6 30.9 27.7Q31.4 26.8 29.8 26.2Q28.2 25.6 26.4 25.3Q24.6 25 22.8 24.6Q21 24.3 19.2 24.1Q17.3 23.9 15.5 23.9Q13.7 23.9 11.8 24.1Q10 24.3 8.2 24.6Q6.4 24.8 5 25.5Q3.5 26.2 4.2 27.3Q4.9 28.4 6.7 28.5Z"/></defs></svg>
+<header class="iv-head" data-header data-look="butter">
+  <div class="iv-head__in">
+    <a class="iv-head__logo" href="#top" aria-label="INVITÉ Studio, back to top" data-logo><img src="assets/brand/logo/invite-wordmark-temp.svg" width="830" height="252" alt=""></a>
+    <nav class="iv-head__nav" aria-label="Primary">
+      <ul role="list">
+        <li class="iv-tab" data-accent="cherry" data-tab>
+          <a class="iv-tab__link" href="invitations/"><span>Invitations</span><svg class="iv-tab__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#iv-u1"/></svg></a>
+          <button class="iv-tab__more" type="button" aria-expanded="false" aria-controls="sheet-invitations" aria-label="Open the Invitations list"><svg class="iv-tab__down" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><use href="#iv-down"/></svg></button>
+          <div class="iv-sheet iv-sheet--cat" id="sheet-invitations">
+            <ul role="list">
+              <li><a href="invitations/"><span>All Invitations</span></a></li>
+              <li><a href="invitations/#weddings"><span>Weddings</span></a></li>
+              <li><a href="invitations/#birthdays"><span>Birthdays</span></a></li>
+              <li><a href="invitations/#corporate"><span>Corporate Invitations</span></a></li>
+            </ul>
+            <img class="iv-sheet__cat" src="assets/brand/characters/invi/poses/invi-envelope-sly-bust-440.webp" width="440" height="451" alt="" loading="lazy" decoding="async">
+          </div>
+        </li>
+        <li class="iv-tab" data-accent="pink" data-tab>
+          <a class="iv-tab__link" href="campaigns/"><span>Campaigns</span><svg class="iv-tab__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#iv-u2"/></svg></a>
+          <button class="iv-tab__more" type="button" aria-expanded="false" aria-controls="sheet-campaigns" aria-label="Open the Campaigns list"><svg class="iv-tab__down" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><use href="#iv-down"/></svg></button>
+          <div class="iv-sheet" id="sheet-campaigns">
+            <ul role="list">
+              <li><a href="campaigns/"><span>All Campaigns</span></a></li>
+              <li><a href="campaigns/#casa-gelso"><span>Brand Openings</span></a></li>
+              <li><a href="campaigns/#jetour"><span>Product Launches</span></a></li>
+              <li><a href="#campaigns"><span>Selected Projects</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="iv-tab" data-accent="green" data-tab>
+          <a class="iv-tab__link" href="websites/"><span>Websites</span><svg class="iv-tab__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#iv-u3"/></svg></a>
+          <button class="iv-tab__more" type="button" aria-expanded="false" aria-controls="sheet-websites" aria-label="Open the Websites list"><svg class="iv-tab__down" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><use href="#iv-down"/></svg></button>
+          <div class="iv-sheet" id="sheet-websites">
+            <ul role="list">
+              <li><a href="websites/"><span>All Websites</span></a></li>
+              <li><a href="websites/#prices"><span>Business Websites</span></a></li>
+              <li><a href="websites/#interactive"><span>Interactive Websites</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="iv-tab" data-accent="orange">
+          <a class="iv-tab__link" href="#campaigns" data-sections="campaigns invitations"><span>Work</span><svg class="iv-tab__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#iv-u1"/></svg></a>
+        </li>
+        <li class="iv-tab" data-accent="orange">
+          <a class="iv-tab__link" href="#prices" data-sections="prices"><span>Pricing</span><svg class="iv-tab__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#iv-u2"/></svg></a>
+        </li>
+        <li class="iv-tab" data-accent="orange">
+          <a class="iv-tab__link" href="#studio" data-sections="studio"><span>Studio</span><svg class="iv-tab__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#iv-u3"/></svg></a>
+        </li>
+      </ul>
+    </nav>
+    <div class="iv-head__end">
+      <a class="iv-talk" href="#contact" data-start-project><span>Let’s Talk</span><svg class="iv-talk__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+      <button class="iv-burger" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Menu" data-menu-open><svg class="iv-burger__i" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#iv-b1" class="b1"/><use href="#iv-b2" class="b2"/><use href="#iv-b3" class="b3"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="iv-poster" id="menu" aria-label="Menu" data-look="butter">
+  <div class="iv-poster__top">
+    <a class="iv-head__logo" href="#top" aria-label="INVITÉ Studio, back to top" data-menu-link><img src="assets/brand/logo/invite-wordmark-temp.svg" width="830" height="252" alt=""></a>
+    <div class="iv-head__end">
+      <button class="iv-burger" type="button" aria-label="Close" data-menu-close><svg class="iv-burger__i" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#iv-b1" class="b1"/><use href="#iv-b2" class="b2"/><use href="#iv-b3" class="b3"/></svg></button>
+    </div>
+  </div>
+  <nav class="iv-poster__nav" aria-label="Menu">
+    <ol role="list">
+      <li data-accent="cherry"><a href="invitations/" data-menu-link><span>Invitations</span></a></li>
+      <li data-accent="pink"><a href="campaigns/" data-menu-link><span>Campaigns</span></a></li>
+      <li data-accent="green"><a href="websites/" data-menu-link><span>Websites</span></a></li>
+      <li data-accent="orange"><a href="#campaigns" data-menu-link><span>Work</span></a></li>
+      <li data-accent="orange"><a href="#prices" data-menu-link><span>Pricing</span></a></li>
+      <li data-accent="orange"><a href="#studio" data-menu-link><span>Studio</span></a></li>
+    </ol>
+  </nav>
+  <div class="iv-poster__foot">
+    <a class="iv-talk" href="#contact" data-start-project data-menu-link><span>Let’s Talk</span><svg class="iv-talk__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+    <ul role="list">
+      <li><a href="#contact" data-wa-text="Hello INVITÉ! I have a project in mind and would like to talk."><span>WhatsApp</span></a></li>
+      <li><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener"><span>Instagram</span></a></li>
+      <li><a href="mailto:digitalinvite8@gmail.com"><span>Email</span></a></li>
+    </ul>
+    <span class="iv-poster__cat"><img src="assets/brand/characters/te/poses/te-wishing-happy-peek-560.webp" width="560" height="451" alt="" loading="lazy" decoding="async"></span>
+  </div>
+</dialog>
+<!-- nav:end -->
+
+<main id="main" tabindex="-1">
+
+  <!-- ═══ Hero: the party. Look: css/brand/hero.css. Movement: js/home/Party.js. The cake files are temporary (docs/brand/ASSETS.md) ═══ -->
+  <section class="iv-party" id="top" aria-labelledby="hero-title" data-theme="invitations" data-party>
+    <div class="iv-party__cloth" aria-hidden="true"></div>
+    <div class="iv-party__in">
+      <div class="iv-party__copy">
+        <h1 class="iv-party__title" id="hero-title"><span>Who invited</span> <span>the <em>cats?</em></span></h1>
+        <p class="iv-party__answer"><span class="iv-sr">We did.</span>
+          <svg class="is-en" viewBox="0 0 388 112" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 24C14 52 22 84 32 94C42 80 46 58 50 42C54 64 60 86 70 94C82 78 88 46 90 18"/><path pathLength="1" d="M106 72C122 73 134 63 130 52C126 42 109 46 105 65C102 86 120 98 142 84"/><path pathLength="1" d="M224 60C206 47 186 59 185 78C185 97 208 97 220 78C226 56 229 34 230 10C226 42 222 72 232 92"/><path pathLength="1" d="M258 54C255 68 253 82 258 93"/><path pathLength="1" d="M261 27L261.5 28"/><path pathLength="1" d="M320 60C302 47 282 59 281 78C281 97 304 97 316 78C322 56 325 34 326 10C322 42 318 72 328 92"/><path pathLength="1" d="M357 90L357.5 91"/></svg></p>
+        <p class="iv-party__lead">Digital invitations, creative campaigns and websites with personality.</p>
+      </div>
+      <div class="iv-party__go">
+        <a class="iv-btn" href="invitations/"><span>Invitations</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+        <a class="iv-btn iv-btn--pink" href="campaigns/"><span>Campaigns</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+        <a class="iv-btn iv-btn--mint" href="websites/"><span>Websites</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+      </div>
+      <div class="iv-scene" data-scene>
+        <!-- back to front. data-depth: how many pixels the layer follows the pointer -->
+        <div class="iv-layer" data-depth="-7"><img class="at-streamer-blue" src="assets/brand/scene/streamer-blue.webp" width="330" height="495" alt=""><img class="at-streamer-red" src="assets/brand/scene/streamer-red.webp" width="450" height="345" alt=""></div>
+        <div class="iv-layer" data-depth="-5" data-bits="rear"><i class="iv-bit" style="--c:0;--l:0;--x:128;--y:236;--w:58;--r:-14"></i><i class="iv-bit" style="--c:1;--l:1;--x:770;--y:40;--w:50;--r:20"></i><i class="iv-bit" style="--c:2;--l:1;--x:662;--y:62;--w:44;--r:34"></i><i class="iv-bit" style="--c:1;--l:0;--x:905;--y:345;--w:56;--r:12"></i><i class="iv-bit" style="--c:0;--l:1;--x:770;--y:215;--w:40;--r:-24"></i><i class="iv-bit" style="--c:3;--l:0;--x:150;--y:420;--w:36;--r:0"></i></div>
+        <div class="iv-burst" aria-hidden="true" data-burst="behind"></div>
+        <div class="iv-layer" data-depth="3">
+          <svg class="at-ground" viewBox="0 0 780 50" aria-hidden="true" focusable="false"><path d="M14 26Q60 6 190 8T382 24Q330 44 196 44T14 26Z"/><path data-shade d="M398 30Q470 14 580 17T768 32Q700 47 580 46T398 30Z"/></svg>
+          <img class="at-stand" src="assets/brand/scene/cake-stand-temp-1260.webp" srcset="assets/brand/scene/cake-stand-temp-720.webp 720w, assets/brand/scene/cake-stand-temp-1260.webp 1260w" sizes="(min-width: 60em) 46vw, 84vw" width="1260" height="240" alt="" data-stand>
+          <div class="iv-cake" data-cake data-temp="cake">
+            <img class="at-cake-rear" src="assets/brand/scene/cake-rear-temp.webp" width="780" height="180" alt="">
+            <div class="iv-hole"><div class="iv-actor" data-invi data-pose="envelope-sly"><img src="assets/brand/characters/invi/poses/invi-envelope-sly-waist-800.webp" width="800" height="1090" fetchpriority="high" alt="INVI, a black cat in a striped party hat, comes out of the cake and holds up an envelope with a heart"></div></div>
+            <img class="at-cake-front" src="assets/brand/scene/cake-front-temp-1360.webp" srcset="assets/brand/scene/cake-front-temp-720.webp 720w, assets/brand/scene/cake-front-temp-1360.webp 1360w" sizes="(min-width: 60em) 44vw, 79vw" width="1360" height="913" fetchpriority="high" alt="A pink birthday cake with cream and cherries on a blue stand">
+          </div>
+          <svg class="iv-surprise" viewBox="0 0 160 90" aria-hidden="true" focusable="false" data-surprise><path d="M22 74L8 44M62 54L54 12M104 55L116 14M140 76L156 48"/></svg>
+        </div>
+        <div class="iv-layer" data-depth="5"><div class="iv-actor iv-te" data-te data-pose="wishing-happy"><img src="assets/brand/characters/te/poses/te-wishing-happy-640.webp" width="640" height="920" fetchpriority="high" alt="TÉ, a round orange cat with icing on the nose, looks up at INVI and the cake"></div></div>
+        <div class="iv-layer" data-depth="10" data-bits="front"><img class="at-cherry" src="assets/brand/scene/cherry-temp.webp" width="200" height="240" alt="" data-cherry><i class="iv-bit" style="--c:3;--l:1;--x:985;--y:395;--w:46;--r:-20"></i><i class="iv-bit" style="--c:2;--l:0;--x:800;--y:330;--w:48;--r:16"></i><i class="iv-bit" style="--c:2;--l:1;--x:615;--y:938;--w:40;--r:18"></i><i class="iv-bit" style="--c:1;--l:0;--x:190;--y:925;--w:46;--r:-10"></i></div>
+        <div class="iv-burst" aria-hidden="true" data-burst="front"></div>
+        <button class="iv-hit iv-hit--cake" type="button" aria-label="Shake the cake" data-hit="cake" hidden></button>
+        <button class="iv-hit iv-hit--invi" type="button" aria-label="Talk to INVI" data-hit="invi" hidden></button>
+        <button class="iv-hit iv-hit--te" type="button" aria-label="Talk to TÉ" data-hit="te" hidden></button>
+        <div role="status"><p class="iv-say iv-say--invi" data-say="invi"></p><p class="iv-say iv-say--te" data-say="te"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ What we do: three little stories. Look: css/brand/services.css. Movement: js/home/Stories.js. The props are temporary (docs/brand/ASSETS.md) ═══ -->
+  <section class="iv-serve" id="services" aria-labelledby="services-title" data-services>
+    <div class="iv-serve__intro">
+      <h2 class="iv-serve__title" id="services-title">What do we do?</h2>
+      <p class="iv-serve__line"><span>A little bit of magic.</span> <span>A lot of <em>personality.</em></span></p>
+    </div>
+    <div class="iv-worlds">
+      <article class="iv-world" data-theme="invitations" data-story="delivery" aria-labelledby="world-invitations">
+        <div class="iv-world__head">
+          <p class="iv-world__n" aria-hidden="true">01</p>
+          <h3 class="iv-world__title" id="world-invitations">Invitations</h3>
+          <p class="iv-world__lead">Good parties start with great invitations.</p>
+        </div>
+        <div class="iv-stage" data-temp="delivery">
+          <!-- back to front. Positions are in units of a 1000 x 920 board -->
+          <svg class="iv-ground" viewBox="0 0 1000 920" aria-hidden="true" focusable="false"><path d="M30 896Q200 872 330 882T430 904Q300 926 160 920T30 896ZM520 900Q660 876 800 884T900 906Q760 924 640 922T520 900Z"/></svg>
+          <img src="assets/brand/characters/invi/poses/invi-envelope-sly-800.webp" style="--x:-10;--y:40;--w:500" width="800" height="1375" loading="lazy" decoding="async" alt="INVI, a black cat in a striped party hat, brings an envelope with a heart to a red mailbox" data-invi>
+          <img src="assets/brand/services/mailbox-post-temp.webp" style="--x:560;--y:680;--w:260" width="364" height="329" loading="lazy" decoding="async" alt="">
+          <img src="assets/brand/services/mailbox-flag-temp.webp" style="--x:900;--y:350;--w:100" width="140" height="364" loading="lazy" decoding="async" alt="" data-flag>
+          <img src="assets/brand/services/mailbox-temp.webp" style="--x:450;--y:320;--w:500" width="700" height="539" loading="lazy" decoding="async" alt="">
+          <div class="iv-well"><div class="iv-well__in"><img src="assets/brand/characters/te/poses/te-wishing-happy-peek-560.webp" style="--x:508;--y:374;--w:345" width="560" height="451" loading="lazy" decoding="async" alt="TÉ, a round orange cat, looks out of the mailbox" data-te></div></div>
+          <img src="assets/brand/services/mailbox-door-temp.webp" style="--x:485;--y:652;--w:390" width="546" height="350" loading="lazy" decoding="async" alt="" data-door>
+          <img src="assets/brand/services/mailbox-lip-temp.webp" style="--x:455;--y:640;--w:450" width="630" height="84" loading="lazy" decoding="async" alt="">
+          <svg class="iv-wow" style="--x:600;--y:230;--w:170" viewBox="0 0 160 90" aria-hidden="true" focusable="false" data-wow><path d="M22 74L8 44M62 54L54 12M104 55L116 14M140 76L156 48"/></svg>
+          <div class="iv-bits" aria-hidden="true" data-bits></div>
+          <p class="iv-hint iv-hint--knock" aria-hidden="true" data-hint hidden><span>Knock knock</span><svg viewBox="0 0 60 80" focusable="false"><path d="M14 6C40 14 48 36 38 66M22 54L37 70L52 52"/></svg></p>
+          <button class="iv-tap" type="button" style="--x:470;--y:300;--w:520;--h:600" aria-label="Knock on the mailbox" data-act="knock" hidden></button>
+          <div role="status"><p class="iv-say iv-say--main" data-say="main"></p></div>
+        </div>
+        <div class="iv-world__foot">
+          <p>Interactive invitations for weddings, birthdays, private celebrations and corporate events.</p>
+          <a class="iv-btn" href="invitations/#collection"><span>Explore invitations</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+        </div>
+      </article>
+      <article class="iv-world" data-theme="campaigns" data-story="reveal" aria-labelledby="world-campaigns">
+        <div class="iv-world__head">
+          <p class="iv-world__n" aria-hidden="true">02</p>
+          <h3 class="iv-world__title" id="world-campaigns">Campaigns</h3>
+          <p class="iv-world__lead">Make them curious before you open the doors.</p>
+        </div>
+        <div class="iv-stage" data-temp="reveal">
+          <svg class="iv-ground" viewBox="0 0 1000 920" aria-hidden="true" focusable="false"><path d="M190 908Q400 884 600 890T760 910Q560 926 400 926T190 908ZM640 900Q760 880 880 886T990 904Q880 924 760 920T640 900Z"/></svg>
+          <img src="assets/brand/services/shop-temp.webp" style="--x:205;--y:110;--w:530" width="742" height="1134" loading="lazy" decoding="async" alt="">
+          <div class="iv-bits iv-bits--in" aria-hidden="true" data-bits="in"></div>
+          <div class="iv-doorway"><img src="assets/brand/characters/invi/poses/invi-envelope-sly-800.webp" style="--x:203;--y:232;--w:378" width="800" height="1375" loading="lazy" decoding="async" alt="Behind the glass doors of a shop INVI waits for the opening" data-invi></div>
+          <img src="assets/brand/services/shop-door-left-temp.webp" style="--x:272;--y:176;--w:202" width="283" height="991" loading="lazy" decoding="async" alt="" data-leaf="left">
+          <img src="assets/brand/services/shop-door-right-temp.webp" style="--x:466;--y:176;--w:202" width="283" height="991" loading="lazy" decoding="async" alt="" data-leaf="right">
+          <img src="assets/brand/services/shop-awning-temp.webp" style="--x:190;--y:40;--w:560" width="784" height="266" loading="lazy" decoding="async" alt="">
+          <div class="iv-snips" data-snips><img src="assets/brand/services/scissors-a-temp.webp" style="--x:40;--y:440;--w:260" width="390" height="705" loading="lazy" decoding="async" alt="" data-blade="a"></div>
+          <img src="assets/brand/services/ribbon-fallen-temp.webp" style="--x:-20;--y:770;--w:700" width="980" height="210" loading="lazy" decoding="async" alt="" data-fallen>
+          <img src="assets/brand/services/ribbon-left-temp.webp" style="--x:-60;--y:580;--w:260" width="364" height="126" loading="lazy" decoding="async" alt="" data-ribbon="left">
+          <img src="assets/brand/services/ribbon-right-temp.webp" style="--x:180;--y:600;--w:500" width="700" height="364" loading="lazy" decoding="async" alt="" data-ribbon="right">
+          <div class="iv-snips" data-snips><img src="assets/brand/services/scissors-b-temp.webp" style="--x:40;--y:440;--w:260" width="390" height="705" loading="lazy" decoding="async" alt="" data-blade="b"></div>
+          <div class="iv-tangle" data-te><img src="assets/brand/services/ribbon-behind-temp.webp" style="--x:640;--y:430;--w:360" width="504" height="672" loading="lazy" decoding="async" alt=""><img src="assets/brand/characters/te/poses/te-wishing-happy-640.webp" style="--x:655;--y:435;--w:330" width="640" height="920" loading="lazy" decoding="async" alt="TÉ is wrapped up in the red ribbon"><img src="assets/brand/services/ribbon-front-temp.webp" style="--x:640;--y:430;--w:360" width="504" height="672" loading="lazy" decoding="async" alt=""></div>
+          <svg class="iv-wow" style="--x:700;--y:330;--w:150" viewBox="0 0 160 90" aria-hidden="true" focusable="false" data-wow><path d="M22 74L8 44M62 54L54 12M104 55L116 14M140 76L156 48"/></svg>
+          <p class="iv-hint" aria-hidden="true" data-hint hidden><span>Cut here</span><svg viewBox="0 0 60 80" focusable="false"><path d="M14 6C40 14 48 36 38 66M22 54L37 70L52 52"/></svg></p>
+          <div class="iv-bits" aria-hidden="true" data-bits="out"></div>
+          <button class="iv-tap" type="button" style="--x:20;--y:430;--w:640;--h:480" aria-label="Cut the ribbon" data-act="cut" hidden></button>
+          <div role="status"><p class="iv-say iv-say--main" data-say="main"></p><p class="iv-say iv-say--te" data-say="te"></p></div>
+        </div>
+        <div class="iv-world__foot">
+          <p>Teasers, launches, interactive campaigns, animated content and event experiences.</p>
+          <a class="iv-btn" href="campaigns/"><span>Discover campaigns</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+        </div>
+      </article>
+      <article class="iv-world" data-theme="websites" data-story="cursor" aria-labelledby="world-websites">
+        <div class="iv-world__head">
+          <p class="iv-world__n" aria-hidden="true">03</p>
+          <h3 class="iv-world__title" id="world-websites">Websites</h3>
+          <p class="iv-world__lead"><span>Your brand.</span> <span>Your personality.</span> <span>Your website.</span></p>
+        </div>
+        <div class="iv-stage" data-temp="cursor">
+          <svg class="iv-ground" viewBox="0 0 1000 920" aria-hidden="true" focusable="false"><path d="M10 900Q160 878 280 888T340 904Q220 924 120 920T10 900ZM290 896H990Q1000 912 960 918H330Q280 914 290 896Z"/></svg>
+          <img src="assets/brand/characters/invi/poses/invi-envelope-sly-800.webp" style="--x:-10;--y:217;--w:400" width="800" height="1375" loading="lazy" decoding="async" alt="INVI stands beside a big cream computer" data-invi>
+          <div class="iv-screen"><div class="iv-shot iv-shot--elegant is-on"><p>Good evening.</p></div><div class="iv-shot iv-shot--bold"><p>Hello</p></div><div class="iv-shot iv-shot--playful"><p>Oh, hi!</p></div></div>
+          <div class="iv-climber" data-te><img src="assets/brand/characters/te/poses/te-wishing-happy-640.webp" style="--x:0;--y:0;--w:226" width="640" height="920" loading="lazy" decoding="async" alt="TÉ stands on top of the computer and watches the cursor" data-te-body><p class="iv-say iv-say--climber" data-say="te"></p></div>
+          <img src="assets/brand/services/computer-temp.webp" style="--x:258;--y:310;--w:740" width="1073" height="870" loading="lazy" decoding="async" alt="">
+          <p class="iv-chin">Pick a mood</p>
+          <img src="assets/brand/services/cursor-temp.webp" style="--x:590;--y:470;--w:62" width="144" height="176" loading="lazy" decoding="async" alt="" data-cursor>
+          <p class="iv-hint iv-hint--chase" aria-hidden="true" data-hint hidden><span>Tease TÉ</span><svg viewBox="0 0 60 80" focusable="false"><path d="M14 6C40 14 48 36 38 66M22 54L37 70L52 52"/></svg></p>
+          <button class="iv-tap iv-tap--screen" type="button" style="--x:330;--y:380;--w:584;--h:348" aria-label="Tease TÉ with the cursor" data-act="chase" hidden></button>
+          <div class="iv-keys" role="group" aria-label="Choose a personality" data-keys hidden><button type="button" aria-pressed="true">Elegant</button><button type="button" aria-pressed="false">Bold</button><button type="button" aria-pressed="false">Playful</button></div>
+          <div role="status"><p class="iv-say iv-say--invi" data-say="invi"></p></div>
+        </div>
+        <div class="iv-world__foot">
+          <p>From timeless and elegant to bold and playful, we design websites around your business.</p>
+          <a class="iv-btn iv-btn--pink" href="websites/"><span>Explore websites</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <!-- the border to the work. In the next phase INVI and TÉ pull the two halves apart: One Studio. Many Worlds. -->
+    <div class="iv-curtain" aria-hidden="true" data-curtain><i data-half="left"></i><i data-half="right"></i></div>
+  </section>
+
+  <!-- ═══ Campaigns ═══ -->
+  <section class="x-sec x-dark theme-dark" id="campaigns" aria-labelledby="campaigns-title">
+    <div class="x-wrap">
+      <div class="x-run"><p class="s-h1 x-run__name">Campaigns</p><p class="x-run__price s-price s-price--s"><span class="price is-from" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span></p></div>
+      <h2 class="x-h2" id="campaigns-title">Give people something to talk about before opening day</h2>
+    </div>
+    <!-- projects:campaigns start. Written by tools/build-projects.mjs from _data/projects.json -->
+    <div class="h3-stage" data-stage>
+      <div class="h3-stage__views">
+        <a class="h3-view is-on" href="work/jetour/"><picture><source media="(max-width: 64em)" srcset="assets/img/home/jetour-m-en-720.webp 720w, assets/img/home/jetour-m-en-900.webp 900w" sizes="86vw"><img src="assets/img/home/jetour-en-1600.webp" srcset="assets/img/home/jetour-en-1600.webp 1600w, assets/img/home/jetour-en-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="The Jetour Georgia campaign on a large screen and phones, reflected in a black floor under red light"></picture><span class="h3-view__c"><b>Jetour</b><span>Event campaign and invitation</span></span></a>
+        <a class="h3-view" href="work/casa-gelso/"><picture><source media="(max-width: 64em)" srcset="assets/img/home/casa-m-720.webp 720w, assets/img/home/casa-m-900.webp 900w" sizes="86vw"><img src="assets/img/home/casa-1600.webp" srcset="assets/img/home/casa-1600.webp 1600w, assets/img/home/casa-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="The Casa Gelso opening campaign on a large screen and a phone, on ivory plinths against a wine-red wall"></picture><span class="h3-view__c"><b>Casa Gelso</b><span>Opening campaign</span></span></a>
+      </div>
+      <div class="x-wrap h3-stage__tabs" role="group" aria-label="Choose a campaign" hidden>
+        <button type="button" aria-pressed="true"><b>Jetour</b><span>Event campaign and invitation</span></button>
+        <button type="button" aria-pressed="false"><b>Casa Gelso</b><span>Opening campaign</span></button>
+      </div>
+    </div>
+    <!-- projects:campaigns end -->
+    <div class="x-wrap x-g x-foot x-foot--tl">
+      <ol class="x-tl" role="list" data-in>
+        <li><h3 class="s-h3">Weeks before, a Coming Soon page</h3><p>A countdown and a sign-up form, so people know when to come and where.</p></li>
+        <li><h3 class="s-h3">Visuals for Instagram and Facebook</h3><p>Posts, stories and animations that look like one family with the page.</p></li>
+        <li><h3 class="s-h3">On the day, a guest list that is already full of answers</h3><p>Guests reply online, so you know who is coming and how to reach them.</p></li>
+      </ol>
+      <div class="x-cta"><a class="x-btn x-btn--paper" href="#contact" data-start-project data-category="Campaign" data-magnetic>Plan a campaign</a><ul class="x-links" role="list"><li><a href="campaigns/">See how a campaign works</a></li></ul></div>
+    </div>
+  </section>
+
+  <!-- ═══ Invitations ═══ -->
+  <section class="x-sec x-inv" id="invitations" aria-labelledby="invitations-title">
+    <div class="x-wrap">
+      <div class="x-run"><p class="s-h1 x-run__name">Invitations</p><p class="x-run__price s-price s-price--s"><span class="price is-from" data-price="events.simple" data-amount="75">75&nbsp;₾</span></p></div>
+      <h2 class="x-h2" id="invitations-title">One link, and the party has already started</h2>
+    </div>
+    <a class="h3-flat" href="invitations/#collection"><picture><source media="(max-width: 64em)" srcset="assets/img/home/invitations-m-720.webp 720w, assets/img/home/invitations-m-900.webp 900w" sizes="86vw"><img src="assets/img/home/invitations-1600.webp" srcset="assets/img/home/invitations-1600.webp 1600w, assets/img/home/invitations-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Six invitations on phones, seen from above: weddings, birthdays and a company gala"></picture></a>
+    <div class="x-wrap">
+      <ul class="x-rules" role="list"><li><h3 class="s-h3">Goes where your guests are</h3><p>WhatsApp, Viber, Messenger or SMS. It opens on any phone, with no app to download.</p></li><li><h3 class="s-h3">Programme, map, music and a countdown</h3><p>Everything about the day in one place. One tap on the map takes each guest to the door.</p></li><li><h3 class="s-h3">No more chasing replies</h3><p>Guests answer with one tap and the list fills itself in. 20 guests or 1,000, the price is the same.</p></li></ul>
+      <div class="x-inv__cta"><a class="x-btn x-btn--line" href="invitations/#collection">See the collection</a><a class="x-btn x-btn--ink" href="#contact" data-wa-text="Hello INVITÉ! I would like to order an invitation."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"/></svg><span>Order an invitation on WhatsApp</span></a></div>
+    </div>
+  </section>
+
+  <!-- ═══ Websites: what the service gives, without examples until the first new project is public (docs/brand/PROJECTS.md). Look: css/brand/websites.css ═══ -->
+  <section class="iv-site iv-site--mint" id="websites" aria-labelledby="websites-title" data-theme="websites">
+    <div class="iv-site__in">
+      <div class="iv-site__head">
+        <h2 class="iv-site__title" id="websites-title">A website that feels like you</h2>
+        <div class="iv-site__say">
+          <p>Not like a template, and not like the business next door. We design it around your brand and build it from scratch.</p>
+          <div class="iv-site__go"><a class="iv-btn" href="#contact" data-start-project data-category="Website"><span>Let’s build your website</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a><p class="iv-site__price"><span class="price is-from" data-price="web.onepage" data-amount="570">570&nbsp;₾</span></p></div>
+        </div>
+      </div>
+      <ul class="iv-site__three" role="list">
+        <li><h3>Open all night</h3><p>People see what you do, what it costs and how to reach you, even when you are asleep.</p></li>
+        <li><h3>Happy on every screen</h3><p>Phone, tablet or computer. It loads fast, and the button to call or write is always close.</p></li>
+        <li><h3>Yours from day one</h3><p>The domain is in your name. The first year of domain and hosting is included, with no monthly fee.</p></li>
+      </ul>
+      <p class="iv-site__more"><a class="iv-more" href="websites/">See what your website can do</a></p>
+    </div>
+  </section>
+
+  <!-- ═══ Studio ═══ -->
+  <section class="x-studio" id="studio" aria-labelledby="studio-title">
+    <div class="x-wrap x-studio__in">
+      <h2 class="s-h1 x-studio__h" id="studio-title">We make the internet more fun</h2>
+      <div class="x-studio__who">
+        <p class="s-lead x-studio__say">I’m a designer and front-end developer, and I make every project myself, from the first idea to the last line of code.</p>
+        <p class="x-studio__name">Mariam Kajaia</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Prices and the 5 steps, one ticket ═══ -->
+  <section class="x-prices" id="prices" aria-labelledby="prices-title" data-pricing>
+    <div class="x-wrap">
+      <div class="s-head">
+        <h2 class="s-h1" id="prices-title">Prices</h2>
+        <p class="s-lead">Fixed prices, no surprises.</p>
+      </div>
+      <div class="s-card x-tk">
+        <div class="x-tk__top">
+          <div class="x-ptabs" role="tablist" aria-label="Prices by service" hidden data-ptabs>
+            <button type="button" role="tab" id="ptab-inv" aria-controls="prices-inv" aria-selected="true">Invitations</button>
+            <button type="button" role="tab" id="ptab-cam" aria-controls="prices-cam" aria-selected="false" tabindex="-1">Campaigns</button>
+            <button type="button" role="tab" id="ptab-web" aria-controls="prices-web" aria-selected="false" tabindex="-1">Websites</button>
+            <span class="ptabs__ink" aria-hidden="true"></span>
+          </div>
+          <div class="x-ptab" id="prices-inv" role="tabpanel" aria-labelledby="ptab-inv" data-ptab="inv"><h3 class="x-ptab__name">Invitations</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Simple</h4><p class="x-plan__use">Birthday, small party</p></div><p class="x-plan__inc">One page with the date, time, place, map and RSVP</p><p class="x-plan__time">24 hours</p><p class="x-plan__price"><span class="price" data-price="events.simple" data-amount="75">75&nbsp;₾</span><span class="x-plan__eur" data-eur="events.simple">≈&nbsp;€27</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Ready design</h4><p class="x-plan__use">Wedding, engagement, christening, anniversary</p></div><p class="x-plan__inc">Our design with your details, including the programme, map, countdown, music, photos and guest list</p><p class="x-plan__time">2 days</p><p class="x-plan__price"><span class="price" data-price="events.ready" data-amount="129">129&nbsp;₾</span><span class="x-plan__eur" data-eur="events.ready">≈&nbsp;€47</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Custom design</h4></div><p class="x-plan__inc">Everything in the ready design, with a look, colours and fonts made only for you</p><p class="x-plan__time">5–7 days</p><p class="x-plan__price"><span class="price" data-price="events.custom" data-amount="249">249&nbsp;₾</span><span class="x-plan__eur" data-eur="events.custom">≈&nbsp;€90</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Corporate</h4><p class="x-plan__use">Conference, party, opening</p></div><p class="x-plan__inc">Your company’s style and logo, a registration form, the guest list in Excel, two languages</p><p class="x-plan__time">5–10 days</p><p class="x-plan__price"><span class="price is-from" data-price="events.corporate" data-amount="690">690&nbsp;₾</span><span class="x-plan__eur" data-eur="events.corporate">≈&nbsp;€250</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Extras</h4><dl class="x-adds"><div><dt>Extra language</dt><dd><span class="price" data-price="events.extra-language" data-amount="39">39&nbsp;₾</span></dd></div><div><dt>Custom illustration (for example, of the couple or the venue)</dt><dd><span class="price" data-price="events.illustration" data-amount="99">99&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">Attendance confirmation is included in every package. The number of guests does not change the price.</p></div></div>
+          <div class="x-ptab" id="prices-cam" role="tabpanel" aria-labelledby="ptab-cam" data-ptab="cam"><h3 class="x-ptab__name">Campaigns</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Teaser</h4></div><p class="x-plan__inc">A Coming Soon page with a countdown and a sign-up form, plus 5 visuals for Instagram and Facebook (post and story)</p><p class="x-plan__time">5 days</p><p class="x-plan__price"><span class="price" data-price="brand.teaser" data-amount="590">590&nbsp;₾</span><span class="x-plan__eur" data-eur="brand.teaser">≈&nbsp;€215</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Launch</h4></div><p class="x-plan__inc">Everything in Teaser, plus 3 animated visuals (reel or banner) and an opening invitation with RSVP</p><p class="x-plan__time">7–10 days</p><p class="x-plan__price"><span class="price" data-price="brand.launch" data-amount="990">990&nbsp;₾</span><span class="x-plan__eur" data-eur="brand.launch">≈&nbsp;€355</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Full campaign</h4></div><p class="x-plan__inc">Everything in Launch, plus ad setup on Facebook and Instagram</p><p class="x-plan__time">14 days</p><p class="x-plan__price"><span class="price" data-price="brand.full" data-amount="1290">1,290&nbsp;₾</span><span class="x-plan__eur" data-eur="brand.full">≈&nbsp;€465</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Separately</h4><dl class="x-adds"><div><dt>Coming Soon page</dt><dd><span class="price" data-price="brand.page" data-amount="450">450&nbsp;₾</span></dd></div><div><dt>5 visuals</dt><dd><span class="price" data-price="brand.visuals" data-amount="250">250&nbsp;₾</span></dd></div><div><dt>3 animated visuals</dt><dd><span class="price" data-price="brand.animated" data-amount="290">290&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">The ad budget, the amount paid to Facebook and Instagram, is not included: you pay it to them directly.</p></div></div>
+          <div class="x-ptab" id="prices-web" role="tabpanel" aria-labelledby="ptab-web" data-ptab="web"><h3 class="x-ptab__name">Websites</h3><ul class="x-plans" role="list"><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">One-page</h4></div><p class="x-plan__inc">One page about you, with services, prices, photos, a map and contacts</p><p class="x-plan__time">7 days</p><p class="x-plan__price"><span class="price" data-price="web.onepage" data-amount="570">570&nbsp;₾</span><span class="x-plan__eur" data-eur="web.onepage">≈&nbsp;€205</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">Business website</h4><p class="s-tag">Most popular</p></div><p class="x-plan__inc">Up to 5 pages, such as home, services, prices, photos or projects, and contact</p><p class="x-plan__time">14 days</p><p class="x-plan__price"><span class="price" data-price="web.business" data-amount="1160">1,160&nbsp;₾</span><span class="x-plan__eur" data-eur="web.business">≈&nbsp;€420</span></p></li><li class="x-plan"><div class="x-plan__head"><h4 class="x-plan__name">With extra features</h4></div><p class="x-plan__inc">Online booking, a catalogue, a blog, an admin panel or several languages</p><p class="x-plan__time">3–4 weeks</p><p class="x-plan__price"><span class="price is-from" data-price="web.features" data-amount="1875">1,875&nbsp;₾</span><span class="x-plan__eur" data-eur="web.features">≈&nbsp;€675</span></p></li></ul><div class="x-tk__more"><div class="x-tk__foot"><h4 class="x-tk__sub">Extras</h4><dl class="x-adds"><div><dt>Extra language</dt><dd><span class="price" data-price="web.extra-language" data-amount="95">95&nbsp;₾</span></dd></div><div><dt>Monthly care with small changes, updates and technical checks</dt><dd><span class="price is-month" data-price="web.care" data-amount="99">99&nbsp;₾</span></dd></div></dl></div><p class="x-tk__note">1 year of domain and hosting is included in the price of every website.</p></div></div>
+        </div>
+        <div class="x-perf" aria-hidden="true"><i></i></div>
+        <div class="x-tk__steps" id="process">
+          <h2 class="s-h2 x-tk__h" id="process-title">From first hello to launch in 5 steps</h2>
+          <ol data-in class="x-five" role="list">
+            <li><div class="x-five__top"><span class="x-five__n" aria-hidden="true">1</span></div><div class="x-five__line" aria-hidden="true"></div><h3 class="s-h3">Say hello</h3><p>Tell us what you need and when you need it, on WhatsApp or through the form.</p></li>
+            <li><div class="x-five__top"><span class="x-five__n" aria-hidden="true">2</span></div><div class="x-five__line" aria-hidden="true"></div><h3 class="s-h3">You get an offer within 24 hours</h3><p>You get it in writing, with what is included, the timeline and the exact price.</p></li>
+            <li class="is-pay"><div class="x-five__top"><span class="x-five__n" aria-hidden="true">3</span><span class="x-five__pay" aria-hidden="true">50%</span></div><div class="x-five__line" aria-hidden="true"></div><h3 class="s-h3">We start</h3><p>You pay 50% and we get to work.</p></li>
+            <li><div class="x-five__top"><span class="x-five__n" aria-hidden="true">4</span></div><div class="x-five__line" aria-hidden="true"></div><h3 class="s-h3">You try it on your phone</h3><p>You see the finished version on your own phone and tell us what to change.</p></li>
+            <li class="is-pay"><div class="x-five__top"><span class="x-five__n" aria-hidden="true">5</span><span class="x-five__pay" aria-hidden="true">50%</span></div><div class="x-five__line" aria-hidden="true"></div><h3 class="s-h3">We launch</h3><p>You pay the other 50%. Your invitation goes out or your website goes live.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Questions: list left, answer right ═══ -->
+  <section class="s-sec s-faq" id="faq" aria-labelledby="faq-title">
+    <div class="x-wrap s-faq__in">
+      <h2 class="s-h1" id="faq-title">Frequently asked questions</h2>
+      <div>
+        <details><summary>How long does it take?</summary><p>An invitation takes from 24 hours to 10 days, a website from 7 days to 4 weeks. You get the exact timeline in the offer.</p></details>
+        <details><summary>How many changes can I ask for?</summary><p>Every package includes two rounds of changes. If you need more, we agree on them first.</p></details>
+        <details><summary>Which languages can my project be in?</summary><p>Any language your guests or customers speak. We make invitations, campaigns and websites in English, Georgian, Russian and beyond.</p></details>
+        <details><summary>Do you work with clients outside Georgia?</summary><p>Yes. We work remotely and in English, from the first message to launch day. Tell us where you are and we will send you the price in euro.</p></details>
+        <details><summary>Do I own the website and the domain?</summary><p>Yes. Both are yours, and the domain is registered in your name.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact theme-dark" id="contact" aria-labelledby="contact-title">
+    <div class="x-wrap ct">
+      <div class="ct__say">
+        <h2 class="s-h2 contact__title" id="contact-title">Tell us your idea and hear back within <em>24 hours</em></h2>
+        <p class="lead">The first conversation is on us.</p>
+        <a class="wa-cta wa-cta--solid" href="#contact" data-wa-text="Hello INVITÉ! I have a project in mind and would like to talk."><svg class="wa-cta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
+        <img class="h3-end" src="assets/img/home/ring-dark-960.webp" width="960" height="800" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="ct__form" data-contact>
+        <div class="tabs" role="tablist" aria-label="Choose how to get in touch">
+          <button class="tab" type="button" role="tab" id="tab-project" aria-controls="panel-project" aria-selected="true">Start a project</button>
+          <button class="tab" type="button" role="tab" id="tab-hello" aria-controls="panel-hello" aria-selected="false" tabindex="-1">Just write to us</button>
+        </div>
+        <p class="notice" data-form-setup-notice hidden><span>Online sending is not connected yet.</span></p>
+
+        <div id="panel-project" role="tabpanel" aria-labelledby="tab-project">
+          <form class="form" data-form="project" novalidate>
+            <fieldset class="chips" aria-describedby="p-category-err">
+              <legend class="field__label">What do you need?</legend>
+              <label class="chip"><input type="radio" name="category" value="Invitation" required><span>Invitation</span></label>
+              <label class="chip"><input type="radio" name="category" value="Campaign"><span>Campaign</span></label>
+              <label class="chip"><input type="radio" name="category" value="Website"><span>Website</span></label>
+              <p class="field__error" id="p-category-err" aria-live="polite"></p>
+            </fieldset>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="p-name">Name</label>
+                <input class="input" id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-err">
+                <p class="field__error" id="p-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="p-phone">Phone or WhatsApp</label>
+                <input class="input" id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-phone-err">
+                <p class="field__error" id="p-phone-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="p-email">Email (optional)</label>
+              <input class="input" id="p-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="p-email-err">
+              <p class="field__error" id="p-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="p-description">Date and details, if you have them</label>
+              <textarea class="input" id="p-description" name="description" rows="2"></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true"><label for="p-website">Leave this field empty</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="form__foot">
+              <p class="notice notice--error" data-form-error hidden role="alert"></p>
+              <div class="form__submit">
+                <button class="btn btn--primary btn--send" type="submit" data-submit><span data-submit-label>Send</span></button>
+              </div>
+              <p class="form__privacy">We use your details only to reply to you. <a href="privacy/">Privacy notice</a>.</p>
+            </div>
+          </form>
+        </div>
+
+        <div id="panel-hello" role="tabpanel" aria-labelledby="tab-hello" hidden>
+          <form class="form" data-form="hello" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="h-name">Name</label>
+                <input class="input" id="h-name" name="name" type="text" autocomplete="name" required aria-describedby="h-name-err">
+                <p class="field__error" id="h-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="h-email">Email</label>
+                <input class="input" id="h-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="h-email-err">
+                <p class="field__error" id="h-email-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="h-message">Message</label>
+              <textarea class="input" id="h-message" name="message" rows="2" required aria-describedby="h-message-err" placeholder="The beginning of an idea, a question, or just a hello."></textarea>
+              <p class="field__error" id="h-message-err" aria-live="polite"></p>
+            </div>
+            <div class="hp-field" aria-hidden="true"><label for="h-website">Leave this field empty</label><input id="h-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="form__foot">
+              <p class="notice notice--error" data-form-error hidden role="alert"></p>
+              <div class="form__submit">
+                <button class="btn btn--primary btn--send" type="submit" data-submit><span data-submit-label>Send message</span></button>
+              </div>
+              <p class="form__privacy">We use your details only to reply to you. <a href="privacy/">Privacy notice</a>.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ Footer ═══ -->
+<footer class="foot" aria-label="INVITÉ Studio">
+  <div class="foot__in">
+    <p>© 2026 INVITÉ Studio</p>
+    <ul class="foot__links" role="list">
+      <li><a href="https://wa.me/995599298912" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 7.4c.5-.5 1-.3 1.2.2l.7 1.5c.1.3 0 .6-.2.9l-.6.7c.7 1.5 1.9 2.7 3.5 3.4l.8-.7c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.7.2 1.1-.7 1-1.8 1.4-3 1-2.9-.9-5.2-3.2-5.9-6-.2-1.1.2-2.1 1-2.8z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></li>
+      <li><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
+      <li><a href="mailto:digitalinvite8@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.2 6.5 8.8 7 8.8-7"/></svg><span>digitalinvite8@gmail.com</span></a></li>
+    </ul>
+    <div class="foot__small"><a href="privacy/">Privacy notice</a><a href="legal/">Legal notice</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

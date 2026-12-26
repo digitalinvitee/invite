@@ -1,0 +1,10 @@
+/* Self-hosted. Licences: assets/fonts/brand/OFL-*.txt and assets/fonts/OFL-NotoGeorgian.txt.
+   "IV" in a name keeps these faces apart from the ones the current site loads. */
+@font-face { font-family: "Caprasimo"; src: url("../../assets/fonts/brand/caprasimo.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../../assets/fonts/brand/dm-sans-var.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Noto Sans Georgian IV"; src: url("../../assets/fonts/brand/noto-sans-georgian-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+10A0-10FF, U+1C90-1CBF; }
+/* one cut only: weight 900, width 90%. 20 KB; the variable file is 119 KB */
+@font-face { font-family: "Noto Serif Georgian IV"; src: url("../../assets/fonts/brand/noto-serif-georgian-900.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+10A0-10FF, U+1C90-1CBF; }
+/* neither Latin font has the lari sign */
+@font-face { font-family: "Lari Sans IV"; src: url("../../assets/fonts/brand/lari-sans-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20BE; }
+@font-face { font-family: "Lari Serif IV"; src: url("../../assets/fonts/brand/lari-serif-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20BE; }

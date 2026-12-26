@@ -8,7 +8,7 @@ const say = document.querySelector('#said');
 document.querySelectorAll('[data-confetti]').forEach((b) => b.addEventListener('click', () => motion.confetti(b)));
 
 document.querySelectorAll('[data-hex]').forEach((b) => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.hex); say.textContent = `${b.dataset.hex} დაკოპირდა`; b.querySelector('[data-code]').textContent = 'დაკოპირდა'; } catch { b.querySelector('[data-code]').textContent = b.dataset.hex; }
+  try { await navigator.clipboard.writeText(b.dataset.hex); say.textContent = `${b.dataset.hex} copied`; b.querySelector('[data-code]').textContent = 'Copied'; } catch { b.querySelector('[data-code]').textContent = b.dataset.hex; }
   motion.squash(b.querySelector('.iv-mark'), .05);
   setTimeout(() => { b.querySelector('[data-code]').textContent = b.dataset.hex; }, 1400);
 }));
@@ -22,11 +22,11 @@ document.querySelectorAll('[data-move]').forEach((b) => b.addEventListener('clic
 document.querySelector('#paper').addEventListener('click', (e) => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', String(on));
-  e.currentTarget.textContent = on ? 'ტექსტურა ჩართულია' : 'ტექსტურა გამორთულია';
+  e.currentTarget.textContent = on ? 'Texture is on' : 'Texture is off';
   document.querySelectorAll('[data-theme]').forEach((s) => s.classList.toggle('iv-paper', on));
 });
 
 document.querySelector('#sample-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  document.querySelector('#sent').textContent = 'ველები სწორია. ეს ნიმუშია და არსად იგზავნება.';
+  document.querySelector('#sent').textContent = 'All correct. This is a sample, so nothing was sent.';
 });

@@ -1,0 +1,29 @@
+{
+  "_read_me": "Every price on the site, in Georgian lari (₾), for the English and the Georgian page alike. Change a number here, then run: node tools/apply-prices.mjs && node tools/build-ka.mjs. A number is one price; [6900, 12000] is a range. The words around each price (fixed price, from, per month, what is included) are in the pricing section of index.html and, in Georgian, in i18n/ka/home.json.",
+  "events": {
+    "simple": 75,
+    "ready": 129,
+    "custom": 249,
+    "corporate": 690,
+    "extra-language": 39,
+    "illustration": 99
+  },
+  "brand": {
+    "teaser": 590,
+    "launch": 990,
+    "full": 1290,
+    "page": 450,
+    "visuals": 250,
+    "animated": 290
+  },
+  "web": {
+    "onepage": 570,
+    "business": 1160,
+    "features": 1875,
+    "extra-language": 95,
+    "care": 99
+  },
+  "_lari_per_euro": 2.77,
+  "_euro_note": "National Bank of Georgia rate, 17 December 2026. Only for the approximate euro prices on the English pages; lari prices do not depend on it.",
+  "_note": "Set by the studio on 9 December 2026 (website copy document). Since 15 December 2026 the domain and hosting are included in the website prices for 1 year. Ad budgets are paid by the client and are not in these prices."
+}

@@ -20,7 +20,7 @@ Preview: `/dev/design-system/` (noindex, linked from nowhere).
 </script>
 ```
 
-The CSS uses cascade layers: `iv.tokens, iv.base, iv.components, iv.motion, iv.page`. A page rule wins over a component without `!important`. Do not load these files next to the live site's CSS: unlayered rules beat layered ones.
+The CSS uses cascade layers: `iv.tokens, iv.base, iv.components, iv.motion, iv.page`. A page rule wins over a component without `!important`. Do not load `base.css`, `components.css` or `motion.css` next to the live site's CSS: unlayered rules beat layered ones. The live pages load only `tokens.css`, `fonts.css` and `header.css`, the homepage also `components.css`, `hero.css` and `services.css`. `header.css`, `hero.css` and `services.css` are written without a layer for this reason.
 
 Every class starts with `iv-`. Every value is a token in `css/brand/tokens.css`; a colour or duration typed anywhere else is a mistake.
 
@@ -36,6 +36,8 @@ Every class starts with `iv-`. Every value is a token in `css/brand/tokens.css`;
 | `--iv-cream` | #FFF9ED | Portfolio, paper |
 | `--iv-ink` | #19171B | Text on cream |
 | `--iv-orange` | #FF8A30 | TÉ, and small painted details. Never text |
+
+Darker versions for text: `cherry-700` `cherry-800` `cherry-900`, `pink-700` #BE1363 (5.3 on butter, 5.8 on cream), `green-800` #0B6B43 (5.8, 6.3), `orange-800` #A84A00 (5.1, 5.5).
 
 One ground, one text colour and a little cherry per screen.
 
@@ -63,33 +65,24 @@ Add `iv-paper` to the same element for the printed texture.
 
 | Role | Family | Why |
 |---|---|---|
-| Display, Latin | Caprasimo | Warmest of the three tested, soft terminals, 20 KB. Fraunces Black reads as a magazine, Lilita One as a mobile game |
-| Text, Latin | DM Sans | Quiet next to a fat heading. Nunito Sans looked paler at small sizes |
-| Display, Georgian | Noto Serif Georgian, weight 900, width 90% | Same fat stroke and round ends as Caprasimo. One cut, 20 KB |
-| Text, Georgian | Noto Sans Georgian | Clearest in prices and forms |
+| Display | Caprasimo | Warmest of the three tested, soft terminals, 20 KB. Fraunces Black reads as a magazine, Lilita One as a mobile game |
+| Text | DM Sans | Quiet next to a fat heading. Nunito Sans looked paler at small sizes |
 
-Neither Latin font has the lari sign, so two 1 KB files supply only ₾.
-
-| Class | Latin | Georgian |
-|---|---|---|
-| `.iv-hero` | 48 to 148 px | 38 to 104 px |
-| `.iv-h2` | 36 to 88 px | 31 to 64 px |
-| `.iv-h3` | 24 to 36 px | 21 to 30 px |
-| body | 17 to 19 px | 17 to 19 px |
-
-Georgian is smaller because its words are longer and its letters taller; its line height is looser and tracking is zero. No `text-transform: uppercase` and no positive letter-spacing on Georgian, ever.
-
-Sizes follow the language: `<html lang="ka">`, and `lang="en"` on an English phrase inside a Georgian page.
+| Class | Size |
+|---|---|
+| `.iv-hero` | 48 to 148 px |
+| `.iv-h2` | 36 to 88 px |
+| `.iv-h3` | 24 to 36 px |
+| body | 17 to 19 px |
 
 ## Components
 
 | Component | Markup | Notes |
 |---|---|---|
-| Button | `.iv-btn` + `--second` `--butter` `--blue` `--small` | Printed sticker. States: hover, focus, down, `disabled`, `is-busy` |
+| Button | `.iv-btn` + `--second` `--pink` `--mint` `--butter` `--blue` `--small` | Printed sticker. States: hover, focus, down, `disabled`, `is-busy` |
 | Big button | `.iv-push > span` | One per page at most |
 | Link | `.iv-link`, alone: `.iv-link--alone` | The second one has a 44 px target |
-| Navigation | `.iv-nav`, `.iv-navlink[aria-current]`, `.iv-nav__menu`, `.iv-menu` | Collapses to a menu button when the links do not fit |
-| Language | `.iv-lang` | `aria-current="true"` on the current one |
+| Header, lists, phone menu | written by `tools/build-nav.mjs` | See below |
 | Filter | `.iv-filter[data-filter="#list"] button[data-show]` | Filters `[data-kind]`; the count goes to the `[aria-live]` beside it |
 | Section heading | `.iv-heading`, `.iv-underlined` | One underlined word per page |
 | Dividers | `.iv-rule`, `--line`, `--scribble` | Colour with `color` |
@@ -103,6 +96,94 @@ Sizes follow the language: `<html lang="ka">`, and `lang="en"` on an English phr
 | Placeholder | `.iv-slot` | Dashed, always says what is missing |
 | Painted mark | `i.iv-mark` + `--arrow --tick --cross --loop --double --swatch` | Decorative; takes the text colour |
 
+## Header
+
+| What | Where |
+|---|---|
+| Labels, addresses, order, characters, look of each page | `data/navigation.json` |
+| Markup | `tools/build-nav.mjs`, between `nav:start` and `nav:end` in each page |
+| Look | `css/brand/header.css` |
+| Behaviour | `js/nav/Navigation.js` |
+| Painted lines, arrow, menu strokes, header edge, list card | `navigation()` in `tools/brand/draw.py` |
+
+```bash
+node tools/build-nav.mjs
+```
+
+`--check` writes nothing. The script refuses an address that does not exist.
+
+**Looks.** `butter` on our own pages, `paper` and `night` on project pages. A later phase can colour the header per section through `--head-bg --head-fg --head-cta --head-cta-fg`. Change them between pages or sections, not while someone scrolls.
+
+**Sizes.** 84 px at the top and 66 after scrolling; 70 and 60 on phones. `--header-h` is always the full height, so the page never jumps and an anchor never hides under the header.
+
+**Links or menu button.** The links show from 1120 px. Below that the menu button and Let's Talk stay; under 576 px Let's Talk moves into the menu.
+
+**Lists.** The word is a link and the arrow beside it is a button. A mouse opens the list after 130 ms of rest and closes it 320 ms after leaving. Click, Enter, Space, arrow keys, Escape, touch and a press outside all work.
+
+**Adding an entry.** Put it into `menu` with `"ready": false` while its content does not exist. It stays out of the pages until that line is removed.
+
+## Homepage hero
+
+| What | Where |
+|---|---|
+| Words and layers | `index.html`, `.iv-party` |
+| Look | `css/brand/hero.css` |
+| Movement and answers | `js/home/Party.js` |
+| Files and their places | `ASSETS.md` |
+
+One variable, `--board`, sets the size of the scene, and `--title` the headline. There are three compositions: side by side, portrait (words, scene, buttons on the cloth) and a phone on its side. The handwritten "We did." is drawn lines for the eye and a real sentence for a screen reader. A new wording needs new lines.
+
+## Three services
+
+| What | Where |
+|---|---|
+| Words and layers | `index.html`, `.iv-serve#services` |
+| Look | `css/brand/services.css` |
+| Movement and answers | `js/home/Stories.js` |
+| Files and their places | `ASSETS.md` |
+
+Three posters edge to edge, no cards and no gaps. Each takes its colours from `data-theme`. From 961 px they stand side by side and share rows, so titles, scenes and buttons line up. From 641 to 960 px each lies on its side, words and scene in turn. Up to 640 px each is a column with the scene as wide as the screen. Red text and red buttons use the darker cherry, because #ED2828 is too light on pink and butter for small text.
+
+`.iv-curtain[data-curtain]` closes the section. It has two halves, ready for the next phase.
+
 ## Accessibility floor
 
 Touch targets 44 px or more. Focus is a visible ring in the theme's own colour. Meaning is never carried by colour alone. Everything on a page is readable without scripts.
+
+## Websites service
+
+| What | Where |
+|---|---|
+| Homepage section | `index.html`, `.iv-site#websites` |
+| Page | `websites/index.html`: hero, `#approach`, `#interactive`, `#benefits`, closing call |
+| Look | `css/brand/websites.css`; prices: `css/brand/pricing.css`; steps and questions still use the old `css/websites.css` |
+| Scene in the hero | the third story of the homepage (`.iv-solo` instead of a panel), moved by `js/home/Stories.js` |
+
+The computer shows one greeting in three personalities, set in type: Elegant, Bold, Playful. It says what we can do without showing a website that does not exist.
+
+`.iv-site` + `--mint --butter --blue` sets the ground. A section is a large headline and three short texts, no cards. "Let's build your website" leads to `/?service=website#contact`, where the form has Website chosen already; `service=invitation` and `service=campaign` work the same way.
+
+## Prices
+
+| What | Where |
+|---|---|
+| Numbers, packages, extras, terms | `data/prices.json`, nowhere else |
+| Written into the pages by | `node tools/apply-prices.mjs`, between the `pricing:` comments and into every `data-price` |
+| Homepage folder with three tabs | `index.html#prices`, tabs in `js/home/Prices.js`. A tab has its address: `#prices-campaigns` |
+| Full lists | `#prices` on `invitations/`, `campaigns/` and `websites/` |
+| Look | `css/brand/pricing.css` (`pr-` classes), on top of `.iv-site` |
+| Choosing a package | Homepage: `data-package` fills the form and the WhatsApp button (`js/contact/ContactForm.js`). Campaigns and websites: the button opens WhatsApp. Invitations: the order window. By address: `/?service=website&package=business#contact` |
+
+A package without a confirmed delivery time has `"time": null` and shows "Timeline in your offer". Red numbers use the darkest cherry its ground allows (`--hot`).
+
+## The invitations page
+
+| Part | Where |
+|---|---|
+| Page | `invitations/index.html`: first screen, `#collection`, `#demo`, `#included`, `#how`, `#prices`, `#steps`, `#custom`, `#faq` |
+| Look | `css/brand/invitations.css` (`ct-` classes), on top of `.iv-site` |
+| Collection, favourites, preview, order | `js/invitations/Catalogue.js` |
+| Envelope demo | `js/invitations/Demo.js` |
+| Features and the sample guest list | `js/invitations/Extras.js` |
+
+The covers are the only pictures in the collection: no cats, no brand colour, no type on them. Filters live in the address (`?for=wedding&style=romantic`), a design has its own link (`?design=oto-da-tako`), and favourites are ids in `invite.favourites`. The order writes a message for WhatsApp, email or the contact form (`/?service=invitation&package=signature&design=…#contact`); nothing is sent by the page. The old page is in `_archive/invitations-page/`.

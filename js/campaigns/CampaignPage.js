@@ -1,17 +1,10 @@
 /* Campaigns page: the wait that can be dragged (first screen), the four parts and their picture, and the question from
    the Casa Gelso invitation with the owner's table. The page reads in full without this script. */
 
-const WORDS = {
-  ka: {
-    day: (n) => (n ? `გახსნამდე ${n} დღე` : 'გახსნის დღე'),
-    say: ['ჩანს მხოლოდ შუქი. სახელი ჯერ არავინ იცის.', 'ჩანს დეტალი. ხალხი კითხულობს, რა არის.', 'თარიღი უკვე ცნობილია. სტუმრები რეგისტრირდებიან.', 'კარი იღება და თქვენ უკვე გელოდებიან.'],
-  },
-  en: {
-    day: (n) => (n ? `${n} ${n === 1 ? 'day' : 'days'} to the opening` : 'Opening day'),
-    say: ['Only a light can be seen. Nobody has said the name yet.', 'A detail appears. People ask what it is.', 'The date is out. Guests are registering.', 'The doors open, and people are already waiting for you.'],
-  },
+const T = {
+  day: (n) => (n ? `${n} ${n === 1 ? 'day' : 'days'} to the opening` : 'Opening day'),
+  say: ['Just a light in the dark. Nobody has said the name yet.', 'A detail appears. People ask what it is.', 'The date is out. Guests are signing up.', 'The doors open, and people are already waiting outside.'],
 };
-const T = WORDS[document.documentElement.lang === 'ka' ? 'ka' : 'en'];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
@@ -69,7 +62,7 @@ function theWait() {
 }
 
 /* the teaser of Casa Gelso in place of its last, still picture: it starts whenever it comes into view, ends on the date, and a tap starts it again */
-const TEASER = [                                                  // drawing, where to look at it, its line (the teaser is in English on every version) and where the line stands
+const TEASER = [                                                  // drawing, where to look at it, its line and where the line stands
   [1, '62% 74%', 'Something is coming', 'top:8%;right:4%;text-align:right'],
   [2, '50% 42%', 'Something to love', 'top:11%;left:6%'],
   [3, '50% 13%', 'Something to desire', 'bottom:11%;right:6%;text-align:right'],

@@ -22,7 +22,6 @@ export function initScreens() {
   hero();
   scenes();
   countdowns();
-  pricing();
   works();
   rail();
   scrollLayer();
@@ -227,79 +226,6 @@ function countdowns() {
   if (!reduced()) setInterval(tick, 1000);
 }
 
-/* ── Prices: tabs ── */
-function pricing() {
-  const root = $('[data-pricing]');
-  if (!root) return;
-  const list = $('[data-ptabs]', root);
-  const tabs = $$('[role="tab"]', list);
-  const panels = $$('[data-ptab]', root);
-  const ink = $('.ptabs__ink', list);
-  list.hidden = false;
-  root.classList.add('has-tabs');
-
-  const place = (tab) => {
-    if (!ink || !tab) return;
-    ink.style.setProperty('--x', `${tab.offsetLeft}px`);
-    ink.style.setProperty('--w', `${tab.offsetWidth}px`);
-  };
-  const select = (key, { focus = false } = {}) => {
-    tabs.forEach((t) => {
-      const on = t.getAttribute('aria-controls') === `prices-${key}`;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on) { place(t); if (focus) t.focus(); }
-    });
-    panels.forEach((p) => {
-      const on = p.dataset.ptab === key;
-      if (on && p.hidden) { p.classList.remove('is-entering'); void p.offsetWidth; p.classList.add('is-entering'); rollPrices(p); }
-      p.hidden = !on;
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t.getAttribute('aria-controls').replace('prices-', '')));
-    t.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (e.key === 'Home' || e.key === 'End' || d) {
-        e.preventDefault();
-        const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
-        select(tabs[n].getAttribute('aria-controls').replace('prices-', ''), { focus: true });
-      }
-    });
-  });
-  select('web');
-  window.addEventListener('resize', () => place(tabs.find((t) => t.getAttribute('aria-selected') === 'true')), { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(tabs.find((t) => t.getAttribute('aria-selected') === 'true')));
-
-  /* "All prices" under a service opens that service's tab */
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('[data-prices-tab]');
-    if (a) select(a.dataset.pricesTab);
-  });
-  const fromHash = () => { const m = /^#prices-(\w+)$/.exec(location.hash); if (m) select(m[1]); };
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
-}
-
-/* ── Prices: the figures roll up to their value when a tab opens ── */
-function rollPrices(panel) {
-  if (reduced()) return;
-  $$('.price[data-amount]', panel).forEach((el) => {
-    const to = Number(el.dataset.amount);
-    if (!to) return;
-    const final = el.innerHTML;
-    const suffix = (el.textContent.match(/\d([^0-9]*)$/) || ['', ''])[1];
-    const fmt = (n) => (n >= 1000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n)) + suffix;
-    const t0 = performance.now(), dur = 700;
-    const step = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      if (p < 1) { el.textContent = fmt(Math.round(to * (.55 + .45 * (1 - Math.pow(1 - p, 3))))); requestAnimationFrame(step); }
-      else el.innerHTML = final;
-    };
-    requestAnimationFrame(step);
-  });
-}
-
 /* ── Work: on a laptop the section holds still while the row slides past ── */
 let worksState = null;
 function works() {
@@ -335,7 +261,7 @@ function rail() {
   if (all.length < 2) return;
   const nav = document.createElement('nav');
   nav.className = 'rail';
-  nav.setAttribute('aria-label', document.documentElement.lang === 'ka' ? 'სერვისები' : 'Services');
+  nav.setAttribute('aria-label', 'Services');
   nav.innerHTML = all.map((s) => {
     const num = $('.scene__num', s).textContent.trim();
     const name = $('.scene__kicker span:last-child', s).textContent.trim();

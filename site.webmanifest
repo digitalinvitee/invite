@@ -1,12 +1,12 @@
 {
   "name": "INVITÉ Studio",
   "short_name": "INVITÉ",
-  "description": "Creative Digital Studio, working worldwide: advertising, websites and invitations that turn ideas into experiences.",
+  "description": "We make the internet more fun with digital invitations, creative campaigns and custom websites.",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
-  "background_color": "#FAFAFA",
-  "theme_color": "#FAFAFA",
+  "background_color": "#FFF2A6",
+  "theme_color": "#FFF2A6",
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

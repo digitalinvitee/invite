@@ -1,5 +1,7 @@
 # Architecture
 
+> Written before the redesign and kept as history. Since 26 December 2026 the site is in English only and shows no website projects. What holds now: `CLAUDE.md` and `docs/brand/`.
+
 ## Why no build step
 
 The site is static HTML, CSS and native ES modules. GSAP is vendored, and fonts are self-hosted.

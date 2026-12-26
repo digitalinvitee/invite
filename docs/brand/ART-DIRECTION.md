@@ -2,7 +2,7 @@
 
 Hand-painted gouache, retro type, a well-printed page. Controlled chaos: one thing misbehaves, everything around it is in order.
 
-> The three original reference images named in the brief have not been received. This direction comes from the written brief. Compare it with the references as soon as they arrive, before any character is commissioned.
+> Two pictures have arrived, one of each cat (see `CHARACTERS.md`). A third reference named in the first brief has not. The painted decor from Phase 02 is a little smoother than the cats; the hero scene is already painted with their grain.
 
 ## Paint
 
@@ -17,15 +17,15 @@ One seamless 320 px texture, multiplied over the ground. If you notice it before
 
 ## Layout
 
-- Full-width grounds with straight edges. No scallops or waves between sections.
+- Full-width grounds with straight edges. No scallops or waves between sections. The tablecloth of the hero has a soft upper edge because it is a cloth in the picture; it meets the next section in a straight line.
 - One idea per screen. At most two decorative objects in a section, and none on top of text.
 - Uneven grids: 7 + 5, then three. Never three identical cards in a row.
 - Left-aligned text. Big type carries the page, decoration answers it.
-- No small capital labels above headings, no numbered sections, no pills around everything.
+- No small capital labels above headings, no numbered sections, no pills around everything. The menu on phones is numbered 01 to 06 on purpose, like a printed programme.
 
 ## Client work
 
-The work stays in its own colours, uncovered. Our identity is the frame: a cut edge and a name below. Cats, confetti and stars keep off it.
+One Studio. Many Worlds. The work stays in its own colours, uncovered. Our identity is the frame: a cut edge and a name below. Cats, confetti and stars keep off it.
 
 ## Not a children's site
 

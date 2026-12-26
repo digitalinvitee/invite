@@ -6,7 +6,7 @@
 
 import { config } from '../config.js?v=2612221821';
 import { $, $$, el, tablist, loadScript } from '../core/dom.js?v=2612221821';
-import { t, language } from '../i18n/index.js?v=2612221821';
+import { t } from '../i18n/index.js?v=2612221821';
 import { isConfigured, send } from './FormService.js?v=2612221821';
 import { audio } from '../audio/AudioController.js?v=2612221821';
 import { motion } from '../core/motion.js?v=2612221821';
@@ -46,23 +46,59 @@ export function initContactForm() {
   const tabs = $$('[role="tab"]', root);
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
   const selectTab = tablist(tabs, (i) => panels.forEach((p, n) => { p.hidden = n !== i; }));
-  $$('[data-start-project]').forEach((a) => a.addEventListener('click', () => {
+  const start = (category) => {
     selectTab(0);
-    // "Discuss a project like this" arrives with the matching project type already chosen.
-    const category = a.dataset.category;
+    // "Let’s build your website" arrives with the matching project type already chosen.
     const project = $('form[data-form="project"]', root);
     if (category && project) {
       const radio = Array.from(project.elements.category || []).find((r) => r.value === category);
       if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
     }
-  }));
+  };
+  $$('[data-start-project]').forEach((a) => a.addEventListener('click', () => start(a.dataset.category)));
+  // From another page the choice comes in the address: /?service=website#contact
+  const wanted = new URLSearchParams(location.search).get('service');
 
   tabs.forEach((tab) => tab.addEventListener('click', () => audio.play('tick')));
+  if (wanted) start(wanted[0].toUpperCase() + wanted.slice(1).toLowerCase());
+  packages(root, start, new URLSearchParams(location.search).get('package'));
+  // An invitation picked on /invitations/ arrives by name: /?service=invitation&design=Oto+%26+Tako#contact
+  const design = (new URLSearchParams(location.search).get('design') || '').trim().slice(0, 80);
+  const about = $('#p-description', root);
+  if (design && about && !about.value) about.value = `Design: ${design}`;
   $$('form[data-form]', root).forEach((form) => {
     setupForm(form, form.dataset.form, connected);
     // Choosing an answer (project type, timeline, budget) taps softly.
     form.addEventListener('change', (e) => { if (e.target.type === 'radio') audio.play('tick', { freq: 1046.5 }); });
   });
+}
+
+/* A package can be chosen in the list, with a "Choose Signature" button on the page, or in the address
+   (/?service=invitation&package=signature#contact). The form and the WhatsApp button beside it then both name it
+   with its price. The words are written by tools/apply-prices.mjs from data/prices.json. */
+function packages(root, start, wanted) {
+  const list = $('#p-package', root);
+  if (!list) return;
+  const form = list.form, chat = $('[data-wa-package]'), said = $('[data-picked]'), general = chat && chat.dataset.waText;
+  const options = $$('option[data-id]', list), service = (o) => o.parentElement.dataset.service;
+  const tell = () => {
+    const o = list.selectedOptions[0], text = o && o.dataset.waText;
+    if (chat) { chat.dataset.waText = text || general; const url = whatsappUrl(text || general); if (url) chat.href = url; }
+    if (said) { said.hidden = !text; said.textContent = text ? `Your message already says ${o.value}.` : ''; }
+  };
+  const pick = (o) => { start(service(o)); list.value = o.value; tell(); };
+  list.addEventListener('change', () => { const o = list.selectedOptions[0]; if (o.dataset.id) pick(o); else tell(); });
+  form.addEventListener('change', (e) => {   // another service: its packages are different
+    const o = list.selectedOptions[0];
+    if (e.target.name === 'category' && o.dataset.id && service(o) !== e.target.value) { list.value = ''; tell(); }
+  });
+  form.addEventListener('reset', () => setTimeout(tell));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-package]'), o = a && options.find((x) => x.dataset.id === a.dataset.package);
+    if (o) pick(o);
+  });
+  const chosen = wanted && options.find((o) => o.dataset.id.endsWith(`.${wanted}`) && (!form.elements.category.value || service(o) === form.elements.category.value));
+  if (chosen) pick(chosen);
 }
 
 function setupForm(form, kind, connected) {
@@ -128,7 +164,7 @@ function setupForm(form, kind, connected) {
   };
 
   const summary = (data) => {
-    const shown = (name) => displayValue(form, name, data[name]);
+    const shown = (name) => data[name];
     const lines = kind === 'project'
       ? [t('form.draftProject'), '', `${t('form.draftName')}: ${data.name}`, `${t('form.draftPhone')}: ${data.phone}`, data.email ? `${t('form.draftEmail')}: ${data.email}` : null,
         `${t('form.draftPlanning')}: ${shown('category')}`, data.timeline ? `${t('form.draftTimeline')}: ${data.timeline}` : null, data.guests ? `${t('form.draftGuests')}: ${data.guests}` : null,
@@ -221,7 +257,7 @@ function showNotConnected(form, data, text, kind) {
   if (existing) existing.remove();
   const email = config.studio.email;
   const pre = el('pre', { text });
-  const subject = kind === 'project' ? t('form.mailSubjectProject', { category: displayValue(form, 'category', data.category) || 'INVITÉ' }) : t('form.mailSubjectHello');
+  const subject = kind === 'project' ? t('form.mailSubjectProject', { category: data.category || 'INVITÉ' }) : t('form.mailSubjectHello');
   const copyBtn = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: t('form.copy') });
   copyBtn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); copyBtn.textContent = t('form.copied'); }
@@ -240,17 +276,6 @@ function showNotConnected(form, data, text, kind) {
   const box = el('div', { class: 'copy-box notice', role: 'status', tabindex: '-1' }, [el('div', { style: 'display:grid;gap:.75rem;min-width:0' }, children)]);
   form.querySelector('.form__foot').before(box);
   box.focus();
-}
-
-/* What an answer is called on screen. The value that is sent is always the English one the studio reads; on a translated
-   page the visitor sees (in the review and in the prepared message) the label of the chip they chose. In English the
-   two are the same text, so nothing changes there. */
-function displayValue(form, name, value) {
-  if (!value) return value;
-  const radio = Array.from(form.elements[name] || []).find((r) => r.value === value);
-  const label = radio && radio.closest('label');
-  if (language === 'en') return value;
-  return label ? label.textContent.trim() : value;
 }
 
 /* Optional Cloudflare Turnstile for the 'custom' endpoint. The script loads only once the visitor

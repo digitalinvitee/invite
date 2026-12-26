@@ -1,0 +1,131 @@
+/* INVITÉ STUDIO homepage hero: the party. Markup: index.html. Movement: js/home/Party.js. Files: docs/brand/ASSETS.md
+
+   Without a cascade layer, for the same reason as header.css: the old stylesheets on this page would win.
+   The scene is a board of 1000 x 1000 units, 1 unit = --u. Everything on it is placed in units, so the picture keeps
+   its composition at any size. Only the board's size and place change between screens. */
+
+.iv-party {
+  --board: min(100svh - 84px, 56vw, 920px);
+  --u: calc(var(--board) / 1000);
+  --cloth: calc(var(--u) * 135);
+  --title: clamp(3.4rem, min(8.4vw, 15svh), 7.5rem);
+  position: relative; overflow: clip; padding-top: var(--header-h); background: var(--iv-butter);
+  color: var(--iv-blue); font: 400 1rem/1.5 var(--iv-text);
+}
+:lang(ka) .iv-party { --title: clamp(2.9rem, min(6.7vw, 13svh), 6.6rem); }
+
+.iv-party::before { content: ""; position: absolute; inset: 0; background: url("../../assets/brand/texture/paper.webp") 0 0 / 320px; mix-blend-mode: multiply; opacity: .5; pointer-events: none; }
+
+.iv-party__in { position: relative; display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); grid-template-rows: 1fr auto auto 1.1fr; box-sizing: border-box; max-width: 1440px; min-height: calc(var(--board) + 6px); margin-inline: auto; padding-inline: var(--head-edge); }
+.iv-party__copy { grid-area: 2 / 1; position: relative; z-index: 2; padding-top: 20px; }
+.iv-party__go { grid-area: 3 / 1; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 16px 15px; margin: clamp(22px, 3.4svh, 36px) 0 calc(var(--cloth) + 28px); }
+@media (min-width: 78em) { .iv-party__go { flex-wrap: nowrap; width: max-content; } }
+
+/* ── words ── */
+html[lang] body .iv-party__title { width: max-content; max-width: none; margin: 0; font: 900 var(--title)/.95 var(--iv-display); letter-spacing: -.014em; color: var(--iv-blue); }
+html[lang="ka"] body .iv-party__title { line-height: 1.1; letter-spacing: 0; }
+.iv-party__title > span { display: block; width: max-content; transform-origin: 0 100%; }
+.iv-party__title > span + span { margin-left: .16em; }                     /* the second line steps aside: nothing here stands to attention */
+html[lang] body .iv-party__title em { position: relative; display: inline-block; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+.iv-party__title em::after { content: ""; position: absolute; left: -.04em; right: .02em; top: calc(100% - .06em); height: .27em; background: var(--iv-cherry); -webkit-mask: url("../../assets/brand/decor/mask-underline-double.svg") 0 0 / 100% 100% no-repeat; mask: url("../../assets/brand/decor/mask-underline-double.svg") 0 0 / 100% 100% no-repeat; clip-path: inset(-10% calc(100% - var(--drawn, 1) * 100%) -10% 0); }
+html[lang="ka"] .iv-party__title em::after { top: calc(100% + .02em); }
+
+.iv-party .iv-party__answer { position: relative; margin: calc(var(--title) * .34) 0 0 calc(var(--title) * 1.5); color: var(--iv-cherry); }
+.iv-party__answer svg { display: block; width: auto; height: calc(var(--title) * .62); fill: none; stroke: currentColor; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transform: rotate(-6deg); transform-origin: 0 100%; }
+.iv-party__answer .is-ka { height: calc(var(--title) * .86); stroke-width: 30; }
+.iv-party__answer path { stroke-dasharray: 1 1; }
+html[lang="en"] .iv-party__answer .is-ka, html[lang="ka"] .iv-party__answer .is-en { display: none; }
+.iv-party .iv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.iv-party .iv-party__lead { max-width: 25em; margin: calc(var(--title) * .22) 0 0; font: 500 clamp(1.125rem, .98rem + .55vw, 1.5rem)/1.42 var(--iv-text); color: var(--iv-blue); text-wrap: balance; }
+html[lang="ka"] .iv-party .iv-party__lead { max-width: 27em; font-size: clamp(1.0625rem, .96rem + .42vw, 1.3125rem); line-height: 1.5; }
+
+.iv-party .iv-btn { color: var(--type); text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.iv-party .iv-btn:not(.iv-btn--pink, .iv-btn--mint) { --face: var(--iv-cherry-700); }     /* cream on it: 4.9 */
+.iv-party__go .iv-btn { padding-inline: 1.1em; font-size: clamp(1.125rem, .75rem + .5vw, 1.25rem); }
+html[lang="ka"] .iv-party__go .iv-btn { font-size: clamp(1.0625rem, .7rem + .45vw, 1.125rem); }
+
+/* ── the board ── */
+.iv-scene { position: absolute; z-index: 1; right: calc(var(--head-edge) - var(--u) * 36 - max(0px, (100vw - 1440px) * .2)); bottom: 0; width: var(--board); height: var(--board); }
+.iv-scene img { display: block; max-width: none; height: auto; }
+.iv-layer, .iv-cake, .iv-burst { position: absolute; inset: 0; }
+.iv-layer, .iv-burst { pointer-events: none; }
+.iv-layer > img, .iv-cake > img { position: absolute; }
+.at-streamer-blue { left: 84%; top: 2%; width: 17%; }
+.at-streamer-red { left: -3%; top: 50%; width: 20%; }
+.at-stand { left: 4%; top: 83%; width: 84%; }
+.at-cake-rear { left: 20%; top: 42%; width: 52%; }
+.at-cake-front { left: 6.5%; top: 40%; width: 79%; }
+.at-ground { position: absolute; left: 24%; top: 94.4%; width: 78%; fill: #A80F22; opacity: .42; }     /* flat paint under the stand and the paws */
+.at-cherry { left: 5%; top: 89%; width: 6.6%; }
+.iv-cake { transform-origin: 46% 90%; }
+.iv-hole { position: absolute; left: 0; right: 0; top: -20%; height: 84%; overflow: clip; }      /* ends behind the front of the cake: INVI's legs never show */
+.iv-hole .iv-actor { position: absolute; left: 23%; top: 31.7%; width: 46.4%; }
+.iv-actor img { width: 100%; }
+.iv-te { position: absolute; left: 64%; top: 45.4%; width: 36.9%; }
+.iv-bit { position: absolute; left: calc(var(--x) * .1%); top: calc(var(--y) * .1%); width: calc(var(--u) * var(--w)); aspect-ratio: 1; background: url("../../assets/brand/scene/confetti.webp") calc(var(--c) * 100% / 3) calc(var(--l) * 100%) / 400% 200% no-repeat; transform: rotate(calc(var(--r) * 1deg)); }
+.iv-surprise { position: absolute; left: 38%; top: 31%; width: 16%; fill: none; stroke: var(--iv-blue); stroke-width: 9; stroke-linecap: round; opacity: 0; overflow: visible; }
+
+/* ── the cloth: one strip of gingham across the page. The next section starts at its straight lower edge ── */
+.iv-party__cloth { position: absolute; inset: auto 0 0; height: var(--cloth); }
+.iv-party__cloth::before, .iv-party__cloth::after, .iv-party__go::before, .iv-party__go::after { position: absolute; inset: 0; pointer-events: none; }
+.iv-party__cloth::before, .iv-party__cloth::after { content: ""; }
+.iv-party__cloth::before, .iv-party__go::before { background: url("../../assets/brand/scene/gingham-640.webp") 50% 0 / clamp(300px, calc(var(--u) * 480), 420px); -webkit-mask: url("../../assets/brand/scene/cloth-edge.svg") 50% 0 / 1440px 40px repeat-x, linear-gradient(#000, #000) 0 39px / 100% 100% no-repeat; mask: url("../../assets/brand/scene/cloth-edge.svg") 50% 0 / 1440px 40px repeat-x, linear-gradient(#000, #000) 0 39px / 100% 100% no-repeat; }
+.iv-party__cloth::after, .iv-party__go::after { bottom: auto; height: 40px; background: url("../../assets/brand/scene/cloth-hem.svg") 50% 0 / 1440px 40px repeat-x; }
+
+/* ── the cats answer ── */
+.iv-hit { position: absolute; padding: 0; border: 0; background: none; border-radius: 34% 38% 30% 34%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.iv-hit[hidden] { display: none; }
+.iv-hit:focus-visible { outline: 3px solid var(--iv-blue); outline-offset: 3px; }
+.iv-hit--cake { left: 11%; top: 50%; width: 56%; height: 43%; }
+.iv-hit--invi { left: 29%; top: 7%; width: 41%; height: 43%; }
+.iv-hit--te { left: 65%; top: 46%; width: 34%; height: 53%; }
+/* also used by the three stories, css/brand/services.css */
+:is(.iv-party, .iv-world) .iv-say { position: absolute; z-index: 3; width: max-content; max-width: min(calc(var(--u) * 330), 260px); margin: 0; padding: .55em .95em .65em; border: 2.5px solid var(--iv-blue); border-radius: var(--iv-cut-button); background: var(--iv-cream); color: var(--iv-blue); font: 900 clamp(1rem, calc(var(--u) * 27), 1.375rem)/1.2 var(--iv-display); text-align: center; text-wrap: balance; pointer-events: none; visibility: hidden; transform: scale(.6) rotate(-5deg); transition: transform var(--iv-press) var(--iv-spring), visibility 0s var(--iv-press); }
+.iv-say::before, .iv-say::after { content: ""; position: absolute; top: calc(100% - 1px); left: var(--tail, 24px); width: 24px; height: 20px; background: var(--iv-blue); clip-path: polygon(0 0, 100% 0, var(--tip, 0%) 100%); }
+.iv-say::after { top: calc(100% - 3px); left: calc(var(--tail, 24px) + 4px); width: 16px; height: 14px; background: var(--iv-cream); }
+.iv-say.is-on { visibility: visible; transform: rotate(-2deg); transition: transform var(--iv-press) var(--iv-spring); }
+.iv-say--invi { left: 69%; bottom: 84%; transform-origin: 0 120%; }
+.iv-say--te { right: -1%; bottom: 57%; --tail: 38%; --tip: 40%; transform-origin: 40% 120%; }
+
+/* ── before the party starts ── */
+.iv-waiting :is([data-invi], [data-te], .iv-party__answer svg) { visibility: hidden; animation: iv-rescue 0s 5s forwards; }
+.iv-waiting .iv-party__title { --drawn: 0; animation: iv-line 0s 5s forwards; }
+@keyframes iv-rescue { to { visibility: visible; } }
+@keyframes iv-line { to { --drawn: 1; } }
+
+/* ═══ Portrait: headline, answer, line, the scene as wide as the screen, buttons on the cloth ═══ */
+@media (max-width: 40em), (max-width: 60em) and (orientation: portrait) {
+  .iv-party { --board: min(100vw, 680px); --title: clamp(2.875rem, 14vw, 7rem); }
+  :lang(ka) .iv-party { --title: clamp(2.5rem, 13vw, 6rem); }
+  .iv-party__in { display: flex; flex-direction: column; min-height: 0; }
+  .iv-party__copy { order: 1; padding-top: clamp(20px, 6vw, 48px); }
+  .iv-scene { order: 2; position: relative; right: auto; bottom: auto; left: 50%; flex: none; margin: calc(var(--u) * -26) 0 0 calc(var(--board) / -2 - var(--u) * 14); }
+  .iv-party .iv-party__answer { margin: calc(var(--title) * .2) 0 0 calc(var(--title) * 3.6); }
+  html[lang="ka"] .iv-party .iv-party__answer { margin-left: calc(var(--title) * 4); }
+  .iv-party .iv-party__lead { margin-top: calc(var(--title) * .16); font-size: clamp(1.125rem, .8rem + 1.35vw, 1.5rem); }
+  html[lang="ka"] .iv-party .iv-party__lead { font-size: clamp(1.0625rem, .8rem + 1.1vw, 1.375rem); }
+  .iv-party .iv-say--invi { left: auto; right: 2%; max-width: calc(var(--u) * 300); }
+  .iv-party .iv-say--te { right: 1%; }
+  /* here the cloth belongs to the buttons: it starts under the cake and ends after the last one */
+  .iv-party__cloth { display: none; }
+  .iv-party__go { order: 3; z-index: 0; flex-flow: column; gap: 14px; margin: 0; padding: 18px 0 40px; }
+  .iv-party__go::before, .iv-party__go::after { content: ""; z-index: -1; top: calc(var(--u) * -118); left: calc(50% - 50vw); right: calc(50% - 50vw); }
+  .iv-party .iv-party__go .iv-btn { min-height: 60px; outline: 4px solid var(--iv-cream); font-size: 1.3125rem; }
+  html[lang="ka"] .iv-party__go .iv-btn { font-size: 1.1875rem; }
+  .iv-party .iv-party__go .iv-btn:focus-visible { outline: 4px solid var(--iv-blue); outline-offset: 3px; }
+}
+@media (min-width: 40.01em) and (max-width: 60em) and (orientation: portrait) {
+  .iv-party__go { flex-flow: row; gap: 18px; padding-bottom: 52px; }
+  .iv-party__go .iv-btn { flex: 1; }
+}
+
+/* ═══ A phone on its side ═══ */
+@media (min-width: 40.01em) and (max-width: 64em) and (max-height: 34em) and (orientation: landscape) {
+  .iv-party { --board: 52vw; --title: clamp(2.875rem, 7vw, 4.5rem); }
+  :lang(ka) .iv-party { --title: clamp(2.5rem, 5.8vw, 4rem); }
+  .iv-party__copy { padding-top: 14px; }
+  .iv-party .iv-party__answer { margin-top: calc(var(--title) * .24); }
+  .iv-party__go { gap: 12px; margin-top: 16px; }
+  .iv-party .iv-party__go .iv-btn { min-height: 48px; padding-inline: .9em; font-size: 1rem; }
+}

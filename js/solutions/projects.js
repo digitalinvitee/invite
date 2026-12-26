@@ -88,61 +88,6 @@ export const projects = [
     liveUrl: 'https://digitalinvitee.github.io/JETOUR/'
   },
 
-  /* 002 Make an impression. Two finished websites made by the studio as its own concepts. The screens are real: KAI's
-     were captured from its own code (1600 × 1000 desktop, 390 × 844 phone), SOLÉA HOUSE's from screenshots of the live site. */
-  {
-    id: 'kai',
-    name: 'KAI',
-    industry: 'Hospitality',
-    services: ['make-an-impression'],
-    status: 'live',
-    projectType: 'Concept',
-    year: '2026',
-    description: 'An immersive restaurant website combining refined Japanese-inspired aesthetics, interactive menus and a thoughtful reservation experience.',
-    deliverables: ['Restaurant website', 'Interactive menu', 'Reservation flow', 'English, German'],
-    coverImage: 'assets/img/work/kai/kai-shot-hero-960.webp',
-    coverSrcset: 'assets/img/work/kai/kai-shot-hero-960.webp 960w, assets/img/work/kai/kai-shot-hero-1600.webp 1600w',
-    coverSize: [1600, 1000],
-    coverAlt: 'The first screen of the KAI website: a chef at a hinoki counter in low light, the word KAI in large letters and a button to reserve a table.',
-    liveUrl: 'https://digitalinvitee.github.io/KAI/'
-  },
-  {
-    id: 'solea-house',
-    name: 'SOLÉA HOUSE',
-    industry: 'Hospitality',
-    services: ['make-an-impression'],
-    status: 'live',
-    projectType: 'Concept',
-    year: '2026',
-    description: 'A Mediterranean-inspired boutique hotel website combining editorial design, immersive imagery and an elegant guest experience.',
-    coverImage: 'assets/img/work/solea-house/solea-shot-hero-960.webp',
-    coverSrcset: 'assets/img/work/solea-house/solea-shot-hero-960.webp 960w, assets/img/work/solea-house/solea-shot-hero-1600.webp 1600w',
-    coverSize: [1600, 789],
-    coverAlt: 'The first screen of the SOLÉA HOUSE website: a pool terrace with two loungers among trees, and the line Not just a stay. A feeling.',
-    liveUrl: 'https://digitalinvitee.github.io/solea-house/'
-  },
-  /* A residential website concept. SAVANE is a fictional development made by the studio for its portfolio: the
-     apartments, prices, availability and contact details on the site are demo data, and the site says so. Its status is
-     'concept' (not client work); it is a working website, so its live address is shown. The screens are real, captured
-     from the live site (1600 × 1000 desktop, 390 × 844 phone). */
-  {
-    id: 'savane',
-    name: 'SAVANE',
-    industry: 'Real Estate',
-    services: ['make-an-impression'],
-    status: 'concept',
-    projectType: 'Real Estate Website Concept',
-    language: 'English, Georgian',
-    year: '2026',
-    description: 'A real estate website concept for a fictional development in Tbilisi: buyers choose a flat on the façade or in 3D and see its price and monthly payment, built on demo data.',
-    deliverables: ['Interactive façade', '3D building', 'A page for every flat', 'Payment calculator', 'Georgian, English'],
-    coverImage: 'assets/img/work/savane/savane-city-hero-en-960.webp',
-    coverSrcset: 'assets/img/work/savane/savane-city-hero-en-960.webp 960w, assets/img/work/savane/savane-city-hero-en-1600.webp 1600w',
-    coverSize: [1600, 1000],
-    coverAlt: 'The first screen of the SAVANE website: A new home with a view of Tbilisi, above the old town at sunset.',
-    liveUrl: 'https://digitalinvitee.github.io/savane/'
-  },
-
   /* 004 You're Invited. Two finished wedding invitations, both live. Their screens are real: captured from the
      invitations themselves at phone size (390 × 844, shown at 1× and 2×). Nothing here is a mock-up.
      Both are written in Georgian. Add the next invitation below these two, in the same shape. */

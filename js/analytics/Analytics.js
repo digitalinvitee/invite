@@ -88,7 +88,7 @@ function ask() {
   /* On a small screen the bar would lie over the first screen's buttons: it then waits until they have been scrolled past. */
   const inTheWay = () => {
     const top = innerHeight - bar.offsetHeight - 20, left = bar.offsetLeft;
-    return Array.from(document.querySelectorAll('.x-hero__actions a, .btn--wa, .cp-hero a, .wx-hero a')).some((a) => { const r = a.getBoundingClientRect(); return r.width && r.bottom > top && r.top < innerHeight && r.right > left; });
+    return Array.from(document.querySelectorAll('.iv-party__go a, .iv-world__foot a, .iv-keys button, .x-hero__actions a, .btn--wa, .cp-hero a, .wx-hero a')).some((a) => { const r = a.getBoundingClientRect(); return r.width && r.bottom > top && r.top < innerHeight && r.right > left; });
   };
   const show = () => {
     if (!bar.isConnected || inTheWay()) return;
@@ -115,7 +115,7 @@ function settingsLink() {
 /* what is counted: clicks are read in one place, so the rest of the site needs no changes */
 function listen() {
   const where = (el) => {
-    const s = el.closest('section[id], header, footer, .menu, .wa-float');
+    const s = el.closest('section[id], header, footer, #menu, .wa-float');
     if (!s) return document.body.dataset.page || 'page';
     if (s.classList.contains('wa-float')) return 'floating-button';
     return s.id || s.tagName.toLowerCase();
@@ -125,7 +125,7 @@ function listen() {
     if (!a) return;
     const href = a.getAttribute('href') || '';
     if (/wa\.me\//.test(a.href || '')) { track('whatsapp_click', { where: where(a) }); return; }
-    if (a.matches('.ptabs__tab')) { track('price_tab', { service: (a.getAttribute('aria-controls') || '').replace('prices-', '') }); return; }
+    if (a.matches('.pr-tabs [role="tab"]')) { track('price_tab', { service: (a.getAttribute('aria-controls') || '').replace('prices-', '') }); return; }
     const card = a.closest('.wcard, .scene__work a, .gal__item');
     if (card) { track('project_open', { project: (a.querySelector('.wcard__name') || a).textContent.trim().slice(0, 40) }); return; }
     if (a.matches('[data-start-project], .btn--primary, .btn--line') && /#contact|#panel-project|contact/.test(href + (a.dataset.category || ''))) {

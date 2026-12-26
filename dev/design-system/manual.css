@@ -3,7 +3,6 @@
 @font-face { font-family: "Lilita Candidate"; src: url("../../assets/fonts/brand/candidates/lilita-one.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Nunito Candidate"; src: url("../../assets/fonts/brand/candidates/nunito-sans-var.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 
-@font-face { font-family: "Noto Serif Georgian Text"; src: url("../../assets/fonts/brand/candidates/noto-serif-georgian-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+10A0-10FF, U+1C90-1CBF; }
 
 @layer iv.page {
   body { overflow-x: clip; }
@@ -70,11 +69,6 @@
   @media (max-width: 62rem) { .m-themes { grid-template-columns: 1fr; } .m-themes article:nth-child(n) { min-height: 0; padding-inline: var(--iv-gutter); } .m-themes img { width: 210px; } .m-themes .iv-h2 { font-size: var(--iv-t-h2); } }
 
   /* parts */
-  .m-nav { border-block: var(--iv-line) solid var(--line); }
-  .m-phone { width: min(100%, 390px); border: var(--iv-line) solid var(--iv-blue); }
-  .m-phone .iv-nav { padding-inline: 20px; min-height: 76px; border-bottom: var(--iv-line) solid currentColor; }
-  .m-phone .iv-nav__menu { display: inline-flex; }
-  .m-phone .iv-lang { margin-top: 20px; }
   .m-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap: 34px 24px; }
   .m-states li { display: grid; grid-template-rows: 70px auto; gap: 8px; justify-items: start; align-items: center; }
   .m-states .iv-btn { white-space: nowrap; }

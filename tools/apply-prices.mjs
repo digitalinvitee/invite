@@ -1,87 +1,160 @@
 #!/usr/bin/env node
-/* Prices: one file for both languages.
+/* Prices: one file for the whole site.
 
-   Every price on the site lives in data/prices.json. This tool writes them into the pricing section of index.html
-   (each price is an element with data-price="group.name"); tools/build-ka.mjs then copies them into the Georgian page
-   unchanged, because a price has no Latin letters to translate. So a price is changed in one place:
+   Packages, prices, extras and terms live in data/prices.json, in euro. This tool writes them into the pages:
 
-     1. edit the number in data/prices.json
-     2. node tools/apply-prices.mjs        (or --check: change nothing, exit 1 if index.html is out of date)
-     3. node tools/build-ka.mjs
+     <!-- pricing:home start --> … end      the tabs on the homepage
+     <!-- pricing:invitations start --> …   the packages on a service page (campaigns and websites the same way)
+     <!-- pricing:extras start --> …        the extras in the order window of the invitations
+     <!-- pricing:form start --> …          the package list in the contact form
+     data-price="invitations.signature"     any single price. "invitations.start" is the "From €30" of a service.
+                                            data-lower writes "from €120" for the middle of a sentence
+     titles, descriptions, structured data  "from €30" in the head, every Offer, and the questions (copied from the page)
 
-   A number is written as "1 290 ₾", a range [6900, 12000] as "6 900-12 000 ₾" (no-break spaces, so a price never
-   breaks across two lines). Node 18 or newer, no dependencies. */
+     1. edit data/prices.json
+     2. node tools/apply-prices.mjs         (--check: change nothing, exit 1 if a page is out of date)
+
+   It refuses prices that are not round, a sentence that names a price the file does not have, and any other currency.
+   Node 18 or newer, no dependencies. */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(ROOT, 'data', 'prices.json');
-/* every English page that shows prices (the Georgian pages are built from these) */
-const PAGES = ['index.html', 'websites/index.html', 'campaigns/index.html', 'invitations/index.html']
-  .filter((p) => fs.existsSync(path.join(ROOT, p)));
 const CHECK = process.argv.includes('--check');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const stop = (what, list) => { if (list.length) { console.error(`${what}:\n  ${[...new Set(list)].join('\n  ')}`); process.exit(1); } };
 
-const NBSP = '&nbsp;';
-const group = (n) => {
-  if (!Number.isFinite(n) || n < 0) throw new Error(`not a price: ${n}`);
-  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
-};
-const format = (v) => (Array.isArray(v) ? `${group(v[0])}-${group(v[1])}` : group(v)) + NBSP + '₾';
-const amount = (v) => (Array.isArray(v) ? `${Math.round(v[0])}-${Math.round(v[1])}` : String(Math.round(v)));
+const data = JSON.parse(read('data/prices.json'));
+const services = data.services;
+const PAGES = ['index.html', ...services.map((s) => `${s.page}index.html`), 'dev/design-system/index.html'].filter((p) => fs.existsSync(path.join(ROOT, p)));
+/* the studio's other pages have no prices; client projects and demos (work/, christmas-tale/) are not touched */
+const CLEAN = [...PAGES, '404.html', 'privacy/index.html', 'legal/index.html'];
 
-const data = JSON.parse(fs.readFileSync(DATA, 'utf8'));
-/* English pages also show an approximate price in euro, at the rate in the file, rounded to 5 (to 1 under 100) */
-const euro = (v) => { const n = v / data._lari_per_euro; return `≈&nbsp;€${n < 100 ? Math.round(n) : group(Math.round(n / 5) * 5)}`; };
-const prices = new Map();
-for (const [g, items] of Object.entries(data)) {
-  if (g.startsWith('_') || typeof items !== 'object') continue;
-  for (const [name, value] of Object.entries(items)) prices.set(`${g}.${name}`, value);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const say = (p, lower) => `${p.from ? (lower ? 'from ' : 'From ') : ''}€${num(p.price)}${p.per ? `/${p.per}` : ''}`;
+const startOf = (s) => ({ ...s.packages.find((p) => p.id === s.start), from: true });
+
+const prices = new Map(), odd = [];
+for (const s of services) {
+  prices.set(`${s.id}.start`, startOf(s));
+  for (const p of [...s.packages, ...s.extras]) {
+    if (!Number.isInteger(p.price) || p.price <= 0 || p.price % 5) odd.push(`${s.id}.${p.id}: ${p.price}`);
+    prices.set(`${s.id}.${p.id}`, p);
+  }
+}
+stop('prices are whole, round numbers (the rule is at the top of data/prices.json)', odd);
+
+/* ── what a visitor's message says ── */
+const message = (s, p) => `Hello INVITÉ!\n\n${s.ask}\n\nPackage: ${p.name}\nPrice: ${say(p)}\n\nCould you please tell me about availability and the next steps?`;
+const attr = (text) => esc(text).replace(/\n/g, '&#10;');
+
+/* ── the parts ── */
+const cost = (key, p) => `<span class="price" data-price="${key}" data-amount="${p.price}"${p.from ? ' data-from' : ''}>${p.from ? '<small>From</small> ' : ''}€${num(p.price)}${p.per ? `<small>/${p.per}</small>` : ''}</span>`;
+const time = (p) => (p.time ? `Ready in ${p.time}` : 'Timeline in your offer');
+const tag = (p) => (p.recommended ? '<span class="pr-tag">Recommended</span>' : '');
+
+const homePlan = (s, p) => `              <li class="pr-plan" data-plan="${p.id}">
+                <h4>${esc(p.name)}${tag(p)}</h4>
+                <p class="pr-plan__price">${cost(`${s.id}.${p.id}`, p)}</p>
+                <p class="pr-plan__time">${time(p)}</p>
+                <p class="pr-plan__short">${esc(p.short)}</p>
+                <a class="iv-btn iv-btn--small" href="#contact" data-package="${s.id}.${p.id}"><span>Choose ${esc(p.name)}</span></a>
+              </li>`;
+const home = () => `        <div class="pr-tabs" role="tablist" aria-label="Prices by service" data-ptabs hidden>
+${services.map((s, i) => `          <button type="button" role="tab" id="ptab-${s.id}" aria-controls="prices-${s.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''} data-tone="${s.id}">${esc(s.tab)}</button>`).join('\n')}
+        </div>
+${services.map((s) => `        <div class="pr-panel" id="prices-${s.id}" role="tabpanel" aria-labelledby="ptab-${s.id}" data-ptab data-tone="${s.id}">
+          <h3 class="pr-panel__name">${esc(s.name)}</h3>
+          <ul class="pr-plans" role="list">
+${s.packages.map((p) => homePlan(s, p)).join('\n')}
+          </ul>
+          <p class="pr-panel__more"><a class="iv-more" href="${s.page}#prices">Everything included, extras and terms</a></p>
+        </div>`).join('\n')}`;
+
+/* on a service page the button writes to WhatsApp; on the invitations page it opens the order window; without scripts it opens the form */
+const go = (s, p) => `<a class="iv-btn iv-btn--small" href="../?service=${s.form.toLowerCase()}&amp;package=${p.id}#contact" ${s.id === 'invitations' ? `data-order-plan="${p.id}"` : `data-wa-text="${attr(message(s, p))}"`}><span>Choose ${esc(p.name)}</span></a>`;
+const plans = (s) => `      <ul class="pr-plans${s.packages.some((p) => p.use) ? '' : ' pr-plans--short'}" role="list">
+${s.packages.map((p) => `        <li class="pr-plan" data-plan="${p.id}">
+          <h3>${esc(p.name)}${tag(p)}</h3>
+${p.use ? `          <p class="pr-plan__use">${esc(p.use)}</p>\n` : ''}          <p class="pr-plan__price">${cost(`${s.id}.${p.id}`, p)}</p>
+          <p class="pr-plan__time">${time(p)}</p>
+          <div><ul role="list">${p.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${p.note ? `<p class="pr-plan__note">${esc(p.note)}</p>` : ''}</div>
+          ${go(s, p)}
+        </li>`).join('\n')}
+      </ul>
+      <div class="pr-more">
+        <div class="pr-extras"><h3>Extras</h3><dl>${s.extras.map((x) => `<div><dt>${esc(x.name)}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</dt><dd>${cost(`${s.id}.${x.id}`, x)}</dd></div>`).join('')}</dl></div>
+        <div class="pr-terms">${s.terms.map((x) => `<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div>
+      </div>`;
+const orderExtras = () => { const s = services.find((x) => x.id === 'invitations'); return `      <div class="iv-choice">${s.extras.map((x) => `<label><input type="checkbox" name="extra" value="${x.id}" data-say="${esc(x.name)}"><span>${esc(x.name)}, <span class="price" data-price="${s.id}.${x.id}" data-lower data-amount="${x.price}"${x.from ? ' data-from' : ''}>${say(x, true)}</span></span></label>`).join('')}</div>`; };
+const formList = () => `              <select class="input" id="p-package" name="budget">
+                <option value="">Not sure yet</option>
+${services.map((s) => `                <optgroup label="${esc(s.name)}" data-service="${s.form}">${s.packages.map((p) => `<option value="${esc(`${p.name}, ${say(p, true)}`)}" data-id="${s.id}.${p.id}" data-wa-text="${attr(message(s, p))}">${esc(p.name)}, ${say(p, true)}</option>`).join('')}</optgroup>`).join('\n')}
+              </select>`;
+
+/* ── structured data ── */
+const offer = (s, p) => { const base = { '@type': 'Offer', name: p.name, url: `https://invitee.ge/${s.page}#prices` }; return p.from ? { ...base, priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: data.currency } } : { ...base, price: String(p.price), priceCurrency: data.currency }; };
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+function structured(json, page, src) {
+  const d = JSON.parse(json), s = services.find((x) => page === `${x.page}index.html`);
+  if (d['@type'] === 'Service' && s) d.offers = s.packages.map((p) => offer(s, p));
+  if (d.makesOffer) {
+    d.makesOffer = d.makesOffer.map((o) => { const x = services.find((y) => o.url.endsWith(`/${y.page}`)); return { ...o, priceSpecification: { '@type': 'PriceSpecification', minPrice: startOf(x).price, priceCurrency: data.currency } }; });
+    d.priceRange = `From €${num(Math.min(...services.map((x) => startOf(x).price)))}`;
+  }
+  if (d['@type'] === 'FAQPage') {
+    const faq = src.slice(src.indexOf('id="faq"'));
+    d.mainEntity = [...faq.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain(m[2]) } }));
+  }
+  return JSON.stringify(d, null, 2);
 }
 
-const seen = new Set(), unknown = [], changed = [], outputs = new Map();
+/* ── write ── */
+const changed = [], unknown = [], missing = [];
+const outputs = new Map(), seen = new Set();
 for (const page of PAGES) {
-const src = fs.readFileSync(path.join(ROOT, page), 'utf8');
-const before = changed.length;
-const euros = src.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-eur="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, text, close) => {
-  if (!prices.has(key)) { unknown.push(key); return m; }
-  const next = euro(prices.get(key));
-  if (text !== next) changed.push(`${page} ${key}: ${text || '(empty)'} to ${next}`);
-  return open + next + close;
-});
-const out = euros.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-price="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, text, close) => {
-  if (!prices.has(key)) { unknown.push(key); return m; }
-  seen.add(key);
-  const next = format(prices.get(key));
-  /* data-amount carries the plain number */
-  const amt = amount(prices.get(key));
-  const hasAmount = /\sdata-amount="[^"]*"/;
-  const nextOpen = hasAmount.test(open) ? open.replace(hasAmount, ` data-amount="${amt}"`) : open.replace(/>$/, ` data-amount="${amt}">`);
-  if (text !== next || nextOpen !== open) changed.push(`${page} ${key}: ${text.replace(/&nbsp;/g, ' ') || '(empty)'} to ${next.replace(/&nbsp;/g, ' ')}`);
-  return nextOpen + next + close;
-});
-if (changed.length > before) outputs.set(page, out);
+  const src = read(page), s = services.find((x) => page === `${x.page}index.html`);
+  let out = src;
+  const part = (name, make) => {
+    const re = new RegExp(`(<!-- pricing:${name} start[^\\n]*-->\\n)[\\s\\S]*?(\\n *<!-- pricing:${name} end -->)`);
+    if (!re.test(out)) { missing.push(`${page}: pricing:${name}`); return; }
+    out = out.replace(re, (m, a, b) => a + make() + b);
+  };
+  if (page === 'index.html') { part('home', home); part('form', formList); }
+  if (s) part(s.id, () => plans(s));
+  if (s?.id === 'invitations') part('extras', orderExtras);
+  out = out.replace(/<([a-z][\w-]*)\b([^>]*\bdata-price="([^"]+)"[^>]*)>([^<]*)<\/\1>/g, (m, el, attrs, key) => {
+    const p = prices.get(key);
+    if (!p) { unknown.push(`${page}: ${key}`); return m; }
+    seen.add(key);
+    const kept = attrs.replace(/\s+data-(?:amount="[^"]*"|from\b)/g, '');
+    return `<${el}${kept} data-amount="${p.price}"${p.from ? ' data-from' : ''}>${say(p, /\bdata-lower\b/.test(attrs))}</${el}>`;
+  });
+  if (s) {
+    const start = `from €${num(startOf(s).price)}`;
+    out = out.replace(/<title>[^<]*<\/title>|<meta [^>]*>|"description": "[^"]*"/g, (m) => m.replace(/from €[\d,]+/g, start));
+  }
+  out = out.replace(/(<script type="application\/ld\+json">\n)([\s\S]*?)(\n<\/script>)/g, (m, a, json, b) => a + structured(json, page, out) + b);
+  for (const m of out.matchAll(/data-price="([^"]+)"/g)) { if (prices.has(m[1])) seen.add(m[1]); else unknown.push(`${page}: ${m[1]}`); }
+  if (out !== src) { changed.push(page); outputs.set(page, out); }
 }
+stop('a page has lost its place for prices', missing);
+stop('a page names a price that data/prices.json does not have', unknown);
 
-/* Prices written inside sentences (descriptions, questions, structured data) are plain text: each must be a price in the file. */
-const known = new Set([...prices.values()].flat().map((v) => String(Math.round(v))));
-const stray = PAGES.flatMap((page) => {
-  const text = (outputs.get(page) || fs.readFileSync(path.join(ROOT, page), 'utf8')).replace(/<!--[\s\S]*?-->/g, '').replace(/&nbsp;|\u00a0/g, '');
-  return [...text.matchAll(/(\d[\d,]*(?:–\d+)?)\s*₾/g)].map((m) => m[1].replace(/,/g, '')).filter((n) => !n.split('–').every((x) => known.has(x))).map((n) => `${page}: ${n} ₾`);
+/* ── nothing else on the site speaks of money ── */
+const known = new Set([...prices.values()].map((p) => String(p.price)));
+const wrong = CLEAN.flatMap((page) => {
+  const text = (outputs.get(page) || read(page)).replace(/<!--[\s\S]*?-->/g, '').replace(/(\d),(?=\d{3})/g, '$1');
+  return [...[...text.matchAll(/€\s*(\d+(?:\.\d+)?)/g)].filter((m) => !known.has(m[1])).map((m) => `${page}: €${m[1]} is not in data/prices.json`),
+    ...[...text.matchAll(/₾|\bGEL\b|\bUSD\b|\blari\b|\$\s?\d|≈|data-eur/gi)].map((m) => `${page}: “${m[0]}”`)];
 });
-if (stray.length) console.error(`a sentence names a price that data/prices.json does not have (edit the text and its Georgian version):\n  ${[...new Set(stray)].join('\n  ')}`);
-if (stray.length && CHECK) process.exit(1);
+stop('only the euro prices of data/prices.json may stand on the site', wrong);
 
 const unused = [...prices.keys()].filter((k) => !seen.has(k));
-if (unknown.length) console.error(`a page names prices that data/prices.json does not have: ${unknown.join(', ')}`);
-if (unused.length) console.warn(`not shown on the page (fine if intended): ${unused.join(', ')}`);
-if (unknown.length) process.exit(1);
-
-if (CHECK) {
-  if (changed.length) { console.error(`pages are out of date with data/prices.json:\n  ${changed.join('\n  ')}\nRun: node tools/apply-prices.mjs`); process.exit(1); }
-  console.log(`prices: ${seen.size} in ${PAGES.length} pages, all match data/prices.json`);
-} else {
-  for (const [page, out] of outputs) fs.writeFileSync(path.join(ROOT, page), out);
-  console.log(changed.length ? `prices: updated ${changed.length}\n  ${changed.join('\n  ')}\nNow run: node tools/build-ka.mjs` : `prices: ${seen.size} in ${PAGES.length} pages, nothing to change`);
-}
+if (unused.length) console.warn(`not shown on a page: ${unused.join(', ')}`);
+if (CHECK) stop('out of date with data/prices.json, run node tools/apply-prices.mjs', changed);
+else for (const [page, out] of outputs) fs.writeFileSync(path.join(ROOT, page), out);
+console.log(CHECK || !changed.length ? `prices: ${seen.size} in ${PAGES.length} pages, all match data/prices.json` : `prices: updated ${changed.join(', ')}`);

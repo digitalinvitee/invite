@@ -66,16 +66,6 @@
   font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .08em; text-transform: uppercase;
 }
 .sound-toggle:hover, .sound-toggle[aria-pressed="true"] { opacity: 1; }
-/* ── Language link: one link to the other language, labelled with that language's own name ── */
-.lang-switch {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: inherit; opacity: .8; text-decoration: none;
-  font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: .08em; text-transform: uppercase;
-}
-.lang-switch:hover, .lang-switch:focus-visible { opacity: 1; }
-/* On the English pages the link is in Georgian script: set in the reader's own system font, so these pages never download a
-   Georgian font for three characters. (Georgian pages load Noto Sans Georgian, css/georgian.css.) */
-a[data-lang-switch][lang="ka"] { font-family: system-ui, "Segoe UI", "Noto Sans Georgian", Sylfaen, sans-serif; text-transform: none; letter-spacing: .02em; }
-@media (max-width: 18em) { .site-header .lang-switch { display: none; } }
 
 /* Sound and the menu both need the script; without it they would be buttons that do nothing. */
 html:not(.js) .sound-toggle, html:not(.js) .menu-toggle { display: none; }

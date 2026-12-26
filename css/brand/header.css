@@ -1,0 +1,194 @@
+/* INVITÉ STUDIO header: the bar, the lists under Invitations, Campaigns and Websites, and the menu on phones.
+   Markup: tools/build-nav.mjs from data/navigation.json. Behaviour: js/nav/Navigation.js. Rules: docs/brand/DESIGN-SYSTEM.md
+
+   Not in a cascade layer like the rest of css/brand/: the live pages still load the old stylesheets, which have no
+   layers and would win. When those are gone, this file can move into @layer iv.components. */
+
+:root { --header-h: 70px; }                     /* the full height. Pages keep this much free above their first screen */
+
+/* the header stands on the same left and right edge as the page under it */
+body { --head-edge: var(--s-pad, var(--iv-gutter)); --head-wide: 1440px; }
+body:is([data-page="case"], [data-page="legal"]) { --head-edge: var(--gutter); --head-wide: var(--container); }
+
+/* A page picks a look with data-look. A later phase can colour the header per section by setting these four */
+.iv-head, .iv-poster { --head-bg: var(--iv-butter); --head-fg: var(--iv-blue); --head-cta: var(--iv-cherry-700); --head-cta-fg: var(--iv-cream); --shade: var(--iv-blue); --sheet: var(--iv-cream); }
+:is(.iv-head, .iv-poster)[data-look="paper"] { --head-bg: #F7F7F5; --head-fg: #101010; --head-cta: #101010; --head-cta-fg: #F7F7F5; --shade: transparent; --sheet: #F7F7F5; }
+:is(.iv-head, .iv-poster)[data-look="night"] { --head-bg: #101010; --head-fg: #F7F7F5; --head-cta: #F7F7F5; --head-cta-fg: #101010; --shade: transparent; --sheet: #1A1A1A; }
+
+[data-accent="cherry"] { --tint: var(--iv-cherry-800); --paint: var(--iv-cherry); }
+[data-accent="pink"] { --tint: var(--iv-pink-700); --paint: var(--iv-pink-700); }
+[data-accent="green"] { --tint: var(--iv-green-800); --paint: var(--iv-green-800); }
+[data-accent="orange"] { --tint: var(--iv-orange-800); --paint: var(--iv-orange); }
+:is([data-look="paper"], [data-look="night"]) [data-accent] { --tint: var(--head-fg); --paint: var(--head-fg); }
+
+:is(.iv-head, .iv-poster) { color: var(--head-fg); font: 650 1rem/1.2 var(--iv-text); letter-spacing: 0; font-synthesis: none; }
+:is(.iv-head, .iv-poster) :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+:is(.iv-head, .iv-poster) :is(a, button) { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+:is(.iv-head, .iv-poster) :focus-visible { outline: 3px solid var(--head-fg); outline-offset: 2px; border-radius: 8px; }
+:is(.iv-head, .iv-poster) svg { fill: currentColor; overflow: visible; }
+.iv-drawn { position: absolute; }
+
+/* ── the bar ── */
+.iv-head { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); background: var(--head-bg); }
+.iv-head::after { content: ""; position: absolute; inset: auto 0 -6px; height: 12px; background: url("../../assets/brand/decor/header-line.svg") center / 2880px 12px no-repeat; pointer-events: none; }
+.iv-head:not([data-look="butter"])::after { bottom: 0; height: 1px; background: var(--head-fg); opacity: .22; }
+.iv-head__in, .iv-poster__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; height: 70px; max-width: var(--head-wide); margin-inline: auto; padding-inline: max(var(--head-edge), env(safe-area-inset-left, 0px)) max(var(--head-edge), env(safe-area-inset-right, 0px)); transition: height .28s var(--iv-ease); }
+.iv-head__logo { flex: none; display: flex; align-items: center; min-height: 48px; }
+.iv-head__logo :is(img, svg) { display: block; width: 118px; height: auto; transition: width .28s var(--iv-ease); }
+[data-look="night"] .iv-head__logo :is(img, svg) { filter: grayscale(1) brightness(1.06); }
+.iv-head__end { display: flex; align-items: center; gap: clamp(4px, 1.4vw, 20px); }
+.iv-head__nav { display: none; }
+.iv-head .iv-talk { display: none; }
+.iv-head.is-compact .iv-head__in { height: 60px; }
+.iv-head.is-compact .iv-head__logo :is(img, svg) { width: 104px; }
+
+/* ── EN / KA ── */
+
+/* ── Let's Talk: a sticker ── */
+.iv-talk { --dx: 3px; --dy: 4px; display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: .4em 1em .48em 1.15em; border-radius: var(--iv-cut-button); background: var(--head-cta); box-shadow: var(--dx) var(--dy) 0 var(--shade); font: 900 1.125rem/1.1 var(--iv-display); white-space: nowrap; user-select: none; touch-action: manipulation; transition: transform var(--iv-press) var(--iv-spring), box-shadow var(--iv-press) var(--iv-spring); }
+:is(.iv-head, .iv-poster) .iv-talk { color: var(--head-cta-fg); }
+:is(.iv-head, .iv-poster) .iv-talk:focus-visible { border-radius: var(--iv-cut-button); outline-offset: 7px; }
+.iv-talk__go { width: 1.05em; height: 1.05em; transition: transform var(--iv-press) var(--iv-spring); }
+:is([data-look="paper"], [data-look="night"]) .iv-talk { font: 700 1rem/1.1 var(--iv-text); }
+@media (hover: hover) {
+  .iv-talk:hover { transform: translate(-1px, -3px) rotate(-1.2deg); box-shadow: calc(var(--dx) + 1px) calc(var(--dy) + 3px) 0 var(--shade); }
+  .iv-talk:hover .iv-talk__go { transform: translate(3px, -3px); }
+}
+.iv-talk:active { transform: translate(var(--dx), var(--dy)); box-shadow: 0 0 0 var(--shade); transition-duration: 60ms; }
+
+/* ── menu button: three brush strokes, two of them become the cross ── */
+.iv-burger { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin-inline-end: -6px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.iv-burger__i { width: 36px; height: 36px; }
+.iv-burger use { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .3s var(--iv-ease), opacity .12s; }
+@media (hover: hover) { .iv-burger:hover .b1 { transform: rotate(-4deg); } .iv-burger:hover .b3 { transform: rotate(4deg); } }
+.iv-poster.is-in .b1 { transform: translateY(8.5px) rotate(43deg); }
+.iv-poster.is-in .b2 { transform: scaleX(.1); opacity: 0; }
+.iv-poster.is-in .b3 { transform: translateY(-8.5px) rotate(-46deg); }
+
+/* ── links ── */
+.iv-head__nav > ul { display: flex; height: 100%; gap: clamp(14px, 1.75vw, 34px); }
+.iv-tab { position: relative; display: flex; align-items: center; }
+.iv-tab__link { position: relative; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; white-space: nowrap; transition: color .2s; }
+.iv-tab__link > span { transition: transform .22s var(--iv-ease); }
+.iv-tab__line { position: absolute; left: -4px; bottom: 1px; width: calc(100% + 8px); height: 9px; color: var(--paint); clip-path: inset(-2px 100% -2px 0); transition: clip-path .3s var(--iv-ease); }
+.iv-tab__link:is([aria-current], :focus-visible), .iv-tab.is-open .iv-tab__link { color: var(--tint); }
+.iv-tab__link:is([aria-current], :focus-visible) .iv-tab__line, .iv-tab.is-open .iv-tab__line { clip-path: inset(-2px 0 -2px 0); }
+.iv-tab__more { display: grid; place-items: center; width: 32px; height: 44px; margin-inline: 1px -4px; padding: 0; border: 0; background: none; cursor: pointer; }
+.iv-tab__down { width: 15px; height: 11px; transition: transform .26s var(--iv-spring); }
+.iv-tab.is-open .iv-tab__more { color: var(--tint); }
+.iv-tab.is-open .iv-tab__down { transform: rotate(180deg); }
+@media (hover: hover) {
+  .iv-tab__link:hover, .iv-tab__more:hover { color: var(--tint); }
+  .iv-tab__link:hover > span { transform: translateY(-2px); }
+  .iv-tab__link:hover .iv-tab__line { clip-path: inset(-2px 0 -2px 0); }
+  .iv-tab__more:hover .iv-tab__down { transform: translateY(2px); }
+  .iv-tab.is-open .iv-tab__more:hover .iv-tab__down { transform: rotate(180deg) translateY(2px); }
+}
+
+/* ── the lists: a printed card with a painted edge ── */
+.iv-sheet { position: absolute; left: -26px; top: calc(100% + 3px); width: max-content; min-width: 268px; padding: 18px 22px 20px; border: 0 solid transparent; visibility: hidden; opacity: 0; transform: translateY(-10px) rotate(-.6deg); transform-origin: 30% 0; transition: opacity .16s, transform .26s var(--iv-ease), visibility 0s .2s; }
+.iv-sheet::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 24px solid transparent; border-image: url("../../assets/brand/decor/sheet.svg") 24 fill / 24px stretch; filter: drop-shadow(6px 7px 0 var(--paint)); }
+.iv-sheet::after { content: ""; position: absolute; z-index: -2; inset: -8px 0 auto; height: 12px; }       /* the pointer crosses here without closing it */
+.iv-tab.is-open .iv-sheet { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.iv-sheet a { position: relative; display: flex; align-items: center; min-height: 50px; padding-inline: 6px; color: var(--iv-blue); font: 900 1.3125rem/1.15 var(--iv-display); white-space: nowrap; transition: color .16s; }
+.iv-sheet li + li a::before { content: ""; position: absolute; left: 6px; right: 6px; top: 0; border-top: 2px dotted currentColor; opacity: .32; }
+.iv-sheet a span { transition: transform .2s var(--iv-ease); }
+:is(.iv-head) .iv-sheet a:is(:focus-visible, :hover) { color: var(--tint); }
+.iv-sheet a:is(:focus-visible, :hover) span { transform: translateX(6px); }
+.iv-sheet--cat { display: grid; grid-template-columns: max-content 176px; gap: 26px; }
+.iv-sheet__cat { position: absolute; right: 14px; bottom: 6px; width: 196px; height: auto; max-width: none; transform: translateY(12px); transition: transform .38s var(--iv-spring) .05s; clip-path: inset(-20px -20px 0 -20px); }
+.iv-tab.is-open .iv-sheet__cat { transform: none; }
+:is([data-look="paper"], [data-look="night"]) .iv-sheet::before { border: 0; border-image: none; background: var(--sheet); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--head-fg) 32%, transparent); filter: none; }
+:is([data-look="paper"], [data-look="night"]) .iv-sheet a { color: var(--head-fg); font: 600 1.0625rem/1.2 var(--iv-text); }
+/* without scripts: no menu button, so the links stand in a second row on small screens */
+html:not(.js) :is(.iv-tab__more, .iv-head .iv-burger) { display: none; }
+html:not(.js) .iv-head { position: relative; }
+html:not(.js) .iv-head__in { flex-wrap: wrap; height: auto; }
+html:not(.js) .iv-head__nav { display: block; order: 3; width: 100%; height: auto; }
+html:not(.js) .iv-head__nav > ul { flex-wrap: wrap; height: auto; }
+html:not(.js) .iv-tab:is(:hover, :focus-within) .iv-sheet { visibility: visible; opacity: 1; transform: none; }
+
+/* ── the wordmark, letter by letter, once per visit of the pointer ── */
+.iv-head__logo svg > g { transform-box: fill-box; transform-origin: 50% 100%; }
+.iv-head__logo.is-playing svg > g { animation: iv-letter .52s var(--iv-ease) both; animation-delay: calc(var(--i) * 38ms); }
+.iv-head__logo.is-playing svg > g#accent { transform-origin: 50% 50%; animation: iv-accent .95s cubic-bezier(.3, .7, .4, 1) both; animation-delay: .2s; }
+@keyframes iv-letter { 30% { transform: translateY(-11px) rotate(var(--r, 3deg)); } 62% { transform: translateY(2px) scale(1.04, .95); } }
+@keyframes iv-accent { 22% { transform: translate(5px, -30px) rotate(75deg); } 46% { transform: translate(9px, 2px) rotate(190deg); } 64% { transform: translate(4px, -12px) rotate(280deg); } 84% { transform: translate(0, 1px) rotate(352deg); } 100% { transform: rotate(360deg); } }
+
+/* ── the menu on phones and tablets: a poster ── */
+.iv-poster { width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: env(safe-area-inset-top, 0px) 0 0; border: 0; background: var(--head-bg); overflow: hidden auto; overscroll-behavior: contain; clip-path: inset(0 0 100% 0); transition: clip-path .24s cubic-bezier(.5, 0, .8, .4); }
+.iv-poster.is-in { clip-path: inset(0); transition: clip-path .46s cubic-bezier(.2, .85, .25, 1); }
+.iv-poster[open] { display: flex; flex-direction: column; }
+.iv-poster::backdrop { background: none; }
+html:has(.iv-poster[open]) { overflow: hidden; }
+.iv-poster__top { flex: none; width: 100%; }
+.iv-poster__nav { flex: 1 0 auto; position: relative; display: grid; align-content: center; padding: 6px max(var(--head-edge), env(safe-area-inset-left, 0px)) 14px; }
+.iv-poster__nav ol { counter-reset: n; }
+.iv-poster__nav li { counter-increment: n; }
+.iv-poster__nav a { display: flex; align-items: baseline; gap: .34em; width: max-content; max-width: 100%; min-height: 48px; padding-block: .1em .14em; font: 900 clamp(2rem, min(13.6vw, 6.8dvh), 5.25rem)/1.08 var(--iv-display); letter-spacing: -.012em; }
+.iv-poster__nav a::before { content: counter(n, decimal-leading-zero); flex: none; width: 1.5em; font: 700 max(.36em, 15px)/1 var(--iv-text); letter-spacing: 0; color: var(--tint); }
+.iv-poster__nav a > span { transition: transform .22s var(--iv-ease); }
+.iv-poster__nav a[aria-current], .iv-poster__nav a:active { color: var(--tint); }
+.iv-poster__nav a[aria-current] > span { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .1em; text-decoration-skip-ink: none; }
+@media (hover: hover) { .iv-poster__nav a:hover { color: var(--tint); } .iv-poster__nav a:hover > span { transform: translateX(8px); } }
+.iv-poster__foot { flex: none; position: relative; display: grid; justify-items: start; gap: 12px; padding: 0 max(var(--head-edge), env(safe-area-inset-left, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)); }
+.iv-poster__foot .iv-talk { min-height: 56px; font-size: 1.25rem; }
+.iv-poster__foot li a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: 1.0625rem; font-weight: 700; }
+.iv-poster__foot li a > span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.iv-poster__cat { position: absolute; right: max(-6px, env(safe-area-inset-right, 0px)); bottom: 0; width: min(54vw, 330px); overflow: clip; pointer-events: none; }   /* clipped, so the hidden cat adds no scroll */
+.iv-poster__cat img { display: block; width: 100%; height: auto; max-width: none; }
+
+/* two painted scraps beside the short words */
+.iv-poster[data-look="butter"] .iv-poster__nav::before, .iv-poster[data-look="butter"] .iv-poster__nav::after { content: ""; position: absolute; right: clamp(26px, 9vw, 120px); bottom: 17%; width: clamp(44px, 13vw, 96px); aspect-ratio: 1; background: url("../../assets/brand/decor/star-pink.svg") center / contain no-repeat; transform: scale(0) rotate(-60deg); }
+.iv-poster[data-look="butter"] .iv-poster__nav::after { right: clamp(84px, 24vw, 250px); bottom: 9%; width: clamp(22px, 6vw, 44px); background-image: url("../../assets/brand/decor/sparkle-red.svg"); }
+.iv-poster[data-look="butter"].is-in .iv-poster__nav::before, .iv-poster[data-look="butter"].is-in .iv-poster__nav::after { transform: none; transition: transform .5s var(--iv-spring) .46s; }
+
+/* it opens in one movement: the sheet comes down, the lines follow, TÉ looks over the edge last */
+.iv-poster__nav li, .iv-poster__foot > :not(.iv-poster__cat) { opacity: 0; transform: translateY(22px); }
+.iv-poster__foot > :not(.iv-poster__cat) { transform: translateY(12px); }
+.iv-poster__cat img { transform: translateY(102%); }
+.iv-poster.is-in :is(.iv-poster__nav li, .iv-poster__foot > :not(.iv-poster__cat)) { opacity: 1; transform: none; transition: opacity .24s, transform .42s var(--iv-ease); transition-delay: calc(90ms + var(--i, 0) * 34ms); }
+.iv-poster.is-in .iv-poster__cat img { transform: none; transition: transform .62s cubic-bezier(.3, 1.35, .5, 1) .42s; }
+
+@media (max-height: 40em) {
+  .iv-poster__cat { display: none; }
+  .iv-poster__foot ul { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 4.6vw, 24px); }
+  .iv-poster__foot li a { font-size: .9375rem; }
+}
+/* a phone on its side: two columns */
+@media (max-height: 30em) and (min-width: 34em) {
+  .iv-poster__nav ol { display: grid; grid: repeat(3, auto) / auto-flow auto; justify-content: start; column-gap: clamp(32px, 9vw, 96px); }
+  .iv-poster__nav a { font-size: clamp(1.75rem, 10dvh, 2.5rem); }
+  .iv-poster__foot { grid-template-columns: auto 1fr; align-items: center; column-gap: 32px; }
+  .iv-poster__cat { display: block; width: min(30vw, 58dvh); }
+  .iv-poster[data-look] .iv-poster__nav::before, .iv-poster[data-look] .iv-poster__nav::after { content: none; }
+}
+@media (min-width: 44em) and (min-height: 50em) {
+  .iv-poster__nav a { font-size: clamp(2rem, 8.4dvh, 7rem); }
+  .iv-poster__foot .iv-talk { min-height: 64px; font-size: 1.5rem; }
+  .iv-poster__foot li a { font-size: 1.25rem; min-height: 48px; }
+  .iv-poster__cat { width: 370px; }
+  .iv-poster[data-look] .iv-poster__nav::before { bottom: 30%; }
+  .iv-poster[data-look] .iv-poster__nav::after { bottom: 21%; }
+}
+
+/* ── room for the button, then for the links ── */
+@media (min-width: 36em) { .iv-head .iv-talk { display: inline-flex; } }
+@media (min-width: 70em) {
+  :root { --header-h: 84px; }
+  .iv-head__in { height: 84px; }
+  .iv-head__logo :is(img, svg) { width: 148px; }
+  .iv-head.is-compact .iv-head__in { height: 66px; }
+  .iv-head.is-compact .iv-head__logo :is(img, svg) { width: 122px; }
+  html .iv-head__in { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(20px, 2.4vw, 40px); }
+  html .iv-head__end { justify-content: flex-end; }
+  html .iv-head__nav { display: block; height: 100%; }
+  html .iv-head .iv-burger { display: none; }
+}
+@media (min-width: 80em) { html .iv-head__nav { font-size: 1.0625rem; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.iv-head, .iv-poster), :is(.iv-head, .iv-poster) *, :is(.iv-head, .iv-poster) *::before, :is(.iv-head, .iv-poster) *::after { transition: none !important; animation: none !important; }
+}
+/* first screens made for the older, see-through header */
+
+@media print { .iv-head, .iv-poster { display: none; } }

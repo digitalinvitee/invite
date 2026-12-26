@@ -109,7 +109,7 @@ export function initDirections() {
         const n = { v: 0 }; const done = out.innerHTML;
         gsap.to(n, {
           v: total, duration: 1.1, ease: 'power2.out', delay: .1 + i * .08,
-          onUpdate: () => { const v = Math.round(n.v); out.textContent = `${v >= 1000 ? `${Math.floor(v / 1000)} ${String(v % 1000).padStart(3, '0')}` : v} ₾`; },
+          onUpdate: () => { const v = Math.round(n.v); out.textContent = `€${v.toLocaleString('en-GB')}`; },
           onComplete: () => { out.innerHTML = done; },
         });
       });
@@ -162,7 +162,7 @@ export function initDirections() {
     }
   }
 
-  // Portfolio windows tip up in perspective as they arrive. A composition of several panes (KAI, SOLÉA HOUSE) tips as
+  // Portfolio windows tip up in perspective as they arrive. A composition of several panes  tips as
   // one piece, and its panes then drift apart by their data-depth (percent of their own height), so the layers separate.
   document.querySelectorAll('.expo__item').forEach((item) => {
     const stage = item.querySelector('.duo, .layers') || item.querySelector('.win'); const copy = item.querySelector('.expo__copy');

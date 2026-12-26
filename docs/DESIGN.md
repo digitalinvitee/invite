@@ -1,5 +1,7 @@
 # Creative direction
 
+> Written before the redesign and kept as history. Since 26 December 2026 the site is in English only and shows no website projects. What holds now: `CLAUDE.md` and `docs/brand/`.
+
 ## Position
 
 **A digital experience studio for brands with something to reveal.**

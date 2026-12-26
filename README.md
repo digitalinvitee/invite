@@ -1,6 +1,6 @@
 # INVITÉ Studio website
 
-The INVITÉ Studio site: a homepage with the signal intro and, in order, the hero, What we make (the three kinds of work and who each is for), 001 Launch campaigns, 002 Websites, 003 Invitations, Why INVITÉ (with Fig. 01), How it works (four steps) and Start a project; three case studies (Casa Gelso, Jetour, NEXORA), privacy and legal notices, and a 404 page. In English and Georgian (`/ka/`).
+The website of INVITÉ Studio, in English only: a homepage, a page for each of the three services (invitations, campaigns, websites), three case studies (Casa Gelso, Jetour, NEXORA), privacy and legal notices, and a 404 page. It is being redesigned; start with `CLAUDE.md` and `docs/brand/`.
 
 The homepage sections added in the November 2026 refresh were styled in `css/sections.css` (what is still used is in `css/shared.css`) and are moved by `js/home/HomeMotion.js`; `docs/REFRESH.md` explains the decisions.
 
@@ -37,13 +37,15 @@ The intro never plays on a link to a section (`/#contact`), on the way back from
 ```
 index.html              homepage
 CNAME                   the custom domain for GitHub Pages (invitee.ge): keep it in the root of the published branch
-work/index.html         only sends old links to the homepage (the gallery was removed in December 2026); same in ka/work/
+work/index.html         only sends old links to the homepage (the gallery was removed in December 2026)
 work/casa-gelso/        case study
 work/jetour/            case study
 work/nexora/            case study (studio concept: corporate event invitation, 003)
-work/kai/ savane/ solea-house/   only send old links to the live websites (the case pages of the concept websites were removed in December 2026)
+work/kai/ savane/ solea-house/ ka/   only send old links on; written by tools/build-redirects.mjs
+_data/projects.json     every project and whether it is public (docs/brand/PROJECTS.md)
+_archive/               what left the site: the website concepts and the Georgian version
 privacy/  legal/        notices (DRAFTS, see below)
-404.html                "No signal" page; self-contained, assumes the site is at the domain root
+404.html                self-contained, assumes the site is at the domain root
 css/                    tokens.css (design tokens) → base → components → page styles
 js/main.js              entry point; each module starts independently
 js/offline.js           GENERATED single-file copy for opening pages from disk (see above)
@@ -62,7 +64,7 @@ css/catalog.css         the "See Project Catalog" row, the catalog drawer, the c
 tools/render-solutions.mjs  writes the Creative Solutions tiles, details and project catalogs into index.html from solutions.js and projects.js
 js/contact/             form logic (the four-step project brief, Just say hello) and delivery (FormService)
 js/audio/               sound: AudioController (toggle, intro TV), Soundscape (music + interface sounds), SoundDesign (wiring)
-js/i18n/en.js           UI strings used by scripts (a Georgian file can sit next to it)
+js/i18n/en.js           UI strings used by scripts
 server/                 optional Cloudflare Worker for the contact form
 assets/                 fonts (+ licences), images, video, icons, share images
 docs/                   AUDIT.md (what was found in the first site), ARCHITECTURE.md, DESIGN.md, REFINEMENT.md (what changed in this round, and what to decide)
@@ -70,12 +72,17 @@ docs/                   AUDIT.md (what was found in the first site), ARCHITECTUR
 
 The header, menu and footer markup is repeated in every page (there is no templating). If you change navigation, update `index.html`, every `work/*/index.html`, `privacy/`, `legal/` and `404.html`.
 
-## Two languages: English and Georgian
+## Building the pages
 
-English pages are the source; the Georgian pages under `/ka/` are generated from them with
-`node tools/build-ka.mjs` (text in `i18n/ka/*.json` and `js/i18n/ka.js`, typography in `css/georgian.css`).
-After editing any English page, run `node tools/build-ka.mjs --check` and then `node tools/build-ka.mjs`.
-Details and the glossary: [docs/LOCALIZATION.md](docs/LOCALIZATION.md).
+The site is plain HTML, but some parts are written by scripts. After a change, in this order:
+
+```bash
+node tools/build-nav.mjs && node tools/build-projects.mjs && node tools/build-redirects.mjs && node tools/apply-prices.mjs && node tools/build-sitemap.mjs && node tools/build-offline.mjs
+```
+
+`node tools/stamp.mjs` comes last and only before a launch: it gives every changed file a new address. The first four take `--check`, which writes nothing.
+
+The Georgian version closed on 26 December 2026. Every `/ka/` address sends the visitor to the same page in English, and all translations are in `_archive/georgian/`.
 
 ## Creative Solutions: four services and their project catalogs
 
@@ -107,7 +114,7 @@ A catalog is set in one of three layouts, chosen per service with `catalogLayout
 To add a project:
 
 1. Put a real cover image in `assets/img/work/<project>/` (`.webp` or `.jpg`; smaller versions are optional, for `coverSrcset`). **No image, no project.** Never use a stand-in picture for a project.
-2. In `js/solutions/projects.js`, copy the template at the bottom, fill it in and paste it into the list. Give it a `status` that is true: `'live'` (a working experience exists online), `'in-development'`, or `'concept'` (an INVITÉ idea, not client work; say so in `projectType`). Add `caseStudyUrl` only when that page exists in this site, and `liveUrl` only for a working `https://` address (it is used for a `'live'` project, and for a `'concept'` that is a working demo, like SAVANE).
+2. In `js/solutions/projects.js`, copy the template at the bottom, fill it in and paste it into the list. Give it a `status` that is true: `'live'` (a working experience exists online), `'in-development'`, or `'concept'` (an INVITÉ idea, not client work; say so in `projectType`). Add `caseStudyUrl` only when that page exists in this site, and `liveUrl` only for a working `https://` address (it is used for a `'live'` project, and for a `'concept'` that is a working demo).
 3. Run `node tools/render-solutions.mjs` in the project folder. It checks the list (image files that do not exist, a case-study page that does not exist, an unknown service id, a duplicate id, a live address that is not `https://`) and **stops without touching `index.html`** if anything is wrong, saying what to fix. Otherwise it rewrites the tiles, details and catalogs in `index.html`.
 4. If you open pages straight from the folder (double-click) after changing anything in `js/`, also run `python3 tools/build-offline.py`. Editing only `projects.js` and running step 3 needs no offline step, because the catalog markup is written into `index.html`.
 
@@ -141,7 +148,7 @@ Each service in `solutions.js` also has `projectStatus`, `projectUrl`, `previewI
 
 ## How it works: the four steps
 
-The four steps are a plain numbered list in `index.html` (`#process`): a number, a name and one sentence each. Change the words there (and the Georgian in `i18n/ka/home.json`, then `node tools/build-ka.mjs`). The line of light that fills as the section scrolls by, and the step numbers that light in turn, come from `js/home/HomeMotion.js` and `css/sections.css`; across on a wide screen, down the left edge on a phone. Without JavaScript or with reduced motion the line is full and nothing moves. Any number of steps works; the grid has four columns, so change `.process__steps` in `css/sections.css` for a different count.
+The four steps are a plain numbered list in `index.html` (`#process`): a number, a name and one sentence each. Change the words there. The line of light that fills as the section scrolls by, and the step numbers that light in turn, come from `js/home/HomeMotion.js` and `css/sections.css`; across on a wide screen, down the left edge on a phone. Without JavaScript or with reduced motion the line is full and nothing moves. Any number of steps works; the grid has four columns, so change `.process__steps` in `css/sections.css` for a different count.
 
 ## Before going live: required
 
@@ -163,7 +170,7 @@ The files in the ZIP sit at its root (`index.html`, `CNAME`, `css/`, `js/`, `ass
 
 The form sends both "Start a project" and "Just say hello" to your Google Apps Script web app (`forms.appsScriptUrl` in `js/config.js`). The script saves each enquiry as a row in the **Inquiries** tab (Full Name, Email Address, Company or Brand, Project Type, Project Description, Estimated Budget, Project Timeline, Additional Notes, Submission Date & Time) and emails you. A "Just say hello" message is saved as Project Type **General Inquiry** with the message as its description.
 
-The project-type choices are the four cards of step 1, which is also the price calculator: Creative Website, Private or Corporate Event, Launch & Interactive Experience and Something Else. These are the values the sheet receives; visitors see shorter names (Website, Invitation, Campaign, Something else). The calculator estimate is sent as **Estimated Budget**. The "Plan your launch", "Start your website" and "Plan your invitation" buttons at the end of each homepage section preselect the matching value. "Start a project like this" (in each Details panel) and the "Start a project" button of each catalog preselect the matching one, and that text is what lands in **Project Type**. Rows saved before the service update keep their earlier values (for example "Interactive Experience"). The Apps Script does not check the value, so nothing has to change there; the optional `server/contact-worker.js` accepts both the new and the earlier choices.
+The project types are Invitation, Campaign and Website. An optional list under them holds the packages of `data/prices.json` with their euro prices; the chosen one is sent as **Estimated Budget**, for example "Signature, €60". A "Choose …" button in the price section and an address such as `/?service=invitation&package=signature#contact` choose it in advance.
 
 The form code (`js/contact/FormService.js` and `js/config.js`) is exactly as it was before this round, so the Apps Script keeps working without a change. The only edit in `js/contact/ContactForm.js` is on the page side: pressing Continue, Back or Send used to make the field you were in show its error message first, which moved the button out from under the pointer, so the press was lost. A small guard in `setupForm` now lets that press do its own check.
 
@@ -204,7 +211,6 @@ There are no cookies, no analytics and no third-party requests (apart from the f
 
 ## Known limitations
 
-- Georgian is prepared but not translated. UI strings live in `js/i18n/en.js` and page copy is in the HTML. Archivo has no Georgian glyphs, so a Georgian version needs a Georgian-capable typeface (for example Noto Sans Georgian or FiraGO).
 - Testing was automated in headless Chromium with software WebGL (SwiftShader). Check on real devices before launch, especially iOS Safari and a low-end Android phone.
 
 ## Birthdays: Ana's 37th
@@ -215,6 +221,8 @@ The Birthdays group now shows a real invitation instead of the "designed on requ
 homepage invitations, the *Open a live invitation* line, and the gallery's Birthdays group with its WhatsApp action.
 
 ## November 2026: NEXORA and SAVANE
+
+> History. SAVANE, KAI and SOLÉA HOUSE left the site on 26 December 2026 (`docs/brand/PROJECTS.md`), and so did the Georgian pages.
 
 Two projects were added to the portfolio, in both languages, without changing the structure of the site.
 

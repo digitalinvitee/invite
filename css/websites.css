@@ -1,84 +1,14 @@
-/* Websites page. The first screen is the KAI restaurant itself; scrolling turns that picture into its website.
-   Then two more sites, each playing on a screen in its own rendered set, three plans, how it starts, questions, the end.
-   Type, buttons, cards, questions and colours come from css/system.css; this file only lays the page out.
-   Script: js/websites/WebsitePage.js (GSAP). */
+/* Websites page: the prices and the five steps. The parts above them are css/brand/websites.css.
+   Type, buttons, cards, questions and colours come from css/system.css; this file only lays these two out. */
 .wx-lit { display: block; }
-.wx-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-html[lang] body.web-page .wx-kind { display: block; margin-bottom: 16px; font: 500 var(--s-text)/1.4 var(--s-body); letter-spacing: 0; }
 
-/* ── 1. the restaurant becomes its website ── */
-.wx-film { position: relative; background: var(--ink); color: var(--porcelain); }
-.wx-pin { position: relative; }
-.wx-stage { position: absolute; inset: 0 0 auto; height: 100svh; overflow: hidden; background: #1A1A1A; }
-.cam-page .wx-stage img, .cam-page .wx-stage picture { display: block; width: 100%; max-width: none; }
-.cam-page .wx-stage__photo img { height: 100%; object-fit: cover; }
-.wx-stage__photo { height: 100%; }
-.wx-stage :is(.wx-stage__page, .wx-stage__vid) { display: none; }
-.wx-first { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; min-height: 100svh; box-sizing: border-box; padding: 120px 0 clamp(36px, 5vh, 64px); }
-.wx-veil { position: absolute; inset: 0 0 auto; height: 100svh; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(16, 16, 16, .96) 4%, rgba(16, 16, 16, .72) 36%, transparent 70%), linear-gradient(180deg, rgba(16, 16, 16, .6), transparent 18%); }
-.wx-first__row { display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; margin-top: 24px; }
-.cam-page .wx-first .wx-acts { flex-wrap: nowrap; }
-.wx-phone { display: none; }
-.cam-page .wx-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 96px var(--cp-pad); }
-.cam-page .wx-steps p { margin-top: 14px; max-width: 24em; font-size: var(--s-lead); line-height: 1.55; text-wrap: pretty; }
-.cam-page .wx-in { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-
-/* with the script: one screen that stays while the page scrolls */
-.is-film.wx-film { height: 520vh; }
-.is-film .wx-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.is-film .wx-stage { inset: auto; width: var(--sw); height: var(--sh); left: var(--sx); top: var(--sy); transform-origin: 50% 50%; box-shadow: 0 40px 120px rgba(0, 0, 0, .6); }
-.is-film .wx-first { position: absolute; inset: 0; }
-.is-film .wx-stage__page { position: absolute; inset: 0 auto auto 0; display: block; height: auto; opacity: 0; }
-.cam-page .wx-steps { position: relative; z-index: 2; }
-.cam-page .is-film .wx-steps { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
-.cam-page .is-film .wx-steps a { pointer-events: auto; }
-.is-film .wx-steps li { position: absolute; left: var(--cp-pad); top: calc(50% + 26px); width: var(--tw, 27vw); translate: 0 -50%; opacity: 0; visibility: hidden; }
-@media (min-width: 90em) { .is-film .wx-steps li { left: calc(50vw - 720px + var(--cp-pad)); } }
-.is-film .wx-phone { position: absolute; z-index: 3; display: block; right: var(--pr, 9vw); bottom: 5vh; height: min(74vh, 700px); aspect-ratio: 390 / 844; box-sizing: content-box; overflow: hidden; border: 9px solid #050505; border-radius: 46px; outline: 1px solid rgba(247, 247, 245, .28); background: #1A1A1A; box-shadow: 0 40px 100px rgba(0, 0, 0, .7); opacity: 0; visibility: hidden; }
-.cam-page .wx-phone video, .cam-page .wx-stage__vid { width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.wx-phone video { display: block; }
-
-/* ── 2. the work, filmed ── */
-.wx-case { position: relative; overflow: clip; }
-.wx-case + .wx-case { padding-top: 0 !important; }
-/* a rendered set across the whole page (tools/scenes/pages.py); the film plays on its screen, whose place the script printed */
-.wx-set { position: relative; margin-top: var(--s-gap); overflow: clip; background: var(--porcelain-2); }
-.wx-set__in { position: relative; transform-origin: 50% 46%; }
-.wx-set__pic { display: block; }
-.cam-page .wx-set__pic img { display: block; width: 100%; max-width: none; height: auto; }
-.wx-open { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); overflow: hidden; border-radius: .6vw; }
-.wx-savane .wx-set { --x: 20.32%; --y: 10.7%; --w: 59.37%; --h: 65.97%; }
-.wx-solea .wx-set { --x: 20.32%; --y: 14%; --w: 59.37%; --h: 59.37%; }
-.cam-page .wx-open video { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; cursor: pointer; }
-.cam-page .wx-solea .wx-open video { width: 101.4%; }
-.cam-page .wx-open:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-.wx-pause { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(16, 16, 16, .62); color: #fff; cursor: pointer; }
-.wx-pause[hidden] { display: none; }
-.wx-pause::before { content: ""; position: absolute; inset: 15px 16px; border: solid currentColor; border-width: 0 4px; }
-.wx-pause.is-held::before { inset: 14px 14px 14px 17px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.cam-page .wx-case .wx-acts { margin-top: 32px; }
-
-/* ── 3. prices: three plans side by side, the same things in the same order ── */
-.cam-page .wx-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: var(--s-gap); }
-.wx-plan { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 0; overflow: hidden; }
-.wx-plan__pic { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #CFCDC8; }
-.cam-page .wx-plan__pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.wx-plan > :not(.wx-plan__pic) { margin: 0 var(--s-in); }
-.wx-plan__top { padding-top: var(--s-in); }
-.cam-page .wx-plan .s-tag { margin: 10px 0 0; padding: 5px 12px; }
-.cam-page .wx-plan__for { margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: balance; }
-.cam-page .wx-plan__sum { padding-top: 24px; }
-.cam-page .wx-plan__sum .s-price { display: block; }
-.cam-page .wx-plan__sum p { margin-top: 8px; font-size: 16px; line-height: 1.5; }
-.cam-page .wx-plan__list { padding: 24px 0; }
-.wx-plan__go { padding-bottom: var(--s-in); }
-.cam-page .wx-plan__go .x-btn { width: 100%; padding-inline: 14px; }
+/* ── prices: three plans side by side, the same things in the same order ── */
 .cam-page .wx-every { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 64px; margin-top: 72px; align-items: start; }
 .cam-page .wx-every ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
 .cam-page .wx-every .s-list > li { border-color: var(--s-rule); }
 .cam-page .wx-every--adds { margin-top: 48px; }
 
-/* ── 4. how it starts: the five steps of the home page, on one line ── */
+/* ── how it starts: the five steps of the home page, on one line ── */
 .cam-page .wx-start ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px 24px; margin-top: var(--s-gap); }
 .wx-start b { position: relative; display: block; padding-bottom: 22px; font: 700 56px/1 var(--s-num); font-stretch: 125%; letter-spacing: -.02em; }
 .wx-start b::before { content: ""; position: absolute; left: 0; right: -24px; bottom: 5px; height: 1px; background: var(--ink); }
@@ -89,40 +19,14 @@ html[lang] body.web-page .wx-kind { display: block; margin-bottom: 16px; font: 5
 .cam-page .wx-start p { margin-top: 10px; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
 .cam-page .wx-start .x-btn { margin-top: 56px; }
 
-/* ── the end: the building in the evening ── */
-.cam-page .cp-end .wx-acts { margin-top: 32px; }
-
 /* ── tablet ── */
 @media (max-width: 64em) {
   .cam-page .wx-start ol { grid-template-columns: repeat(2, 1fr); }
   .wx-start b::before { right: 0; }
-  .wx-first__row { grid-template-columns: minmax(0, 1fr); }
-  .cam-page .wx-plans { grid-template-columns: 1fr; }
-  .wx-plan { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; grid-row: auto; }
-  .wx-plan__pic { grid-row: 1 / -1; aspect-ratio: auto; min-height: 420px; }
   .cam-page .wx-every { grid-template-columns: 1fr; }
-  .is-film .wx-steps li { top: 92px; left: var(--cp-pad); right: var(--cp-pad); width: auto; translate: none; }
-  .cam-page .is-film .wx-steps p { margin-top: 10px; max-width: 24em; }
-  .is-film .wx-stage { border: 0; }
-  .is-film .wx-phone, .is-film .wx-stage__page { display: none; }
-  .is-film .wx-stage__vid { position: absolute; inset: 0; display: block; opacity: 0; }
 }
 /* ── phone ── */
 @media (max-width: 48em) {
-  .cam-page.web-page .cp-end .cp-others { margin-top: 28px; padding-bottom: 40px; }
-  .wx-first { padding-bottom: 28px; }
-  .wx-first__row { gap: 20px; margin-top: 16px; }
-  html[lang] body.web-page .wx-kind { margin-bottom: 10px; }
-  .cam-page .wx-first .s-lead { font-size: 16px; line-height: 1.5; }
-  .cam-page .wx-first .wx-acts { flex-wrap: wrap; gap: 12px; }
-  .cam-page .wx-first .x-btn { padding-inline: 16px; white-space: nowrap; }
-  .wx-veil { background: linear-gradient(0deg, rgba(16, 16, 16, .97) 18%, rgba(16, 16, 16, .8) 46%, transparent 74%), linear-gradient(180deg, rgba(16, 16, 16, .6), transparent 16%); }
-  .cam-page .wx-steps { grid-template-columns: 1fr; }
-  .cam-page .is-film .wx-steps p { font-size: 16px; line-height: 1.5; }
-  .cam-page .wx-case .x-btn { width: 100%; }
-  .cam-page .wx-case .wx-acts > div:first-child { width: 100%; }
-  .wx-plan { display: block; }
-  .wx-plan__pic { aspect-ratio: 3 / 2; min-height: 0; }
   .cam-page .wx-every ul, .cam-page .wx-start ol { grid-template-columns: 1fr; }
   .cam-page .wx-start ol { gap: 28px; }
   .cam-page .wx-start li { display: grid; grid-template-columns: 64px 1fr; }
@@ -131,8 +35,4 @@ html[lang] body.web-page .wx-kind { display: block; margin-bottom: 16px; font: 5
   .wx-start b::before, .wx-start b::after { display: none; }
   .cam-page .wx-start h3 { margin-top: 6px; }
   .cam-page .wx-start .x-btn { width: 100%; margin-top: 40px; }
-  .wx-savane .wx-set { --x: 7.12%; --y: 23.2%; --w: 85.76%; --h: 53.6%; }
-  .wx-solea .wx-set { --x: 7.12%; --y: 25.88%; --w: 85.76%; --h: 48.24%; }
-  /* the closing picture: the whole SAVANE building stays in view */
-  .cam-page.web-page .cp-end__pic img { object-position: 89% 60%; }
 }

@@ -1,5 +1,7 @@
 # Homepage refresh, November 2026
 
+> Written before the redesign and kept as history. All prices and amounts in lari below are history: the site has been in euro only since 26 December 2026 (`data/prices.json`). Since 26 December 2026 the site is in English only and shows no website projects. What holds now: `CLAUDE.md` and `docs/brand/`.
+
 A redesign of the homepage's message, composition and motion, built on the existing identity rather than replacing it.
 Both languages were rewritten together. Nothing was deployed or pushed.
 

@@ -1,0 +1,108 @@
+/* The campaigns page itself, on top of campaigns.css (whose base the websites page shares).
+   Order of the page: the wait, what a campaign is made of (shown with Casa Gelso), Jetour, prices, questions, one closing line.
+   Type, buttons, cards, questions and colours come from css/system.css. Script: js/campaigns/CampaignPage.js. */
+body.cam-page { --ca-ease: cubic-bezier(.2, .7, .2, 1); }
+
+/* ── the wait: enough light from the first second, and the rest is in the visitor's hand ── */
+.cp-hero__pic { -webkit-mask: radial-gradient(ellipse calc(22vmax + var(--o, 0) * 112vmax) calc(17vmax + var(--o, 0) * 100vmax) at var(--cx) var(--cy), #000 18%, transparent 100%); mask: radial-gradient(ellipse calc(22vmax + var(--o, 0) * 112vmax) calc(17vmax + var(--o, 0) * 100vmax) at var(--cx) var(--cy), #000 18%, transparent 100%); }
+.cp-hero .cp-acts { margin-top: 32px; }
+.cp-wait { grid-template-columns: auto 1fr auto; gap: 2px 36px; }
+.cam-page .cp-wait__day { min-width: 10.5em; font-variant-numeric: lining-nums tabular-nums; }
+.cam-page .cp-wait__hint { grid-column: 3; grid-row: 1; margin: 0; font-size: 16px; opacity: .86; }
+.cp-wait__range::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -13px; transition: scale .25s var(--ca-ease); }
+.cp-wait__range:is(:hover, :active)::-webkit-slider-thumb { scale: 1.22; }
+
+/* ── what a campaign is made of: a list, and the chosen part beside it ── */
+.cam-page .ca-parts { --w: 60%; position: relative; margin-top: clamp(44px, 5vw, 76px); }
+.cam-page .ca-part { width: calc(100% - var(--w) - clamp(32px, 5vw, 80px)); border-top: 1px solid var(--s-rule); }
+.cam-page .ca-part:last-child { border-bottom: 1px solid var(--s-rule); }
+.cam-page .ca-part > button { display: block; width: 100%; padding: 22px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cam-page .ca-part__t { display: block; font: var(--s-w) var(--s-h3)/1.35 var(--s-disp); transition: opacity .25s; }
+.cam-page .ca-part__p { display: block; max-width: 30em; font-size: var(--s-text); line-height: 1.6; text-wrap: pretty; }
+.cam-page .ca-pane { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--s-r); background: var(--porcelain-2); }
+.cam-page .ca-pane > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.cam-page .ca-pane > .cp-tz { position: absolute !important; inset: 0; aspect-ratio: auto !important; }
+
+
+.cam-page .ca-ask { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: var(--porcelain); }
+.cam-page .ca-ask__q, .cam-page .ca-ask__o { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px, 2.3vw, 36px); }
+.cam-page .ca-ask__q > p { margin-top: 8px !important; font-size: 16px; line-height: 1.5; }
+.cam-page .ca-ask__b { display: grid; margin-top: auto; padding-top: 12px; }
+.cam-page .ca-ask__b button { display: flex; align-items: center; justify-content: space-between; min-height: clamp(46px, 4vw, 60px); padding: 0; border: 0; border-top: 1px solid rgba(247, 247, 245, .3); background: none; color: inherit; font: 500 clamp(17px, 1.3vw, 19px)/1.2 var(--s-body); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cam-page .ca-ask__b button::after { content: ""; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; transition: background-color .2s, box-shadow .2s; }
+.cam-page .ca-ask__b button[aria-pressed="true"]::after { background: currentColor; box-shadow: inset 0 0 0 4px var(--ink); }
+.cam-page .ca-ask__o { background: var(--porcelain-2); color: var(--ink); }
+.cam-page .ca-ask__o dl { margin-top: 20px !important; border-top: 1px solid var(--ink); }
+.cam-page .ca-ask__o dl > div { padding: 14px 0; border-bottom: 1px solid var(--s-rule); }
+.cam-page .ca-ask__o dt { font-size: 15px; color: var(--graphite); }
+.cam-page .ca-ask__o dd { margin-top: 2px !important; min-height: 1.35em; font: 500 clamp(17px, 1.3vw, 19px)/1.35 var(--s-body); }
+.cam-page .ca-ask__o dl > div:last-child dd { min-height: 2.7em; }
+.cam-page .ca-ask__o > p { margin-top: auto !important; padding-top: 14px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+
+@media (min-width: 64.01em) {
+  .cam-page .ca-parts { min-height: calc((min(100vw, 1440px) - 2 * var(--cp-pad)) * .6 * .625); }
+  .cam-page .ca-pane { position: absolute; top: 0; right: 0; width: var(--w); visibility: hidden; }
+  .cam-page .ca-part.is-on > .ca-pane, .cam-page .ca-part.is-was > .ca-pane { visibility: visible; }
+  .cam-page .ca-part.is-on > .ca-pane { z-index: 1; }
+  .cam-page .ca-part:not(.is-on) .ca-part__t { opacity: .74; }
+  .cam-page .ca-part:not(.is-on) > button:hover .ca-part__t { opacity: 1; }
+  /* the text of the chosen part opens and the one before it closes in the same movement */
+  .cam-page .ca-part__p { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ca-ease), opacity .3s; }
+  .cam-page .ca-part__p > span { min-height: 0; overflow: hidden; }
+  .cam-page .ca-part__p > span::before { content: ""; display: block; height: 10px; }
+  .js .cam-page .ca-part:not(.is-on) .ca-part__p { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+}
+
+/* whose campaign it is */
+.cam-page .ca-by { display: grid; grid-template-columns: auto 1fr auto; gap: 18px clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(44px, 4.6vw, 70px); }
+.cam-page .ca-by__p { max-width: 36em; font-size: var(--s-text); line-height: 1.6; text-wrap: pretty; }
+
+/* ── Jetour: the name, four frames of its film, its figures ── */
+.cam-page .cp-jet .cp-film { gap: clamp(10px, 1.1vw, 20px); margin-top: var(--s-gap); }
+.cam-page .cp-jet .cp-film img { aspect-ratio: 4 / 5; object-position: 50% var(--y, 50%); }
+.cam-page .cp-jet .cp-film p { margin-top: 18px; }
+.cam-page .cp-jet .cp-film b { margin-bottom: 4px; font-size: clamp(24px, 2.6vw, 38px); }
+.cam-page .ca-jet__more { margin-top: clamp(28px, 3vw, 44px) !important; }
+
+/* ── prices: three cards that read from left to right, each one adding to the last ── */
+.cam-page .ca-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: var(--s-gap); }
+.cam-page .ca-plan { display: grid; grid-row: span 5; overflow: hidden; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding: var(--s-in); }
+.cam-page .ca-plan__pic { display: block; width: calc(100% + 2 * var(--s-in)); max-width: none; height: auto; margin: calc(-1 * var(--s-in)) calc(-1 * var(--s-in)) var(--s-in); aspect-ratio: 3 / 2; object-fit: cover; background: #CFCDC8; }
+.cam-page .ca-plan__n { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0 26px !important; font-size: 16px; }
+.cam-page .ca-plan li.is-base { color: var(--graphite); }
+.cam-page .ca-plan__go { padding-top: 24px !important; }
+.cam-page .ca-plan .x-btn { width: 100%; padding-inline: 14px; }
+.cam-page .ca-sep { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 64px; margin-top: 72px; }
+.cam-page .ca-note { margin-top: 20px !important; font-size: 16px; line-height: 1.6; }
+
+/* ── motion: the chosen picture is drawn over the last one ── */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64.01em) {
+  .cam-page .ca-part.is-on.is-new > .ca-pane { animation: ca-open .8s cubic-bezier(.7, 0, .2, 1) both; }
+  @keyframes ca-open { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+}
+
+@media (max-width: 64em) {
+  .cam-page .ca-part { width: 100%; }
+  .cam-page .ca-part > button { padding: 22px 0 18px; cursor: default; }
+  .cam-page .ca-part__p { margin-top: 8px; max-width: 36em; }
+  .cam-page .ca-pane { margin-bottom: 32px; }
+  .cam-page .ca-by { grid-template-columns: 1fr; justify-items: start; }
+  .cp-wait { grid-template-columns: 1fr auto; }
+  .cam-page .cp-wait__say { grid-column: 1 / -1; }
+  .cam-page .cp-wait__hint { grid-row: auto; grid-column: 1 / -1; margin-top: -8px; }
+}
+@media (max-width: 56em) {
+  .cam-page .ca-plans, .cam-page .ca-sep { grid-template-columns: 1fr; }
+  .cam-page .ca-plan { display: block; grid-row: auto; }
+}
+@media (max-width: 48em) {
+  .cam-page .cp-hero__lead { margin-top: 14px; }
+  .cp-hero .cp-acts { margin-top: 22px; }
+  .cp-hero__pic { -webkit-mask-image: radial-gradient(ellipse calc(24vmax + var(--o, 0) * 112vmax) calc(19vmax + var(--o, 0) * 100vmax) at var(--cx) var(--cy), #000 18%, transparent 100%); mask-image: radial-gradient(ellipse calc(24vmax + var(--o, 0) * 112vmax) calc(19vmax + var(--o, 0) * 100vmax) at var(--cx) var(--cy), #000 18%, transparent 100%); }
+  .cam-page .ca-pane:not(.ca-ask) { aspect-ratio: 4 / 3.4; }
+    .cam-page .ca-ask { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .cam-page .ca-ask__q, .cam-page .ca-ask__o { padding: 24px 20px; }
+  .cam-page .ca-ask__b { margin-top: 18px; padding-top: 0; }
+  .cam-page .ca-ask__b button { min-height: 54px; }
+  .cam-page .cp-jet .cp-film { gap: 26px 10px; }
+}

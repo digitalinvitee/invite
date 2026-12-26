@@ -1,29 +1,113 @@
 {
-  "_read_me": "Every price on the site, in Georgian lari (₾), for the English and the Georgian page alike. Change a number here, then run: node tools/apply-prices.mjs && node tools/build-ka.mjs. A number is one price; [6900, 12000] is a range. The words around each price (fixed price, from, per month, what is included) are in the pricing section of index.html and, in Georgian, in i18n/ka/home.json.",
-  "events": {
-    "simple": 75,
-    "ready": 129,
-    "custom": 249,
-    "corporate": 690,
-    "extra-language": 39,
-    "illustration": 99
-  },
-  "brand": {
-    "teaser": 590,
-    "launch": 990,
-    "full": 1290,
-    "page": 450,
-    "visuals": 250,
-    "animated": 290
-  },
-  "web": {
-    "onepage": 570,
-    "business": 1160,
-    "features": 1875,
-    "extra-language": 95,
-    "care": 99
-  },
-  "_lari_per_euro": 2.77,
-  "_euro_note": "National Bank of Georgia rate, 17 December 2026. Only for the approximate euro prices on the English pages; lari prices do not depend on it.",
-  "_note": "Set by the studio on 9 December 2026 (website copy document). Since 15 December 2026 the domain and hosting are included in the website prices for 1 year. Ad budgets are paid by the client and are not in these prices."
+  "_read_me": "Every price and package of the studio, in euro. This is the only place where they are written. Edit here, then run: node tools/build-projects.mjs && node tools/apply-prices.mjs && node tools/build-offline.mjs. The pages, the questions, the page titles, the structured data, the contact form and the WhatsApp messages follow.",
+  "_rules": "Set by the owner on 26 December 2026. Euro only, clean round numbers: no €29, €99 or €249, no decimals, no conversions, no crossed-out prices, no discounts, no artificial urgency. A price changes only on the owner's instruction.",
+  "_fields": "price: a whole number. from: true writes 'From €120', without it the price is fixed. per: 'month' writes '€40/month'. time: the verified delivery time, or null while the owner has not confirmed one ('Timeline in your offer'). short: the one line on the homepage. list: what is included. note: a limit worth knowing before choosing. start: the package behind 'From €30' wherever the service is introduced.",
+  "currency": "EUR",
+  "services": [
+    {
+      "id": "invitations",
+      "tab": "Invitations",
+      "name": "Digital Invitations",
+      "page": "invitations/",
+      "form": "Invitation",
+      "ask": "I am interested in a digital invitation.",
+      "start": "essential",
+      "packages": [
+        { "id": "essential", "name": "Essential", "price": 30, "time": "24 hours", "use": "For a birthday or a small party",
+          "short": "A simple invitation with the date, the place, a map and RSVP.",
+          "list": ["Simple digital invitation", "Personalised event details", "Date and time", "Location and map", "RSVP", "Shareable link", "Mobile-friendly design"] },
+        { "id": "signature", "name": "Signature", "price": 60, "time": "2 days", "recommended": true, "use": "For a wedding, engagement, christening or anniversary",
+          "short": "A design from the collection with your words, photos, programme, countdown and guest list.",
+          "list": ["Everything in Essential", "Choice from the invitation collection", "Animated opening where supported", "Personalised text and photos", "Countdown", "Event programme", "Music where supported", "Guest list"] },
+        { "id": "bespoke", "name": "Bespoke", "price": 120, "from": true, "time": "5–7 days", "use": "For a day that should look like no other",
+          "short": "Everything in Signature, with a look, colours, type and animations made only for you.",
+          "list": ["Everything in Signature", "Custom visual direction", "Personalised colour palette", "Custom typography", "Tailored animations", "Individual layout"] },
+        { "id": "corporate", "name": "Corporate", "price": 250, "from": true, "time": "5–10 days", "use": "For a conference, party or opening",
+          "short": "Your brand, a registration form, guest management and two languages.",
+          "list": ["Branded digital invitation", "Company logo and brand identity", "Event programme", "Registration form", "Guest management", "Guest list export", "Two languages for the invitation"] }
+      ],
+      "extras": [
+        { "id": "language", "name": "Additional language", "price": 15 },
+        { "id": "illustration", "name": "Custom illustration", "price": 40, "from": true },
+        { "id": "express", "name": "Express delivery", "price": 25, "note": "when our calendar allows" },
+        { "id": "save-the-date", "name": "Save the Date", "price": 20, "from": true }
+      ],
+      "terms": [
+        { "title": "Payment", "text": "You pay 50% when we start and the rest once you have seen the finished version on your phone." },
+        { "title": "Changes and guests", "text": "Every package includes RSVP and two rounds of changes. The number of guests never changes the price." }
+      ]
+    },
+    {
+      "id": "campaigns",
+      "tab": "Campaigns",
+      "name": "Creative Campaigns",
+      "page": "campaigns/",
+      "form": "Campaign",
+      "ask": "I am interested in a creative campaign.",
+      "start": "teaser",
+      "packages": [
+        { "id": "teaser", "name": "Teaser", "price": 250, "time": "5 days",
+          "short": "A Coming Soon page with a countdown and sign-up form, plus five social media visuals.",
+          "list": ["Coming Soon landing page", "Countdown", "Registration form", "Five social media visuals", "Coordinated visual identity"] },
+        { "id": "launch", "name": "Launch", "price": 450, "time": "7–10 days",
+          "short": "Everything in Teaser, plus three animated visuals and an interactive invitation with RSVP.",
+          "list": ["Everything in Teaser", "Three short animated social media visuals", "Interactive event invitation", "RSVP integration"] },
+        { "id": "full", "name": "Full Campaign", "price": 700, "from": true, "time": "14 days",
+          "short": "Everything in Launch, plus ad setup on Facebook and Instagram.",
+          "list": ["Everything in Launch", "Facebook and Instagram ad setup", "Campaign coordination within the agreed scope"],
+          "note": "Advertising spend is not included." },
+        { "id": "experience", "name": "Custom Experience", "price": 1000, "from": true, "time": null,
+          "short": "A campaign website of its own, with interactive storytelling and tailored animations.",
+          "list": ["Bespoke creative direction", "Interactive storytelling", "Custom campaign website", "Tailored animations", "Custom illustrations where agreed", "Project-specific functionality"],
+          "note": "Advertising spend is not included." }
+      ],
+      "extras": [
+        { "id": "page", "name": "Coming Soon page", "price": 150, "from": true },
+        { "id": "visuals", "name": "Five social media visuals", "price": 100 },
+        { "id": "animated", "name": "Three animated visuals", "price": 180, "from": true }
+      ],
+      "terms": [
+        { "title": "Advertising spend", "text": "It is not part of any price here. You pay it separately, straight to Facebook and Instagram. Nobody can promise how an ad will perform, so we do not." },
+        { "title": "Payment and changes", "text": "You pay 50% when we start and the rest once you have seen the finished version. Two rounds of changes are included in every package." }
+      ]
+    },
+    {
+      "id": "websites",
+      "tab": "Websites",
+      "name": "Custom Websites",
+      "page": "websites/",
+      "form": "Website",
+      "ask": "I am interested in a custom website.",
+      "start": "starter",
+      "packages": [
+        { "id": "starter", "name": "Starter", "price": 250, "time": "7 days", "use": "For a salon, a café or a freelancer",
+          "short": "One page with everything people need to know about your business and a contact form.",
+          "list": ["One-page website", "Responsive design", "Essential business information", "Contact form", "Social media integration", "Basic on-page SEO"] },
+        { "id": "business", "name": "Business", "price": 450, "time": "14 days", "use": "For a company, a clinic or a builder",
+          "short": "Up to five pages with their own visual direction and basic animations.",
+          "list": ["Up to five pages", "Custom visual direction", "Mobile-first design", "Contact forms", "Basic animations", "Basic on-page SEO"] },
+        { "id": "interactive", "name": "Interactive", "price": 750, "from": true, "time": null, "use": "For a brand with a story to tell",
+          "short": "A website that moves, tells a story as you scroll and answers when you touch it.",
+          "list": ["Creative website design", "Scroll-based animations", "Interactive storytelling", "Custom interactions", "Illustrated elements where agreed", "Tailored user experience"],
+          "note": "Complex 3D scenes and advanced character animation are quoted individually." },
+        { "id": "ecommerce", "name": "E-commerce", "price": 1000, "from": true, "time": null, "use": "For a shop that wants to sell online",
+          "short": "An online store with a catalogue, a cart and a checkout.",
+          "list": ["Online store", "Product catalogue", "Shopping cart", "Checkout integration", "Mobile-friendly shopping experience"],
+          "note": "We define the exact scope with you first. Payment provider fees are separate." }
+      ],
+      "extras": [
+        { "id": "extra-page", "name": "Additional page", "price": 60 },
+        { "id": "language", "name": "Additional language", "price": 80, "from": true },
+        { "id": "care", "name": "Website maintenance", "price": 40, "per": "month", "note": "small changes, updates and technical checks" },
+        { "id": "illustration", "name": "Custom illustrations", "price": 50, "from": true },
+        { "id": "3d", "name": "Custom 3D interactions", "price": 200, "from": true }
+      ],
+      "terms": [
+        { "title": "Included in every website", "text": "The domain in your name and hosting, both for 1 year. A layout of its own for phone, tablet and computer. Two rounds of changes." },
+        { "title": "Paid separately", "text": "Domain and hosting renewal from the second year, payment provider fees and any paid third-party service. Maintenance is optional." },
+        { "title": "Quoted individually", "text": "Complex 3D scenes, advanced character animation, custom backends such as bookings and admin panels, and large online stores." },
+        { "title": "Payment", "text": "You pay 50% when we start and the rest once you have seen the finished version on your phone." }
+      ]
+    }
+  ]
 }

@@ -227,26 +227,19 @@
 .expo--a .reel__cap { flex-direction: column; align-items: flex-start; gap: .1rem; }
 .theme-dark .reel__screen { border-color: #0B0B0B; box-shadow: 0 30px 60px -20px #000; }
 
-/* 002: two websites, two different frames. KAI is one wide window with the menu page standing behind it;
-   SOLÉA HOUSE is a tall window with a second page laid over its lower corner. The panes drift apart a little
-   on scroll (--drift, set by js/directions/Directions.js), so the depth reads without a shadow doing all the work. */
+/* 002: websites. No projects of this kind are public yet; the older frames are in _archive/websites/css/directions.css */
 .expo--b { row-gap: clamp(3.5rem, 7vw, 6.5rem); }
-.expo__item--kai, .expo__item--solea, .expo__item--savane { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap, 1.5rem); }
 .duo__back, .duo__front, .layers__tall, .layers__front { translate: 0 var(--drift, 0px); }
 /* A dark window keeps visible controls in its bar, whichever room it stands in. */
 .win--dark .win__bar { color: var(--porcelain); }
 
-.expo__item--kai, .expo__item--savane { align-items: end; }
 .duo { grid-column: 1 / span 8; position: relative; padding-top: 10%; }
 .duo__front { position: relative; z-index: 2; width: 76%; }
 .duo__back { position: absolute; top: 0; right: 0; width: 52%; z-index: 1; box-shadow: 0 24px 50px -30px rgb(11 11 11 / .35); }
-.expo__item--kai .expo__copy, .expo__item--savane .expo__copy { grid-column: 9 / -1; margin-top: 0; padding-bottom: .5rem; }
 
-.expo__item--solea { align-items: center; }
 .layers { grid-column: 5 / -1; grid-row: 1; position: relative; padding-bottom: 11%; }
 .layers__tall { width: 40%; margin-left: auto; margin-right: 2%; }
 .layers__front { position: absolute; left: 0; bottom: 0; width: 70%; z-index: 2; }
-.expo__item--solea .expo__copy { grid-column: 1 / span 4; grid-row: 1; margin-top: 0; }
 
 /* The live-site action: the site's mono label voice, with the arrow that says it leaves for another site. */
 .btn--live { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .08em; text-transform: uppercase; gap: .5em; margin-top: .35rem; }
@@ -257,7 +250,6 @@
   .duo { grid-column: 1 / -1; padding-top: 14%; }
   .duo__front { width: 84%; }
   .duo__back { width: 58%; }
-  .expo__item--kai .expo__copy, .expo__item--solea .expo__copy, .expo__item--savane .expo__copy { grid-column: 1 / -1; grid-row: auto; margin-top: var(--space-m); }
   .layers { grid-column: 1 / -1; padding-bottom: 12%; }
   .layers__tall { width: 50%; margin-right: 0; }
   .layers__front { width: 80%; }

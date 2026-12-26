@@ -37,7 +37,7 @@ import { initCatalogSpreads } from './CatalogSpreads.js?v=2612221821';
 import { motion } from '../core/motion.js?v=2612221821';
 import { $, $$ } from '../core/dom.js?v=2612221821';
 import { audio } from '../audio/AudioController.js?v=2612221821';
-import { t, language } from '../i18n/index.js?v=2612221821';
+import { t } from '../i18n/index.js?v=2612221821';
 
 /* Links to the five services that existed before the three-service update still land somewhere useful.
    "Bring people together" was about invitations and replies, which is now service 004. */
@@ -222,18 +222,13 @@ function filters(region) {
       li.hidden = !on;
       if (on) shown++;
     });
-    // The group is named as the visitor reads it: the button's own label (in English the same as the filter value).
-    const group = language === 'en' ? wanted : b.textContent.trim();
-    if (status) status.textContent = wanted === '*' ? t('catalog.statusAll', { count: items.length }) : t('catalog.statusSome', { shown, count: items.length, group });
+    if (status) status.textContent = wanted === '*' ? t('catalog.statusAll', { count: items.length }) : t('catalog.statusSome', { shown, count: items.length, group: wanted });
     audio.play('tick', { freq: 1046.5 });
   }));
 }
 
 /* ── 2. Demonstration links from the data ───────────────────────────── */
 function syncLinks(root) {
-  // The Georgian pages are generated from the English page after the build step has written these links,
-  // so they already carry the same targets; rewriting them here would put English text back.
-  if (language !== 'en') return;
   $$('[data-sol-detail]', root).forEach((panel) => {
     const data = solutions.find((s) => s.id === panel.dataset.solDetail);
     const box = $('[data-sol-extras]', panel);

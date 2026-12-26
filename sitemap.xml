@@ -1,60 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/build-sitemap.mjs -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://invitee.ge/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/"/></url>
-  <url><loc>https://invitee.ge/ka/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/"/></url>
-  <url><loc>https://invitee.ge/websites/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/websites/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/websites/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/websites/"/></url>
-  <url><loc>https://invitee.ge/ka/websites/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/websites/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/websites/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/websites/"/></url>
-  <url><loc>https://invitee.ge/campaigns/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/campaigns/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/campaigns/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/campaigns/"/></url>
-  <url><loc>https://invitee.ge/ka/campaigns/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/campaigns/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/campaigns/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/campaigns/"/></url>
-  <url><loc>https://invitee.ge/invitations/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/invitations/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/invitations/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/invitations/"/></url>
-  <url><loc>https://invitee.ge/ka/invitations/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/invitations/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/invitations/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/invitations/"/></url>
-  <url><loc>https://invitee.ge/work/casa-gelso/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/casa-gelso/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/casa-gelso/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/casa-gelso/"/></url>
-  <url><loc>https://invitee.ge/ka/work/casa-gelso/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/casa-gelso/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/casa-gelso/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/casa-gelso/"/></url>
-  <url><loc>https://invitee.ge/work/jetour/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/jetour/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/jetour/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/jetour/"/></url>
-  <url><loc>https://invitee.ge/ka/work/jetour/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/jetour/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/jetour/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/jetour/"/></url>
-  <url><loc>https://invitee.ge/work/nexora/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/nexora/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/nexora/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/nexora/"/></url>
-  <url><loc>https://invitee.ge/ka/work/nexora/</loc><lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://invitee.ge/work/nexora/"/>
-    <xhtml:link rel="alternate" hreflang="ka" href="https://invitee.ge/ka/work/nexora/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://invitee.ge/work/nexora/"/></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://invitee.ge/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://invitee.ge/invitations/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://invitee.ge/campaigns/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://invitee.ge/websites/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://invitee.ge/work/casa-gelso/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://invitee.ge/work/jetour/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://invitee.ge/work/nexora/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

@@ -1,9 +1,9 @@
 /* ==========================================================================
    INVITÉ design system: the one look every page shares (22 December 2026).
-   Loaded last (before footer.css and georgian.css) on the home, websites, campaigns, invitations, case and legal pages.
+   Loaded last (before footer.css) on the home, websites, campaigns, invitations, case and legal pages.
 
    One palette   paper #F7F7F5, band #E8E8E6, ink #101010, one orange. The values are in tokens.css.
-   One type      Archivo for English headings and all prices, FiraGO for text and for everything in Georgian.
+   One type      Archivo for English headings and all prices, FiraGO for text.
                  Six sizes: --s-h1, --s-h2, --s-h3, --s-lead, --s-text, --s-small. A page never sets its own.
    One button    .x-btn, a 56 px pill: --ink on light, --paper on dark, --line for the second action; .x-link for text links.
    One card      .s-card: paper, radius --s-r, the same padding, name, price and time wherever a price is shown.
@@ -32,10 +32,8 @@ html[lang] body .theme-dark :is(.s-h1, .s-h2) em, html[lang] body .s-ink :is(.s-
 html[lang] body .s-lead { max-width: 32em; font: 400 var(--s-lead)/1.55 var(--s-body); letter-spacing: 0; text-wrap: pretty; }
 html[lang] body .s-price { font-family: var(--s-num); font-weight: 600; font-size: var(--s-sum); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; color: inherit; }
 html[lang] body .s-price .price { font: inherit; letter-spacing: inherit; color: inherit; }
-html[lang] body .s-price:is(.is-from, .is-month)::before, html[lang] body .s-price:is(.is-from, .is-month)::after,
-html[lang] body .s-price :is(.is-from, .is-month)::before, html[lang] body .s-price :is(.is-from, .is-month)::after { font: 500 max(.42em, 14px)/1 var(--s-body); letter-spacing: 0; color: inherit; }
 html[lang] body .s-price--s { font-size: 20px; }
-html[lang] body :is(.wx-first, .cp-hero, .pl__buy) .s-price { font-size: clamp(24px, 2.4vw, 34px); }   /* beside a button on a first screen */
+html[lang] body :is(.cp-hero, .pl__buy) .s-price { font-size: clamp(24px, 2.4vw, 34px); }   /* beside a button on a first screen */
 
 /* ── sections ── */
 html[lang] body .s-sec { padding-block: var(--s-sec); }
@@ -110,6 +108,4 @@ html[lang] body main :is(a, button, summary, input, textarea, [tabindex="0"]):fo
 }
 @media (prefers-reduced-motion: reduce) { html[lang] body :is(.x-btn, .s-faq summary::after) { transition: none; } }
 /* a first screen's price goes under the button when there is no room beside it */
-html[lang] body :is(.wx-first__row, .pl__buy, .cp-hero) > div:has(> .x-btn) { flex-wrap: wrap; }
-/* long Georgian words on a phone */
-@media (max-width: 40em) { html[lang="ka"] body .legal-hero h1 { font-size: clamp(25px, 7.4vw, 30px); overflow-wrap: anywhere; } }
+html[lang] body :is(.pl__buy, .cp-hero) > div:has(> .x-btn) { flex-wrap: wrap; }

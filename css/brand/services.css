@@ -1,0 +1,145 @@
+/* INVITÉ STUDIO homepage: what we do, three illustrated posters. Markup: index.html. Movement: js/home/Stories.js.
+   Files and boxes: docs/brand/ASSETS.md
+
+   Without a cascade layer, like header.css and hero.css. Every scene is a board of 1000 x 920 units; 1 unit is .1cqw
+   of .iv-stage, so --x --y --w in the markup are places on the board at any size. */
+
+@font-face { font-family: "Fraunces"; src: url("../../assets/fonts/fraunces-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }   /* one word on the computer */
+
+.iv-serve { position: relative; background: var(--iv-cream); color: var(--iv-blue); font: 400 1rem/1.5 var(--iv-text); }
+.iv-serve__intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 48px; padding: clamp(34px, 4.6vw, 68px) var(--head-edge) clamp(32px, 4vw, 56px); }
+html[lang] body .iv-serve__title { margin: 0; max-width: none; font: 900 var(--iv-t-h2)/1 var(--iv-display); letter-spacing: var(--iv-track-display); color: var(--iv-blue); }
+.iv-serve .iv-serve__line { margin: 0; max-width: none; font: 900 clamp(1.375rem, 1rem + 1.6vw, 2.375rem)/1.22 var(--iv-display); color: var(--iv-blue); }
+.iv-serve__line span { display: block; width: max-content; }
+html[lang] body .iv-serve__line em { position: relative; display: inline-block; font: inherit; color: inherit; }
+.iv-serve__line em::after { content: ""; position: absolute; left: -.05em; right: -.05em; top: calc(100% - .08em); height: .26em; background: var(--iv-cherry); -webkit-mask: url("../../assets/brand/decor/mask-underline.svg") 0 0 / 100% 100% no-repeat; mask: url("../../assets/brand/decor/mask-underline.svg") 0 0 / 100% 100% no-repeat; }
+
+/* ── three posters, edge to edge. Heads, scenes and feet share their rows ── */
+.iv-worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
+.iv-world { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; overflow: clip; background: var(--bg); color: var(--fg); }
+.iv-world__head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; align-content: start; gap: 10px 12px; padding: clamp(26px, 2.7vw, 44px) clamp(20px, 2.6vw, 48px) 8px; }
+.iv-world:first-child :is(.iv-world__head, .iv-world__foot) { padding-left: max(var(--head-edge), 20px); }
+.iv-world:last-child :is(.iv-world__head, .iv-world__foot) { padding-right: max(var(--head-edge), 20px); }
+html[lang] body .iv-world__title { margin: 0; font: 900 clamp(2.375rem, 4.1vw, 4.75rem)/1 var(--iv-display); letter-spacing: var(--iv-track-display); color: var(--fg); }
+.iv-world .iv-world__n { grid-area: 1 / 2; margin: 0; font: 900 clamp(1.25rem, 1.7vw, 1.75rem)/1 var(--iv-display); color: var(--accent-text); }
+.iv-world .iv-world__lead { grid-column: 1 / -1; max-width: 17em; margin: 0; font: 700 clamp(1.1875rem, 1.05rem + .42vw, 1.5rem)/1.3 var(--iv-text); color: var(--fg); text-wrap: balance; }
+.iv-world__lead span { display: inline-block; }
+.iv-world__foot { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; padding: clamp(18px, 1.7vw, 28px) clamp(20px, 2.6vw, 48px) clamp(32px, 3vw, 52px); }
+.iv-world .iv-world__foot p { max-width: 27em; margin: 0; font: 500 clamp(1.0625rem, 1rem + .15vw, 1.1875rem)/1.5 var(--iv-text); color: var(--fg); text-wrap: pretty; }
+.iv-world .iv-btn { color: var(--type); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.iv-world .iv-btn:not(.iv-btn--pink) { --face: var(--iv-cherry-700); }
+.iv-world a.iv-world__price { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 4px; color: inherit; font-weight: 700; white-space: pre-wrap; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 6px; }
+.iv-world a.iv-world__price:hover { text-decoration-thickness: 4px; }
+.iv-world a.iv-world__price:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+@media (max-width: 78em) { .iv-world .iv-btn { padding-inline: 1.05em; font-size: 1.125rem; } }
+
+/* ── the board ── */
+.iv-stage { position: relative; align-self: end; container-type: inline-size; width: 100%; aspect-ratio: 1000 / 920; --at: .1cqw; }
+.iv-stage :is(img, .iv-wow, .iv-tap) { position: absolute; left: calc(var(--x) * .1cqw); top: calc(var(--y) * .1cqw); width: calc(var(--w) * .1cqw); max-width: none; height: auto; }
+.iv-stage :is(img, svg) { pointer-events: none; }
+.iv-ground { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--iv-blue); opacity: .2; }
+.iv-bits, .iv-snips, .iv-tangle { position: absolute; inset: 0; pointer-events: none; }
+.iv-stage .iv-bit { left: calc(var(--x) * .1cqw); top: calc(var(--y) * .1cqw); width: calc(var(--w) * .1cqw); }
+.iv-wow { fill: none; stroke: var(--iv-blue); stroke-width: 10; stroke-linecap: round; overflow: visible; opacity: 0; }
+
+/* what a visitor can touch. The buttons lie over the drawing, so the drawing itself stays one picture for a screen reader */
+.iv-stage .iv-tap { z-index: 2; height: calc(var(--h) * .1cqw); padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.iv-stage :is(.iv-tap, .iv-keys, .iv-hint)[hidden] { display: none; }
+.iv-stage .iv-tap:focus-visible { outline: 3px solid var(--iv-blue); outline-offset: 2px; }
+
+:is(.iv-world, .iv-solo) .iv-say { --u: .1cqw; max-width: calc(var(--u) * 470); font-size: clamp(.9375rem, 2.9cqw, 1.3125rem); }
+.iv-say--main { left: 52%; bottom: calc(100% - 31cqw); }
+[data-story="reveal"] .iv-say--main { left: 48%; bottom: calc(100% - 25cqw); --tail: 22px; }
+.iv-say--te { right: 2%; bottom: calc(100% - 41cqw); --tail: 40%; }
+[data-story="cursor"] .iv-say--invi { max-width: calc(var(--u) * 540); left: 3%; bottom: calc(100% - 19.5cqw); --tail: 34%; }
+
+/* 01: nothing of TÉ shows under the lip of the mailbox */
+.iv-well { position: absolute; left: 49.4cqw; top: 20cqw; width: 37.2cqw; height: 45.2cqw; overflow: clip; border-radius: 0; pointer-events: none; }
+.iv-well__in { position: absolute; left: -49.4cqw; top: -20cqw; width: 100cqw; height: 92cqw; }
+[data-door] { transform-origin: 50% 1%; transform: scaleY(.6); }
+[data-flag] { transform-origin: 22% 92%; }
+
+/* 02 */
+.iv-doorway { position: absolute; left: 27.4cqw; top: 17.8cqw; width: 39.2cqw; height: 72cqw; overflow: clip; pointer-events: none; }
+.iv-doorway img { margin: -17.8cqw 0 0 -27.4cqw; }
+[data-leaf="left"] { transform-origin: 2% 50%; }
+[data-leaf="right"] { transform-origin: 98% 50%; }
+.iv-snips { transform-origin: 17% 75%; transform: rotate(5deg); }
+[data-blade] { transform-origin: 50% 53.2%; }
+[data-blade="a"] { transform: rotate(13deg); }
+[data-blade="b"] { transform: rotate(-13deg); }
+[data-ribbon="left"] { transform-origin: 0 20%; }
+[data-ribbon="right"] { transform-origin: 98% 60%; }
+[data-fallen] { visibility: hidden; }
+.iv-tangle { transform-origin: 78% 98%; }
+:is(.iv-world, .iv-solo) .iv-hint { position: absolute; left: 1.4cqw; bottom: calc(100% - 43.5cqw); width: 18cqw; display: grid; justify-items: center; text-align: center; margin: 0; font: 900 clamp(.875rem, 3.4cqw, 1.5rem)/1.1 var(--iv-display); color: var(--iv-blue); transform: rotate(-5deg); pointer-events: none; }
+.iv-hint.is-used { opacity: 0 !important; transition: opacity var(--iv-micro); }
+.iv-hint svg { width: 6cqw; height: 8cqw; margin: 3px 0 0 6cqw; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+
+/* every scene says once, by hand, where to press. The word goes when it has done its work */
+:is(.iv-world, .iv-solo) .iv-hint--knock { left: 60cqw; bottom: calc(100% - 31cqw); width: 26cqw; transform: rotate(3deg); }
+.iv-hint--knock svg { margin-left: 0; }
+:is(.iv-world, .iv-solo) .iv-hint--chase { left: 31cqw; bottom: calc(100% - 30.5cqw); width: 24cqw; }
+
+/* 03: a hole in the computer. The same hello in three personalities, set in type: no website is shown until there is a new one to show */
+.iv-screen { position: absolute; left: 32.4cqw; top: 37.4cqw; width: 59.6cqw; height: 36cqw; overflow: clip; background: #F3EDE2; }
+:is(.iv-shot, .iv-shot p) { margin: 0; }
+.iv-stage .iv-shot { position: absolute; inset: 0; display: grid; place-items: center; overflow: clip; visibility: hidden; }
+.iv-stage .iv-shot p { max-width: none; white-space: nowrap; text-align: center; }
+.iv-shot--elegant { background: #F3EDE2; }
+.iv-stage .iv-shot--elegant p { margin-top: 9cqw; font: 300 8.4cqw/1 "Fraunces", Georgia, serif; letter-spacing: -.02em; color: #2A2320; }
+.iv-shot--bold { background: var(--iv-cherry-700); }
+.iv-stage .iv-shot--bold p { font: 900 14.6cqw/.8 "Archivo", system-ui, sans-serif; font-stretch: 112%; letter-spacing: -.05em; text-transform: uppercase; color: var(--iv-cream); }
+.iv-shot--playful { background: radial-gradient(circle at 12% 92%, var(--iv-butter) 0 11cqw, transparent 11.2cqw), radial-gradient(circle at 92% 6%, var(--iv-orange) 0 8cqw, transparent 8.2cqw), var(--iv-pink); }
+.iv-stage .iv-shot--playful p { font: 400 14cqw/1 var(--iv-display); letter-spacing: -.02em; color: var(--iv-blue); transform: rotate(-6deg); }
+.iv-stage .iv-shot.is-on { visibility: visible; z-index: 1; }
+.iv-stage .iv-shot.is-new { z-index: 2; animation: iv-tune .34s var(--iv-ease); }
+@keyframes iv-tune { from { clip-path: inset(48% 0); } to { clip-path: inset(0); } }
+.iv-climber { position: absolute; left: 56cqw; top: .6cqw; width: 22.6cqw; height: 32cqw; pointer-events: none; }
+.iv-climber img { transform-origin: 32% 100%; }
+.iv-say--climber { right: 88%; bottom: 62%; --tail: calc(100% - 44px); --tip: 100%; }
+:is(.iv-world, .iv-solo) .iv-chin { position: absolute; left: 33.5cqw; top: 75cqw; margin: 0; font: 700 clamp(.75rem, 2.8cqw, 1.0625rem)/1.4 var(--iv-text); color: var(--iv-blue); }
+.iv-stage [data-cursor] { z-index: 3; }
+.iv-keys { position: absolute; z-index: 3; right: 1.6cqw; top: max(82cqw, 81cqw + 6px); display: flex; gap: 8px; }
+.iv-keys button { box-sizing: border-box; min-height: 45px; padding: 4px clamp(10px, 3cqw, 20px) 6px; border: 2.5px solid var(--iv-blue); border-radius: var(--iv-cut-field); background: var(--iv-cream); box-shadow: 0 5px 0 var(--iv-blue); color: var(--iv-blue); font: 900 clamp(.875rem, 3cqw, 1.0625rem)/1.1 var(--iv-display); white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: transform var(--iv-press) var(--iv-spring), box-shadow var(--iv-press) var(--iv-spring), background-color var(--iv-micro); }
+.iv-keys button[aria-pressed="true"] { background: var(--iv-pink); transform: translateY(4px); box-shadow: 0 1px 0 var(--iv-blue); }
+.iv-keys button:active { transform: translateY(5px); box-shadow: 0 0 0 var(--iv-blue); transition-duration: 60ms; }
+.iv-keys button:focus-visible { outline: 3px solid var(--iv-cherry-700); outline-offset: 3px; }
+
+/* ── the curtain ── */
+.iv-curtain { display: grid; grid-template-columns: 1fr 1fr; height: clamp(88px, 10vw, 150px); overflow: clip; background: var(--iv-blue); }
+.iv-curtain i { background: url("../../assets/brand/services/curtain-temp.webp") 100% 0 / auto 100% repeat-x; }
+.iv-curtain i + i { background-position: 0 0; }
+
+/* on a small board the website keys hang a little below it */
+@media (min-width: 60.01em) and (max-width: 82em) { .iv-world__foot { padding-top: 30px; } }
+
+/* ═══ Tablet: each poster lies on its side, words and scene take turns ═══ */
+@media (min-width: 40.01em) and (max-width: 60em) {
+  .iv-worlds { display: block; }
+  .iv-world { grid-template: 1fr auto auto 1fr / minmax(0, 43fr) minmax(0, 57fr); }
+  .iv-world__head { grid-area: 2 / 1; padding-top: 24px; }
+  .iv-world__foot { grid-area: 3 / 1; padding-bottom: 28px; }
+  .iv-stage { grid-area: 1 / 2 / 5 / 3; margin-block: 22px 12px; }
+  .iv-world:nth-child(2) { grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); }
+  .iv-world:nth-child(2) :is(.iv-world__head, .iv-world__foot) { grid-column: 2; }
+  .iv-world:nth-child(2) .iv-stage { grid-column: 1; }
+  .iv-world:nth-child(odd) :is(.iv-world__head, .iv-world__foot) { padding-inline: var(--head-edge) 16px; }
+  html[lang] body .iv-world__title { font-size: clamp(2.5rem, 6.4vw, 3.75rem); }
+}
+
+/* ═══ Phone: one scene as wide as the screen, words above, button below ═══ */
+@media (max-width: 40em) {
+  .iv-worlds, .iv-world { display: block; }
+  .iv-serve__intro { padding-block: 34px 30px; }
+  html[lang] body .iv-serve__title { font-size: clamp(2rem, 10.4vw, 3.25rem); }
+  .iv-world__head { padding: 32px var(--head-edge) 14px; }
+  .iv-world__foot { padding: 30px var(--head-edge) 40px; align-items: stretch; }
+  .iv-world .iv-btn { min-height: 60px; font-size: 1.25rem; }
+  html[lang] body .iv-world__title { font-size: clamp(2.875rem, 14vw, 4rem); }
+}
+
+/* without GSAP the shop still opens */
+.is-open :is([data-ribbon], .iv-hint) { visibility: hidden; }
+.is-open [data-fallen] { visibility: visible; }
+.is-open [data-leaf] { transform: scaleX(.2); }

@@ -1,12 +1,20 @@
-/* English UI strings used by scripts. Page copy lives in the HTML so it is indexable and fast.
-   Another language is a copy of this file with the values translated (see ka.js), registered in index.js.
-   A key missing from a translation falls back to the English text. */
+/* Every sentence a script can show, in one place. Page copy lives in the HTML so it is indexable and fast. */
 
 export default {
   sound: { on: 'Sound on', off: 'Sound off' },
 
   film: { play: 'Play video', pause: 'Pause video' },
   method: { stages: 'The four stages' },
+  /* what the cats on the first screen say when they are touched */
+  party: { invi: ["You’re on the list!", 'Special delivery!', "Don’t tell TÉ."], te: ['Is that cake?', 'I was just looking!', 'Save me a slice!'] },
+  /* the three stories under it: who says what */
+  stories: {
+    delivery: ['Special delivery!', 'You’re invited!', 'Open it!'],
+    reveal: ['Ta-da!', 'We’re officially open!', 'That was supposed to happen.'],
+    cursor: ['Got it!', 'Who moved my mouse?'],
+    looks: ['Very classy.', 'Loud and clear!', 'Website approved!'],
+    cut: 'Cut the ribbon', tie: 'Tie the ribbon again'
+  },
   catalog: { statusAll: 'Showing all {count} projects', statusSome: 'Showing {shown} of {count} projects: {group}' },
 
   intro: {
@@ -30,7 +38,7 @@ export default {
     label: 'Analytics consent',
     text: 'May we count visits with Google Analytics? Nothing is sent unless you allow it.',
     more: 'Privacy notice',
-    allow: 'I agree',
+    allow: 'Allow',
     decline: 'No, thanks',
     settings: 'Analytics settings'
   },
@@ -47,7 +55,7 @@ export default {
     verifyWait: 'The security check is still running. Please send again in a few seconds.',
     verifyFailed: 'The security check could not load, so this message was not sent. Please try again later or reach us by email.',
     sending: 'Sending',
-    sendProject: 'Send project brief',
+    sendProject: 'Send',
     prepareEmail: 'Prepare my email',
     prepareCopy: 'Prepare my message',
     reviewType: 'Project type',
@@ -58,15 +66,15 @@ export default {
     reviewEdit: 'Edit',
     sendHello: 'Send message',
     successTitle: 'Thank you, {name}!',
-    successText: 'We will contact you within 24 hours.',
+    successText: 'We will write back within 24 hours.',
     successAgain: 'Send another message',
     errorTitle: 'Your message did not send.',
     errorTimeout: 'The studio inbox took too long to answer, so we cannot confirm it arrived.',
     errorNetwork: 'We could not reach the studio inbox. Check your connection.',
     errorRejected: 'The message was not accepted ({detail}).',
     errorGeneric: 'Something went wrong on the way.',
-    errorText: 'Your answers are still here. Please try again in a moment.',
-    errorTextEmail: 'Your answers are still here. Try again in a moment, or write to {email}.',
+    errorText: 'Everything you wrote is still here. Please try again in a moment.',
+    errorTextEmail: 'Everything you wrote is still here. Try again in a moment, or write to {email}.',
     sendWhatsapp: 'Send it on WhatsApp',
     whatsappLink: 'WhatsApp {number} (opens WhatsApp)',
     setupEmail: 'Online sending is being set up. When you finish, we will prepare an email to {email} with everything you wrote.',
@@ -88,7 +96,7 @@ export default {
     draftCompany: 'Company or brand',
     draftPlanning: 'Project type',
     draftTimeline: 'Timeline',
-    draftBudget: 'Budget',
+    draftBudget: 'Package',
     draftNotes: 'Notes',
     mailSubjectProject: 'Project brief: {category}',
     mailSubjectHello: 'Hello INVITÉ',
