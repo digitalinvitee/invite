@@ -1,0 +1,107 @@
+/* INVITÉ STUDIO design system: every value the new site uses. Change it here, nowhere else.
+   Rules and reasons: docs/brand/DESIGN-SYSTEM.md */
+
+@layer iv.tokens, iv.base, iv.components, iv.motion, iv.page;
+
+@layer iv.tokens {
+  :root {
+    /* brand palette */
+    --iv-butter: #FFF2A6;
+    --iv-cherry: #ED2828;
+    --iv-blue: #142B92;
+    --iv-pink: #FFA9D0;
+    --iv-mint: #BDF2D0;
+    --iv-cream: #FFF9ED;
+    --iv-ink: #19171B;
+    --iv-orange: #FF8A30;
+
+    /* darker versions, for text. Contrast is the lowest one the variant is used at */
+    --iv-cherry-700: #D61C1C;   /* 4.9 on cream */
+    --iv-cherry-800: #C1121A;   /* 5.5 on butter, 5.0 on mint */
+    --iv-cherry-900: #9C0A16;   /* 4.8 on pink */
+    --iv-orange-800: #A84A00;   /* 5.5 on cream */
+    --iv-blue-900: #0A1859;     /* the shadow on blue */
+    --iv-butter-600: #FFD84A;   /* fills only */
+
+    /* type */
+    --iv-display: "Caprasimo", "Noto Serif Georgian IV", "Lari Serif IV", "Cooper Black", Georgia, serif;
+    --iv-text: "DM Sans", "Noto Sans Georgian IV", "Lari Sans IV", system-ui, sans-serif;
+
+    --iv-t-hero: clamp(3rem, 1.74rem + 7.24vw, 9.25rem);     /* 55 px at 375, 132 at 1440, 148 at most */
+    --iv-t-h2: clamp(2.25rem, 1.57rem + 3.81vw, 5.5rem);     /* 40 at 390, 80 at 1440 */
+    --iv-t-h3: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+    --iv-t-lead: clamp(1.1875rem, 1.08rem + .46vw, 1.5rem);
+    --iv-t-body: clamp(1.0625rem, 1.02rem + .17vw, 1.1875rem);
+    --iv-t-small: .9375rem;
+    --iv-lh-display: .96;
+    --iv-lh-body: 1.55;
+    --iv-track-display: -.012em;
+    --iv-measure: 46ch;
+
+    /* space */
+    --iv-s1: .5rem; --iv-s2: .75rem; --iv-s3: 1rem; --iv-s4: 1.5rem; --iv-s5: 2.25rem; --iv-s6: 3.5rem;
+    --iv-gutter: clamp(20px, 5vw, 80px);
+    --iv-section: clamp(4rem, 2.6rem + 6vw, 8.5rem);
+    --iv-wide: 1440px;
+
+    /* edges cut by hand: four corners, never the same twice */
+    --iv-cut-button: 22px 27px 23px 28px / 26px 22px 28px 23px;
+    --iv-cut-field: 12px 15px 11px 16px / 14px 11px 15px 12px;
+    --iv-line: 2.5px;
+
+    /* motion */
+    --iv-micro: 180ms;
+    --iv-press: 220ms;
+    --iv-reveal: 560ms;
+    --iv-character: 900ms;
+    --iv-ease: cubic-bezier(.2, .8, .3, 1);
+    --iv-spring: cubic-bezier(.3, 1.6, .5, 1);
+
+    /* drawings. A url() in a custom property is read from the file that uses it, so use these only in css/brand/ */
+    --iv-paper: url("../../assets/brand/texture/paper.webp");
+    --m-underline: url("../../assets/brand/decor/mask-underline.svg");
+  }
+
+  /* Georgian: longer words, taller letters, no capitals. Smaller, looser, never tracked */
+  :lang(ka) {
+    --iv-t-hero: clamp(2.375rem, 1.35rem + 4.9vw, 6.5rem);
+    --iv-t-h2: clamp(1.9375rem, 1.42rem + 2.5vw, 4rem);
+    --iv-t-h3: clamp(1.3125rem, 1.14rem + .8vw, 1.875rem);
+    --iv-t-lead: clamp(1.125rem, 1.04rem + .36vw, 1.375rem);
+    --iv-lh-display: 1.14;
+    --iv-lh-body: 1.62;
+    --iv-measure: 66ch;          /* ch is the width of a Latin 0; Georgian letters are wider */
+    --iv-track-display: 0;
+  }
+  :lang(en) {
+    --iv-t-hero: clamp(3rem, 1.74rem + 7.24vw, 9.25rem);
+    --iv-t-h2: clamp(2.25rem, 1.57rem + 3.81vw, 5.5rem);
+    --iv-t-h3: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+    --iv-t-lead: clamp(1.1875rem, 1.08rem + .46vw, 1.5rem);
+    --iv-lh-display: .96;
+    --iv-lh-body: 1.55;
+    --iv-track-display: -.012em;
+    --iv-measure: 46ch;
+  }
+
+  /* themes: a section takes one with data-theme */
+  :root, [data-theme="portfolio"] {
+    --bg: var(--iv-cream); --fg: var(--iv-ink); --accent: var(--iv-cherry); --accent-text: var(--iv-cherry-700);
+    --link: var(--iv-blue); --line: var(--iv-ink); --shadow: var(--iv-blue); --focus: var(--iv-blue); --field: #fff;
+  }
+  [data-theme="invitations"] { --bg: var(--iv-butter); --accent-text: var(--iv-cherry-800); }
+  [data-theme="campaigns"] { --bg: var(--iv-pink); --accent-text: var(--iv-cherry-900); }
+  [data-theme="websites"] { --bg: var(--iv-mint); --accent-text: var(--iv-cherry-800); }
+  :is([data-theme="invitations"], [data-theme="campaigns"], [data-theme="websites"]) {
+    --fg: var(--iv-blue); --accent: var(--iv-cherry); --link: var(--iv-blue); --line: var(--iv-blue);
+    --shadow: var(--iv-blue); --focus: var(--iv-blue); --field: var(--iv-cream);
+  }
+  [data-theme="footer"] {
+    --bg: var(--iv-blue); --fg: var(--iv-cream); --accent: var(--iv-butter); --accent-text: var(--iv-butter);
+    --link: var(--iv-cream); --line: var(--iv-cream); --shadow: var(--iv-blue-900); --focus: var(--iv-butter); --field: var(--iv-cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { --iv-micro: 0ms; --iv-press: 0ms; --iv-reveal: 0ms; --iv-character: 0ms; }
+  }
+}
