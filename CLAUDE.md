@@ -4,22 +4,22 @@ Independent international creative digital studio, founded by Mariam Kajaia, wor
 
 **The website is in English only** (the owner's decision, 26 December 2026), in every phase from now on: pages, buttons, forms, errors, alt text, metadata, characters' lines. Never add Georgian text, a language switch or hreflang. `/ka/` only redirects. Client projects, invitations and demos keep the language they were made in. The owner writes Georgian in chat: answer in Georgian, build in English.
 
-The site is being redesigned. Two systems live side by side:
+The whole site is in the new identity. There is one system, and the old design is in `_archive/old-design/`: nothing loads it, and nothing from it comes back unless the owner asks.
 
-| | Live site | New identity |
-|---|---|---|
-| Styles | `css/*.css` | `css/brand/` |
-| Scripts | `js/` | `js/brand/` |
-| Assets | `assets/` | `assets/brand/`, `assets/fonts/brand/` |
-| Docs | `README.md`, `docs/*.md` | `docs/brand/` |
-| See it | `/` | `/dev/design-system/` |
+| | Where |
+|---|---|
+| Styles | `css/brand/`. `site.css` is on every page (footer, questions, consent bar), then one file per kind of page: `home`, `invitations`, `campaigns`, `websites`, `pricing`, `legal`, `case` |
+| Scripts | `js/`, entry point `js/main.js`; `js/brand/` belongs to the design system |
+| Assets | `assets/brand/` and `assets/fonts/brand/` for the studio, `assets/img/` for client work |
+| Docs | `docs/brand/` |
+| Preview of the system | `/dev/design-system/` |
 
-On this branch these are new: the header and the phone menu of every page (`css/brand/header.css`, `js/nav/Navigation.js`), the homepage hero (`css/brand/hero.css`, `js/home/Party.js`, with a temporary cake), the three services (`css/brand/services.css`, `js/home/Stories.js`, with temporary props), the Websites section of the homepage and most of `websites/` (`css/brand/websites.css`), the prices on all four pages (`css/brand/pricing.css`, `js/home/Prices.js`), the whole of `invitations/` (`css/brand/invitations.css`, `js/invitations/`, with temporary props), and `404.html`. Everything else is still the old design.
+Project pages (`work/`) are quiet on purpose: black, white, DM Sans, no cats and no studio colours. The cake, the props of the three services and the workshop are temporary drawings (`docs/brand/ASSETS.md`).
 
 | Written by a script, never by hand | Edit | Then run |
 |---|---|---|
-| Menu | `data/navigation.json` | `node tools/build-nav.mjs` |
-| Campaigns on the homepage, invitations collection | `_data/projects.json` | `node tools/build-projects.mjs` |
+| Menu, footer | `data/navigation.json` | `node tools/build-nav.mjs` |
+| Campaigns and six covers on the homepage, invitations collection | `_data/projects.json` | `node tools/build-projects.mjs` |
 | Old addresses (`/ka/…`, `/work/…`) | `tools/build-redirects.mjs` | the same file |
 | Prices, packages, extras, offers in the structured data | `data/prices.json` | `node tools/build-projects.mjs && node tools/apply-prices.mjs` |
 | Sitemap, offline copy | nothing | `node tools/build-sitemap.mjs && node tools/build-offline.mjs` |

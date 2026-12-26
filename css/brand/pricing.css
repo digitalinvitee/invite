@@ -65,6 +65,7 @@ html[lang] body .iv-site .pr-panel__more { margin-top: 12px; }
 
 /* ── the five steps ── */
 .pr-steps { margin-top: clamp(56px, 6vw, 96px); scroll-margin-top: 110px; }
+.pr-steps--own { margin-top: 0; } .pr-steps--own li > span { color: var(--iv-cherry-900); }   /* a section of its own, on pink (websites/) */
 html[lang] body .iv-site .pr-steps h2 { font: 900 clamp(1.875rem, 1.3rem + 2.1vw, 3.25rem)/1.05 var(--iv-display); text-wrap: balance; }
 html[lang] body .iv-site .pr-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px clamp(18px, 2.2vw, 36px); margin: clamp(24px, 2.6vw, 40px) 0 0; padding: 0; list-style: none; }
 .pr-steps li > span { display: flex; align-items: center; gap: 12px; font: 900 clamp(2.25rem, 1.8rem + 1.4vw, 3.25rem)/1 var(--iv-display); color: var(--iv-cherry-700); }

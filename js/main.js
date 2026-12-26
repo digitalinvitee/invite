@@ -18,19 +18,11 @@ function start() {
   if (page === 'home') {
     safe('party', () => import('./home/Party.js?v=2612221821').then((m) => m.initParty()));
     safe('stories', () => import('./home/Stories.js?v=2612221821').then((m) => m.initStories()));
-    safe('home-motion', () => import('./home/HomeMotion.js?v=2612221821').then((m) => m.initHomeMotion()));
     safe('contact', () => import('./contact/ContactForm.js?v=2612221821').then((m) => m.initContactForm()));
-    safe('screens', () => import('./screens/Screens.js?v=2612221821').then((m) => m.initScreens()));
     safe('prices', () => import('./home/Prices.js?v=2612221821').then((m) => m.initPrices()));
-    safe('scenes', () => import('./home/Scenes.js?v=2612221821').then((m) => m.initScenes()));
-  }
-
-  if (page === 'gallery') {
-    safe('gallery', () => import('./work/Gallery.js?v=2612221821').then((m) => m.initGallery()));
   }
 
   if (page === 'service') {
-    safe('screens', () => import('./screens/Screens.js?v=2612221821').then((m) => m.initScreens()));
     if (document.querySelector('.inv-shop')) {
       safe('catalogue', () => import('./invitations/Catalogue.js?v=2612221821').then((m) => m.initCatalogue()));
       safe('demo', () => import('./invitations/Demo.js?v=2612221821').then((m) => m.initDemo()));
@@ -46,7 +38,6 @@ function start() {
 
   safe('whatsapp', () => import('./contact/WhatsAppLinks.js?v=2612221821').then((m) => { m.initWhatsAppLinks(); m.initWhatsAppFloat(); }));
   safe('analytics', () => import('./analytics/Analytics.js?v=2612221821').then((m) => m.initAnalytics()));
-  safe('motion', () => import('./motion/Motion.js?v=2612221821').then((m) => m.initMotion()));
 }
 
 // The site can start from these modules or, for pages opened straight from a folder, from the

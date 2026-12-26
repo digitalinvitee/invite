@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The projects of the studio, from _data/projects.json.
 
-     node tools/build-projects.mjs            writes the campaigns into index.html and the collection into invitations/index.html
+     node tools/build-projects.mjs            writes the campaigns and six covers into index.html and the collection into invitations/index.html
      node tools/build-projects.mjs --check    writes nothing; exit code 1 if a page is out of date, a project is incomplete,
                                               or a hidden or archived project can still be seen anywhere on the public site
 
@@ -53,16 +53,24 @@ stop('_data/projects.json has mistakes', wrong);
 /* ── the campaigns on the homepage ── */
 function campaigns() {
   const list = shown.filter((p) => p.category === 'campaign' && p.featured && p.home).sort((a, b) => a.order - b.order);
-  const view = (p, i) => `        <a class="h3-view${i ? '' : ' is-on'}" href="${p.caseStudyUrl || p.liveUrl}"><picture><source media="(max-width: 64em)" srcset="${p.home.phone}-720.webp 720w, ${p.home.phone}-900.webp 900w" sizes="86vw"><img src="${p.home.wide}-1600.webp" srcset="${p.home.wide}-1600.webp 1600w, ${p.home.wide}-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="${esc(p.home.alt)}"></picture><span class="h3-view__c"><b>${esc(p.title)}</b><span>${esc(p.home.line)}</span></span></a>`;
-  const tab = (p, i) => `        <button type="button" aria-pressed="${!i}"><b>${esc(p.title)}</b><span>${esc(p.home.line)}</span></button>`;
-  return `    <div class="h3-stage" data-stage>
-      <div class="h3-stage__views">
-${list.map(view).join('\n')}
-      </div>
-      <div class="x-wrap h3-stage__tabs" role="group" aria-label="Choose a campaign" hidden>
-${list.map(tab).join('\n')}
-      </div>
-    </div>`;
+  /* the first one is wide, the one beside it nearly square; on a phone both are square */
+  const pic = (p, i) => {
+    const set = (from, sizes) => sizes.map((w) => `${from}-${w}.webp ${w}w`).join(', ');
+    const img = (from, sizes, w, h, at) => `<img src="${from}-${sizes[0]}.webp" srcset="${set(from, sizes)}" sizes="${at}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(p.home.alt)}">`;
+    return i ? img(p.home.phone, [720, 900], 900, 900, '(min-width: 48.01em) 38vw, 92vw')
+      : `<picture><source media="(max-width: 48em)" srcset="${set(p.home.phone, [720, 900])}" sizes="92vw">${img(p.home.wide, [1600, 2400], 2400, 1350, '66vw')}</picture>`;
+  };
+  return `      <ul class="two" role="list">
+${list.map((p, i) => `        <li><a href="${p.caseStudyUrl || p.liveUrl}"><span class="iv-cut" style="display:block">${pic(p, i)}</span><span class="two__name"><h3>${esc(p.title)}</h3><span>${esc(p.home.line)}</span></span></a></li>`).join('\n')}
+      </ul>`;
+}
+
+/* ── six covers on the homepage: the first of the collection, each opening its own preview ── */
+function covers() {
+  const six = shown.filter((p) => p.catalogue).sort((a, b) => a.catalogue.order - b.catalogue.order).slice(0, 6);
+  return `      <ul class="wall__pics" role="list" aria-label="Six invitations from the collection">
+${six.map(({ id, catalogue: c }) => `        <li><a href="invitations/?design=${id}" aria-label="Preview ${esc(c.name)}, ${esc(c.occasion.toLowerCase())}"><img src="${c.cover}-360.webp" srcset="${c.cover}-360.webp 360w, ${c.cover}-720.webp 720w" sizes="(min-width: 60.01em) 16vw, 42vw" width="360" height="640" loading="lazy" decoding="async" alt="${esc(c.coverAlt)}"></a></li>`).join('\n')}
+      </ul>`;
 }
 
 /* ── the collection on the invitations page: the filters, the designs, and the same facts for js/invitations/ ── */
@@ -107,7 +115,7 @@ function facts() {
 }
 
 const stale = [], pages = new Map();   // a page can have several parts: each is written into the result of the one before
-for (const [file, name, make] of [['index.html', 'campaigns', campaigns], ['invitations/index.html', 'filters', () => filters().bar], ['invitations/index.html', 'sheet', () => filters().sheet], ['invitations/index.html', 'catalogue', catalogue], ['invitations/index.html', 'facts', facts]]) {
+for (const [file, name, make] of [['index.html', 'campaigns', campaigns], ['index.html', 'covers', covers], ['invitations/index.html', 'filters', () => filters().bar], ['invitations/index.html', 'sheet', () => filters().sheet], ['invitations/index.html', 'catalogue', catalogue], ['invitations/index.html', 'facts', facts]]) {
   const src = pages.get(file) || read(file), part = new RegExp(`(<!-- projects:${name} start[^\\n]*-->\\n)[\\s\\S]*?(\\n *<!-- projects:${name} end -->)`);
   if (!part.test(src)) stop('a page has lost its place for projects', [`${file}: projects:${name}`]);
   const out = src.replace(part, (m, a, b) => a + make() + b);

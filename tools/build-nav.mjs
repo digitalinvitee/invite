@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/* Writes the header and the phone menu into every page, from data/navigation.json.
-   The block stands between <!-- nav:start --> and <!-- nav:end -->. Never edit it by hand.
+/* Writes the header, the phone menu and the footer into every page, from data/navigation.json.
+   The blocks stand between <!-- nav:start --> and <!-- nav:end -->, <!-- foot:start --> and <!-- foot:end -->. Never edit them by hand.
 
      node tools/build-nav.mjs            write the pages
      node tools/build-nav.mjs --check    writes nothing; exit code 1 if a page is out of date or a link leads nowhere
 
-   Contacts come from js/config.js. The look is css/brand/header.css, the behaviour js/nav/Navigation.js. */
+   Contacts come from js/config.js. The look is css/brand/header.css and css/brand/site.css, the behaviour js/nav/Navigation.js. */
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,13 +17,41 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const nav = JSON.parse(read('data/navigation.json'));
 const drawn = JSON.parse(read('assets/brand/decor/nav-lines.json'));
 const check = process.argv.includes('--check');
+const YEAR = 2026;   // the copyright line. A fixed number, so that --check does not fail on New Year's Eve
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const ready = (list) => list.filter((x) => x.ready !== false);
 
-function block(page) {
+/* what the header and the footer both need to know about a page */
+function around(page) {
   const up = '../'.repeat(page.file.split('/').length - 1), home = !up;
-  const to = (address) => (home && address.startsWith('#') ? address : up + address) || './';
+  return { up, home, to: (address) => (home && address.startsWith('#') ? address : up + address) || './' };
+}
+
+function footer(page) {
+  const { up, to } = around(page), insta = config.socials.find((s) => s.label === 'Instagram');
+  return `<!-- foot:start. Written by tools/build-nav.mjs from data/navigation.json. Edit those, not this block. -->
+<footer class="foot" data-look="${page.look}" aria-label="INVITÉ Studio">
+  <div class="foot__in">
+    <nav aria-label="Footer">
+      <ul class="foot__go" role="list">${nav.items.map((i) => `
+        <li><a href="${to(i.to)}"><span>${i.label}</span></a></li>`).join('')}
+      </ul>
+    </nav>
+    <ul class="foot__say" role="list">
+      <li><a href="${to(nav.cta.to)}" data-wa-text="${esc(nav.whatsapp.text)}"><span>${nav.whatsapp.label}</span></a></li>
+      <li><a href="${insta.url}" target="_blank" rel="noopener"><span>Instagram</span></a></li>
+      <li><a href="mailto:${config.studio.email}"><span>${config.studio.email}</span></a></li>
+    </ul>
+    <p class="foot__name"><img src="${up}assets/brand/logo/invite-wordmark-temp-cream.svg" width="830" height="252" loading="lazy" decoding="async" alt="INVITÉ"></p>
+    <div class="foot__small"><p>© ${YEAR} INVITÉ Studio</p><a href="${up}privacy/"><span>Privacy notice</span></a><a href="${up}legal/"><span>Legal notice</span></a></div>
+  </div>
+</footer>
+<!-- foot:end -->`;
+}
+
+function block(page) {
+  const { up, home, to } = around(page);
   const own = page.file.replace(/index\.html$/, '');
   const quiet = page.look !== 'butter';
   const logo = `${up}assets/brand/logo/invite-wordmark-temp${{ butter: '', paper: '-ink', night: '-cream' }[page.look]}.svg`;
@@ -109,12 +137,12 @@ function deadLinks() {
 const bad = deadLinks();
 if (bad.length) { console.error(`links that lead nowhere:\n  ${bad.join('\n  ')}`); process.exit(1); }
 
-const BLOCK = /<!-- nav:start[\s\S]*?<!-- nav:end -->/;
+const BLOCKS = [[/<!-- nav:start[\s\S]*?<!-- nav:end -->/, block], [/<!-- foot:start[\s\S]*?<!-- foot:end -->/, footer]];
 const stale = [];
 for (const page of nav.pages) {
   const src = read(page.file);
-  if (!BLOCK.test(src)) { console.error(`${page.file}: no nav:start and nav:end`); process.exit(1); }
-  const out = src.replace(BLOCK, () => block(page));
+  if (BLOCKS.some(([place]) => !place.test(src))) { console.error(`${page.file}: no place for the menu or the footer`); process.exit(1); }
+  const out = BLOCKS.reduce((text, [place, make]) => text.replace(place, () => make(page)), src);
   if (out === src) continue;
   stale.push(page.file);
   if (!check) fs.writeFileSync(path.join(ROOT, page.file), out);

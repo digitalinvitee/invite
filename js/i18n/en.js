@@ -4,7 +4,6 @@ export default {
   sound: { on: 'Sound on', off: 'Sound off' },
 
   film: { play: 'Play video', pause: 'Pause video' },
-  method: { stages: 'The four stages' },
   /* what the cats on the first screen say when they are touched */
   party: { invi: ["You’re on the list!", 'Special delivery!', "Don’t tell TÉ."], te: ['Is that cake?', 'I was just looking!', 'Save me a slice!'] },
   /* the three stories under it: who says what */
@@ -15,25 +14,6 @@ export default {
     looks: ['Very classy.', 'Loud and clear!', 'Website approved!'],
     cut: 'Cut the ribbon', tie: 'Tie the ribbon again'
   },
-  catalog: { statusAll: 'Showing all {count} projects', statusSome: 'Showing {shown} of {count} projects: {group}' },
-
-  intro: {
-    status: 'A broken television tunes in and shows the name INVITÉ.',
-    noSignal: 'NO SIGNAL',
-    searching: 'SEARCHING',
-    channel: 'CH 01',
-    complete: 'TRANSMISSION COMPLETE',
-    volume: 'VOLUME'
-  },
-
-  journey: [
-    { id: 'teaser', when: 'Weeks before', title: 'Teaser', text: 'A coming-soon page and short loops that hint at what is coming. People start asking.' },
-    { id: 'reveal', when: 'The reveal', title: 'Reveal', text: 'The name, the product, the date: revealed in motion, in formats for feeds, stories and large screens.' },
-    { id: 'invitation', when: 'Invitations out', title: 'Invitation', text: 'A personal invitation for the people who matter most: press, partners and first customers.', more: 'Invitations are service 004' },
-    { id: 'rsvp', when: 'Replies in', title: 'RSVP', text: 'Replies, guests and preferences in one place, before anyone arrives.', more: 'Replies are service 004' },
-    { id: 'launch', when: 'Launch day and after', title: 'Launch', text: 'The teaser becomes the full site, with everything the launch needs next.' }
-  ],
-
   consent: {
     label: 'Analytics consent',
     text: 'May we count visits with Google Analytics? Nothing is sent unless you allow it.',

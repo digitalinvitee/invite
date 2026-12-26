@@ -208,14 +208,6 @@ html[lang] body .ct-custom .iv-site__in > :first-child > p { max-width: 25em; ma
 .ct-paw:nth-of-type(2) { left: -34%; bottom: 3%; rotate: 78deg; } .ct-paw:nth-of-type(3) { left: -18%; bottom: 15%; rotate: 88deg; } .ct-paw:nth-of-type(4) { left: -3%; bottom: 5%; rotate: 96deg; }
 .ct-paw:nth-of-type(5) { left: 10%; bottom: 17%; rotate: 84deg; } .ct-paw:nth-of-type(6) { left: 22%; bottom: 4%; rotate: 92deg; } .ct-paw:nth-of-type(7) { left: 33%; bottom: 15%; rotate: 82deg; }
 
-/* ── questions ── */
-.ct-faq .iv-site__in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 104px); align-items: start; }
-html[lang] body .ct-faq .iv-site__title { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem); }
-.ct-faq details { border-bottom: 2.5px solid var(--iv-blue); }
-.ct-faq details:first-child { border-top: 2.5px solid var(--iv-blue); }
-html[lang] body .ct-faq summary { min-height: 60px; padding-block: 12px; color: var(--iv-blue); font: 900 clamp(1.1875rem, 1.1rem + .4vw, 1.4375rem)/1.25 var(--iv-display); }
-.ct-faq .iv-plus { width: 24px; height: 24px; }
-html[lang] body .iv-site .ct-faq p, html[lang] body .ct-faq details p { padding-bottom: 20px; font-size: 1.0625rem; }
 
 /* ── windows ── */
 .ct-x { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--iv-butter); color: var(--iv-blue); }
@@ -291,7 +283,7 @@ html[lang] body.inv-shop .ct-order p { font-size: 1rem; }
 @media (max-width: 64em) {
   .ct-way ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ct-way__line { display: none; }
-  .ct-faq .iv-site__in, .ct-demo .iv-site__in { grid-template-columns: minmax(0, 1fr); }
+  .ct-demo .iv-site__in { grid-template-columns: minmax(0, 1fr); }
   .ct-env { height: 600px; }
 }
 @media (max-width: 56em) {

@@ -40,7 +40,7 @@ export function isConfigured() {
 }
 
 function subjectFor(kind, data) {
-  if (kind === 'project') return `New project brief · ${data.category || 'Project'} · ${data.company || data.name}`;
+  if (kind === 'project') return `New project brief, ${data.category || 'Project'}, ${data.company || data.name}`;
   return `Hello from ${data.name}`;
 }
 
@@ -74,7 +74,7 @@ export function toAppsScript(kind, data) {
     budget: isProject ? (data.budget || '') : '',
     timeline: isProject ? (data.timeline || '') : '',
     phone: data.phone || '', guests: isProject ? (data.guests || '') : '', source: isProject ? (data.source || '') : '',
-    notes: isProject ? [data.notes, data.phone && `Phone: ${data.phone}`, data.guests && `Guests: ${data.guests}`, data.source && `Found us: ${data.source}`].filter(Boolean).join(' · ') : '',
+    notes: isProject ? [data.notes, data.phone && `Phone: ${data.phone}`, data.guests && `Guests: ${data.guests}`, data.source && `Found us: ${data.source}`].filter(Boolean).join(', ') : '',
     website: ''   // honeypot: filled-in submissions never leave the browser (see ContactForm.js)
   };
 }

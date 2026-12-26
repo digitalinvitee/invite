@@ -1,14 +1,12 @@
 /* INVITÉ STUDIO header: the bar, the lists under Invitations, Campaigns and Websites, and the menu on phones.
    Markup: tools/build-nav.mjs from data/navigation.json. Behaviour: js/nav/Navigation.js. Rules: docs/brand/DESIGN-SYSTEM.md
 
-   Not in a cascade layer like the rest of css/brand/: the live pages still load the old stylesheets, which have no
-   layers and would win. When those are gone, this file can move into @layer iv.components. */
+   Not in a cascade layer, like the other files here that belong to one part of the site. */
 
 :root { --header-h: 70px; }                     /* the full height. Pages keep this much free above their first screen */
 
 /* the header stands on the same left and right edge as the page under it */
-body { --head-edge: var(--s-pad, var(--iv-gutter)); --head-wide: 1440px; }
-body:is([data-page="case"], [data-page="legal"]) { --head-edge: var(--gutter); --head-wide: var(--container); }
+body { --head-edge: clamp(20px, 4.45vw, 64px); --head-wide: 1440px; }
 
 /* A page picks a look with data-look. A later phase can colour the header per section by setting these four */
 .iv-head, .iv-poster { --head-bg: var(--iv-butter); --head-fg: var(--iv-blue); --head-cta: var(--iv-cherry-700); --head-cta-fg: var(--iv-cream); --shade: var(--iv-blue); --sheet: var(--iv-cream); }

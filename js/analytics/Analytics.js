@@ -61,7 +61,7 @@ function ask() {
   bar.className = 'consent';
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', t('consent.label'));
-  bar.innerHTML = `<p class="consent__text"></p><div class="consent__actions"><button class="btn btn--primary btn--sm" type="button" data-consent="yes"></button><button class="consent__no" type="button" data-consent="no"></button></div>`;
+  bar.innerHTML = `<p class="consent__text"></p><div class="consent__actions"><button class="iv-btn iv-btn--small" type="button" data-consent="yes"></button><button class="consent__no" type="button" data-consent="no"></button></div>`;
   const text = bar.querySelector('.consent__text');
   text.textContent = `${t('consent.text')} `;
   if (privacy) {
@@ -88,7 +88,7 @@ function ask() {
   /* On a small screen the bar would lie over the first screen's buttons: it then waits until they have been scrolled past. */
   const inTheWay = () => {
     const top = innerHeight - bar.offsetHeight - 20, left = bar.offsetLeft;
-    return Array.from(document.querySelectorAll('.iv-party__go a, .iv-world__foot a, .iv-keys button, .x-hero__actions a, .btn--wa, .cp-hero a, .wx-hero a')).some((a) => { const r = a.getBoundingClientRect(); return r.width && r.bottom > top && r.top < innerHeight && r.right > left; });
+    return Array.from(document.querySelectorAll('.iv-party__go a, .iv-world__foot a, .iv-keys button, .iv-site--hero a')).some((a) => { const r = a.getBoundingClientRect(); return r.width && r.bottom > top && r.top < innerHeight && r.right > left; });
   };
   const show = () => {
     if (!bar.isConnected || inTheWay()) return;

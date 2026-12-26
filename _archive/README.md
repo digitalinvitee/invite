@@ -10,6 +10,7 @@ Nothing in here is linked, loaded or built. Paths inside each folder are the pat
 | `georgian/` | The Georgian site: every translation (`i18n/`), the finished pages (`pages/ka/`), its fonts, styles, pictures and `build-ka.mjs`, and the files that had Georgian parts as they were | 26 December 2026 |
 | `invitations-page/` | The invitations page before the interactive collection: the page, its styles and scripts | 26 December 2026 |
 | `lari-prices/` | The prices in lari: the price file and its tool, the four pages that showed them, their old price styles, and the two fonts that held only the ₾ sign | 26 December 2026 |
+| `old-design/` | The site before the new identity: its nine pages as they were (`pages/`), every old stylesheet, the scripts only those pages used, their fonts with licences, two old tools, and the documents that described it (`docs/`, `README-before.md`) | 26 December 2026 |
 
 **To bring a project back:** move its pictures back to the same path, set `visibility` to `public` in `_data/projects.json` and build. See `docs/brand/PROJECTS.md`.
 

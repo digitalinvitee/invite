@@ -12,6 +12,7 @@ html[lang] body .iv-site .iv-site__title { max-width: 9.5em; font: 900 clamp(2.5
 html[lang] body .iv-site h3 { font: 900 clamp(1.5rem, 1.25rem + .95vw, 2.125rem)/1.12 var(--iv-display); letter-spacing: -.005em; text-wrap: balance; }
 html[lang] body .iv-site p:where(:not(.iv-stage p)) { font: 500 clamp(1.0625rem, 1rem + .25vw, 1.25rem)/1.5 var(--iv-text); text-wrap: pretty; }
 html[lang] body .iv-site .iv-btn { --face: var(--iv-cherry-700); color: var(--type); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+html[lang] body .iv-site .iv-btn--second { --face: var(--iv-cream); }
 
 .iv-site__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end; }
 .iv-site__go { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }

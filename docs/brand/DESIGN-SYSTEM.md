@@ -156,7 +156,7 @@ Touch targets 44 px or more. Focus is a visible ring in the theme's own colour. 
 |---|---|
 | Homepage section | `index.html`, `.iv-site#websites` |
 | Page | `websites/index.html`: hero, `#approach`, `#interactive`, `#benefits`, closing call |
-| Look | `css/brand/websites.css`; prices: `css/brand/pricing.css`; steps and questions still use the old `css/websites.css` |
+| Look | `css/brand/websites.css`; prices and steps: `css/brand/pricing.css`; questions: `css/brand/site.css` |
 | Scene in the hero | the third story of the homepage (`.iv-solo` instead of a panel), moved by `js/home/Stories.js` |
 
 The computer shows one greeting in three personalities, set in type: Elegant, Bold, Playful. It says what we can do without showing a website that does not exist.
@@ -187,3 +187,19 @@ A package without a confirmed delivery time has `"time": null` and shows "Timeli
 | Features and the sample guest list | `js/invitations/Extras.js` |
 
 The covers are the only pictures in the collection: no cats, no brand colour, no type on them. Filters live in the address (`?for=wedding&style=romantic`), a design has its own link (`?design=oto-da-tako`), and favourites are ids in `invite.favourites`. The order writes a message for WhatsApp, email or the contact form (`/?service=invitation&package=signature&design=…#contact`); nothing is sent by the page. The old page is in `_archive/invitations-page/`.
+
+## The other pages
+
+| Part | Where |
+|---|---|
+| Footer | Written by `tools/build-nav.mjs` into every page. Look: `.foot` in `css/brand/site.css`. Royal blue with the large wordmark; black and small on project pages (`data-look`) |
+| Questions | `.iv-site.faq` with `.iv-faq` on all four pages: `css/brand/site.css` |
+| Homepage: two campaigns | `.two`, written by `tools/build-projects.mjs`. The first picture is wide, the second nearly square |
+| Homepage: wall of covers | `.wall`, the first six designs of the collection; each opens its own preview in `invitations/` |
+| Homepage: studio | `.who`, INVI and TÉ on both sides of the text |
+| Homepage: contact | `.tell`, the form as an airmail letter. Every id, name and data attribute is used by `js/contact/ContactForm.js` |
+| `campaigns/` | `css/brand/campaigns.css`: `.parts` (a list and the chosen part), `.jet` (the wait for Jetour, dragged by a range input), `.film`. Behaviour: `js/campaigns/CampaignPage.js` |
+| `privacy/`, `legal/` | `css/brand/legal.css` |
+| `work/*/` | `css/brand/case.css`, on `body.case`. DM Sans only, black and white. No studio colours, no Caprasimo, no characters |
+
+A rule for links and buttons that sits outside a layer wins over the components, which are inside one. General rules about `a` or `button` belong in `@layer iv.base`.

@@ -90,7 +90,7 @@ ${p.use ? `          <p class="pr-plan__use">${esc(p.use)}</p>\n` : ''}         
         <div class="pr-terms">${s.terms.map((x) => `<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div>
       </div>`;
 const orderExtras = () => { const s = services.find((x) => x.id === 'invitations'); return `      <div class="iv-choice">${s.extras.map((x) => `<label><input type="checkbox" name="extra" value="${x.id}" data-say="${esc(x.name)}"><span>${esc(x.name)}, <span class="price" data-price="${s.id}.${x.id}" data-lower data-amount="${x.price}"${x.from ? ' data-from' : ''}>${say(x, true)}</span></span></label>`).join('')}</div>`; };
-const formList = () => `              <select class="input" id="p-package" name="budget">
+const formList = () => `              <select class="iv-input" id="p-package" name="budget">
                 <option value="">Not sure yet</option>
 ${services.map((s) => `                <optgroup label="${esc(s.name)}" data-service="${s.form}">${s.packages.map((p) => `<option value="${esc(`${p.name}, ${say(p, true)}`)}" data-id="${s.id}.${p.id}" data-wa-text="${attr(message(s, p))}">${esc(p.name)}, ${say(p, true)}</option>`).join('')}</optgroup>`).join('\n')}
               </select>`;

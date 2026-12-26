@@ -226,7 +226,7 @@ function setupForm(form, kind, connected) {
     const wa = whatsappUrl(summary(data));
     errorBox.replaceChildren(el('span', { class: 'notice__body' }, [
       el('span', {}, [el('strong', { text: t('form.errorTitle') }), ` ${reason} ${before}`, email ? el('a', { href: `mailto:${email}`, text: email }) : null, after]),
-      wa ? el('a', { class: 'btn btn--ghost btn--sm', href: wa, target: '_blank', rel: 'noopener', text: t('form.sendWhatsapp') }) : null
+      wa ? el('a', { class: 'iv-btn iv-btn--small iv-btn--second', href: wa, target: '_blank', rel: 'noopener', text: t('form.sendWhatsapp') }) : null
     ]));
     errorBox.hidden = false;
     errorBox.setAttribute('tabindex', '-1');
@@ -239,13 +239,13 @@ function showSuccess(form, data) {
   const first = (data.name || '').split(/\s+/)[0];
   // Confirmed by the server, so the form can be cleared for a next message.
   form.reset();
-  form.querySelectorAll('.field__error').forEach((p) => { p.textContent = ''; });
+  form.querySelectorAll('.iv-error').forEach((p) => { p.textContent = ''; });
   form.querySelectorAll('[aria-invalid]').forEach((f) => f.setAttribute('aria-invalid', 'false'));
   const box = el('div', { class: 'form-success', role: 'status', tabindex: '-1' }, [
-    el('p', { class: 'label label--accent', text: t('form.successLabel') }),
+    el('p', { text: t('form.successLabel') }),
     el('h3', { text: t('form.successTitle', { name: first }) }),
     el('p', { text: t('form.successText', { email: data.email }) }),
-    el('button', { class: 'btn btn--ghost', type: 'button', text: t('form.successAgain'), onclick: () => { box.remove(); form.hidden = false; form.querySelector('input').focus(); } })
+    el('button', { class: 'iv-btn iv-btn--second', type: 'button', text: t('form.successAgain'), onclick: () => { box.remove(); form.hidden = false; form.querySelector('input').focus(); } })
   ]);
   form.hidden = true;
   form.after(box);
@@ -258,7 +258,7 @@ function showNotConnected(form, data, text, kind) {
   const email = config.studio.email;
   const pre = el('pre', { text });
   const subject = kind === 'project' ? t('form.mailSubjectProject', { category: data.category || 'INVITÉ' }) : t('form.mailSubjectHello');
-  const copyBtn = el('button', { class: 'btn btn--ghost btn--sm', type: 'button', text: t('form.copy') });
+  const copyBtn = el('button', { class: 'iv-btn iv-btn--small iv-btn--second', type: 'button', text: t('form.copy') });
   copyBtn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); copyBtn.textContent = t('form.copied'); }
     catch (e) {
@@ -270,10 +270,10 @@ function showNotConnected(form, data, text, kind) {
   const intro = el('p', {}, [el('strong', { text: t('form.notConnectedTitle') }), ' ', email ? t('form.notConnectedEmail', { email }) : t('form.notConnectedText')]);
   const wa = whatsappUrl(text);
   const actions = [copyBtn];
-  if (email) actions.push(el('a', { class: 'btn btn--primary btn--sm', href: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, text: t('form.emailLink', { email }) }));
-  if (wa) actions.push(el('a', { class: 'btn btn--ghost btn--sm', href: wa, target: '_blank', rel: 'noopener', text: t('form.sendWhatsapp') }));
+  if (email) actions.push(el('a', { class: 'iv-btn iv-btn--small', href: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, text: t('form.emailLink', { email }) }));
+  if (wa) actions.push(el('a', { class: 'iv-btn iv-btn--small iv-btn--second', href: wa, target: '_blank', rel: 'noopener', text: t('form.sendWhatsapp') }));
   const children = [intro, pre, el('div', { class: 'form__submit' }, actions)];
-  const box = el('div', { class: 'copy-box notice', role: 'status', tabindex: '-1' }, [el('div', { style: 'display:grid;gap:.75rem;min-width:0' }, children)]);
+  const box = el('div', { class: 'copy-box notice', role: 'status', tabindex: '-1' }, [el('div', { style: 'display:grid;gap:14px;min-width:0' }, children)]);
   form.querySelector('.form__foot').before(box);
   box.focus();
 }

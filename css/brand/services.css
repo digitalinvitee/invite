@@ -5,6 +5,7 @@
    of .iv-stage, so --x --y --w in the markup are places on the board at any size. */
 
 @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/fraunces-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }   /* one word on the computer */
+@font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo-var.woff2") format("woff2"); font-weight: 300 800; font-stretch: 75% 125%; font-style: normal; font-display: swap; }   /* the same, for the bold one */
 
 .iv-serve { position: relative; background: var(--iv-cream); color: var(--iv-blue); font: 400 1rem/1.5 var(--iv-text); }
 .iv-serve__intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 48px; padding: clamp(34px, 4.6vw, 68px) var(--head-edge) clamp(32px, 4vw, 56px); }

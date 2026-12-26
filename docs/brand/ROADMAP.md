@@ -13,7 +13,8 @@ A phase starts only when the owner sends its prompt, and ends with a report and 
 | 06 | One Studio. Many Worlds. (the curtain and the portfolio) | Paused by the owner. It shows campaigns and invitations; websites join when there are new ones |
 | 07 | Digital Invitations: the interactive collection, favourites, preview, order by message | Built 26 December 2026 with temporary props, waiting for the owner's review |
 | Change | Euro only, new packages and round prices on the whole site; the price section of the homepage and of the three service pages in the new look | Done 26 December 2026, waiting for the owner's review |
-| Next | rest of the homepage, work, checks, launch | Not started |
+| Change | No old pages left: the rest of the homepage, `campaigns/`, the end of `websites/`, the three project pages, the notices and one footer for every page, all in the new look. Old styles, scripts and fonts are in `_archive/old-design/` | Done 26 December 2026, waiting for the owner's review |
+| Next | work, checks, launch | Not started |
 
 The content and order of the coming phases are the owner's decision.
 
@@ -45,9 +46,9 @@ Pages still without the new header: `404.html` and `christmas-tale/`. Both stand
 
 ## What the hero replaced
 
-The old first screen of the homepage (headline, "See prices", WhatsApp button and the 3D ring of projects) is out of `index.html`. Its code, styles and pictures are still in the repository: the `[data-ring]` part of `js/home/Scenes.js`, `.x-hero` styles. Delete them only when the owner has approved the new hero.
+The old first screen of the homepage (headline, "See prices", WhatsApp button and the 3D ring of projects) is in `_archive/old-design/`, with the rest of the old design.
 
-The three services follow at the straight lower edge of the tablecloth. After their curtain come Campaigns and Invitations in the old look, because they hold the projects and the menu links to them, then Websites in the new look, without projects.
+The three services follow at the straight lower edge of the tablecloth. After their curtain come Campaigns, Invitations, Websites, Studio, prices with the five steps, questions and the letter form.
 
 ## How work moves
 

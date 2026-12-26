@@ -45,7 +45,7 @@
       "kind": "product-reveal",
       "title": "Jetour",
       "description": {
-        "en": "A bilingual invitation to a private drive from Tbilisi to Orbeti that behaves like the display of the car: an intro film, a countdown, the programme and two ways to reply."
+        "en": "A bilingual invitation to a private drive from Tbilisi to Orbeti that behaves like the display of the car, with an intro film, a countdown and the programme."
       },
       "visualStyle": "Night drive darks, warm cream and one copper accent",
       "industry": "Automotive",
@@ -94,7 +94,7 @@
       "kind": "illustrated-launch",
       "title": "Casa Gelso",
       "description": {
-        "en": "The opening of a luxury fashion house in Tbilisi in three acts and three languages: an illustrated teaser, a brand reveal and a private invitation."
+        "en": "The opening of a luxury fashion house in Tbilisi in three languages, with an illustrated teaser, a brand reveal and a private invitation."
       },
       "visualStyle": "Wine, ivory and a hand drawn line",
       "industry": "Luxury fashion",
@@ -143,7 +143,7 @@
       "kind": "corporate",
       "title": "NEXORA",
       "description": {
-        "en": "A corporate summit invitation as a bilingual website: the programme, a countdown, a four step reply and a guest pass."
+        "en": "A corporate summit invitation as a bilingual website, with the programme, a countdown, a four-step reply and a guest pass."
       },
       "visualStyle": "Night blue, warm ivory and one orange signal",
       "industry": "Corporate events",
@@ -444,7 +444,7 @@
       "kind": "wedding",
       "title": "Oto & Tako",
       "description": {
-        "en": "A wedding invitation in deep green and cream: a sealed envelope, a lace card and the schedule of the day."
+        "en": "A wedding invitation in deep green and cream, with a sealed envelope, a lace card and the schedule of the day."
       },
       "visualStyle": "Deep green, cream and lace",
       "industry": "Weddings",

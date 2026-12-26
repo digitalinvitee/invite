@@ -28,21 +28,13 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/brand/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/brand/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=2612221821">
-<link rel="stylesheet" href="../css/tokens.css?v=2612221821">
-<link rel="stylesheet" href="../css/base.css?v=2612221821">
-<link rel="stylesheet" href="../css/components.css?v=2612221821">
-<link rel="stylesheet" href="../css/shared.css?v=2612221821">
-<link rel="stylesheet" href="../css/studio.css?v=2612221821">
-<link rel="stylesheet" href="../css/motion.css?v=2612221821">
-<link rel="stylesheet" href="../css/campaigns.css?v=2612221821">
-<link rel="stylesheet" href="../css/websites.css?v=2612221821">
-<link rel="stylesheet" href="../css/system.css?v=2612221821">
-<link rel="stylesheet" href="../css/footer.css?v=2612221821">
 <link rel="stylesheet" href="../css/brand/tokens.css">
 <link rel="stylesheet" href="../css/brand/fonts.css">
+<link rel="stylesheet" href="../css/brand/base.css">
 <link rel="stylesheet" href="../css/brand/components.css">
+<link rel="stylesheet" href="../css/brand/motion.css">
 <link rel="stylesheet" href="../css/brand/header.css">
+<link rel="stylesheet" href="../css/brand/site.css">
 <link rel="stylesheet" href="../css/brand/hero.css">
 <link rel="stylesheet" href="../css/brand/services.css">
 <link rel="stylesheet" href="../css/brand/websites.css">
@@ -196,7 +188,7 @@
   })(document);
 </script>
 </head>
-<body data-page="service" class="cam-page web-page">
+<body data-page="service">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ═══ Header (shared markup: keep in sync with index.html) ═══ -->
@@ -297,7 +289,7 @@
     <div class="iv-site__in">
       <div>
         <h1 class="iv-site__title" id="svc-title">Custom websites with personality</h1>
-        <p class="iv-site__lead">Timeless and elegant, bold and loud, or as playful as this one. We design around your business and build every page from scratch.</p>
+        <p class="iv-site__lead">Yours can be calm and elegant, or as loud as this one. We design around your business and build every page from scratch.</p>
         <div class="iv-site__go"><a class="iv-btn" href="../?service=website#contact"><span>Let’s build your website</span><svg class="iv-btn__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#iv-go"/></svg></a><p class="iv-site__price"><span class="price" data-price="websites.start" data-amount="250" data-from>From €250</span></p></div>
       </div>
       <div class="iv-solo">
@@ -323,9 +315,9 @@
     <div class="iv-site__in">
       <h2 class="iv-site__title" id="approach-title">Your brand sets the mood</h2>
       <ul class="iv-site__three" role="list">
-        <li><h3>We start with questions</h3><p>What do you do, who is it for, and what should people feel in the first few seconds?</p></li>
+        <li><h3>We start with questions</h3><p>We ask what you do, who buys from you and how the first few seconds should feel.</p></li>
         <li><h3>We find the character</h3><p>Colours, type, pictures and movement are chosen for your brand, so nobody takes it for somebody else’s.</p></li>
-        <li><h3>We build it by hand</h3><p>No templates and no page builders. That is how it stays fast, tidy and truly yours.</p></li>
+        <li><h3>We build it by hand</h3><p>We write the code ourselves, without templates or page builders, so nothing extra slows it down.</p></li>
       </ul>
     </div>
   </section>
@@ -333,7 +325,7 @@
   <!-- ═══ What it can do ═══ -->
   <section class="iv-site iv-site--blue" id="interactive" aria-labelledby="can-title">
     <div class="iv-site__in">
-      <h2 class="iv-site__title" id="can-title">It can do more than look good</h2>
+      <h2 class="iv-site__title" id="can-title">What your website can do</h2>
       <div class="iv-site__can">
         <div><h3>The useful side</h3><ul role="list"><li>Take bookings</li><li>Show a catalogue</li><li>Speak several languages</li><li>Run a blog</li><li>Let you edit it yourself</li></ul></div>
         <div><h3>The fun side</h3><ul role="list"><li>Move when you touch it</li><li>Tell a story as you scroll</li><li>Introduce your own characters</li><li>Hide a small surprise</li></ul></div>
@@ -344,11 +336,11 @@
   <!-- ═══ What the business gets ═══ -->
   <section class="iv-site iv-site--butter" id="benefits" aria-labelledby="benefits-title">
     <div class="iv-site__in">
-      <h2 class="iv-site__title" id="benefits-title">Good fun for them, good business for you</h2>
+      <h2 class="iv-site__title" id="benefits-title">What you get out of it</h2>
       <ul class="iv-site__three" role="list">
-        <li><h3>Fewer repeat questions</h3><p>Services, prices, photos and the map are all there, so people arrive already knowing what they want.</p></li>
-        <li><h3>Easy to say yes</h3><p>A booking, an order or a message takes a moment from the phone, even at three in the morning.</p></li>
-        <li><h3>Hard to forget</h3><p>A website with its own character gives people something to remember and something to send to a friend.</p></li>
+        <li><h3>Fewer repeat questions</h3><p>People find the prices and the map themselves, so they call you already knowing what they want.</p></li>
+        <li><h3>Easy to say yes</h3><p>Customers can book, order or write from the phone in a minute, even at three in the morning.</p></li>
+        <li><h3>Hard to forget</h3><p>People send a funny or beautiful website to a friend. Nobody does that with a template.</p></li>
       </ul>
     </div>
   </section>
@@ -405,30 +397,32 @@
   </section>
 
   <!-- ═══ How it starts ═══ -->
-  <section class="s-sec s-paper wx-start" aria-labelledby="start-title">
-    <div class="cp-wrap">
-      <h2 class="s-h1 wx-h2" id="start-title">You see it first, then you pay the rest</h2>
-      <ol role="list">
-        <li><b aria-hidden="true">1</b><h3 class="s-h3">Say hello</h3><p>Tell us what you do and what you need, on WhatsApp or through the form.</p></li>
-        <li><b aria-hidden="true">2</b><h3 class="s-h3">You get an offer within 24 hours</h3><p>You get it in writing, with what is included, the timeline and the exact price.</p></li>
-        <li><b aria-hidden="true">3</b><h3 class="s-h3">We start</h3><p>You pay 50% and send us your texts and photos.</p></li>
-        <li><b aria-hidden="true">4</b><h3 class="s-h3">You try it on your phone</h3><p>You see the finished website and tell us what to change. Two rounds are included.</p></li>
-        <li><b aria-hidden="true">5</b><h3 class="s-h3">We launch</h3><p>You pay the other 50% and your website goes live.</p></li>
-      </ol>
-      <a class="x-btn x-btn--ink" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.7 7.4c.3-.3.8-.3 1 .1l.9 1.6c.2.3.1.7-.1.9l-.5.5a6.3 6.3 0 0 0 3 3l.5-.5c.2-.2.6-.3.9-.1l1.6.9c.4.2.4.7.1 1l-.7.7c-.5.5-1.3.7-2 .4a9.6 9.6 0 0 1-5-5c-.3-.7-.1-1.5.4-2z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
+  <section class="iv-site iv-site--pink" aria-labelledby="start-title">
+    <div class="iv-site__in">
+      <div class="pr-steps pr-steps--own">
+        <h2 id="start-title">You see it first, then you pay the rest</h2>
+        <ol role="list">
+          <li><span aria-hidden="true">1</span><h3>Say hello</h3><p>Tell us what you do and what you need, on WhatsApp or through the form.</p></li>
+          <li><span aria-hidden="true">2</span><h3>You get an offer within 24 hours</h3><p>You get it in writing, with what is included, the timeline and the exact price.</p></li>
+          <li><span aria-hidden="true">3 <b>50%</b></span><h3>We start</h3><p>You pay 50% and send us your texts and photos.</p></li>
+          <li><span aria-hidden="true">4</span><h3>You try it on your phone</h3><p>You see the finished website and tell us what to change. Two rounds are included.</p></li>
+          <li><span aria-hidden="true">5 <b>50%</b></span><h3>We launch</h3><p>You pay the other 50% and your website goes live.</p></li>
+        </ol>
+      </div>
+      <p class="iv-site__more"><a class="iv-more" href="../#contact" data-wa-text="Hello INVITÉ! I would like to order a website.">Message us on WhatsApp</a></p>
     </div>
   </section>
 
-  <section class="s-sec s-paper s-faq" id="faq" aria-labelledby="faq-title">
-    <div class="cp-wrap s-faq__in">
-      <h2 class="s-h1" id="faq-title">Frequently asked questions</h2>
-      <div>
-        <details><summary>How long does it take?</summary><p>A Starter website takes 7 days and a Business website 14. Interactive websites and online stores get their own timeline in the offer.</p></details>
-        <details><summary>Is the domain mine, and is it included?</summary><p>Yes to both. Every website comes with 1 year of domain and hosting, and the domain is registered in your name. From the second year you pay for renewal separately.</p></details>
-        <details><summary>Who updates the website later?</summary><p>We do, with website maintenance for <span data-price="websites.care" data-lower data-amount="40">€40/month</span> or as a separate order. If your website has an admin panel, you can change texts and photos yourself.</p></details>
-        <details><summary>How many changes can I ask for?</summary><p>Every package includes two rounds of changes. If you need more, we agree on them first.</p></details>
-        <details><summary>How much does a website cost?</summary><p>Starter costs <span data-price="websites.starter" data-lower data-amount="250">€250</span> and Business <span data-price="websites.business" data-lower data-amount="450">€450</span>. Interactive starts <span data-price="websites.interactive" data-lower data-amount="750" data-from>from €750</span> and E-commerce <span data-price="websites.ecommerce" data-lower data-amount="1000" data-from>from €1,000</span>. You pay by bank transfer, 50% when we start and 50% on delivery. Companies get an invoice.</p></details>
-        <details><summary>Do you work with clients outside Georgia?</summary><p>Yes. We work remotely and in English, from the first message to launch day. All our prices are in euro.</p></details>
+  <section class="iv-site faq" id="faq" aria-labelledby="faq-title">
+    <div class="iv-site__in">
+      <h2 class="iv-site__title" id="faq-title">Frequently asked questions</h2>
+      <div class="iv-faq">
+        <details><summary><span>How long does it take?</span><i class="iv-plus"></i></summary><p>A Starter website takes 7 days and a Business website 14. Interactive websites and online stores get their own timeline in the offer.</p></details>
+        <details><summary><span>Is the domain mine, and is it included?</span><i class="iv-plus"></i></summary><p>Yes to both. Every website comes with 1 year of domain and hosting, and the domain is registered in your name. From the second year you pay for renewal separately.</p></details>
+        <details><summary><span>Who updates the website later?</span><i class="iv-plus"></i></summary><p>We do, with website maintenance for <span data-price="websites.care" data-lower data-amount="40">€40/month</span> or as a separate order. If your website has an admin panel, you can change texts and photos yourself.</p></details>
+        <details><summary><span>How many changes can I ask for?</span><i class="iv-plus"></i></summary><p>Every package includes two rounds of changes. If you need more, we agree on them first.</p></details>
+        <details><summary><span>How much does a website cost?</span><i class="iv-plus"></i></summary><p>Starter costs <span data-price="websites.starter" data-lower data-amount="250">€250</span> and Business <span data-price="websites.business" data-lower data-amount="450">€450</span>. Interactive starts <span data-price="websites.interactive" data-lower data-amount="750" data-from>from €750</span> and E-commerce <span data-price="websites.ecommerce" data-lower data-amount="1000" data-from>from €1,000</span>. You pay by bank transfer, 50% when we start and 50% on delivery. Companies get an invoice.</p></details>
+        <details><summary><span>Do you work with clients outside Georgia?</span><i class="iv-plus"></i></summary><p>Yes. We work remotely and in English, from the first message to launch day. All our prices are in euro.</p></details>
       </div>
     </div>
   </section>
@@ -445,17 +439,28 @@
 
 </main>
 
-<!-- ═══ Footer (shared markup: keep in sync with index.html) ═══ -->
-<footer class="foot" aria-label="INVITÉ Studio">
+<!-- foot:start. Written by tools/build-nav.mjs from data/navigation.json. Edit those, not this block. -->
+<footer class="foot" data-look="butter" aria-label="INVITÉ Studio">
   <div class="foot__in">
-    <p>© 2026 INVITÉ Studio</p>
-    <ul class="foot__links" role="list">
-      <li><a href="https://wa.me/995599298912" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 7.4c.5-.5 1-.3 1.2.2l.7 1.5c.1.3 0 .6-.2.9l-.6.7c.7 1.5 1.9 2.7 3.5 3.4l.8-.7c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.7.2 1.1-.7 1-1.8 1.4-3 1-2.9-.9-5.2-3.2-5.9-6-.2-1.1.2-2.1 1-2.8z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></li>
-      <li><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
-      <li><a href="mailto:digitalinvite8@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.2 6.5 8.8 7 8.8-7"/></svg><span>digitalinvite8@gmail.com</span></a></li>
+    <nav aria-label="Footer">
+      <ul class="foot__go" role="list">
+        <li><a href="../invitations/"><span>Invitations</span></a></li>
+        <li><a href="../campaigns/"><span>Campaigns</span></a></li>
+        <li><a href="../websites/"><span>Websites</span></a></li>
+        <li><a href="../#campaigns"><span>Work</span></a></li>
+        <li><a href="../#prices"><span>Pricing</span></a></li>
+        <li><a href="../#studio"><span>Studio</span></a></li>
+      </ul>
+    </nav>
+    <ul class="foot__say" role="list">
+      <li><a href="../#contact" data-wa-text="Hello INVITÉ! I have a project in mind and would like to talk."><span>WhatsApp</span></a></li>
+      <li><a href="https://www.instagram.com/invitee.ge/" target="_blank" rel="noopener"><span>Instagram</span></a></li>
+      <li><a href="mailto:digitalinvite8@gmail.com"><span>digitalinvite8@gmail.com</span></a></li>
     </ul>
-    <div class="foot__small"><a href="../privacy/">Privacy notice</a><a href="../legal/">Legal notice</a></div>
+    <p class="foot__name"><img src="../assets/brand/logo/invite-wordmark-temp-cream.svg" width="830" height="252" loading="lazy" decoding="async" alt="INVITÉ"></p>
+    <div class="foot__small"><p>© 2026 INVITÉ Studio</p><a href="../privacy/"><span>Privacy notice</span></a><a href="../legal/"><span>Legal notice</span></a></div>
   </div>
 </footer>
+<!-- foot:end -->
 </body>
 </html>

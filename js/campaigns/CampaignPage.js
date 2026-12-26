@@ -1,5 +1,5 @@
-/* Campaigns page: the wait that can be dragged (first screen), the four parts and their picture, and the question from
-   the Casa Gelso invitation with the owner's table. The page reads in full without this script. */
+/* Campaigns page: the four parts and their picture, the question from the Casa Gelso invitation with the owner's
+   table, and the wait for Jetour that can be dragged. The page reads in full without this script. */
 
 const T = {
   day: (n) => (n ? `${n} ${n === 1 ? 'day' : 'days'} to the opening` : 'Opening day'),
@@ -10,11 +10,6 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* runs fn once, the first time the element is seen */
-function seen(el, fn, threshold = .35) {
-  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { io.disconnect(); fn(el); } }), { threshold });
-  io.observe(el);
-}
 /* calls step(0…1) every frame for ms; step may return false to stop */
 function run(ms, step) {
   const t0 = performance.now();
@@ -45,7 +40,7 @@ function theWait() {
   });
   draw();
 
-  /* once, after the lamp has come on, the light moves from the first day to where the markup left it: it is seen that it can be dragged */
+  /* once, when it is first seen, the light moves from the first day to where the markup left it: it is seen that it can be dragged */
   if (calm) return;
   const rest = Number(range.value);
   let mine = true;
@@ -53,12 +48,17 @@ function theWait() {
   ['pointerdown', 'keydown', 'focus'].forEach((e) => range.addEventListener(e, stop, { once: true }));
   say.setAttribute('aria-live', 'off');
   range.value = '0'; draw();
-  setTimeout(() => run(2600, (k) => {
-    if (!mine) return false;
-    range.value = String(rest * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); draw();
-    if (k === 1) stop();
-    return true;
-  }), 1500);
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    run(2600, (k) => {
+      if (!mine) return false;
+      range.value = String(rest * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); draw();
+      if (k === 1) stop();
+      return true;
+    });
+  }, { threshold: .5 });
+  io.observe(hero);
 }
 
 /* the teaser of Casa Gelso in place of its last, still picture: it starts whenever it comes into view, ends on the date, and a tap starts it again */
@@ -109,7 +109,7 @@ function parts() {
 
 function brands() {
   const box = $('[data-brands]'); if (!box) return;
-  const out = $('[data-brands-out]', box), all = $$('.ca-ask__b button', box); let picked = [];
+  const out = $('[data-brands-out]', box), all = $$('.ask__b button', box); let picked = [];
   all.forEach((b) => b.addEventListener('click', () => {
     picked = picked.includes(b) ? picked.filter((x) => x !== b) : [...picked, b].slice(-3);      // three at most: the oldest gives way
     all.forEach((x) => x.setAttribute('aria-pressed', String(picked.includes(x))));
@@ -129,7 +129,7 @@ function brands() {
 
 /* Jetour: the film lights up frame by frame, and the figures run up to their value */
 function film() {
-  const frames = $$('.cp-film li'); if (!frames.length) return;
+  const frames = $$('.film li'); if (!frames.length) return;
   const go = async (li) => {
     li.classList.add('is-in');
     const b = $('b', li), figure = b.firstChild, full = figure.textContent, m = $('i', b) && full.match(/^(\d[\d,.]*)(\s*)$/); if (!m) return;      // the date is not counted
@@ -155,5 +155,4 @@ export function initCampaignPage() {
   if (calm) return;
   document.body.classList.add('cp-anim');
   film();
-  ['.cp-end'].forEach((s) => { const el = $(s); if (el) seen(el, () => el.classList.add('is-in'), .45); });
 }

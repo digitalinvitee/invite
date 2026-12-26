@@ -98,6 +98,7 @@ function lists(header) {
 function wordmark(link) {
   if (!link || calm.matches || !matchMedia('(hover: hover)').matches) return;
   let ready = null;
+  if (location.protocol === 'file:') return;   // a page opened from a folder may not read the file
   const load = () => ready || (ready = fetch($('img', link).src).then((r) => r.text()).then((text) => {
     const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
     if (svg.localName !== 'svg') return false;
